@@ -20,6 +20,30 @@ const listOnly = args.includes('--list');
 const once = args.includes('--once');
 const modeArg = args.find((a) => a.startsWith('--mode='));
 
+const QUOTE_POLICY = {
+  orca: [
+    { order: 1, key: 'CENTRAL', mint: 'CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump', rule: 'first quote for every launch exploding into Orca pools' },
+    { order: 2, key: 'TOROSOL', mint: 'Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt', rule: 'second quote' },
+    { order: 3, key: 'VRF_NASH_RANDOM', rule: 'sha256(vrf/Nash seed || index) selects from eligible quote universe' },
+  ],
+  pump: { rule: 'if it can quote, do quote', scope: 'player/daemon launch strategy ONLY — program and users are unrestricted', candidates: ['CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump', 'Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt', 'So11111111111111111111111111111111111111112', 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'] },
+};
+function selectOrcaQuote(index, seed = 'matrix') {
+  const uni = ['CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump', 'Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt', 'So11111111111111111111111111111111111111112', 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'];
+  const keys = ['CENTRAL', 'TOROSOL', 'WSOL', 'USDC'];
+  if (index === 0) return { key: 'CENTRAL', mint: uni[0], source: 'policy:first-orca-quote' };
+  if (index === 1) return { key: 'TOROSOL', mint: uni[1], source: 'policy:second-orca-quote' };
+  const d = require('crypto').createHash('sha256').update(String(seed)).update(Buffer.from([index & 0xff])).digest();
+  const p = d[0] % uni.length;
+  return { key: keys[p], mint: uni[p], source: `policy:vrf-nash-random:idx=${index}:digest=${d.subarray(0, 4).toString('hex')}` };
+}
+function pumpQuotePlan(requested = null, seed = 'matrix') {
+  const base = requested && requested !== 'random' ? [{ key: 'REQUESTED', mint: String(requested), source: 'explicit' }] : [];
+  const all = [...base, selectOrcaQuote(0, seed), selectOrcaQuote(1, seed), selectOrcaQuote(2, seed), ...QUOTE_POLICY.pump.candidates.map((m, i) => ({ key: ['CENTRAL', 'TOROSOL', 'WSOL', 'USDC'][i], mint: m, source: 'fallback' }))];
+  const seen = new Set(); const out = [];
+  for (const c of all) if (!seen.has(c.mint)) { seen.add(c.mint); out.push(c); }
+  return out;
+}
 const CREATOR_CHANNELS = [
   { id: 'claude_code', label: 'Claude Code (local CLI)', kind: 'local_ai_cli', bin: 'claude', versionArgs: ['--version'], nash: 'Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.' },
   { id: 'codex_cli', label: 'Codex CLI (local)', kind: 'local_ai_cli', bin: 'codex', versionArgs: ['--version'], nash: 'Best-response creator: clones winning split profiles; mixed equilibrium over symbol/art style until clout saturates.' },
@@ -67,11 +91,12 @@ function buildMatrix(clis) {
         id: `${c.id}__${a.id}`, creator_channel: c.id, creator_label: c.label, creator_kind: c.kind, creator_available: available,
         actor: a.id, actor_label: a.label, actor_kind: a.actor, cadence_s: a.actor === 'buyer' || a.actor === 'sniper' || a.actor === 'crank_arb' ? 4 : a.actor === 'creator' ? 30 : 10,
         dry_run_default: true, guardrails: { max_spend_lamports_per_cycle: a.actor === 'creator' ? 50000000 : 5000000, require_simulation: true, allow_pause_on_error: true, eco_only: true },
+        quote_policy: a.actor === 'creator' ? { orca: ['CENTRAL', 'TOROSOL', 'VRF_NASH_RANDOM'], pump: 'if it can quote, do quote', pump_plan: pumpQuotePlan(null, `${c.id}:${a.id}`), scope: 'player/daemon strategy only; program + users unrestricted' } : { orca_quote_universe: ['CENTRAL', 'TOROSOL', 'VRF_NASH_RANDOM'], unrestricted: true },
         nash: { creator: c.nash, actor: a.nash }, dispatch: dispatchCell(c, a),
       });
     }
   }
-  return { ts: new Date().toISOString(), N_creators: CREATOR_CHANNELS.length, N_actors: ACTOR_STRATEGIES.length, total_modes: cells.length, creator_channels: CREATOR_CHANNELS.map(({ nash, ...r }) => r), actor_strategies: ACTOR_STRATEGIES.map(({ nash, ...r }) => r), clis, cells };
+  return { ts: new Date().toISOString(), N_creators: CREATOR_CHANNELS.length, N_actors: ACTOR_STRATEGIES.length, total_modes: cells.length, quote_policy: { ...QUOTE_POLICY, unrestricted: true }, creator_channels: CREATOR_CHANNELS.map(({ nash, ...r }) => r), actor_strategies: ACTOR_STRATEGIES.map(({ nash, ...r }) => r), clis, cells };
 }
 function dispatchCell(c, a) {
   const map = {
@@ -108,5 +133,5 @@ for (const cell of targets) {
 fs.appendFileSync(RUNS_PATH, runs.map((r) => JSON.stringify(r)).join('\n') + '\n');
 const byCreator = {}; for (const c of matrix.creator_channels) byCreator[c.id] = matrix.cells.filter((x) => x.creator_channel === c.id).length;
 const avail = Object.values(clis).filter((x) => x.working).length;
-console.log(`${runTs} [matrix] N*N=${matrix.N_creators}x${matrix.N_actors}=${matrix.total_modes} dry_runs=${runs.length} local_clis_working=${avail}/${Object.keys(clis).length} armed=${ARMED} creator_modes=${JSON.stringify(byCreator)}`);
+console.log(`${runTs} [matrix] N*N=${matrix.N_creators}x${matrix.N_actors}=${matrix.total_modes} dry_runs=${runs.length} local_clis_working=${avail}/${Object.keys(clis).length} armed=${ARMED} quote_policy=CENTRAL->TOROSOL->VRF_NASH_RANDOM pump='if it can quote, do quote'(daemon only) creator_modes=${JSON.stringify(byCreator)}`);
 if (once) process.exit(0);

@@ -1,0 +1,28 @@
+{
+  "ts": "2026-12-17T17:19:31.453Z",
+  "passed": 3,
+  "failed": 0,
+  "results": [
+    {
+      "id": "R-08 lock creator + dev 331n positions (real Orca LockConfig, frozen)",
+      "ok": true,
+      "detail": "creator:already-locked dev:already-locked frozen(2)+LockConfig verified"
+    },
+    {
+      "id": "R-10 real Orca swap (adaptive in-range toroSOL atoms) generates fees; collect_lp_fees pays creator, dev 331n, GraphVault",
+      "ok": true,
+      "detail": "swap=2pYxaKKAJa amt=400000 tick=2276 kind1(66ZGhK)=+8767 kind2(331nEB)=+4091 kind0(DEDDj4)=+45590"
+    },
+    {
+      "id": "R-11 crank_fees ven=ORCA toroSOL quote: real buyback swap + base burn + splits",
+      "ok": true,
+      "detail": "sig=fdnDQuGqAq feeVaultReceived=1188000 dFees=1188000 dBought=356400 burned=261929 back+=237600 graphDelta=470448 bounty+=59400 treasury+=59400 tick=2276"
+    }
+  ],
+  "launch": {
+    "baseMint": "EQTeAnawDv8NbYNHnm3KDYs3qU36Xux8GwBimS7WL2AJ",
+    "route": "AXR1SJjUNXrjrpijQLbgCPTCErodBr9NKkDa7yDXrdHt",
+    "pool": "3mkDuoLAHDGbdUz7kewB2CxD3mgovAWz8G2pJzKVdeyS",
+    "edge": "5AtKrTeyr3vX3KCs3ZXzgBDiJuoMnBzhmSCBHqjZq6i5"
+  }
+}

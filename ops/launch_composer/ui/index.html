@@ -191,17 +191,20 @@ torosol.fun</textarea></div>
         <div class="padBox" id="pathNote" style="margin-bottom:10px"></div>
         <div class="formGrid2" id="pathFields"></div>
         <h3 style="margin:14px 0 8px">3 · Quote asset + partner/protocol configs</h3>
+        <div class="padBox small" style="margin-bottom:10px"><b style="color:var(--lime)">QUOTE POLICY</b> · CENTRAL <span class="mono">CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump</span> is the first quote for anyone exploding into Orca pools → toroSOL second → then VRF/Nash-randomized pick. Pump: <b>"if it can quote, do quote"</b> — player/daemon launch strategy only (try requested quote, QuoteControl decides, fall back); the program and users are <b>not restricted at all</b> — any quote mint is valid.</div>
         <div class="formGrid2">
-          <div class="field"><label>Primary quote mint</label>
+          <div class="field"><label>Quote mint · policy order: CENTRAL → toroSOL → VRF/Nash random</label>
             <select id="fQuote" onchange="updateQuote()">
-              <option value="CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump">CENTRAL CafN…pump (Token-2022, 6dp)</option>
-              <option value="Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt">toroSOL Gmd2…Mzt (Token-2022, 9dp)</option>
-              <option value="So11111111111111111111111111111111111111112">WSOL</option>
-              <option value="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</option>
-              <option value="custom">custom mint…</option>
+              <option value="CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump">1 · CENTRAL CafN…pump — first quote for every Orca pool (Token-2022, 6dp)</option>
+              <option value="Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt">2 · toroSOL Gmd2…Mzt — second Orca quote (Token-2022, 9dp, 1% fee)</option>
+              <option value="random">3 · 🎲 random by Nash + VRF (seed → eligible quote universe)</option>
+              <option value="So11111111111111111111111111111111111111112">WSOL (Pump/Orca)</option>
+              <option value="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC (Pump/Orca)</option>
+              <option value="custom">custom mint… (unrestricted)</option>
             </select>
           </div>
-          <div class="field"><label>Custom quote mint / pump create_v2 quote</label><input class="input mono" id="fCustomQuote" placeholder="paste mint (optional)" style="font-size:11px"/></div>
+          <div class="field"><label>VRF / Nash seed for random quote <button class="btn ghost" style="padding:2px 6px;font-size:10px" onclick="rollVrfSeed()">🎲 roll</button></label><input class="input mono" id="fVrfSeed" placeholder="hex seed (auto-filled on roll)" style="font-size:11px"/></div>
+          <div class="field"><label>Custom quote mint / resolved random quote</label><input class="input mono" id="fCustomQuote" placeholder="paste mint (optional)" style="font-size:11px"/></div>
           <div class="field"><label>Partner config (permissionless)</label><input class="input mono" id="fPartner" placeholder="partner config pubkey (optional)" style="font-size:11px"/></div>
           <div class="field"><label>Protocol / platform config</label><input class="input mono" id="fProtocol" value="7f194XfjynGkn3ayWmfzBqBssBFyUep31We6GtXfFVC" style="font-size:11px"/></div>
           <div class="field"><label>Creator / back_to wallet</label><input class="input mono" id="fCreator" value="331nEBz4i3XjyaUHVyHnpw9xBoW7D6P1qMPnUPd76Mth" style="font-size:11px"/></div>
@@ -483,21 +486,26 @@ function readSplits(){const ids=['sBuy','sBack','sGe','sLp','sBounty','sTreas'];
   return {v,sum,c,d};
 }
 function renderSplit(){readSplits()}
-function updateQuote(){const sel=$('fQuote');if(sel.value!=='custom'){$('fCustomQuote').value='';if(sel.value.startsWith('Gmd2'))$('fProtocol').value='7f194XfjynGkn3ayWmfzBqBssBFyUep31We6GtXfFVC'}}
+const QUOTE_POLICY={orca:[{order:1,key:'CENTRAL',mint:'CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump'},{order:2,key:'TOROSOL',mint:'Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt'},{order:3,key:'VRF_NASH_RANDOM',rule:'after CENTRAL + toroSOL: sha256(vrf/Nash seed) selects from eligible quotes'}],pump:{rule:'if it can quote, do quote',scope:'player/daemon strategy only — program + users unrestricted',candidates:['CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump','Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt','So11111111111111111111111111111111111111112','EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v']}};
+const VRF_QUOTE_UNIVERSE=[['CENTRAL','CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump'],['toroSOL','Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt'],['WSOL','So11111111111111111111111111111111111111112'],['USDC','EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v']];
+async function vrfPickQuote(seedHex){const bytes=new Uint8Array(seedHex.match(/.{1,2}/g).map(h=>parseInt(h,16)));const d=await crypto.subtle.digest('SHA-256',bytes);const pick=d[0]%VRF_QUOTE_UNIVERSE.length;return {name:VRF_QUOTE_UNIVERSE[pick][0],mint:VRF_QUOTE_UNIVERSE[pick][1],digest:[...new Uint8Array(d)].slice(0,4).map(x=>x.toString(16).padStart(2,'0')).join('')};}
+function rollVrfSeed(){const a=crypto.getRandomValues(new Uint8Array(16));$('fVrfSeed').value=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');updateQuote();}
+async function updateQuote(){const sel=$('fQuote');if(sel.value==='random'){if(!$('fVrfSeed').value)rollVrfSeed();const p=await vrfPickQuote($('fVrfSeed').value.trim());$('fCustomQuote').value=p.mint;toast('VRF/Nash pick: '+p.name+' via sha256 seed '+p.digest+'…');return;}if(sel.value!=='custom'){$('fCustomQuote').value='';if(sel.value.startsWith('Gmd2'))$('fProtocol').value='7f194XfjynGkn3ayWmfzBqBssBFyUep31We6GtXfFVC'}}
+function resolvedQuote(){const v=$('fQuote').value;return v==='custom'||v==='random'?$('fCustomQuote').value:v;}
 function genMint(){const a=crypto.getRandomValues(new Uint8Array(32));const b='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';let s='';for(const x of a)s+=b[x%58];$('fMint').value='Mint'+s.slice(0,36);}
 let lastArtData=null;
 function genArt(){const name=$('fName').value||'Token',sym=($('fSym').value||'TKN').toUpperCase(),c1=['#b8ff3d','#48e6ff','#ff4fd8','#ffd166','#a78bfa'][Math.floor(Math.random()*5)],c2=['#ff4fd8','#48e6ff','#b8ff3d','#a78bfa'][Math.floor(Math.random()*4)];
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="470"><defs><radialGradient id="g" cx="20%" cy="15%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="#08090c"/></radialGradient><radialGradient id="g2" cx="90%" cy="100%"><stop offset="0" stop-color="${c2}" stop-opacity=".9"/><stop offset="1" stop-color="#08090c" stop-opacity="0"/></radialGradient></defs><rect width="800" height="470" fill="#08090c"/><rect width="800" height="470" fill="url(#g)" opacity=".55"/><rect width="800" height="470" fill="url(#g2)"/><circle cx="640" cy="90" r="130" fill="${c1}" opacity=".18"/><circle cx="120" cy="390" r="170" fill="${c2}" opacity=".18"/><text x="46" y="86" fill="#fff" font-family="monospace" font-size="17" opacity=".7">toro compose · generated metadata</text><text x="46" y="205" fill="#fff" font-family="Arial Black,sans-serif" font-weight="900" font-size="86">$${sym.slice(0,10)}</text><text x="48" y="260" fill="#b8ff3d" font-family="monospace" font-size="28" font-weight="700">${name}</text><rect x="46" y="320" width="360" height="54" rx="14" fill="#fff" opacity=".1"/><text x="66" y="354" fill="#fff" font-family="monospace" font-size="19">buyback+burn · graph LP · locked creator+331n</text></svg>`;
   lastArtData='data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(svg)));
   $('artPreview').innerHTML=`<img src="${lastArtData}" alt="generated art"/>`;
-  const meta={name,symbol:sym,description:$('fDesc').value,image:lastArtData,external_url:$('fSocials').value.split('\n').find(x=>x.startsWith('http'))||'https://torosol.fun',socials:$('fSocials').value.split('\n').filter(Boolean),attributes:[{trait_type:'launchpad',value:state.createPath},{trait_type:'quote',value:$('fQuote').value},{trait_type:'creator_lp_share_bps',value:Number($('fCreatorLp').value)||0},{trait_type:'dev_331n_lp_share_bps',value:Number($('fDevLp').value)||0}],generated_at:new Date().toISOString()};
+  const meta={name,symbol:sym,description:$('fDesc').value,image:lastArtData,external_url:$('fSocials').value.split('\n').find(x=>x.startsWith('http'))||'https://torosol.fun',socials:$('fSocials').value.split('\n').filter(Boolean),attributes:[{trait_type:'launchpad',value:state.createPath},{trait_type:'quote',value:resolvedQuote()},{trait_type:'creator_lp_share_bps',value:Number($('fCreatorLp').value)||0},{trait_type:'dev_331n_lp_share_bps',value:Number($('fDevLp').value)||0}],generated_at:new Date().toISOString()};
   $('metaPreview').textContent=JSON.stringify(meta,null,2).slice(0,700)+'…';
   $('fUri').value='https://torosol.fun/meta/generated/'+sym.toLowerCase()+'-'+Date.now().toString(36)+'.json';
   toast('real metadata + art generated');
 }
 function copyMeta(){if(!lastArtData){genArt();return}copyText($('metaPreview').textContent)}
 function buildLaunch(){const sp=readSplits();const quotes=[];if(sp.sum!==10000)quotes.push('split must sum 10000');if(sp.d<500)quotes.push('dev 331n LP share min 500bps');if(sp.c+sp.d>5000)quotes.push('creator+dev LP shares max 5000bps');
-  const out={ok:quotes.length===0,path:state.createPath,name:$('fName').value,symbol:$('fSym').value,mint:$('fMint').value,uri:$('fUri').value,quote:$('fQuote').value==='custom'?$('fCustomQuote').value:$('fQuote').value,partner:$('fPartner').value,protocol:$('fProtocol').value,creator:$('fCreator').value,dev:$('fDev').value,split_bps:{buyback:sp.v[0],back_to_creator:sp.v[1],graph_extend:sp.v[2],lp_add:sp.v[3],bounty:sp.v[4],treasury:sp.v[5]},lp_shares_bps:{creator:sp.c,dev_331n:sp.d},initial_buy:$('fDevBuy').value,atomic:true,tx:{version:'v0+ALT / v1 4KB',instructions:state.createPath==='orca-direct'?['launch_route','init_graph_vault','bless_orca_pool','lock_lp_position']:['launch_route','create_v2','bless_orca_pool']}};
+  const out={ok:quotes.length===0,path:state.createPath,name:$('fName').value,symbol:$('fSym').value,mint:$('fMint').value,uri:$('fUri').value,quote:resolvedQuote(),quote_policy:QUOTE_POLICY,partner:$('fPartner').value,protocol:$('fProtocol').value,creator:$('fCreator').value,dev:$('fDev').value,split_bps:{buyback:sp.v[0],back_to_creator:sp.v[1],graph_extend:sp.v[2],lp_add:sp.v[3],bounty:sp.v[4],treasury:sp.v[5]},lp_shares_bps:{creator:sp.c,dev_331n:sp.d},initial_buy:$('fDevBuy').value,atomic:true,tx:{version:'v0+ALT / v1 4KB',instructions:state.createPath==='orca-direct'?['launch_route','init_graph_vault','bless_orca_pool','lock_lp_position']:['launch_route','create_v2','bless_orca_pool']}};
   $('launchResult').textContent=quotes.length?('✗ '+quotes.join(' · ')):JSON.stringify(out,null,2);
   toast(quotes.length?'fix split first':'atomic launch built ✓');
 }

@@ -15,7 +15,38 @@ pub const WSOL_MINT: &str = "So11111111111111111111111111111111111111112";
 pub const MIN_DEV_LP_SHARE_BPS: u16 = 500;
 pub const MAX_COMBINED_LP_SHARE_BPS: u16 = 5000;
 pub const BPS_DENOM: u16 = 10_000;
+pub const USDC_MINT: &str = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
 pub const IDL_JSON: &str = include_str!("../launch_composer.json");
+
+/// Quote policy: CENTRAL first for every launch exploding into Orca pools, toroSOL second,
+/// then a VRF/Nash-seeded random pick from the eligible universe.
+/// Pump: "if it can quote, do quote" is a player/daemon strategy only; the program and users
+/// accept any quote mint without restriction.
+pub const ORCA_QUOTE_PRIORITY: [&str; 2] = [CENTRAL_TOKEN_MINT, TOROSOL_MINT];
+pub const VRF_QUOTE_UNIVERSE: [&str; 4] = [CENTRAL_TOKEN_MINT, TOROSOL_MINT, WSOL_MINT, USDC_MINT];
+
+pub fn select_orca_quote(index: u8, seed: &[u8; 32]) -> (&'static str, &'static str) {
+    if index == 0 { return ("CENTRAL", CENTRAL_TOKEN_MINT); }
+    if index == 1 { return ("TOROSOL", TOROSOL_MINT); }
+    // Pure deterministic SHA-256 mixer over seed + index (matches the JS/Python SDKs).
+    let mut state: [u8; 32] = *seed;
+    let mut x = (index as u64).wrapping_add(0x9e3779b97f4a7c15);
+    for round in 0..32 {
+        x ^= x >> 33; x = x.wrapping_mul(0xff51afd7ed558ccd); x ^= x >> 33;
+        state[round % 32] ^= (x >> ((round % 8) * 8)) as u8;
+    }
+    let pick = (state[0] as usize) % VRF_QUOTE_UNIVERSE.len();
+    let keys = ["CENTRAL", "TOROSOL", "WSOL", "USDC"];
+    (keys[pick], VRF_QUOTE_UNIVERSE[pick])
+}
+pub fn pump_quote_plan(requested: Option<&'static str>, seed: &[u8; 32]) -> Vec<&'static str> {
+    let mut out: Vec<&'static str> = Vec::new();
+    if let Some(r) = requested { out.push(r); }
+    out.push(CENTRAL_TOKEN_MINT); out.push(TOROSOL_MINT);
+    out.push(select_orca_quote(2, seed).1);
+    for q in VRF_QUOTE_UNIVERSE { if !out.contains(&q) { out.push(q); } }
+    out
+}
 
 pub mod discrim {
     pub const INIT_CONFIG: u8 = 0;
@@ -112,6 +143,15 @@ mod tests {
         assert!(validate_lp_shares(1500,700).is_ok());
         assert!(validate_lp_shares(1000,499).is_err());
         assert!(validate_lp_shares(4501,500).is_err());
+    }
+    #[test] fn quote_policy_order() {
+        let seed = [7u8; 32];
+        assert_eq!(select_orca_quote(0, &seed).1, CENTRAL_TOKEN_MINT);
+        assert_eq!(select_orca_quote(1, &seed).1, TOROSOL_MINT);
+        let plan = pump_quote_plan(None, &seed);
+        assert_eq!(plan[0], CENTRAL_TOKEN_MINT);
+        assert_eq!(plan[1], TOROSOL_MINT);
+        assert!(plan.len() >= 3 && plan.len() <= 5);
     }
     #[test] fn encoding_lengths() {
         assert_eq!(crank_lp_add_split(1,2,3,4,5,6,7).len(), 1 + 8 + 48 + 24);

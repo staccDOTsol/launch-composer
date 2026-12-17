@@ -21,7 +21,54 @@ const TOKEN = new PublicKey('TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA');
 const TOKEN22 = new PublicKey('TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb');
 const ATA = new PublicKey('ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL');
 const WSOL = new PublicKey('So11111111111111111111111111111111111111112');
+const USDC = new PublicKey('EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v');
 const DEFAULTS = new PublicKey(new Uint8Array(32));
+const crypto = require('crypto');
+// Quote policy (canonical):
+// - Orca pool expansion: CENTRAL first for every launch exploding into Orca pools, toroSOL second,
+//   then a quote selected by Nash/VRF seed from the eligible universe.
+// - Pump: "if it can quote, do quote" — player/daemon strategy only: try the requested quote, let
+//   Pump QuoteControl decide, fall back when rejected. The program and users accept any quote mint
+//   with no restriction (launch_route_quote / launch_pump_v2 take arbitrary quote_mint pubkeys).
+const VRF_QUOTE_UNIVERSE = [
+  { key: 'CENTRAL', mint: 'CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump' },
+  { key: 'TOROSOL', mint: 'Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt' },
+  { key: 'WSOL', mint: 'So11111111111111111111111111111111111111112' },
+  { key: 'USDC', mint: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v' },
+];
+const QUOTE_POLICY = {
+  orca: [
+    { order: 1, key: 'CENTRAL', mint: 'CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump', rule: 'first quote for every launch exploding into Orca pools' },
+    { order: 2, key: 'TOROSOL', mint: 'Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt', rule: 'second quote' },
+    { order: 3, key: 'VRF_NASH_RANDOM', rule: 'sha256(seed || index) selects an eligible quote from VRF_QUOTE_UNIVERSE' },
+  ],
+  pump: { rule: 'if it can quote, do quote', scope: 'player/daemon launch strategy ONLY — program and users are unrestricted', candidates: VRF_QUOTE_UNIVERSE.map((q) => q.mint) },
+  unrestricted: true,
+  randomUniverse: VRF_QUOTE_UNIVERSE,
+};
+function selectOrcaQuote(index = 0, seed = null) {
+  if (index === 0) return { key: 'CENTRAL', mint: VRF_QUOTE_UNIVERSE[0].mint, source: 'policy:first-orca-quote' };
+  if (index === 1) return { key: 'TOROSOL', mint: VRF_QUOTE_UNIVERSE[1].mint, source: 'policy:second-orca-quote' };
+  const seedBuf = Buffer.isBuffer(seed) ? seed : Buffer.from(seed || crypto.randomBytes(32));
+  const d = crypto.createHash('sha256').update(seedBuf).update(Buffer.from([index & 0xff])).digest();
+  const pick = VRF_QUOTE_UNIVERSE[d[0] % VRF_QUOTE_UNIVERSE.length];
+  return { key: pick.key, mint: pick.mint, source: `policy:vrf-nash-random:idx=${index}:digest=${d.subarray(0, 4).toString('hex')}` };
+}
+function selectQuote({ requested, index = 0, seed = null } = {}) {
+  if (requested && requested !== 'random') return { key: 'REQUESTED', mint: String(requested), source: 'explicit' };
+  return selectOrcaQuote(index, seed);
+}
+function pumpQuotePlan({ requested, seed = null } = {}) {
+  // "if it can quote, do quote": requested quote first (unless explicitly random), then policy order,
+  // then VRF/Nash pick; caller tries each candidate on Pump create_v2 and stops on first accepted by QuoteControl.
+  const base = requested && requested !== 'random' ? [{ key: 'REQUESTED', mint: String(requested), source: 'explicit' }] : [];
+  const policy = [selectOrcaQuote(0, seed), selectOrcaQuote(1, seed), selectOrcaQuote(2, seed)];
+  const seen = new Set(); const plan = [];
+  for (const c of [...base, ...policy, ...VRF_QUOTE_UNIVERSE.map((q) => ({ key: q.key, mint: q.mint, source: 'fallback' }))]) {
+    if (!seen.has(c.mint)) { seen.add(c.mint); plan.push(c); }
+  }
+  return { rule: QUOTE_POLICY.pump.rule, scope: QUOTE_POLICY.pump.scope, candidates: plan };
+}
 
 const u16le = (n) => { const b = Buffer.alloc(2); b.writeUInt16LE(n); return b; };
 const u32le = (n) => { const b = Buffer.alloc(4); b.writeUInt32LE(n >>> 0); return b; };
@@ -102,4 +149,4 @@ class LaunchComposerClient {
   decodeAccount(type, data) { return decodeAccount(type, data); }
   async fetchAccount(type, address) { const info = await this.connection.getAccountInfo(pk(address)); if (!info) return null; return decodeAccount(type, info.data); }
 }
-module.exports = { PROGRAM_ID, IDL, CONSTANTS, CENTRAL, TOROSOL, KINGMAKER, COLD, DEV_WALLET, ORCA, PUMP, PUMP_AMM, SWITCHBOARD, TOKEN, TOKEN22, ATA, WSOL, configPda, routePda, creatorAuthPda, devAuthPda, graphVaultPda, edgePda, randomnessPda, buildInstruction, encodeInstruction, decodeAccount, READERS, LaunchComposerClient, builders, ixAliases };
+module.exports = { PROGRAM_ID, IDL, CONSTANTS, CENTRAL, TOROSOL, KINGMAKER, COLD, DEV_WALLET, ORCA, PUMP, PUMP_AMM, SWITCHBOARD, TOKEN, TOKEN22, ATA, WSOL, USDC, QUOTE_POLICY, VRF_QUOTE_UNIVERSE, selectOrcaQuote, selectQuote, pumpQuotePlan, configPda, routePda, creatorAuthPda, devAuthPda, graphVaultPda, edgePda, randomnessPda, buildInstruction, encodeInstruction, decodeAccount, READERS, LaunchComposerClient, builders, ixAliases };

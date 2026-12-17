@@ -106,11 +106,19 @@ async function sendV0(ixs, signers, lut, label) { const bh = (await L.rpcCall('g
     return `sig=${sig.slice(0, 10)} shares=${graphShare}/${creatorShare}/${devShare} gvSpent=${gvSpent} liqs=${liqs.join('/')}`;
   });
   await test('T-08 lock creator + dev 331n positions (real Orca LockConfig, frozen)', async () => {
+    const outs = [];
     for (const [kind, p] of [[1, pos.creator], [2, pos.dev]]) {
-      await L.sendIxs([IX.lockLpPosition({ baseMint: base.publicKey, kind, positionAuthority: kind === 1 ? creatorAuth : devAuth, position: p.pda, positionMint: p.mint.publicKey, positionTokenAccount: p.ata, lockConfig: p.lockConfig, whirlpool: pool })], [], `lock toro k${kind}`);
-      await L.sleep(1500); const tok = await waitAcc(p.ata, (a) => a.data[108] === 2), lc = await waitAcc(p.lockConfig, (a) => a.owner.equals(L.ORCA)); if (!tok || !lc) throw new Error('lock verify fail ' + kind);
+      const pa = await waitAcc(p.pda, (a) => a && a.owner.equals(L.ORCA)); if (!pa) throw new Error('position missing ' + kind);
+      const mint = new PublicKey(pa.data.subarray(40, 72)); // Orca Position layout: whirlpool(8..40), positionMint(40..72)
+      let tok = await L.getAccount(p.ata);
+      if (tok.data[108] !== 2) {
+        const sig = await L.sendIxs([IX.lockLpPosition({ baseMint: base.publicKey, kind, positionAuthority: kind === 1 ? creatorAuth : devAuth, position: p.pda, positionMint: mint, positionTokenAccount: p.ata, lockConfig: p.lockConfig, whirlpool: pool })], [], `lock toro k${kind}`);
+        outs.push(`k${kind}:sig=${sig.slice(0, 10)}`);
+        tok = await waitAcc(p.ata, (a) => a.data[108] === 2);
+      } else outs.push(`k${kind}:already-locked`);
+      const lc = await waitAcc(p.lockConfig, (a) => a.owner.equals(L.ORCA)); if (!tok || tok.data[108] !== 2 || !lc) throw new Error('lock verify fail ' + kind);
     }
-    return `creator=${pos.creator.lockConfig.toBase58().slice(0, 8)} dev=${pos.dev.lockConfig.toBase58().slice(0, 8)} frozen(2)`;
+    return `${outs.join(' ')} creator=${pos.creator.lockConfig.toBase58().slice(0, 8)} dev=${pos.dev.lockConfig.toBase58().slice(0, 8)} frozen(2)`;
   });
   await test('T-09 second crank_lp_add_split into LOCKED positions (toroSOL quote)', async () => {
     const quoteAmount = 4_000_000, graphShare = 3_120_000, creatorShare = 600_000, devShare = 280_000, liqs = [liqFor(graphShare), liqFor(creatorShare), liqFor(devShare)];
@@ -123,22 +131,30 @@ async function sendV0(ixs, signers, lut, label) { const bh = (await L.rpcCall('g
   });
   await test('T-10 real Orca swap generates toroSOL fees; collect_lp_fees pays creator, 331n, GraphVault', async () => {
     const payerBase = await L.ensureAta(base.publicKey, L.payer.publicKey, L.TOKEN); await L.mintToAta(base.publicKey, payerBase, 50_000_000_000);
-    const aToB = qIsA; // input toroSOL
+    wp = O.parseWhirlpool((await waitAcc(pool, (a) => a && a.owner.equals(L.ORCA))).data); wp.key = pool; // fresh tick state
+    const aToB = qIsA; // input toroSOL (token B when qIsA=false)
     const limit = aToB ? O.MIN_SQRT_PRICE_X64 + 1n : O.MAX_SQRT_PRICE_X64 - 1n;
+    // Keep the swap inside the initialized LP band [-2816, 2816]; beyond tickUpper liquidity is zero and
+    // the price would run past the cheap dynamic tick arrays that are initialized on-chain.
+    const room = Math.max(0, tickUpper - wp.tickCurrentIndex);
+    const swapAmt = room > 1500 ? 2_000_000n : room > 600 ? 400_000n : room > 250 ? 150_000n : 60_000n;
     const s0 = O.startTickIndex(wp.tickCurrentIndex, ts), span = 88 * ts, dir = aToB ? -1 : 1;
-    const swapIx = O.ixSwapV2({ pool: wp, tokenProgramA: tpa, tokenProgramB: tpb, tokenAuthority: L.payer.publicKey, tokenOwnerAccountA: qIsA ? vaultToro : payerBase, tokenOwnerAccountB: qIsA ? payerBase : vaultToro, amount: 800_000n, otherAmountThreshold: 0n, sqrtPriceLimit: limit, aToB });
+    const swapIx = O.ixSwapV2({ pool: wp, tokenProgramA: tpa, tokenProgramB: tpb, tokenAuthority: L.payer.publicKey, tokenOwnerAccountA: qIsA ? vaultToro : payerBase, tokenOwnerAccountB: qIsA ? payerBase : vaultToro, amount: swapAmt, otherAmountThreshold: 0n, sqrtPriceLimit: limit, aToB });
     swapIx.keys[11] = L.mk(O.deriveTickArrayPda(pool, s0), false, true); swapIx.keys[12] = L.mk(O.deriveTickArrayPda(pool, s0 + dir * span), false, true); swapIx.keys[13] = L.mk(O.deriveTickArrayPda(pool, s0 + 2 * dir * span), false, true);
-    await L.sendIxs([swapIx], [], 'toro swap'); await L.sleep(800);
+    await L.sendIxs([swapIx], [], 'toro swap'); await L.sleep(1200);
+    wp = O.parseWhirlpool((await waitAcc(pool, (a) => a && a.owner.equals(L.ORCA))).data); wp.key = pool;
     const dev = new PublicKey('331nEBz4i3XjyaUHVyHnpw9xBoW7D6P1qMPnUPd76Mth');
     const claims = [{ kind: 1, auth: creatorAuth, ben: creator.publicKey, p: pos.creator }, { kind: 2, auth: devAuth, ben: dev, p: pos.dev }, { kind: 0, auth: gvAuth, ben: gvAuth, p: pos.graph }];
-    const outs = [];
+    const outs = [`swapAmt=${swapAmt} tick=${wp.tickCurrentIndex}`];
     for (const c of claims) {
       const db = await L.ensureAta(base.publicKey, c.ben, L.TOKEN), dq = await L.ensureAta(Q, c.ben, QPROG);
       const dA = qIsA ? dq : db, dB = qIsA ? db : dq;
       const before = L.tokenBalance(await L.getAccount(dq));
       const rem = [L.mk(pool, false, true), L.mk(c.auth), L.mk(c.p.pda, false, true), L.mk(c.p.ata), L.mk(wp.tokenMintA), L.mk(wp.tokenMintB), L.mk(dA, false, true), L.mk(wp.tokenVaultA, false, true), L.mk(dB, false, true), L.mk(wp.tokenVaultB, false, true), L.mk(tpa), L.mk(tpb), L.mk(L.MEMO_PROGRAM_ID), L.mk(taLower), L.mk(taUpper)];
-      await L.sendIxs([IX.collectLpFees({ baseMint: base.publicKey, kind: c.kind, edge, remaining: rem })], [], `collect toro k${c.kind}`); await L.sleep(1200);
-      const delta = L.tokenBalance(await L.getAccount(dq)) - before; if (delta <= 0n) throw new Error(`kind ${c.kind} toro delta ${delta}`);
+      await L.sendIxs([IX.collectLpFees({ baseMint: base.publicKey, kind: c.kind, edge, remaining: rem })], [], `collect toro k${c.kind}`);
+      let delta = 0n; const end = Date.now() + 20000;
+      while (Date.now() < end) { delta = L.tokenBalance(await L.getAccount(dq)) - before; if (delta > 0n) break; await L.sleep(500); } // poll past stale RPC reads
+      if (delta <= 0n) throw new Error(`kind ${c.kind} toro delta ${delta}`);
       outs.push(`kind${c.kind}(${c.ben.toBase58().slice(0, 6)})=+${delta}`);
     }
     return outs.join(' ');
@@ -149,6 +165,7 @@ async function sendV0(ixs, signers, lut, label) { const bh = (await L.rpcCall('g
     const actual = L.tokenBalance(await waitAcc(feeVault, (a) => L.tokenBalance(a) > 0n));
     const backAta = await L.ensureAta(Q, creator.publicKey, QPROG), crankerAta = await L.ensureAta(Q, cranker.publicKey, QPROG), treasAta = await L.ensureAta(Q, config.treasury, QPROG), baseBuy = await L.ensureAta(base.publicKey, route, L.TOKEN), graphBefore = L.tokenBalance(await L.getAccount(graphAta));
     const mintBefore = (await L.getAccount(base.publicKey)).data.readBigUInt64LE(36);
+    wp = O.parseWhirlpool((await waitAcc(pool, (a) => a && a.owner.equals(L.ORCA))).data); wp.key = pool; // fresh tick state
     const s0 = O.startTickIndex(wp.tickCurrentIndex, ts), span = 88 * ts, aToB = qIsA, dir = aToB ? -1 : 1;
     const arrays = [s0, s0 + dir * span, s0 + 2 * dir * span].map((s) => O.deriveTickArrayPda(pool, s));
     const ownerA = qIsA ? feeVault : baseBuy, ownerB = qIsA ? baseBuy : feeVault;
@@ -156,9 +173,10 @@ async function sendV0(ixs, signers, lut, label) { const bh = (await L.rpcCall('g
     const ixc = IX.crankFees({ cranker, baseMint: base.publicKey, quoteMint: Q, quoteTokenProgram: QPROG, baseTokenProgram: L.TOKEN, feeVault, backAta, crankerAta, graphVaultAta: graphAta, treasuryAta: treasAta, baseBuybackVault: baseBuy, graphVault: gvAuth, remaining: rem, minTokensOut: 0 });
     const sig = await L.sendIxs([ixc], [cranker], 'crank_fees toro'); await L.sleep(1500);
     const r = L.RouteSchema.read((await waitAcc(route, (a) => { try { return L.RouteSchema.read(a.data).total_fees >= BigInt(actual); } catch (_) { return false; } })).data);
-    if (L.tokenBalance(await L.getAccount(feeVault)) !== 0n) throw new Error('fee vault not zero');
-    const burned = mintBefore - (await L.getAccount(base.publicKey)).data.readBigUInt64LE(36); if (burned <= 0n) throw new Error('no burn');
-    const gvDelta = L.tokenBalance(await L.getAccount(graphAta)) - graphBefore;
+    const fvEnd = await waitAcc(feeVault, (a) => L.tokenBalance(a) === 0n); if (L.tokenBalance(fvEnd) !== 0n) throw new Error('fee vault not zero');
+    const mintAfter = await waitAcc(base.publicKey, (a) => a.data.readBigUInt64LE(36) < mintBefore);
+    const burned = mintBefore - mintAfter.data.readBigUInt64LE(36); if (burned <= 0n) throw new Error('no burn');
+    const gvDelta = L.tokenBalance(await waitAcc(graphAta, (a) => L.tokenBalance(a) > graphBefore)) - graphBefore;
     if (gvDelta <= 0n) throw new Error('graph split missing');
     return `sig=${sig.slice(0, 10)} feeVault=${actual} earned=${r.total_fees} bought=${r.total_buyback} burned=${burned} back=${r.total_back} graphDelta=${gvDelta} bounty=${r.total_bounty} treasury=${r.total_treasury}`;
   });

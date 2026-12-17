@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-17T17:14:38.981Z",
+  "ts": "2026-12-17T17:21:05.614Z",
   "rpc": "https://api.mainnet-beta.solana.com",
   "armed": false,
   "edges": [
@@ -8,11 +8,11 @@
       "baseMint": "EQTeAnawDv8NbYNHnm3KDYs3qU36Xux8GwBimS7WL2AJ",
       "quoteMint": "Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt",
       "pool": "3mkDuoLAHDGbdUz7kewB2CxD3mgovAWz8G2pJzKVdeyS",
-      "tick": 803,
+      "tick": 2444,
       "ts": 64,
       "liquidity": "35020868",
-      "priceRaw": 1.0836568878186927,
-      "quoteReserve": 10385287,
+      "priceRaw": 1.276939892001285,
+      "quoteReserve": 13443192,
       "seedBps": 970,
       "lpAdds": 2
     },

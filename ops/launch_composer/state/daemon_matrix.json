@@ -1,8 +1,40 @@
 {
-  "ts": "2026-12-17T17:12:50.882Z",
+  "ts": "2026-12-17T17:20:25.501Z",
   "N_creators": 10,
   "N_actors": 10,
   "total_modes": 100,
+  "quote_policy": {
+    "orca": [
+      {
+        "order": 1,
+        "key": "CENTRAL",
+        "mint": "CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump",
+        "rule": "first quote for every launch exploding into Orca pools"
+      },
+      {
+        "order": 2,
+        "key": "TOROSOL",
+        "mint": "Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt",
+        "rule": "second quote"
+      },
+      {
+        "order": 3,
+        "key": "VRF_NASH_RANDOM",
+        "rule": "sha256(vrf/Nash seed || index) selects from eligible quote universe"
+      }
+    ],
+    "pump": {
+      "rule": "if it can quote, do quote",
+      "scope": "player/daemon launch strategy ONLY — program and users are unrestricted",
+      "candidates": [
+        "CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump",
+        "Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt",
+        "So11111111111111111111111111111111111111112",
+        "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      ]
+    },
+    "unrestricted": true
+  },
   "creator_channels": [
     {
       "id": "claude_code",
@@ -191,6 +223,37 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "pump": "if it can quote, do quote",
+        "pump_plan": [
+          {
+            "key": "CENTRAL",
+            "mint": "CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump",
+            "source": "policy:first-orca-quote"
+          },
+          {
+            "key": "TOROSOL",
+            "mint": "Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt",
+            "source": "policy:second-orca-quote"
+          },
+          {
+            "key": "WSOL",
+            "mint": "So11111111111111111111111111111111111111112",
+            "source": "policy:vrf-nash-random:idx=2:digest=46b31e6d"
+          },
+          {
+            "key": "USDC",
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "source": "fallback"
+          }
+        ],
+        "scope": "player/daemon strategy only; program + users unrestricted"
+      },
       "nash": {
         "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
         "actor": "Principal chooses split + lock; equilibrium (Fair split, Build) under 5% dev floor and locked creator/dev positions."
@@ -218,6 +281,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
@@ -247,6 +318,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
         "actor": "Snipe vs Pass: sniper EV falls when creator/dev positions are locked; mixed NE p = cringeCost / (snipeGain + cringeCost)."
@@ -274,6 +353,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
@@ -303,6 +390,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
         "actor": "Volunteer dilemma: crank if graph tip > gas; dominant when tip/gas > 1."
@@ -330,6 +425,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
@@ -359,6 +462,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
         "actor": "Arb if spread > 2x600bp + gas; 5% profit share is neutral above break-even."
@@ -386,6 +497,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
@@ -415,6 +534,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
         "actor": "Commitment game: locking is costly signal; (Lock, Buy) dominates (Unlock, Avoid) when buyer observes lock."
@@ -442,6 +569,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
@@ -471,6 +606,37 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "pump": "if it can quote, do quote",
+        "pump_plan": [
+          {
+            "key": "CENTRAL",
+            "mint": "CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump",
+            "source": "policy:first-orca-quote"
+          },
+          {
+            "key": "TOROSOL",
+            "mint": "Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt",
+            "source": "policy:second-orca-quote"
+          },
+          {
+            "key": "WSOL",
+            "mint": "So11111111111111111111111111111111111111112",
+            "source": "policy:vrf-nash-random:idx=2:digest=7e5afa75"
+          },
+          {
+            "key": "USDC",
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "source": "fallback"
+          }
+        ],
+        "scope": "player/daemon strategy only; program + users unrestricted"
+      },
       "nash": {
         "creator": "Best-response creator: clones winning split profiles; mixed equilibrium over symbol/art style until clout saturates.",
         "actor": "Principal chooses split + lock; equilibrium (Fair split, Build) under 5% dev floor and locked creator/dev positions."
@@ -498,6 +664,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Best-response creator: clones winning split profiles; mixed equilibrium over symbol/art style until clout saturates.",
@@ -527,6 +701,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Best-response creator: clones winning split profiles; mixed equilibrium over symbol/art style until clout saturates.",
         "actor": "Snipe vs Pass: sniper EV falls when creator/dev positions are locked; mixed NE p = cringeCost / (snipeGain + cringeCost)."
@@ -554,6 +736,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Best-response creator: clones winning split profiles; mixed equilibrium over symbol/art style until clout saturates.",
@@ -583,6 +773,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Best-response creator: clones winning split profiles; mixed equilibrium over symbol/art style until clout saturates.",
         "actor": "Volunteer dilemma: crank if graph tip > gas; dominant when tip/gas > 1."
@@ -610,6 +808,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Best-response creator: clones winning split profiles; mixed equilibrium over symbol/art style until clout saturates.",
@@ -639,6 +845,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Best-response creator: clones winning split profiles; mixed equilibrium over symbol/art style until clout saturates.",
         "actor": "Arb if spread > 2x600bp + gas; 5% profit share is neutral above break-even."
@@ -666,6 +880,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Best-response creator: clones winning split profiles; mixed equilibrium over symbol/art style until clout saturates.",
@@ -695,6 +917,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Best-response creator: clones winning split profiles; mixed equilibrium over symbol/art style until clout saturates.",
         "actor": "Commitment game: locking is costly signal; (Lock, Buy) dominates (Unlock, Avoid) when buyer observes lock."
@@ -722,6 +952,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Best-response creator: clones winning split profiles; mixed equilibrium over symbol/art style until clout saturates.",
@@ -751,6 +989,37 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "pump": "if it can quote, do quote",
+        "pump_plan": [
+          {
+            "key": "CENTRAL",
+            "mint": "CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump",
+            "source": "policy:first-orca-quote"
+          },
+          {
+            "key": "TOROSOL",
+            "mint": "Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt",
+            "source": "policy:second-orca-quote"
+          },
+          {
+            "key": "USDC",
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "source": "policy:vrf-nash-random:idx=2:digest=17ccfc25"
+          },
+          {
+            "key": "WSOL",
+            "mint": "So11111111111111111111111111111111111111112",
+            "source": "fallback"
+          }
+        ],
+        "scope": "player/daemon strategy only; program + users unrestricted"
+      },
       "nash": {
         "creator": "Trend-following principal: launches when narrative velocity > fee + gas; NE shifts to trend launches when copycats enter.",
         "actor": "Principal chooses split + lock; equilibrium (Fair split, Build) under 5% dev floor and locked creator/dev positions."
@@ -778,6 +1047,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Trend-following principal: launches when narrative velocity > fee + gas; NE shifts to trend launches when copycats enter.",
@@ -807,6 +1084,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Trend-following principal: launches when narrative velocity > fee + gas; NE shifts to trend launches when copycats enter.",
         "actor": "Snipe vs Pass: sniper EV falls when creator/dev positions are locked; mixed NE p = cringeCost / (snipeGain + cringeCost)."
@@ -834,6 +1119,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Trend-following principal: launches when narrative velocity > fee + gas; NE shifts to trend launches when copycats enter.",
@@ -863,6 +1156,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Trend-following principal: launches when narrative velocity > fee + gas; NE shifts to trend launches when copycats enter.",
         "actor": "Volunteer dilemma: crank if graph tip > gas; dominant when tip/gas > 1."
@@ -890,6 +1191,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Trend-following principal: launches when narrative velocity > fee + gas; NE shifts to trend launches when copycats enter.",
@@ -919,6 +1228,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Trend-following principal: launches when narrative velocity > fee + gas; NE shifts to trend launches when copycats enter.",
         "actor": "Arb if spread > 2x600bp + gas; 5% profit share is neutral above break-even."
@@ -946,6 +1263,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Trend-following principal: launches when narrative velocity > fee + gas; NE shifts to trend launches when copycats enter.",
@@ -975,6 +1300,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Trend-following principal: launches when narrative velocity > fee + gas; NE shifts to trend launches when copycats enter.",
         "actor": "Commitment game: locking is costly signal; (Lock, Buy) dominates (Unlock, Avoid) when buyer observes lock."
@@ -1002,6 +1335,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Trend-following principal: launches when narrative velocity > fee + gas; NE shifts to trend launches when copycats enter.",
@@ -1031,6 +1372,37 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "pump": "if it can quote, do quote",
+        "pump_plan": [
+          {
+            "key": "CENTRAL",
+            "mint": "CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump",
+            "source": "policy:first-orca-quote"
+          },
+          {
+            "key": "TOROSOL",
+            "mint": "Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt",
+            "source": "policy:second-orca-quote"
+          },
+          {
+            "key": "WSOL",
+            "mint": "So11111111111111111111111111111111111111112",
+            "source": "policy:vrf-nash-random:idx=2:digest=fa0ff8b6"
+          },
+          {
+            "key": "USDC",
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "source": "fallback"
+          }
+        ],
+        "scope": "player/daemon strategy only; program + users unrestricted"
+      },
       "nash": {
         "creator": "Autonomous agent creator: commit-reveal metadata prevents front-running; dominant strategy is ship with locked LP.",
         "actor": "Principal chooses split + lock; equilibrium (Fair split, Build) under 5% dev floor and locked creator/dev positions."
@@ -1058,6 +1430,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Autonomous agent creator: commit-reveal metadata prevents front-running; dominant strategy is ship with locked LP.",
@@ -1087,6 +1467,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Autonomous agent creator: commit-reveal metadata prevents front-running; dominant strategy is ship with locked LP.",
         "actor": "Snipe vs Pass: sniper EV falls when creator/dev positions are locked; mixed NE p = cringeCost / (snipeGain + cringeCost)."
@@ -1114,6 +1502,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Autonomous agent creator: commit-reveal metadata prevents front-running; dominant strategy is ship with locked LP.",
@@ -1143,6 +1539,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Autonomous agent creator: commit-reveal metadata prevents front-running; dominant strategy is ship with locked LP.",
         "actor": "Volunteer dilemma: crank if graph tip > gas; dominant when tip/gas > 1."
@@ -1170,6 +1574,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Autonomous agent creator: commit-reveal metadata prevents front-running; dominant strategy is ship with locked LP.",
@@ -1199,6 +1611,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Autonomous agent creator: commit-reveal metadata prevents front-running; dominant strategy is ship with locked LP.",
         "actor": "Arb if spread > 2x600bp + gas; 5% profit share is neutral above break-even."
@@ -1226,6 +1646,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Autonomous agent creator: commit-reveal metadata prevents front-running; dominant strategy is ship with locked LP.",
@@ -1255,6 +1683,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Autonomous agent creator: commit-reveal metadata prevents front-running; dominant strategy is ship with locked LP.",
         "actor": "Commitment game: locking is costly signal; (Lock, Buy) dominates (Unlock, Avoid) when buyer observes lock."
@@ -1282,6 +1718,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Autonomous agent creator: commit-reveal metadata prevents front-running; dominant strategy is ship with locked LP.",
@@ -1311,6 +1755,37 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "pump": "if it can quote, do quote",
+        "pump_plan": [
+          {
+            "key": "CENTRAL",
+            "mint": "CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump",
+            "source": "policy:first-orca-quote"
+          },
+          {
+            "key": "TOROSOL",
+            "mint": "Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt",
+            "source": "policy:second-orca-quote"
+          },
+          {
+            "key": "WSOL",
+            "mint": "So11111111111111111111111111111111111111112",
+            "source": "fallback"
+          },
+          {
+            "key": "USDC",
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "source": "fallback"
+          }
+        ],
+        "scope": "player/daemon strategy only; program + users unrestricted"
+      },
       "nash": {
         "creator": "Sovereign local-model creator: zero API cost -> creation threshold drops; equilibrium shifts from selective to high-throughput launches.",
         "actor": "Principal chooses split + lock; equilibrium (Fair split, Build) under 5% dev floor and locked creator/dev positions."
@@ -1338,6 +1813,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Sovereign local-model creator: zero API cost -> creation threshold drops; equilibrium shifts from selective to high-throughput launches.",
@@ -1367,6 +1850,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Sovereign local-model creator: zero API cost -> creation threshold drops; equilibrium shifts from selective to high-throughput launches.",
         "actor": "Snipe vs Pass: sniper EV falls when creator/dev positions are locked; mixed NE p = cringeCost / (snipeGain + cringeCost)."
@@ -1394,6 +1885,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Sovereign local-model creator: zero API cost -> creation threshold drops; equilibrium shifts from selective to high-throughput launches.",
@@ -1423,6 +1922,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Sovereign local-model creator: zero API cost -> creation threshold drops; equilibrium shifts from selective to high-throughput launches.",
         "actor": "Volunteer dilemma: crank if graph tip > gas; dominant when tip/gas > 1."
@@ -1450,6 +1957,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Sovereign local-model creator: zero API cost -> creation threshold drops; equilibrium shifts from selective to high-throughput launches.",
@@ -1479,6 +1994,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Sovereign local-model creator: zero API cost -> creation threshold drops; equilibrium shifts from selective to high-throughput launches.",
         "actor": "Arb if spread > 2x600bp + gas; 5% profit share is neutral above break-even."
@@ -1506,6 +2029,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Sovereign local-model creator: zero API cost -> creation threshold drops; equilibrium shifts from selective to high-throughput launches.",
@@ -1535,6 +2066,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Sovereign local-model creator: zero API cost -> creation threshold drops; equilibrium shifts from selective to high-throughput launches.",
         "actor": "Commitment game: locking is costly signal; (Lock, Buy) dominates (Unlock, Avoid) when buyer observes lock."
@@ -1562,6 +2101,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Sovereign local-model creator: zero API cost -> creation threshold drops; equilibrium shifts from selective to high-throughput launches.",
@@ -1591,6 +2138,37 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "pump": "if it can quote, do quote",
+        "pump_plan": [
+          {
+            "key": "CENTRAL",
+            "mint": "CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump",
+            "source": "policy:first-orca-quote"
+          },
+          {
+            "key": "TOROSOL",
+            "mint": "Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt",
+            "source": "policy:second-orca-quote"
+          },
+          {
+            "key": "USDC",
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "source": "policy:vrf-nash-random:idx=2:digest=b372f830"
+          },
+          {
+            "key": "WSOL",
+            "mint": "So11111111111111111111111111111111111111112",
+            "source": "fallback"
+          }
+        ],
+        "scope": "player/daemon strategy only; program + users unrestricted"
+      },
       "nash": {
         "creator": "Low-friction shell creator: best response to low gas is spawn; mixed NE with human curators.",
         "actor": "Principal chooses split + lock; equilibrium (Fair split, Build) under 5% dev floor and locked creator/dev positions."
@@ -1618,6 +2196,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Low-friction shell creator: best response to low gas is spawn; mixed NE with human curators.",
@@ -1647,6 +2233,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Low-friction shell creator: best response to low gas is spawn; mixed NE with human curators.",
         "actor": "Snipe vs Pass: sniper EV falls when creator/dev positions are locked; mixed NE p = cringeCost / (snipeGain + cringeCost)."
@@ -1674,6 +2268,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Low-friction shell creator: best response to low gas is spawn; mixed NE with human curators.",
@@ -1703,6 +2305,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Low-friction shell creator: best response to low gas is spawn; mixed NE with human curators.",
         "actor": "Volunteer dilemma: crank if graph tip > gas; dominant when tip/gas > 1."
@@ -1730,6 +2340,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Low-friction shell creator: best response to low gas is spawn; mixed NE with human curators.",
@@ -1759,6 +2377,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Low-friction shell creator: best response to low gas is spawn; mixed NE with human curators.",
         "actor": "Arb if spread > 2x600bp + gas; 5% profit share is neutral above break-even."
@@ -1786,6 +2412,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Low-friction shell creator: best response to low gas is spawn; mixed NE with human curators.",
@@ -1815,6 +2449,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Low-friction shell creator: best response to low gas is spawn; mixed NE with human curators.",
         "actor": "Commitment game: locking is costly signal; (Lock, Buy) dominates (Unlock, Avoid) when buyer observes lock."
@@ -1842,6 +2484,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Low-friction shell creator: best response to low gas is spawn; mixed NE with human curators.",
@@ -1871,6 +2521,37 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "pump": "if it can quote, do quote",
+        "pump_plan": [
+          {
+            "key": "CENTRAL",
+            "mint": "CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump",
+            "source": "policy:first-orca-quote"
+          },
+          {
+            "key": "TOROSOL",
+            "mint": "Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt",
+            "source": "policy:second-orca-quote"
+          },
+          {
+            "key": "WSOL",
+            "mint": "So11111111111111111111111111111111111111112",
+            "source": "fallback"
+          },
+          {
+            "key": "USDC",
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "source": "fallback"
+          }
+        ],
+        "scope": "player/daemon strategy only; program + users unrestricted"
+      },
       "nash": {
         "creator": "Information-acquisition game: pay for trend signal only if first-mover creator surplus > search cost.",
         "actor": "Principal chooses split + lock; equilibrium (Fair split, Build) under 5% dev floor and locked creator/dev positions."
@@ -1898,6 +2579,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Information-acquisition game: pay for trend signal only if first-mover creator surplus > search cost.",
@@ -1927,6 +2616,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Information-acquisition game: pay for trend signal only if first-mover creator surplus > search cost.",
         "actor": "Snipe vs Pass: sniper EV falls when creator/dev positions are locked; mixed NE p = cringeCost / (snipeGain + cringeCost)."
@@ -1954,6 +2651,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Information-acquisition game: pay for trend signal only if first-mover creator surplus > search cost.",
@@ -1983,6 +2688,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Information-acquisition game: pay for trend signal only if first-mover creator surplus > search cost.",
         "actor": "Volunteer dilemma: crank if graph tip > gas; dominant when tip/gas > 1."
@@ -2010,6 +2723,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Information-acquisition game: pay for trend signal only if first-mover creator surplus > search cost.",
@@ -2039,6 +2760,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Information-acquisition game: pay for trend signal only if first-mover creator surplus > search cost.",
         "actor": "Arb if spread > 2x600bp + gas; 5% profit share is neutral above break-even."
@@ -2066,6 +2795,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Information-acquisition game: pay for trend signal only if first-mover creator surplus > search cost.",
@@ -2095,6 +2832,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Information-acquisition game: pay for trend signal only if first-mover creator surplus > search cost.",
         "actor": "Commitment game: locking is costly signal; (Lock, Buy) dominates (Unlock, Avoid) when buyer observes lock."
@@ -2122,6 +2867,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Information-acquisition game: pay for trend signal only if first-mover creator surplus > search cost.",
@@ -2151,6 +2904,37 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "pump": "if it can quote, do quote",
+        "pump_plan": [
+          {
+            "key": "CENTRAL",
+            "mint": "CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump",
+            "source": "policy:first-orca-quote"
+          },
+          {
+            "key": "TOROSOL",
+            "mint": "Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt",
+            "source": "policy:second-orca-quote"
+          },
+          {
+            "key": "USDC",
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "source": "policy:vrf-nash-random:idx=2:digest=5bb2204b"
+          },
+          {
+            "key": "WSOL",
+            "mint": "So11111111111111111111111111111111111111112",
+            "source": "fallback"
+          }
+        ],
+        "scope": "player/daemon strategy only; program + users unrestricted"
+      },
       "nash": {
         "creator": "Coordination game on narrative: launch when mentions z-score > threshold; NE herds then mean-reverts.",
         "actor": "Principal chooses split + lock; equilibrium (Fair split, Build) under 5% dev floor and locked creator/dev positions."
@@ -2178,6 +2962,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Coordination game on narrative: launch when mentions z-score > threshold; NE herds then mean-reverts.",
@@ -2207,6 +2999,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Coordination game on narrative: launch when mentions z-score > threshold; NE herds then mean-reverts.",
         "actor": "Snipe vs Pass: sniper EV falls when creator/dev positions are locked; mixed NE p = cringeCost / (snipeGain + cringeCost)."
@@ -2234,6 +3034,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Coordination game on narrative: launch when mentions z-score > threshold; NE herds then mean-reverts.",
@@ -2263,6 +3071,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Coordination game on narrative: launch when mentions z-score > threshold; NE herds then mean-reverts.",
         "actor": "Volunteer dilemma: crank if graph tip > gas; dominant when tip/gas > 1."
@@ -2290,6 +3106,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Coordination game on narrative: launch when mentions z-score > threshold; NE herds then mean-reverts.",
@@ -2319,6 +3143,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Coordination game on narrative: launch when mentions z-score > threshold; NE herds then mean-reverts.",
         "actor": "Arb if spread > 2x600bp + gas; 5% profit share is neutral above break-even."
@@ -2346,6 +3178,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Coordination game on narrative: launch when mentions z-score > threshold; NE herds then mean-reverts.",
@@ -2375,6 +3215,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Coordination game on narrative: launch when mentions z-score > threshold; NE herds then mean-reverts.",
         "actor": "Commitment game: locking is costly signal; (Lock, Buy) dominates (Unlock, Avoid) when buyer observes lock."
@@ -2402,6 +3250,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Coordination game on narrative: launch when mentions z-score > threshold; NE herds then mean-reverts.",
@@ -2431,6 +3287,37 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "pump": "if it can quote, do quote",
+        "pump_plan": [
+          {
+            "key": "CENTRAL",
+            "mint": "CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump",
+            "source": "policy:first-orca-quote"
+          },
+          {
+            "key": "TOROSOL",
+            "mint": "Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt",
+            "source": "policy:second-orca-quote"
+          },
+          {
+            "key": "USDC",
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "source": "policy:vrf-nash-random:idx=2:digest=9f6705cd"
+          },
+          {
+            "key": "WSOL",
+            "mint": "So11111111111111111111111111111111111111112",
+            "source": "fallback"
+          }
+        ],
+        "scope": "player/daemon strategy only; program + users unrestricted"
+      },
       "nash": {
         "creator": "Mechanism designer: launch where DBC/Raydium partner config flow > fees; dominant strategy is quote diversity.",
         "actor": "Principal chooses split + lock; equilibrium (Fair split, Build) under 5% dev floor and locked creator/dev positions."
@@ -2458,6 +3345,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Mechanism designer: launch where DBC/Raydium partner config flow > fees; dominant strategy is quote diversity.",
@@ -2487,6 +3382,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Mechanism designer: launch where DBC/Raydium partner config flow > fees; dominant strategy is quote diversity.",
         "actor": "Snipe vs Pass: sniper EV falls when creator/dev positions are locked; mixed NE p = cringeCost / (snipeGain + cringeCost)."
@@ -2514,6 +3417,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Mechanism designer: launch where DBC/Raydium partner config flow > fees; dominant strategy is quote diversity.",
@@ -2543,6 +3454,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Mechanism designer: launch where DBC/Raydium partner config flow > fees; dominant strategy is quote diversity.",
         "actor": "Volunteer dilemma: crank if graph tip > gas; dominant when tip/gas > 1."
@@ -2570,6 +3489,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Mechanism designer: launch where DBC/Raydium partner config flow > fees; dominant strategy is quote diversity.",
@@ -2599,6 +3526,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Mechanism designer: launch where DBC/Raydium partner config flow > fees; dominant strategy is quote diversity.",
         "actor": "Arb if spread > 2x600bp + gas; 5% profit share is neutral above break-even."
@@ -2626,6 +3561,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Mechanism designer: launch where DBC/Raydium partner config flow > fees; dominant strategy is quote diversity.",
@@ -2655,6 +3598,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Mechanism designer: launch where DBC/Raydium partner config flow > fees; dominant strategy is quote diversity.",
         "actor": "Commitment game: locking is costly signal; (Lock, Buy) dominates (Unlock, Avoid) when buyer observes lock."
@@ -2682,6 +3633,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Mechanism designer: launch where DBC/Raydium partner config flow > fees; dominant strategy is quote diversity.",
@@ -2711,6 +3670,37 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "pump": "if it can quote, do quote",
+        "pump_plan": [
+          {
+            "key": "CENTRAL",
+            "mint": "CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump",
+            "source": "policy:first-orca-quote"
+          },
+          {
+            "key": "TOROSOL",
+            "mint": "Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt",
+            "source": "policy:second-orca-quote"
+          },
+          {
+            "key": "WSOL",
+            "mint": "So11111111111111111111111111111111111111112",
+            "source": "fallback"
+          },
+          {
+            "key": "USDC",
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "source": "fallback"
+          }
+        ],
+        "scope": "player/daemon strategy only; program + users unrestricted"
+      },
       "nash": {
         "creator": "Imitation game: copying top Meteora DBC / Raydium LaunchLab configs is best response until saturation; mutation avoids zero-profit.",
         "actor": "Principal chooses split + lock; equilibrium (Fair split, Build) under 5% dev floor and locked creator/dev positions."
@@ -2738,6 +3728,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Imitation game: copying top Meteora DBC / Raydium LaunchLab configs is best response until saturation; mutation avoids zero-profit.",
@@ -2767,6 +3765,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Imitation game: copying top Meteora DBC / Raydium LaunchLab configs is best response until saturation; mutation avoids zero-profit.",
         "actor": "Snipe vs Pass: sniper EV falls when creator/dev positions are locked; mixed NE p = cringeCost / (snipeGain + cringeCost)."
@@ -2794,6 +3800,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Imitation game: copying top Meteora DBC / Raydium LaunchLab configs is best response until saturation; mutation avoids zero-profit.",
@@ -2823,6 +3837,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Imitation game: copying top Meteora DBC / Raydium LaunchLab configs is best response until saturation; mutation avoids zero-profit.",
         "actor": "Volunteer dilemma: crank if graph tip > gas; dominant when tip/gas > 1."
@@ -2850,6 +3872,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Imitation game: copying top Meteora DBC / Raydium LaunchLab configs is best response until saturation; mutation avoids zero-profit.",
@@ -2879,6 +3909,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Imitation game: copying top Meteora DBC / Raydium LaunchLab configs is best response until saturation; mutation avoids zero-profit.",
         "actor": "Arb if spread > 2x600bp + gas; 5% profit share is neutral above break-even."
@@ -2906,6 +3944,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Imitation game: copying top Meteora DBC / Raydium LaunchLab configs is best response until saturation; mutation avoids zero-profit.",
@@ -2935,6 +3981,14 @@
         "allow_pause_on_error": true,
         "eco_only": true
       },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
       "nash": {
         "creator": "Imitation game: copying top Meteora DBC / Raydium LaunchLab configs is best response until saturation; mutation avoids zero-profit.",
         "actor": "Commitment game: locking is costly signal; (Lock, Buy) dominates (Unlock, Avoid) when buyer observes lock."
@@ -2962,6 +4016,14 @@
         "require_simulation": true,
         "allow_pause_on_error": true,
         "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
       },
       "nash": {
         "creator": "Imitation game: copying top Meteora DBC / Raydium LaunchLab configs is best response until saturation; mutation avoids zero-profit.",

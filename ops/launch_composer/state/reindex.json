@@ -1,7 +1,7 @@
 {
-  "ts": "2026-12-17T17:14:40.140Z",
+  "ts": "2026-12-17T17:20:57.805Z",
   "rpc": "https://api.mainnet-beta.solana.com",
-  "slot": 482685550,
+  "slot": 482687317,
   "program": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68",
   "composer": {
     "deployed": true,
@@ -37,7 +37,7 @@
     "moonshot"
   ],
   "configs": {
-    "fetchedAt": "2026-12-17T17:05:27.098Z",
+    "fetchedAt": "2026-12-17T17:15:30.472Z",
     "indexRpc": "https://api.mainnet-beta.solana.com",
     "source": "live getMultipleAccounts + curated popular config keys",
     "observed": {

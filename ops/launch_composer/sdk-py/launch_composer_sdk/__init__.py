@@ -11,6 +11,47 @@ MIN_DEV_LP_SHARE_BPS = 500
 MAX_COMBINED_LP_SHARE_BPS = 5000
 WSOL_MINT = "So11111111111111111111111111111111111111112"
 
+import hashlib
+USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+# Quote policy: CENTRAL first for every launch exploding into Orca pools, toroSOL second,
+# then VRF/Nash-randomized from the eligible universe. Pump: "if it can quote, do quote" is a
+# player/daemon strategy only — the program and users accept any quote mint unrestricted.
+ORCA_QUOTE_PRIORITY = [CENTRAL_TOKEN_MINT, TOROSOL_MINT]
+VRF_QUOTE_UNIVERSE = [
+    ("CENTRAL", CENTRAL_TOKEN_MINT),
+    ("TOROSOL", TOROSOL_MINT),
+    ("WSOL", WSOL_MINT),
+    ("USDC", USDC_MINT),
+]
+QUOTE_POLICY = {
+    "orca": [
+        {"order": 1, "key": "CENTRAL", "mint": CENTRAL_TOKEN_MINT, "rule": "first quote for every launch exploding into Orca pools"},
+        {"order": 2, "key": "TOROSOL", "mint": TOROSOL_MINT, "rule": "second quote"},
+        {"order": 3, "key": "VRF_NASH_RANDOM", "rule": "sha256(seed || index) selects an eligible quote"},
+    ],
+    "pump": {"rule": "if it can quote, do quote", "scope": "player/daemon launch strategy only — program and users unrestricted"},
+    "unrestricted": True,
+}
+
+def select_orca_quote(index=0, seed=b"nash-vrf"):
+    if index == 0: return {"key": "CENTRAL", "mint": CENTRAL_TOKEN_MINT, "source": "policy:first-orca-quote"}
+    if index == 1: return {"key": "TOROSOL", "mint": TOROSOL_MINT, "source": "policy:second-orca-quote"}
+    d = hashlib.sha256(bytes(seed) + bytes([index & 0xFF])).digest()
+    key, mint = VRF_QUOTE_UNIVERSE[d[0] % len(VRF_QUOTE_UNIVERSE)]
+    return {"key": key, "mint": mint, "source": "policy:vrf-nash-random:idx=%d:digest=%s" % (index, d[:4].hex())}
+
+def select_quote(requested=None, index=0, seed=b"nash-vrf"):
+    if requested and requested != "random": return {"key": "REQUESTED", "mint": requested, "source": "explicit"}
+    return select_orca_quote(index, seed)
+
+def pump_quote_plan(requested=None, seed=b"nash-vrf"):
+    base = [{"key": "REQUESTED", "mint": requested, "source": "explicit"}] if requested and requested != "random" else []
+    cands = base + [select_orca_quote(i, seed) for i in (0, 1, 2)] + [{"key": k, "mint": m, "source": "fallback"} for k, m in VRF_QUOTE_UNIVERSE]
+    seen, out = set(), []
+    for c in cands:
+        if c["mint"] not in seen: seen.add(c["mint"]); out.append(c)
+    return {"rule": QUOTE_POLICY["pump"]["rule"], "scope": QUOTE_POLICY["pump"]["scope"], "candidates": out}
+
 with open(os.path.join(os.path.dirname(__file__), "launch_composer.json"), "r", encoding="utf-8") as _f:
     IDL = json.load(_f)
 
@@ -104,4 +145,4 @@ ENCODERS = {
  "set_route_paused": set_route_paused, "lock_lp_position": lock_lp_position, "crank_lp_add_split": crank_lp_add_split,
  "collect_lp_fees": collect_lp_fees, "launch_pump_v2": launch_pump_v2, "launch_route_quote": launch_route_quote,
 }
-__all__ = ["PROGRAM_ID","CENTRAL_TOKEN_MINT","TOROSOL_MINT","ORCA_KINGMAKER_CONFIG","ORCA_COLD_CONFIG","DEV_WALLET","IDL","DISC","ENCODERS","decode_account","validate_split_bps","validate_lp_shares"] + list(ENCODERS)
+__all__ = ["PROGRAM_ID","CENTRAL_TOKEN_MINT","TOROSOL_MINT","WSOL_MINT","USDC_MINT","ORCA_KINGMAKER_CONFIG","ORCA_COLD_CONFIG","DEV_WALLET","IDL","DISC","ENCODERS","QUOTE_POLICY","VRF_QUOTE_UNIVERSE","select_orca_quote","select_quote","pump_quote_plan","decode_account","validate_split_bps","validate_lp_shares"] + list(ENCODERS)
