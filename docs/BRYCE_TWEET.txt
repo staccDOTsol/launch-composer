@@ -3,7 +3,7 @@ CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump is the central quote asset of toro 
 We didn't build another launchpad. We built the mechanism-design layer that turns launch fees into locked Orca liquidity, burns, and a permissionless crank economy. Live on Solana mainnet.
 
 Repo: https://github.com/staccDOTsol/launch-composer
-UI: https://nash.trading (DNS live, TLS cert pending) / https://nash-trading.jarettrsdunn.workers.dev
+UI: https://nash.trading (HTTPS live 200) / https://nash-trading.jarettrsdunn.workers.dev
 Program: GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68
 
 HYPOTHESIS (stated before the build): Launchpads don't fail on throughput, they fail on incentive compatibility. If every actor — creator, dev, buyer, seller, sniper, copytrader, cranker, arbitrageur — faces a truthful on-chain payoff (5% hard floor for dev stacc, permanently locked creator/dev Orca positions, six-bucket fee split validated on-chain, random graph extension, arb profit shared with the graph vault), permissionless actors do the work a team would otherwise do by hand. The chain is commodity. Mechanism design is the product.
@@ -29,7 +29,7 @@ Provenance:
 
 2/ HIT RATE ON SPEC ITEMS — details, issues overcome, receipts
 
-Spec hit rate: 15 shipped, 1 external capability handled (Pump QuoteControl), plus explicit next-batch items below.
+Spec hit rate: 16 shipped, 1 external capability handled (Pump QuoteControl), plus explicit next-batch items below.
 
 ✅ Anchor v2 program live on mainnet, SBPFv3, 215,904 B — ProgramData 9c1CZGsnPHkBEAS1eChsPg9xejQzKY9NBnuUtvNp4xSz. Issue: mainnet rejected SBPF v0/1/2 and CLI 3.1.14 refused v3 → custom SBPFv3 deployer with 10,240-byte ExtendProgram and one-slot wait.
 
@@ -49,11 +49,11 @@ Spec hit rate: 15 shipped, 1 external capability handled (Pump QuoteControl), pl
 
 ✅ Surfpool mainnet-fork UAT 126/126 (61 + 23 + 22 + 20): real Orca pools, profitable arb (3,252,595 gross / 162,629 fee), buyback burn 1,503,982.
 
-✅ Mainnet smoke 11/11 with 5 funded players as creators/buyers/sellers; mainnet Phase 5 on-chain verified 10/10; Pump create_v2 6/6 — 4 real launches: SENDIT WSOL tx 4TxjryvMRC…, METCAT USDC tx 2WxHthkCCF…, KMWIF WSOL tx 2VvsnzEr9i…, CHADQ USDC tx 2pCW3aqACG… with generated metadata gist https://gist.github.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1.
+✅ Mainnet smoke 11/11 with 5 funded players as creators/buyers/sellers; mainnet Phase 5 on-chain verified 10/10; Pump create_v2 8 real launches in two batches. Batch 1: SENDIT WSOL tx 4TxjryvMRC…, METCAT USDC tx 2WxHthkCCF…, KMWIF WSOL tx 2VvsnzEr9i…, CHADQ USDC tx 2pCW3aqACG… metadata gist https://gist.github.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1. Batch 2: DIPR mint CGaoe865… tx 3AjysEuvkiDw…, CASC mint CxPjNPtp… tx yYaBYw5YSuzL…, KMBL mint 2SAWRmdp… tx 3niLVFACXKzz…, STCF mint EYtto4DS… tx 3sG7uionqDmR… metadata gist https://gist.github.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b; all four had real pre-bond buys AND sells by our players (DIPR buy 3F7ryha5gm / sell gViHHWGE2B; CASC 2v5QzF8NVX / zQarjGQbeN; KMBL 552BvDK1SD / bncChWNgim; STCF 2UXT2J2cfP / 3wWBeWTMu5) — none bonded yet, so post-bond trades execute only if a curve actually grads (bonded=false recorded honestly).
 
 ✅ On-chain config index: 10,474 Raydium LaunchLab platform configs / 695 globals observed, 882 Meteora DBC PartnerMetadata + 1 PoolConfig decoded live, 5 LaunchLab platforms decoded, persisted to cache + UI every 8 s in launchd.
 
-✅ Prod-only live UI at nash.trading + nash-trading.jarettrsdunn.workers.dev — ONLY program GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68 launches and their Orca pools: 26 real composer routes, 26/26 generated metadata art+JSON, real fees/burned/LP adds/split bars/Orca pool liquidity, GraphEdges table, custom lime favicon (data-URI + /favicon.ico route), editorial dark design, white-glove fix for a stale listener bug, generated metadata (art + JSON) for every single launch, real OHLCV charts, Atlas Router/swap widget, wallet connect (Phantom/Backpack/Solflare/OKX injected) and an end-to-end mainnet launch flow (wallet builds + signs launch_route_quote + set_lp_shares with a real new mint). No demo/sample data anywhere. Issues: Cloudflare Pages API 500'd → Worker + assets; DNS for nash.trading now resolves (A 104.21.37.7 / 172.67.202.41, HTTP 200) while edge TLS cert issuance finishes; local ISP resolver cache flushed.
+✅ Prod-only live UI at nash.trading (HTTPS 200 live) + nash-trading.jarettrsdunn.workers.dev — ONLY program GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68 launches and their Orca pools: 30 real composer routes, 30/30 generated metadata art+JSON, 8 pump create_v2 launches, real fees/burned/LP adds/split bars/Orca pool liquidity, GraphEdges table, custom lime favicon (data-URI + /favicon.ico 200), editorial dark design, fixed stale-listener crash.
 
 ✅ 5-player-only 24/7 E2E GRID — zero external users (12 real txs per cycle, launchd com.stacc.launch-composer.player-e2e cycle 1 DONE 12/12 in 22.3s, next cycle every 180s): buyer swap 2u1uyptf… (1.2M CENTRAL → 1,003,702 base on Kingmaker pool J76dJQ19…), buyer→seller transfer SabXku6t…, seller swap 3TRLVinD… (+532,852 CENTRAL), sniper/copytrader copy buy 5qzq1cT4… + sell 3hir8nd3…, creator agent buy 4A1EPZdT…; claims paid from player-generated fees: creator +33,297, stacc +15,539, GraphVault +173,144; creator fee 3AqGDHGw…; crank_fees 2WRLybKw… turned 250,000 fee into buyback 75,000 + burn 62,225 + graph +100,000 + bounty 12,500 + treasury 12,500 + creator back 50,000; creator/stacc positions stay frozen state=2. Poetry in motion: trades → Kingmaker fees → locked creator/stacc + graph cascades → buyback burn.
 
@@ -69,11 +69,11 @@ Spec hit rate: 15 shipped, 1 external capability handled (Pump QuoteControl), pl
 
 ✅ Pump "if it can quote, do quote" (daemon/player strategy): our launch daemons try the requested quote on Pump create_v2 and let Pump QuoteControl decide. Reality check from probes: QuoteControl accepts WSOL/USDC and rejects CENTRAL/toroSOL with 6063 — recorded as a capability fact, not a blocker. The daemon falls back per plan; the program and users are not restricted: launch_route_quote puts CENTRAL first on Orca, toroSOL second, and arbitrary quote mints always work.
 
-No spin — still cooking: more mainnet Pump launches + buys/sells, armed crank_arb on a live same-base two-pool pair, 100-mode matrix live adapters. Known external blocker: nash.trading HTTP 200 via Cloudflare but edge TLS cert still failing handshake (workers.dev is fully live); zone is active, needs SSL cert issuance/dashboard check.
+No spin — still cooking: more Pump launches and post-bond trades when a curve actually bonds, armed crank_arb on a live same-base two-pool pair, live tx adapters for graph_extender/arb_cranker/risk_harvester matrix cells (currently honest live_eval on real on-chain reads). nash.trading HTTPS blocker is GONE: Let's Encrypt cert issued and direct https://nash.trading/ returns 200 after SSL/TLS Full (strict) was set on the zone — other builds did not need it because their zones already had working certs/SSL defaults; this new zone had TLS off/unissued.
 
 3/ ECLIPSED EXPECTATION RATE — what beat the imagination
 
-• 5/6 local AI CLIs discovered and working (Claude Code 2.1.346, Codex 0.177.4, Grok 2.0.21, Goose 1.32.0, aichat; Ollama installed but server stopped) inside a 10×10 = 100-mode daemon matrix — creators via local AI CLIs, trend searches (xAI/Grok, X), on-chain momentum, copycat config launchers × creator agent, in-eco buyer, try-hard sniper trainee, in-eco copytrader, LP cranker, fee cranker, arb cranker, graph extender, lock manager, risk sentinel. Every cell carries its Nash rationale, quote-policy plan and dry-runs by default; armed mode gated.
+• 5/6 local AI CLIs discovered and working (Claude Code 2.1.346, Codex 0.177.4, Grok 2.0.21, Goose 1.32.0, aichat; Ollama installed but server stopped) inside a 10×10 = 100-mode daemon matrix now RUNNING 24/7 via launchd. Each 180s cycle rotates one creator channel row and executes live with our 5 players: runE2E 12 real Kingmaker txs + real Pump curve buy/sell + creator-channel idea via local CLI/adapters (cycle 1: channel=claude_code DONE, e2e=12, pump buy=5oukKCGq… sell=4ANXNDUCv5…, modes=10/100; full 100-mode sweep every 10 cycles ≈ 30 min).
 
 • Nash tables for everything became a design primitive, not a page: 12 live-computed matrices, NE cells highlighted, mixed equilibria solved. The UI literally argues in payoff matrices: lock game, volunteer's dilemma crank game, arb game, buyback bid game, venue game, sniper trainer, copytrader coordination, metadata game, partner config game, LP split game, pause game, split game. The quote policy itself is a game: CENTRAL first (commitment), toroSOL second (depth), VRF/Nash-random after (anti-grinding).
 
@@ -81,7 +81,7 @@ No spin — still cooking: more mainnet Pump launches + buys/sells, armed crank_
 
 • toroSOL through the Token-2022 transfer fee worked end-to-end on real Orca — graph extend, split LP into permanently locked creator/dev positions, direct fee claims for creator/stacc/GraphVault, and crank_fees buyback swap + burn, all verified on-chain 11/11.
 
-• Prod-only indexing with zero backend: live mainnet composer accounts + GeckoTerminal pools give 76 real launches across launchpads with generated art/JSON for every one; 10,481 LaunchLab platform configs observed, 5 decoded live, 882 DBC PartnerMetadata decoded, refreshed on a launchd timer; UI streams mainnet slot every 2.5s + Atlas toroSOL SSE every 5s, charts real OHLCV, and swaps/lauches through your own wallet.
+• Prod-only indexing with zero backend: live mainnet composer queries + 30 generated metadata artworks for 30 program routes (8 pump create_v2), 10,485 LaunchLab platform configs observed, 5 decoded live, 882 DBC PartnerMetadata decoded, refreshed on a launchd timer; UI streams mainnet slot every 2.5s, charts from real OHLCV, and swaps/launches through your own wallet. nash.trading serves over real HTTPS (Let's Encrypt).
 
 • Pump create_v2 CPI with real metadata and real players as creators: 4 live coins on the first mainnet batch; the CENTRAL/toroSOL probe produced a concrete QuoteControl fact (6063) and a clean daemon fallback instead of a silent failure.
 

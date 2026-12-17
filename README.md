@@ -3,7 +3,7 @@
 **Mechanism design for Solana launchpads.** A live Anchor v2 / Pinocchio program that turns launch trading fees into locked Orca liquidity, token burns, a permissionless crank economy and an incentive-compatible launch graph — plus SDKs, CLI, UI, on-chain config indexer and an N×N daemon matrix.
 
 - **Program (mainnet):** `GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68` (SBPFv3, 215,904 B)
-- **UI:** https://nash.trading (Nash tables for every mechanism)
+- **UI:** https://nash.trading — live HTTPS, composer-only launches & Orca pools
 - **Central quote asset:** `CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump` (Token-2022, 6 dp)
 - **Secondary quote:** `Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt` (toroSOL, Token-2022, 9 dp, 500 bps transfer fee)
 - **Orca configs:** Kingmaker 600 bps `7f194XfjynGkn3ayWmfzBqBssBFyUep31We6GtXfFVC` · Cold 100 bps `2JFwRaPCGHEaMKBqHWzAx4bZS8ZRQ9GohUzG3fKYB52Z`
