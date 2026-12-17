@@ -1,0 +1,43 @@
+{
+  "name": "Mint 2p35…jUHi",
+  "symbol": "2P35",
+  "description": "Mint 2p35…jUHi (2P35) · composer route HVKEZTzgbHisdDXepT6teRDxuHo4bmdKXkdMXxCX2Jcu · quote CafN… · hosted metadata by toro compose",
+  "image": "https://nash.trading/metadata/2p35soSGYESsYuZVzm2RtYUHS9jbuS6LjKGvzfWAjUHi.svg",
+  "external_url": "https://solscan.io/token/2p35soSGYESsYuZVzm2RtYUHS9jbuS6LjKGvzfWAjUHi",
+  "attributes": [
+    {
+      "trait_type": "launchpad",
+      "value": "composer"
+    },
+    {
+      "trait_type": "quote",
+      "value": "CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump"
+    },
+    {
+      "trait_type": "program",
+      "value": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68"
+    },
+    {
+      "trait_type": "route",
+      "value": "HVKEZTzgbHisdDXepT6teRDxuHo4bmdKXkdMXxCX2Jcu"
+    },
+    {
+      "trait_type": "quote_decimals",
+      "value": "6"
+    },
+    {
+      "trait_type": "creator_lp_share_bps",
+      "value": "1000"
+    },
+    {
+      "trait_type": "dev_stacc_lp_share_bps",
+      "value": "500"
+    },
+    {
+      "trait_type": "launch_slot",
+      "value": "482670498"
+    }
+  ],
+  "generated_at": "2026-12-17T17:57:40.972Z",
+  "generator": "toro-compose-generative-metadata-v1"
+}

@@ -7,6 +7,10 @@ export default {
       return new Response(svg, { headers: { 'content-type': 'image/svg+xml', 'cache-control': 'public, max-age=86400' } });
     }
     const jsonHeaders = (extra = {}) => ({ 'content-type': 'application/json', 'access-control-allow-origin': '*', ...extra });
+    if (url.pathname.startsWith('/metadata/')) {
+      const r = await env.ASSETS.fetch(request); const h = new Headers(r.headers); h.set('cache-control', 'public, max-age=86400'); h.set('access-control-allow-origin', '*');
+      return new Response(r.body, { status: r.status, headers: h });
+    }
     if (url.pathname.startsWith('/api/atlas/')) {
       try {
         const target = 'https://atlas.holosol.xyz' + url.pathname.slice('/api/atlas'.length) + url.search;
@@ -21,8 +25,9 @@ export default {
         try {
           const r = await fetch(rpc, { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': 'nash-trading-rpc/1.0' }, body });
           const t = await r.text();
-          if (r.ok && !t.includes('"error"')) return new Response(t, { status: 200, headers: jsonHeaders({ 'cache-control': 'no-store' }) });
-          if (r.ok) return new Response(t, { status: 200, headers: jsonHeaders({ 'cache-control': 'no-store' }) });
+          let parsed = null; try { parsed = JSON.parse(t); } catch (_) {}
+          if (r.ok && parsed && !parsed.error) return new Response(t, { status: 200, headers: jsonHeaders({ 'cache-control': 'no-store' }) });
+          if (r.ok && !parsed) return new Response(t, { status: 200, headers: jsonHeaders({ 'cache-control': 'no-store' }) });
         } catch (_) {}
       }
       return new Response(JSON.stringify({ jsonrpc: '2.0', error: { code: -32000, message: 'rpc unavailable' }, id: 1 }), { status: 502, headers: jsonHeaders() });

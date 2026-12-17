@@ -1,0 +1,47 @@
+{
+  "name": "Kingmaker Wif",
+  "symbol": "KMWIF",
+  "description": "Mainnet UAT launch KMWIF with generated metadata and locked creator/dev LP",
+  "image": "https://nash.trading/metadata/DhCSXKNQg4H9wxZ4rp4Ajt5XF4aUzsmXFNkWWDRdvwBm.svg",
+  "external_url": "https://solscan.io/token/DhCSXKNQg4H9wxZ4rp4Ajt5XF4aUzsmXFNkWWDRdvwBm",
+  "attributes": [
+    {
+      "trait_type": "launchpad",
+      "value": "pump.fun"
+    },
+    {
+      "trait_type": "quote",
+      "value": "So11111111111111111111111111111111111111112"
+    },
+    {
+      "trait_type": "program",
+      "value": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68"
+    },
+    {
+      "trait_type": "route",
+      "value": "ELNnE7nySQib2qhaVusoTzW3iZfEKCzZyehZz4szBeYB"
+    },
+    {
+      "trait_type": "quote_decimals",
+      "value": "9"
+    },
+    {
+      "trait_type": "creator_lp_share_bps",
+      "value": "1000"
+    },
+    {
+      "trait_type": "dev_stacc_lp_share_bps",
+      "value": "500"
+    },
+    {
+      "trait_type": "launch_slot",
+      "value": "482678510"
+    },
+    {
+      "trait_type": "onchain_metadata_uri",
+      "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/KMWIF.json"
+    }
+  ],
+  "generated_at": "2026-12-17T17:57:40.869Z",
+  "generator": "toro-compose-generative-metadata-v1"
+}

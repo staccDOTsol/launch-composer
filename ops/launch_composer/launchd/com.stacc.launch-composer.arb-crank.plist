@@ -11,6 +11,9 @@
   <key>EnvironmentVariables</key>
   <dict>
     <key>LAUNCH_COMPOSER_RPC</key><string>https://api.mainnet-beta.solana.com</string>
+    <key>LAUNCH_COMPOSER_ARMED</key><string>1</string>
+    <key>UAT_PAYER</key><string>/Users/stacc/.config/holoio/vault.json</string>
+    <key>NODE_PATH</key><string>/Users/stacc/.gemini/antigravity/scratch/kash-longtail-stack/ops/pump-sdk-deps/node_modules</string>
     <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
   </dict>
   <key>StartInterval</key><integer>4</integer>

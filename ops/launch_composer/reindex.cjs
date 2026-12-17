@@ -23,6 +23,7 @@ const bs58 = require('/Users/stacc/.gemini/antigravity/scratch/kash-longtail-sta
 const RPC = process.env.LAUNCH_COMPOSER_RPC || 'https://api.mainnet-beta.solana.com';
 const READ_RPC = process.env.LAUNCH_COMPOSER_READ_RPC || 'https://solana-rpc.publicnode.com';
 const PROGRAM_ID = new PublicKey(process.env.LAUNCH_COMPOSER_PROGRAM || 'GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68');
+const L_WIRE = 'CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump', L_TOROSOL = 'Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt', L_WSOL = 'So11111111111111111111111111111111111111112', L_USDC = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v';
 const DBC_PROGRAM = 'dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN';
 const RAY_LAUNCHLAB_PROGRAM = 'LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj';
 const CONFIG_CACHE = path.join(STATE_DIR, 'onchain_configs_cache.json');
@@ -126,15 +127,18 @@ function decodeMetadataNameSymbol(d) {
 const VENUES = { 0: 'pump-curve', 1: 'pump-amm', 2: 'orca' };
 
 // ---- deterministic generative metadata (real data in, no invented market numbers) ----
-function genSvgDataUri(sym, seedStr) {
+function genSvg(sym, name, seedStr) {
   let h = 2166136261; for (const c of String(seedStr)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
-  const pal = ['#b8ff3d', '#48e6ff', '#ff4fd8', '#ffd166', '#a78bfa', '#33e08a'];
-  const c1 = pal[h % pal.length], c2 = pal[(h >> 3) % pal.length], c3 = pal[(h >> 7) % pal.length];
-  const s = String(sym || 'TOKEN').slice(0, 10);
-  const rings = Array.from({ length: 7 }, (_, i) => { const r = 30 + ((h >> (i * 3)) % 180); return `<circle cx="${80 + ((h >> (i * 4)) % 640)}" cy="${60 + ((h >> (i * 5)) % 350)}" r="${r}" fill="none" stroke="${i % 2 ? c2 : c3}" stroke-width="${2 + (i % 3)}" opacity=".35"/>`; }).join('');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="470"><defs><radialGradient id="g" cx="18%" cy="12%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="#07080b"/></radialGradient><radialGradient id="g2" cx="92%" cy="105%"><stop offset="0" stop-color="${c2}" stop-opacity=".85"/><stop offset="1" stop-color="#07080b" stop-opacity="0"/></radialGradient></defs><rect width="800" height="470" fill="#07080b"/><rect width="800" height="470" fill="url(#g)" opacity=".5"/><rect width="800" height="470" fill="url(#g2)"/>${rings}<text x="42" y="72" fill="#fff" font-family="monospace" font-size="15" opacity=".65">toro compose · generated metadata · mainnet</text><text x="42" y="230" fill="#fff" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="112">$${s}</text><rect x="42" y="330" width="470" height="56" rx="14" fill="#fff" opacity=".1"/><text x="62" y="365" fill="#fff" font-family="monospace" font-size="18">CENTRAL → toroSOL → VRF/Nash · locked LP · buyback burn</text></svg>`;
-  return 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
+  const pal = ['#c8ff3d', '#5ce1e6', '#ff5c7a', '#ffd166', '#b49cff', '#3ce08a'];
+  const c1 = pal[h % pal.length], c2 = pal[(h >> 5) % pal.length], c3 = pal[(h >> 9) % pal.length];
+  const s = String(sym || 'TOKEN').slice(0, 10), nm = String(name || '').replace(/[<>&"]/g, '').slice(0, 28);
+  let rings = '';
+  for (let i = 0; i < 9; i++) { const cx = 90 + ((h >> (i * 3)) % 620), cy = 70 + ((h >> ((i * 3) + 2)) % 330), r = 28 + ((h >> (i * 4)) % 130); rings += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${i % 3 === 0 ? c1 : i % 3 === 1 ? c2 : c3}" stroke-width="${1 + (i % 3)}" opacity="${0.18 + (i % 4) * 0.07}"/>`; }
+  let bars = ''; for (let i = 0; i < 12; i++) { const bh = 16 + ((h >> (i * 2)) % 90); bars += `<rect x="${40 + i * 26}" y="${430 - bh}" width="14" height="${bh}" rx="3" fill="${i % 2 ? c2 : c1}" opacity=".55"/>`; }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="470" viewBox="0 0 800 470"><defs><radialGradient id="g" cx="15%" cy="10%"><stop offset="0" stop-color="${c1}" stop-opacity=".85"/><stop offset="1" stop-color="#08090c"/></radialGradient><radialGradient id="g2" cx="92%" cy="105%"><stop offset="0" stop-color="${c2}" stop-opacity=".75"/><stop offset="1" stop-color="#08090c" stop-opacity="0"/></radialGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c3}" stop-opacity=".5"/><stop offset="1" stop-color="${c1}" stop-opacity="0"/></linearGradient></defs><rect width="800" height="470" fill="#07080b"/><rect width="800" height="470" fill="url(#g)" opacity=".55"/><rect width="800" height="470" fill="url(#g2)"/><path d="M0 360 L240 240 L470 300 L800 150 L800 470 L0 470 Z" fill="url(#gl)" opacity=".5"/>${rings}${bars}<text x="42" y="64" fill="#f3f5ef" font-family="monospace" font-size="14" opacity=".7">TORO COMPOSE · GW9GbUmt · MAINNET METADATA</text><text x="40" y="262" fill="#fff" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="126" letter-spacing="-6">$${s}</text><text x="44" y="312" fill="${c1}" font-family="monospace" font-size="24" font-weight="700">${nm}</text><rect x="42" y="368" width="470" height="40" rx="10" fill="#07080b" opacity=".65"/><text x="58" y="394" fill="#fff" font-family="monospace" font-size="14" opacity=".85">WIRE first → toroSOL second → VRF/Nash · locked LP</text></svg>`;
+  return svg;
 }
+function genSvgDataUri(sym, seedStr) { return 'data:image/svg+xml;base64,' + Buffer.from(genSvg(sym, '', seedStr)).toString('base64'); }
 function makeGeneratedMeta({ name, sym, mint, pad, quote, extraAttrs = [], image = null, description = null }) {
   return {
     name: name || `Mint ${String(mint).slice(0, 4)}…${String(mint).slice(-4)}`,
@@ -207,6 +211,27 @@ function makeExternalLaunches(gecko) {
       createdAt: p.pool_created_at, imageUrl: b.image_url || null, metadata: gen, generated: gen, dexUrl: `https://www.geckoterminal.com/solana/pools/${p.address}`,
     });
   }
+  return out;
+}
+
+const PRICES_CACHE = path.join(STATE_DIR, 'prices_cache.json');
+const PRICES_TTL_MS = 60000;
+async function fetchUsdPrices() {
+  try { if (fs.existsSync(PRICES_CACHE)) { const c = JSON.parse(fs.readFileSync(PRICES_CACHE, 'utf8')); if (Date.now() - c.ts < PRICES_TTL_MS) return c.data; } } catch (_) {}
+  const out = { ts: new Date().toISOString(), source: {}, prices: { 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v': 1 } };
+  // SOL + toroSOL from the real SOL/toroSOL Orca pool via GeckoTerminal
+  try {
+    const r = await fetch('https://api.geckoterminal.com/api/v2/networks/solana/pools/3m5V1UfeYiFUiMRQxvdZQv6kktUcSCHzbMa4HsVSt2Up', { headers: { accept: 'application/json', 'user-agent': 'toro-compose/1.0' }, signal: AbortSignal.timeout(15000) });
+    const j = await r.json(); const a = j.data && j.data.attributes;
+    if (a) { if (a.base_token_price_usd) { out.prices['Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt'] = Number(a.base_token_price_usd); out.source.torosOL = 'geckoterminal-pool'; } if (a.quote_token_price_usd) { out.prices['So11111111111111111111111111111111111111112'] = Number(a.quote_token_price_usd); out.source.SOL = 'geckoterminal-pool'; } }
+  } catch (_) {}
+  if (!out.prices['So11111111111111111111111111111111111111112']) { try { const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd', { signal: AbortSignal.timeout(10000) }); const j = await r.json(); if (j.solana && j.solana.usd) { out.prices['So11111111111111111111111111111111111111112'] = Number(j.solana.usd); out.source.SOL = 'coingecko'; } } catch (_) {} }
+  // WIRE from its real DEX pair via DexScreener
+  try {
+    const r = await fetch('https://api.dexscreener.com/tokens/v1/solana/CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump', { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
+    const j = await r.json(); if (Array.isArray(j) && j.length) { const best = [...j].sort((a, b) => Number((b.liquidity && b.liquidity.usd) || 0) - Number((a.liquidity && a.liquidity.usd) || 0))[0]; if (best && best.priceUsd) { out.prices['CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump'] = Number(best.priceUsd); out.source.WIRE = 'dexscreener:' + best.dexId; } }
+  } catch (_) {}
+  try { fs.writeFileSync(PRICES_CACHE, JSON.stringify({ ts: Date.now(), data: out })); } catch (_) {}
   return out;
 }
 
@@ -357,11 +382,16 @@ async function main() {
   } catch (_) {}
   for (const p of pools) { p.vaultAAmount = vaultBal.get(p.vaultA) || null; p.vaultBAmount = vaultBal.get(p.vaultB) || null; }
 
+  // 4b) real USD prices (cached) for dollarizing every token value
+  let priceFeed = { prices: {}, source: {}, ts: null }; try { priceFeed = await fetchUsdPrices(); } catch (_) {}
+  const quoteUsd = (mint) => { const v = priceFeed.prices[mint]; return (v && isFinite(v) && v > 0) ? v : null; };
   // 5) build launches strictly from real routes (+ real pump receipt annotations)
   const launches = routes.map((r) => {
     const pump = pumpByMint.get(r.baseMint);
     const meta = metaByMint.get(r.baseMint);
     const baseEdges = edgeByBase.get(r.baseMint) || [];
+    const edgeLpAdds = baseEdges.reduce((a, e) => a + Number(e.lpAdds || 0), 0);
+    const edgeLpAdded = baseEdges.reduce((a, e) => a + Number(e.totalLpAdded || 0), 0);
     const qdec = r.quoteDecimals;
     const bdec = r.baseDecimals;
     const feesUi = Number(r.totalFees) / Math.pow(10, qdec);
@@ -371,13 +401,15 @@ async function main() {
     const name = pump ? pump.name : (meta ? meta.name : null) || `Mint ${r.baseMint.slice(0, 4)}…${r.baseMint.slice(-4)}`;
     return {
       id: r.route, route: r.route, mint: r.baseMint, name, sym: tokenLabel || r.baseMint.slice(0, 4).toUpperCase(),
-      pad: pump ? 'pump.fun' : (VENUES[r.venue] === 'orca' ? 'orca' : VENUES[r.venue] || `venue-${r.venue}`),
+      pad: pump ? 'pump.fun' : 'composer',
+      launchpad: pump ? 'pump.fun create_v2' : 'toro compose direct route',
       venue: VENUES[r.venue] || `venue-${r.venue}`,
+      venueLabel: pump ? 'Pump bonding curve' : 'Orca Kingmaker 600bp (infra)',
       quote: r.quoteMint, secondaryQuote: r.secondaryQuoteMint, quoteDecimals: qdec, baseDecimals: bdec,
       creator: r.creator, creatorAuthority: r.creatorAuthority, backTo: r.backTo, poolPrimary: r.poolPrimary, poolSecondary: r.poolSecondary,
       launchSlot: r.launchSlot.toString(), lastCrankSlot: r.lastCrankSlot.toString(), lastCollectSlot: r.lastCollectSlot.toString(),
       feesRaw: r.totalFees.toString(), buybackRaw: r.totalBuyback.toString(), backRaw: r.totalBack.toString(), graphRaw: r.totalGraph.toString(), bountyRaw: r.totalBounty.toString(), treasuryRaw: r.totalTreasury.toString(),
-      burnedRaw: r.totalBurned.toString(), buybacks: r.buybacks.toString(), graphEdges: r.graphEdges.toString(), lpAdds: r.lpAdds.toString(),
+      burnedRaw: r.totalBurned.toString(), buybacks: r.buybacks.toString(), graphEdges: String(baseEdges.length || Number(r.graphEdges)), lpAdds: String(edgeLpAdds), totalLpAdded: String(edgeLpAdded), routeLpAdds: r.lpAdds.toString(),
       feesUi, burnedUi,
       split: { buyback: r.buybackBps, backToCreator: r.backToCreatorBps, graphExtend: r.graphExtendBps, lpAdd: r.lpAddBps, bounty: r.bountyBps, treasury: r.treasuryBps },
       creatorLpShareBps: r.creatorLpShareBps, devLpShareBps: r.devLpShareBps,
@@ -389,17 +421,49 @@ async function main() {
     };
   }).sort((a, b) => Number(b.launchSlot) - Number(a.launchSlot));
 
+  // 5a) USD dollarization using real quote prices (SOL, toroSOL, WIRE, USDC)
+  for (const l of launches) {
+    const qUsd = quoteUsd(l.quote); const qdec = l.quoteDecimals || 6; const bdec = l.baseDecimals || 6;
+    l.quoteUsd = qUsd; l.quoteSymbol = l.quote === L_WIRE ? 'WIRE' : l.quote === L_TOROSOL ? 'toroSOL' : l.quote === L_WSOL ? 'SOL' : l.quote === L_USDC ? 'USDC' : l.quote.slice(0, 4);
+    const feesTok = Number(l.feesRaw) / Math.pow(10, qdec), buyTok = Number(l.buybackRaw) / Math.pow(10, qdec), lpTok = Number(l.totalLpAdded || 0) / Math.pow(10, qdec), graphTok = Number(l.graphRaw) / Math.pow(10, qdec), backTok = Number(l.backRaw) / Math.pow(10, qdec), bountyTok = Number(l.bountyRaw) / Math.pow(10, qdec), treasTok = Number(l.treasuryRaw) / Math.pow(10, qdec);
+    l.feesUsd = qUsd != null ? feesTok * qUsd : null; l.buybackUsd = qUsd != null ? buyTok * qUsd : null; l.burnedUsd = l.buybackUsd; l.lpAddedUsd = qUsd != null ? lpTok * qUsd : null; l.graphUsd = qUsd != null ? graphTok * qUsd : null; l.backUsd = qUsd != null ? backTok * qUsd : null; l.bountyUsd = qUsd != null ? bountyTok * qUsd : null; l.treasuryUsd = qUsd != null ? treasTok * qUsd : null;
+    // base token USD from its real Orca pool price if present
+    const p = l.pools && l.pools[0]; l.baseUsd = null;
+  }
+  // 5a-2) AT-TIME USD from on-chain program events valued with historical minute candles at blockTime
+  let eventsUsd = null; try { eventsUsd = JSON.parse(fs.readFileSync(path.join(STATE_DIR, 'events_usd.json'), 'utf8')); } catch (_) {}
+  const byBaseUsd = (eventsUsd && eventsUsd.byBase) || {};
+  for (const l of launches) {
+    const b = byBaseUsd[l.mint];
+    if (b) { l.feesUsd = b.feesUsdAtTime; l.burnedUsd = b.burnedUsdAtTime; l.buybackUsd = b.buybackUsdAtTime; l.lpAddedUsd = b.lpAddedUsdAtTime; l.claimsUsd = b.claimsUsdAtTime; l.arbProfitUsd = b.arbProfitUsdAtTime; l.usdSource = 'at-time:blockTime-candles'; l.eventsIndexed = b.events; }
+    else { l.feesUsd = 0; l.burnedUsd = 0; l.buybackUsd = 0; l.lpAddedUsd = 0; l.claimsUsd = 0; l.arbProfitUsd = 0; l.usdSource = 'at-time:no-events'; l.eventsIndexed = 0; }
+  }
   // 5b) attach generated metadata for every composer launch (real generated art + JSON for all)
   const pumpMetaBySym = new Map();
   try { for (const f of fs.readdirSync(GEN_META_DIR)) { if (f.endsWith('.json') && !f.endsWith('.launch.json')) pumpMetaBySym.set(f.replace('.json', ''), f); } } catch (_) {}
+  const HOST = 'https://nash.trading';
+  const META_OUT = path.join(BASE, 'ui', 'metadata'); fs.mkdirSync(META_OUT, { recursive: true });
   for (const l of launches) {
-    let img = null, desc = null;
-    const mf = pumpMetaBySym.get(l.sym);
-    if (mf) { try { const j = JSON.parse(fs.readFileSync(path.join(GEN_META_DIR, mf), 'utf8')); if (j.image && typeof j.image === 'string' && j.image.startsWith('data:')) img = j.image; desc = j.description || desc; const svgFile = mf.replace('.json', '.svg'); if (fs.existsSync(path.join(GEN_META_DIR, svgFile))) { img = img || ('data:image/svg+xml;base64,' + fs.readFileSync(path.join(GEN_META_DIR, svgFile)).toString('base64')); } } catch (_) {} }
-    l.generated = makeGeneratedMeta({ name: l.name, sym: l.sym, mint: l.mint, pad: l.pad, quote: l.quote, image: img, description: desc || `${l.name} (${l.sym}) · ${l.pad} route ${l.route} · quote ${l.quote.slice(0, 4)}… · generated metadata by toro compose`, extraAttrs: [{ trait_type: 'route', value: l.route }, { trait_type: 'quote_decimals', value: String(l.quoteDecimals) }, { trait_type: 'creator_lp_share_bps', value: String(l.creatorLpShareBps) }, { trait_type: 'dev_331n_lp_share_bps', value: String(l.devLpShareBps) }, { trait_type: 'launch_slot', value: String(l.launchSlot) }] });
-    l.metadata = l.generated;
-    if (!l.imageUrl && l.generated && l.generated.image) l.imageUrl = l.generated.image;
+    let svg = null, desc = null, realUri = null, imageUrl = null, preMeta = null;
+    // Pre-launch AI metadata ONLY if generated before launch and on-chain URI points at it (no retroactive edits).
+    const metaFile = path.join(META_OUT, l.mint + '.json'); const expectedMetaUrl = `${HOST}/metadata/${l.mint}.json`;
+    if (l.uri === expectedMetaUrl && fs.existsSync(metaFile)) { try { const j = JSON.parse(fs.readFileSync(metaFile, 'utf8')); if (j.ai_generated) preMeta = j; } catch (_) {} }
+    if (preMeta) {
+      l.originalName = l.name; l.originalSym = l.sym; l.name = preMeta.name; l.sym = preMeta.symbol; l.description = preMeta.description || ''; l.aiGenerated = true; l.aiCli = (preMeta.ai_cli || 'ai'); l.aiImagePrompt = preMeta.ai_image_prompt || ''; desc = l.description;
+    } else {
+      l.aiGenerated = false;
+      const mf = pumpMetaBySym.get(l.sym);
+      if (mf) { try { const j = JSON.parse(fs.readFileSync(path.join(GEN_META_DIR, mf), 'utf8')); desc = j.description || desc; realUri = l.uri || null; } catch (_) {} }
+    }
+    if (preMeta && preMeta.image) imageUrl = preMeta.image;
+    else { const svgFile = path.join(META_OUT, l.mint + '.svg'); if (!fs.existsSync(svgFile)) fs.writeFileSync(svgFile, genSvg(l.sym, l.name, l.mint + l.route)); imageUrl = `${HOST}/metadata/${l.mint}.svg`; }
+    const attrs = [{ trait_type: 'program', value: PROGRAM_ID.toBase58() }, { trait_type: 'route', value: l.route }, { trait_type: 'quote_decimals', value: String(l.quoteDecimals) }, { trait_type: 'creator_lp_share_bps', value: String(l.creatorLpShareBps) }, { trait_type: 'dev_stacc_lp_share_bps', value: String(l.devLpShareBps) }, { trait_type: 'launch_slot', value: String(l.launchSlot) }, ...(realUri ? [{ trait_type: 'onchain_metadata_uri', value: realUri }] : [])];
+    if (preMeta) attrs.push({ trait_type: 'ai_generated', value: 'true' }, { trait_type: 'ai_cli', value: preMeta.ai_cli || 'ai' });
+    l.generated = makeGeneratedMeta({ name: l.name, sym: l.sym, mint: l.mint, pad: l.pad, quote: l.quote, image: imageUrl, description: desc || `${l.name} (${l.sym}) · ${l.pad} route ${l.route} · quote ${l.quote.slice(0, 4)}… · hosted metadata by toro compose`, extraAttrs: attrs });
+    l.generated.image = imageUrl; l.metadata = l.generated; l.imageUrl = imageUrl; l.metadataUrl = preMeta ? expectedMetaUrl : `${HOST}/metadata/${l.mint}.json`;
+    if (!preMeta) fs.writeFileSync(metaFile, JSON.stringify(l.metadata, null, 2));
   }
+  try { const keep = new Set(launches.map((l) => l.mint)); fs.writeFileSync(path.join(META_OUT, 'index.json'), JSON.stringify({ ts: new Date().toISOString(), program: PROGRAM_ID.toBase58(), count: launches.length, items: launches.map((l) => ({ mint: l.mint, name: l.name, symbol: l.sym, metadata: l.metadataUrl, image: l.imageUrl })) }, null, 2)); } catch (_) {}
   // 5c) UI is composer-only (program GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68): no external launch listings.
   const externalLaunches = [];
   // real cross-pool spreads when the SAME base token trades in 2+ real pools (priceUsd difference, no synthetic numbers)
@@ -431,8 +495,11 @@ async function main() {
 
   const totalFeesUi = launches.reduce((a, l) => a + l.feesUi, 0);
   const totalBurnedUi = launches.reduce((a, l) => a + l.burnedUi, 0);
-  const totalLpAdds = launches.reduce((a, l) => a + Number(l.lpAdds || 0), 0);
+  const totalLpAdds = edges.reduce((a, e) => a + Number(e.lpAdds || 0), 0);
+  const totalLpAdded = edges.reduce((a, e) => a + Number(e.totalLpAdded || 0), 0);
   const totalBuybacks = launches.reduce((a, l) => a + Number(l.buybacks || 0), 0);
+  const sumUsd = (k) => launches.reduce((a, l) => a + (Number(l[k]) || 0), 0);
+  const feesUsd = sumUsd('feesUsd'), burnedUsd = sumUsd('burnedUsd'), lpAddedUsd = sumUsd('lpAddedUsd'), buybackUsd = sumUsd('buybackUsd'), claimsUsd = sumUsd('claimsUsd'), arbProfitUsd = sumUsd('arbProfitUsd');
   const dbc = onchainConfigs && onchainConfigs.meteoraDbc ? onchainConfigs.meteoraDbc : { poolConfigCount: 0, partnerConfigCount: 0, poolConfigs: [], partnerMetadata: [] };
   const ray = onchainConfigs && onchainConfigs.raydiumLaunchlab ? onchainConfigs.raydiumLaunchlab : { platformConfigCount: 0, globalConfigCount: 0, platformConfigs: [], globalConfigs: [] };
   const allLaunches = [...launches]; // composer routes only
@@ -442,7 +509,7 @@ async function main() {
     totalLaunches: allLaunches.length, externalLaunches: 0, dexCounts, generatedMetadata: launches.length,
     crossPoolSpreads: realCrossSpreads.length,
     pumpLaunches: launches.filter((l) => l.pad === 'pump.fun').length,
-    lpAdds: totalLpAdds, buybacks: totalBuybacks, feesUi: totalFeesUi, burnedUi: totalBurnedUi,
+    lpAdds: totalLpAdds, totalLpAdded, buybacks: totalBuybacks, feesUi: totalFeesUi, burnedUi: totalBurnedUi, feesUsd, burnedUsd, lpAddedUsd, buybackUsd, claimsUsd, arbProfitUsd, eventsIndexed: eventsUsd && eventsUsd.eventsCount || 0, pricesAsOf: eventsUsd && eventsUsd.ts || null, aiGenerated: launches.filter((l) => l.aiGenerated).length,
     dbcPoolConfigs: dbc.poolConfigs.length, dbcPartners: Array.isArray(dbc.partnerMetadata) ? Math.max(dbc.partnerMetadata.length, dbc.partnerConfigCount || 0) : 0,
     rayPlatformsDecoded: ray.platformConfigs.length, rayPlatformsObserved: ray.platformConfigCount, rayGlobalsObserved: ray.globalConfigCount,
     torosComplete: toros ? { passed: toros.passed, total: toros.total, feesRaw: toros.onchain && toros.onchain.route ? toros.onchain.route.fees : null, burnedRaw: toros.onchain && toros.onchain.route ? toros.onchain.route.burned : null } : null,
@@ -456,7 +523,7 @@ async function main() {
   fs.writeFileSync(OUT + '.tmp', JSON.stringify(state, null, 2)); fs.renameSync(OUT + '.tmp', OUT);
 
   // live_data.js (consumed by the prod-only UI)
-  const live = { ts: state.ts, slot, program: state.program, source: 'mainnet-onchain+geckoterminal-real-pools', stats, launches: allLaunches, composerLaunches: launches, externalLaunches, edges: edgeList, realCrossSpreads, pools, configsSummary: { fetchedAt: onchainConfigs && onchainConfigs.fetchedAt || null, observed: onchainConfigs && onchainConfigs.observed || {}, dbcPoolCount: dbc.poolConfigs.length, dbcPartnerCount: stats.dbcPartners, rayPlatformsDecoded: ray.platformConfigs.length, rayPlatformsObserved: stats.rayPlatformsObserved, rayGlobalsObserved: stats.rayGlobalsObserved } };
+  const live = { ts: state.ts, slot, program: state.program, source: 'mainnet-onchain-only', prices: { ...priceFeed.prices, ts: priceFeed.ts, source: priceFeed.source }, stats, launches: allLaunches, composerLaunches: launches, externalLaunches, edges: edgeList, realCrossSpreads, pools, configsSummary: { fetchedAt: onchainConfigs && onchainConfigs.fetchedAt || null, observed: onchainConfigs && onchainConfigs.observed || {}, dbcPoolCount: dbc.poolConfigs.length, dbcPartnerCount: stats.dbcPartners, rayPlatformsDecoded: ray.platformConfigs.length, rayPlatformsObserved: stats.rayPlatformsObserved, rayGlobalsObserved: stats.rayGlobalsObserved } };
   fs.writeFileSync(LIVE_JS + '.tmp', 'window.TORO_LIVE = ' + JSON.stringify(live) + ';\n'); fs.renameSync(LIVE_JS + '.tmp', LIVE_JS);
   if (onchainConfigs && !onchainConfigs.error) {
     const compact = {
@@ -466,6 +533,7 @@ async function main() {
     };
     fs.writeFileSync(CONFIGS_JS + '.tmp', 'window.TORO_ONCHAIN_CONFIGS = ' + JSON.stringify(compact) + ';\n'); fs.renameSync(CONFIGS_JS + '.tmp', CONFIGS_JS);
   }
+  try { fs.appendFileSync(path.join(STATE_DIR, 'price_history.jsonl'), JSON.stringify({ ts: state.ts, slot, prices: priceFeed.prices, source: priceFeed.source }) + '\n'); } catch (_) {}
   console.log(`[reindex] ${state.ts} source=MAINNET routes=${routes.length} launches=${allLaunches.length} (composer=${launches.length} external=${externalLaunches.length}) pump=${stats.pumpLaunches} crossSpreads=${realCrossSpreads.length} edges=${edges.length} vaults=${vaults.length} buybacks=${stats.buybacks} slot=${slot} dbcPoolConfigs=${stats.dbcPoolConfigs} dbcPartners=${stats.dbcPartners} rayPlatformsDecoded=${stats.rayPlatformsDecoded} rayPlatformsObserved=${stats.rayPlatformsObserved} rayGlobals=${stats.rayGlobalsObserved}`);
 }
 main().catch((e) => { console.error('[reindex] failed:', e.message || e); process.exitCode = 1; });

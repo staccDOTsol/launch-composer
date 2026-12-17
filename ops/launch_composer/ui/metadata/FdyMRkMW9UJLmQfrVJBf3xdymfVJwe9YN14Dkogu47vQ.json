@@ -1,0 +1,47 @@
+{
+  "name": "PumpSwap Chad",
+  "symbol": "CHADQ",
+  "description": "Mainnet UAT launch CHADQ with generated metadata and locked creator/dev LP",
+  "image": "https://nash.trading/metadata/FdyMRkMW9UJLmQfrVJBf3xdymfVJwe9YN14Dkogu47vQ.svg",
+  "external_url": "https://solscan.io/token/FdyMRkMW9UJLmQfrVJBf3xdymfVJwe9YN14Dkogu47vQ",
+  "attributes": [
+    {
+      "trait_type": "launchpad",
+      "value": "pump.fun"
+    },
+    {
+      "trait_type": "quote",
+      "value": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+    },
+    {
+      "trait_type": "program",
+      "value": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68"
+    },
+    {
+      "trait_type": "route",
+      "value": "9wx57SJdyoFZPcmnvVe3rPCXDF3jm77nagxWnW7qVFjg"
+    },
+    {
+      "trait_type": "quote_decimals",
+      "value": "6"
+    },
+    {
+      "trait_type": "creator_lp_share_bps",
+      "value": "1000"
+    },
+    {
+      "trait_type": "dev_stacc_lp_share_bps",
+      "value": "500"
+    },
+    {
+      "trait_type": "launch_slot",
+      "value": "482678516"
+    },
+    {
+      "trait_type": "onchain_metadata_uri",
+      "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/CHADQ.json"
+    }
+  ],
+  "generated_at": "2026-12-17T17:57:40.843Z",
+  "generator": "toro-compose-generative-metadata-v1"
+}

@@ -1,7 +1,7 @@
 {
-  "ts": "2026-12-17T17:21:05.614Z",
+  "ts": "2026-12-17T17:57:40.616Z",
   "rpc": "https://api.mainnet-beta.solana.com",
-  "armed": false,
+  "armed": true,
   "edges": [
     {
       "edge": "5AtKrTeyr3vX3KCs3ZXzgBDiJuoMnBzhmSCBHqjZq6i5",
@@ -13,19 +13,7 @@
       "liquidity": "35020868",
       "priceRaw": 1.276939892001285,
       "quoteReserve": 13443192,
-      "seedBps": 970,
-      "lpAdds": 2
-    },
-    {
-      "edge": "6oGweFKzarhEx3pfamp7dZbdmaMra7ybvtX6qLFJQzwr",
-      "baseMint": "4NwYP7vqniMFqPYWYW7sygySMHRVWHvpBLx4nmCrCGG5",
-      "quoteMint": "CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump",
-      "pool": "J76dJQ19ybdXNpUJjavyR8PAkPej1m8NCduw83omchgx",
-      "tick": 1071,
-      "ts": 64,
-      "liquidity": "111002097",
-      "priceRaw": 1.113117852823316,
-      "quoteReserve": 72971697,
+      "feeBps": 600,
       "seedBps": 970,
       "lpAdds": 2
     },
@@ -39,8 +27,23 @@
       "liquidity": "0",
       "priceRaw": 1,
       "quoteReserve": 4753485,
+      "feeBps": 600,
       "seedBps": 970,
       "lpAdds": 0
+    },
+    {
+      "edge": "6oGweFKzarhEx3pfamp7dZbdmaMra7ybvtX6qLFJQzwr",
+      "baseMint": "4NwYP7vqniMFqPYWYW7sygySMHRVWHvpBLx4nmCrCGG5",
+      "quoteMint": "CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump",
+      "pool": "J76dJQ19ybdXNpUJjavyR8PAkPej1m8NCduw83omchgx",
+      "tick": 2801,
+      "ts": 64,
+      "liquidity": "111002097",
+      "priceRaw": 1.323329244565073,
+      "quoteReserve": 83462206,
+      "feeBps": 600,
+      "seedBps": 970,
+      "lpAdds": 2
     },
     {
       "edge": "HM3g1mpkgait1At3Gqw2yZyMKFm7sJuxVkBtnLnbhaaV",
@@ -52,6 +55,7 @@
       "liquidity": "111002097",
       "priceRaw": 1.113117852823316,
       "quoteReserve": 49878037,
+      "feeBps": 600,
       "seedBps": 970,
       "lpAdds": 2
     }

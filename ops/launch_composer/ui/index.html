@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiNjOGZmM2QiLz4KICA8cGF0aCBkPSJNMTMgMTVoMzh2OUgzOHYyNkgyNlYyNEgxM3oiIGZpbGw9IiMwNzA4MDkiLz4KICA8Y2lyY2xlIGN4PSI0OSIgY3k9IjQ5IiByPSI0IiBmaWxsPSIjMDcwODA5Ii8+Cjwvc3ZnPgo="/>
 <link rel="apple-touch-icon" href="/favicon.svg"/>
-<title>toro compose · live mainnet launches</title>
+<title>toro compose · cook coins on mainnet</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap');
 :root{
@@ -81,6 +81,7 @@ h2{font-size:23px;letter-spacing:-.04em;font-weight:700} h3{font-size:13.5px;let
 .badge.pump{color:var(--green);border-color:rgba(60,224,138,.35)} .badge.bonk{color:var(--gold);border-color:rgba(255,209,102,.35)}
 .badge.met{color:var(--cyan);border-color:rgba(92,225,230,.35)} .badge.ray{color:var(--purple);border-color:rgba(180,156,255,.4)}
 .badge.orca{color:var(--pink);border-color:rgba(255,92,122,.4)} .badge.quote{color:var(--lime);border-color:rgba(200,255,61,.35)}
+  .badge.composer{color:var(--lime);border-color:rgba(200,255,61,.4)}
 .heroRow{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding-top:2px}
 .heroK{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .heroV{font-family:var(--mono);font-weight:800;font-size:23px;letter-spacing:-.05em;line-height:1.1;margin-top:2px}
@@ -132,6 +133,10 @@ tr:hover td{background:rgba(255,255,255,.018)}
 .modalCard{background:var(--panel);border:1px solid var(--line2);border-radius:16px;max-width:840px;width:100%;max-height:92vh;overflow:auto;padding:16px}
 #chartCanvas{width:100%;height:240px;background:#060708;border-radius:10px;border:1px solid var(--line)}
 .flash{animation:flash .45s ease} @keyframes flash{0%{box-shadow:0 0 0 2px rgba(200,255,61,.45)}100%{box-shadow:0 0 0 0 transparent}}
+  @keyframes bumpGlow{0%{box-shadow:0 0 0 2px var(--lime),0 0 38px rgba(200,255,61,.5);transform:scale(1.015)}100%{box-shadow:0 0 0 0 transparent;transform:scale(1)}}
+  .card.bumpFlash{animation:bumpGlow 1.3s cubic-bezier(.2,.8,.2,1);border-color:var(--lime)}
+  @keyframes twinkle{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35) saturate(1.3)}}
+  .card .cardMedia img{animation:twinkle 5s ease-in-out infinite}
 .numBig{font-family:var(--mono);font-weight:800;font-size:30px;letter-spacing:-.05em}
 ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#242a32;border-radius:9px}::-webkit-scrollbar-track{background:transparent}
 </style>
@@ -143,6 +148,7 @@ tr:hover td{background:rgba(255,255,255,.018)}
     <div class="nav" id="nav">
       <button data-tab="explore" class="on">Explore</button>
       <button data-tab="create">Create</button>
+      <button data-tab="portfolio">Portfolio</button>
       <button data-tab="arb">Arb Reindex</button>
       <button data-tab="swap">Swap</button>
       <button data-tab="nash">Nash Tables</button>
@@ -160,10 +166,11 @@ tr:hover td{background:rgba(255,255,255,.018)}
   <!-- EXPLORE -->
   <section id="tab-explore">
     <div class="row between" style="margin-bottom:10px">
-      <div><h2>Program launches · GW9GbUmt…pD68 <span class="pill live pulse" id="livePulse"><span class="dot"></span> <span id="liveSlot">streaming</span></span></h2><div class="muted small" id="liveSub">program GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68 launches only · generated metadata for every launch</div></div>
+      <div><h2>🔥 cooked on mainnet <span class="pill live pulse" id="livePulse"><span class="dot"></span> <span id="liveSlot">streaming</span></span></h2><div class="muted small" id="liveSub">Kingmaker cascade · LP locked · fees → buyback + burn · bumping live</div></div>
       <div class="row">
         <input class="input" id="search" placeholder="search name / symbol / mint…" style="width:220px"/>
-        <select id="sort" style="width:160px">
+        <select id="sort" style="width:180px">
+          <option value="bump">⚡ Bump order · live</option>
           <option value="new">🆕 Newest</option>
           <option value="liq">💧 Liquidity</option>
           <option value="vol">📊 Volume 24h</option>
@@ -178,17 +185,17 @@ tr:hover td{background:rgba(255,255,255,.018)}
     <div class="row between" style="margin-bottom:10px">
       <div class="small muted" id="resultCount"></div>
       <div class="row">
-        <label class="switch"><input type="checkbox" id="onlyComposer"/> composer routes only</label>
+        <label class="switch"><input type="checkbox" id="onlyComposer"/> 🔥 only moving</label>
       </div>
     </div>
     <div class="grid" id="cards"></div>
-    <div class="panel" id="configsPanel" style="margin-top:16px"></div>
+    <div id="cardsSentinel" class="small muted" style="height:40px;display:flex;align-items:center;justify-content:center"></div>
   </section>
 
   <!-- CREATE -->
   <section id="tab-create" class="hide">
     <div class="row between" style="margin-bottom:10px">
-      <div><h2>Launch on mainnet</h2><div class="muted small">every create path + every input as a mechanism-design problem: choose the payoff split, commitment device (locked creator/stacc LP), venue, quote and metadata; the Nash table updates live below.</div></div>
+      <div><h2>🍳 cook a coin</h2><div class="muted small">every create path + every input as a mechanism-design problem: choose the payoff split, commitment device (locked creator/stacc LP), venue, quote and metadata; the Nash table updates live below.</div></div>
       <span class="pill live"><span class="dot"></span> atomic · v0 LUT / v1 4KB tx</span>
     </div>
     <div class="chips" id="createPaths" style="margin-bottom:12px"></div>
@@ -222,12 +229,12 @@ torosol.fun</textarea></div>
         <h3 style="margin-bottom:10px">2 · Venue / network formation</h3>
         <div class="padBox" id="pathNote" style="margin-bottom:10px"></div>
         <div class="formGrid2" id="pathFields"></div>
-        <h3 style="margin:14px 0 8px">3 · Quote (CENTRAL first → toroSOL → VRF/Nash random)</h3>
-        <div class="padBox small" style="margin-bottom:10px"><b style="color:var(--lime)">QUOTE POLICY</b> · CENTRAL <span class="mono">CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump</span> is the first quote for anyone exploding into Orca pools → toroSOL second → then VRF/Nash-randomized pick. Pump: <b>"if it can quote, do quote"</b> — player/daemon launch strategy only (try requested quote, QuoteControl decides, fall back); the program and users are <b>not restricted at all</b> — any quote mint is valid.</div>
+        <h3 style="margin:14px 0 8px">3 · Quote (WIRE first → toroSOL → VRF/Nash random)</h3>
+        <div class="padBox small" style="margin-bottom:10px"><b style="color:var(--lime)">QUOTE POLICY</b> · WIRE <span class="mono">CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump</span> is the first quote for anyone exploding into Orca pools → toroSOL second → then VRF/Nash-randomized pick. Pump: <b>"if it can quote, do quote"</b> — player/daemon launch strategy only (try requested quote, QuoteControl decides, fall back); the program and users are <b>not restricted at all</b> — any quote mint is valid.</div>
         <div class="formGrid2">
-          <div class="field"><label>Quote mint · policy order: CENTRAL → toroSOL → VRF/Nash random</label>
+          <div class="field"><label>Quote mint · policy order: WIRE → toroSOL → VRF/Nash random</label>
             <select id="fQuote" onchange="updateQuote()">
-              <option value="CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump">1 · CENTRAL CafN…pump — first quote for every Orca pool (Token-2022, 6dp)</option>
+              <option value="CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump">1 · WIRE (HoloWire) CafN…pump — first quote for every Kingmaker pool (Token-2022, 6dp)</option>
               <option value="Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt">2 · toroSOL Gmd2…Mzt — second Orca quote (Token-2022, 9dp, 1% fee)</option>
               <option value="random">3 · 🎲 random by Nash + VRF (seed → eligible quote universe)</option>
               <option value="So11111111111111111111111111111111111111112">WSOL (Pump/Orca)</option>
@@ -268,6 +275,17 @@ torosol.fun</textarea></div>
     </div>
   </section>
 
+  <!-- PORTFOLIO -->
+  <section id="tab-portfolio" class="hide">
+    <div class="row between" style="margin-bottom:10px">
+      <div><h2>💼 your bags</h2><div class="muted small">live wallet holdings across SOL + WIRE + toroSOL + every coin cooked on mainnet</div></div>
+      <div class="row"><span class="pill" id="pfWallet">wallet not connected</span><button class="btn cyan sm" onclick="loadPortfolio()">refresh</button></div>
+    </div>
+    <div class="stats" id="pfStats" style="margin-bottom:14px"></div>
+    <div class="grid" id="pfBags"></div>
+    <div class="panel" id="pfLaunches" style="margin-top:14px"></div>
+  </section>
+
   <!-- ROUTER -->
   <section id="tab-swap" class="hide">
     <div class="row between" style="margin-bottom:10px">
@@ -280,12 +298,12 @@ torosol.fun</textarea></div>
           <div class="field"><label>You pay</label><select id="swapIn" onchange="routePreview()">
             <option value="So11111111111111111111111111111111111111112">SOL</option>
             <option value="Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt">toroSOL</option>
-            <option value="CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump">CENTRAL</option>
+            <option value="CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump">WIRE</option>
             <option value="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</option>
           </select></div>
           <div class="field"><label>You receive</label><select id="swapOut" onchange="routePreview()">
             <option value="Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt">toroSOL</option>
-            <option value="CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump">CENTRAL</option>
+            <option value="CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump">WIRE</option>
             <option value="So11111111111111111111111111111111111111112">SOL</option>
             <option value="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</option>
           </select></div>
@@ -382,9 +400,11 @@ let toastT;function toast(m){const t=$('toast');t.textContent=m;t.style.display=
 function copyText(t){navigator.clipboard?.writeText(t).then(()=>toast('copied!'),()=>toast('copy failed'))}
 
 // ---------- PROD-ONLY live data (mainnet on-chain + GeckoTerminal real pools; zero demo/sample data) ----------
-const PADCLS={'pump.fun':'pump','pumpswap':'pump','pump-fun':'pump','pumpfun':'pump','bonk.fun':'bonk','bonk':'bonk','meteora-dbc':'met','meteora-damm-v2':'met','meteora-dlmm':'met','meteora':'met','raydium-launchlab':'ray','raydium':'ray','raydium-cpmm':'ray','orca-kingmaker':'orca','orca':'orca','believe':'bonk','boop':'pump','moonshot':'met'};
+const PADCLS={'pump.fun':'pump','composer':'composer','pumpswap':'pump','pump-fun':'pump','pumpfun':'pump','bonk.fun':'bonk','bonk':'bonk','meteora-dbc':'met','meteora-damm-v2':'met','meteora-dlmm':'met','meteora':'met','raydium-launchlab':'ray','raydium':'ray','raydium-cpmm':'ray','orca-kingmaker':'orca','orca':'orca','believe':'bonk','boop':'pump','moonshot':'met'};
+const PADLABEL={'pump.fun':'pump.fun','composer':'Kingmaker'};
+function padLabel(id){return PADLABEL[id]||id;}
 const QUOTES={
-  'CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump':{s:'CENTRAL',c:'#b8ff3d'},
+  'CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump':{s:'WIRE',c:'#b8ff3d'},
   'Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt':{s:'toroSOL',c:'#ff4fd8'},
   'So11111111111111111111111111111111111111112':{s:'SOL',c:'#a78bfa'},
   'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v':{s:'USDC',c:'#48e6ff'},
@@ -404,89 +424,72 @@ function loadLiveData(){
       feesUi:Number(l.feesUi||0),burnedUi:Number(l.burnedUi||0),
       chg:isExt?Number(l.chgH24||0):null,
       createdTs:isExt?(Date.parse(l.createdAt||'')||0):Number(l.launchSlot||0),
+      bumpScore:(Number(l.feesUi||0)*10000)+(Number(l.buybacks||0)*50)+(Number(l.lpAdds||0)*40)+(Number(l.graphEdges||0)*30)+(Number(l.burnedUi||0)*10)+Math.max(0,(Number(l.launchSlot||0)%1000000)/1e6),
     };
   });
-  state.sort=state.sort==='hot'?'new':state.sort;
 }
-let state={tab:'explore',pad:'all',quote:'all',search:'',sort:'new',onlyComposer:false,createPath:'pump-create-v2'};
+const PAGE_SIZE=12;
+let lastFilteredCount=0;
+let state={tab:'explore',pad:'all',quote:'all',search:'',sort:'bump',onlyComposer:false,createPath:'pump-create-v2',page:1};
 
 function renderStats(){
   const st=liveData.stats||{};
   $('stats').innerHTML=[
-    ['composer launches','lime',fmt(launches.length,0),'live routes · program GW9G…pD68'],
-    ['fees routed','cyan',fmt(st.feesUi||0,4),'six-bucket split on mainnet'],
-    ['tokens burned','pink',fmt(st.burnedUi||0,2),'crank_fees buyback → burn'],
-    ['graph edges','purple',fmt(st.edges||0,0),'Orca Kingmaker pools created'],
-    ['lp adds','gold',fmt(st.lpAdds||0,0),'graph + creator + stacc splits'],
-    ['buybacks','lime',fmt(st.buybacks||0,0),`${fmt(st.pumpLaunches||0,0)} pump create_v2 · ${launches.length} generated metadata`],
+    ['coins cooked','lime',fmt(launches.length,0),'live on mainnet · 0 demo'],
+    ['fees juiced','cyan',fmtUsd(st.feesUsd),'USD at tx time · historical candles'],
+    ['bags burned','pink',fmtUsd(st.burnedUsd),'USD spent at buyback time'],
+    ['Kingmaker pools','purple',fmt(st.edges||0,0),'Orca infra · 600bp cascade'],
+    ['LP added','gold',fmtUsd(st.lpAddedUsd),'USD at LP-add time · locked LP'],
+    ['buybacks','lime',fmtUsd(st.buybackUsd),`USD at crank time · ${fmt(st.buybacks||0,0)} cranks · ${fmt(st.pumpLaunches||0,0)} pump.fun`],
   ].map(([k,cl,v,d])=>`<div class="stat ${cl}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join('');
-  $('ticker').innerHTML=`<span class="pulse">🟢 <b id="slotTicker">${liveData.slot||'…'}</b> mainnet slot</span><span>⚡ <b>${st.routes||launches.length}</b> GW9GbUmt routes</span><span>🏦 <b>${st.pumpLaunches||0}</b> pump create_v2</span><span>🕸 <b>${st.edges||0}</b> graph edges</span><span>🧩 <b>${st.lpAdds||0}</b> lp adds</span><span>🔥 <b>${st.buybacks||0}</b> buybacks</span><span>♻️ <b>${fmt(st.feesUi||0,3)}</b> quote fees routed</span><span>🎨 <b>${launches.length}</b> generated metadata</span>`;
+  $('ticker').innerHTML=`<span class="pulse">🟢 <b id="slotTicker">${liveData.slot||'…'}</b> mainnet slot</span><span>🍳 <b>${st.routes||launches.length}</b> coins cooked</span><span>🎯 <b>${st.pumpLaunches||0}</b> on pump.fun</span><span>👑 <b>${st.edges||0}</b> Kingmaker pools</span><span>💸 <b>${fmtUsd(st.feesUsd)}</b> fees juiced</span><span>🔥 <b>${fmtUsd(st.burnedUsd)}</b> burned</span><span>🔒 <b>${fmtUsd(st.lpAddedUsd)}</b> LP added</span><span>🎨 <b>${launches.length}</b> real arts</span>`;
 }
 function renderRails(){
   const counts={};launches.forEach(l=>counts[l.pad]=(counts[l.pad]||0)+1);
   const pads=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,11);
-  $('padRail').innerHTML=`<button class="chip ${state.pad==='all'?'on':''}" onclick="state.pad='all';renderCards()">all pads<span class="n">${launches.length}</span></button>`+pads.map(([id,n])=>`<button class="chip ${state.pad===id?'on':''}" onclick="state.pad='${id.replace(/'/g,"")}';renderCards()">${id}<span class="n">${n}</span></button>`).join('');
+  $('padRail').innerHTML=`<button class="chip ${state.pad==='all'?'on':''}" onclick="state.pad='all';state.page=1;renderCards()">all coins<span class="n">${launches.length}</span></button>`+pads.map(([id,n])=>`<button class="chip ${state.pad===id?'on':''}" onclick="state.pad='${id.replace(/'/g,"")}';renderCards()"">${padLabel(id)}<span class="n">${n}</span></button>`).join('');
   const qc={};launches.forEach(l=>{const q=quoteInfo(l).s;qc[q]=(qc[q]||0)+1});
-  $('quoteRail').innerHTML=`<button class="chip ${state.quote==='all'?'on':''}" onclick="state.quote='all';renderCards()">all quotes</button>`+Object.entries(qc).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([s,n])=>`<button class="chip ${state.quote===s?'on':''}" onclick="state.quote='${s}';renderCards()">${s}<span class="n">${n}</span></button>`).join('');
+  $('quoteRail').innerHTML=`<button class="chip ${state.quote==='all'?'on':''}" onclick="state.quote='all';state.page=1;renderCards()">all quotes</button>`+Object.entries(qc).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([s,n])=>`<button class="chip ${state.quote===s?'on':''}" onclick="state.quote='${s}';state.page=1;renderCards()">${s}<span class="n">${n}</span></button>`).join('');
 }
 function renderCards(){
   let arr=launches.filter(l=>{
     if(state.pad!=='all'&&l.pad!==state.pad)return false;
     if(state.quote!=='all'&&quoteInfo(l).s!==state.quote)return false;
-    if(state.onlyComposer&&l.source==='geckoterminal')return false;
+    if(state.onlyComposer&&!(Number(l.feesUi)>0||Number(l.buybacks)>0||Number(l.lpAdds)>0))return false;
     const q=state.search.toLowerCase();if(q&&!(l.name+' '+l.sym+' '+l.mint+' '+l.pad+' '+(l.route||'')+' '+(l.quoteSymbol||'')).toLowerCase().includes(q))return false;
     return true;
   });
   const s=state.sort;
-  arr.sort((a,b)=> s==='liq'?(Number(b.liqUsd)||0)-(Number(a.liqUsd)||0): s==='vol'?(Number(b.vol24Usd)||0)-(Number(a.vol24Usd)||0): s==='fdv'?(Number(b.fdvUsd||b.mcUsd)||0)-(Number(a.fdvUsd||a.mcUsd)||0): s==='chg'?(b.chg||-1e9)-(a.chg||-1e9): s==='fees'?(b.feesUi||0)-(a.feesUi||0): (b.createdTs||0)-(a.createdTs||0));
-  $('resultCount').textContent=`${arr.length} live · ${liveData.ts?new Date(liveData.ts).toLocaleTimeString():'—'}`;
-  $('cards').innerHTML=arr.slice(0,60).map(l=>{
-    const q=quoteInfo(l); const av=l.pad==='pump.fun'?'var(--lime)':'var(--cyan)';
+  arr.sort((a,b)=> s==='bump'?((b.bumpScore||0)-(a.bumpScore||0))||((b.createdTs||0)-(a.createdTs||0)): s==='liq'?(Number(b.liqUsd)||0)-(Number(a.liqUsd)||0): s==='vol'?(Number(b.vol24Usd)||0)-(Number(a.vol24Usd)||0): s==='fdv'?(Number(b.fdvUsd||b.mcUsd)||0)-(Number(a.fdvUsd||a.mcUsd)||0): s==='chg'?(b.chg||-1e9)-(a.chg||-1e9): s==='fees'?(b.feesUsd||0)-(a.feesUsd||0): (b.createdTs||0)-(a.createdTs||0));
+  lastFilteredCount=arr.length;
+  const visible=arr.slice(0,state.page*PAGE_SIZE);
+  $('resultCount').textContent=`${arr.length} coins · showing ${visible.length} · ${state.sort==='bump'?'bumping live':'sorted '+state.sort} · ${liveData.ts?new Date(liveData.ts).toLocaleTimeString():'—'}`;
+  const oldPos={}; document.querySelectorAll('#cards .card[data-card-id]').forEach(el=>{oldPos[el.dataset.cardId]=el.getBoundingClientRect().top});
+  $('cards').innerHTML=visible.map(l=>{
+    const q=quoteInfo(l); const qSym=l.quoteSymbol||q.s;
     const media=l.img?`<img src="${l.img}" alt="${l.sym} metadata" loading="lazy"/>`:`<div style="width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(240px 120px at 20% 0%,rgba(200,255,61,.22),transparent),#0b0d10"><span class="symBig">$${l.sym}</span></div>`;
     const chg=l.chg!=null?`<span class="deltaPill ${l.chg<0?'dn':''}">${l.chg>=0?'▲':'▼'} ${Math.abs(l.chg).toFixed(1)}%</span>`:'';
-    let heroK,heroV,metrics,extra,foot;
-    if(l.isExt){
-      heroK='Liquidity'; heroV=fmtUsd(l.liqUsd);
-      metrics=`<div class="metric"><div class="mk">Mcap</div><div class="mv">${fmtUsd(l.mcUsd||l.fdvUsd)}</div></div><div class="metric"><div class="mk">Vol 24h</div><div class="mv">${fmtUsd(l.vol24Usd)}</div></div><div class="metric"><div class="mk">Price</div><div class="mv">${l.priceUsd?'$'+Number(l.priceUsd).toPrecision(3):'—'}</div></div>`;
-      extra=`<div class="metrics"><div class="metric"><div class="mk">Txns 24h</div><div class="mv">${l.buys24!=null?l.buys24+' buys / '+l.sells24+' sells':'—'}</div></div><div class="metric"><div class="mk">Pool</div><div class="mv">${String(l.pool||'').slice(0,8)}…</div></div><div class="metric"><div class="mk">Age</div><div class="mv">${ago(l.createdTs)}</div></div></div>`;
-      foot=`<span>${l.pad}</span><span>${l.mint.slice(0,6)}…${l.mint.slice(-4)}</span>`;
-    }else{
-      heroK='Fees routed'; heroV=`${fmt(l.feesUi,3)} ${q.s}`;
-      metrics=`<div class="metric"><div class="mk">Burned</div><div class="mv">${fmt(l.burnedUi,2)}</div></div><div class="metric"><div class="mk">LP adds</div><div class="mv">${l.lpAdds||'0'}</div></div><div class="metric"><div class="mk">Buybacks</div><div class="mv">${l.buybacks||'0'}</div></div>`;
-      const sp=[l.split.buyback,l.split.backToCreator,l.split.graphExtend,l.split.lpAdd,l.split.bounty,l.split.treasury];const cols=['var(--pink)','var(--lime)','var(--cyan)','var(--purple)','var(--gold)','#6d7785'];
-      extra=`<div class="bar" title="split ${sp.join('/')} bps">${sp.map((x,i)=>`<i style="width:${Math.max(2,x/100)}%;background:${cols[i]}"></i>`).join('')}</div><div class="metrics"><div class="metric"><div class="mk">Creator LP</div><div class="mv">${l.creatorLpShareBps/100}%</div></div><div class="metric"><div class="mk">Stacc LP</div><div class="mv">${l.devLpShareBps/100}%</div></div><div class="metric"><div class="mk">Pool liq</div><div class="mv">${l.pools&&l.pools[0]?String(l.pools[0].liquidity).slice(0,8)+'…':'—'}</div></div></div>`;
-      foot=`<span>${l.pad}${l.tx?' · tx '+l.tx.slice(0,6)+'…':''}</span><span>${l.mint.slice(0,6)}…${l.mint.slice(-4)}</span>`;
-    }
-    return `<article class="card">
-      <div class="cardMedia">${media}<div class="cardMediaTop"><span class="badge ${PADCLS[l.pad]||''}">${l.pad}</span><span class="badge quote">${q.s}</span></div><div class="cardMediaBottom"><span class="symBig">$${l.sym}</span>${chg}</div></div>
+    const heroV=l.feesUsd!=null?fmtUsd(l.feesUsd):(fmt(l.feesUi,4)+' '+qSym);
+    const feesTok=`${fmt(l.feesUi,3)} ${qSym}`;
+    const burnedMain=l.burnedUsd!=null?fmtUsd(l.burnedUsd):fmt(l.burnedUi,2);
+    const lpMain=l.lpAddedUsd!=null&&l.lpAddedUsd>0?fmtUsd(l.lpAddedUsd):'—';
+    return `<article class="card ${l._bumped?'bumpFlash':''}" data-card-id="${l.id}">
+      <div class="cardMedia">${media}<div class="cardMediaTop"><span class="badge ${PADCLS[l.pad]||''}">${padLabel(l.pad)}</span><span class="badge quote">${q.s}</span><span class="badge orca">Kingmaker</span></div><div class="cardMediaBottom"><span class="symBig">$${l.sym}</span>${chg}</div></div>
       <div class="cardBody">
-        <div class="row between" style="gap:6px"><div class="name">${l.name}</div><span class="mono small muted">${l.isExt?'LIVE POOL':'COMPOSER'}</span></div>
-        <div class="heroRow"><div><div class="heroK">${heroK}</div><div class="heroV">${heroV}</div></div><button class="btn sm pink" onclick="quickBragById('${l.id}')">𝕏 brag</button></div>
-        <div class="metrics">${metrics}</div>
-        ${extra}
-        <div class="cardFoot">${foot}</div>
+        <div class="row between" style="gap:6px"><div class="name">${l.name}</div><span class="mono small muted">${l.pad==='pump.fun'?'pump.fun':'composer'}</span></div>
+        <div class="heroRow"><div><div class="heroK">fees juiced</div><div class="heroV">${heroV}</div><div class="small muted mono">${feesTok}</div></div><button class="btn sm pink" onclick="quickBragById('${l.id}')">𝕏 brag</button></div>
+        <div class="metrics"><div class="metric"><div class="mk">Burned</div><div class="mv">${burnedMain}</div></div><div class="metric"><div class="mk">LP added</div><div class="mv">${lpMain}</div></div><div class="metric"><div class="mk">Buybacks</div><div class="mv">${l.buybackUsd!=null?fmtUsd(l.buybackUsd):'—'}</div></div></div>
+        <div class="bar" title="split">${[l.split.buyback,l.split.backToCreator,l.split.graphExtend,l.split.lpAdd,l.split.bounty,l.split.treasury].map((x,i)=>`<i style="width:${Math.max(2,x/100)}%;background:${['var(--pink)','var(--lime)','var(--cyan)','var(--purple)','var(--gold)','#6d7785'][i]}"></i>`).join('')}</div>
+        <div class="metrics"><div class="metric"><div class="mk">Creator LP</div><div class="mv">${l.creatorLpShareBps/100}%</div></div><div class="metric"><div class="mk">Stacc LP</div><div class="mv">${l.devLpShareBps/100}%</div></div><div class="metric"><div class="mk">LP adds</div><div class="mv">${l.lpAdds||'0'}</div></div></div>
+        <div class="cardFoot"><span>${l.pad==='pump.fun'?'pump.fun':'Kingmaker'}${l.tx?' · tx '+l.tx.slice(0,6)+'…':''}</span><span>${l.mint.slice(0,6)}…${l.mint.slice(-4)}</span></div>
         <div class="cardActions"><button class="btn sm cyan" onclick="openChartById('${l.id}')">📈 chart</button><button class="btn sm" onclick="copyText('${l.mint}')">copy CA</button><a class="btn sm" target="_blank" rel="noreferrer" href="https://solscan.io/token/${l.mint}">solscan ↗</a></div>
       </div>
     </article>`;
   }).join('')||'<div class="panel muted">no live launches matched.</div>';
+  const sent=$('cardsSentinel'); if(sent){ if(visible.length<arr.length){sent.textContent='scroll for more ↓ ('+(arr.length-visible.length)+' more)';} else if(arr.length>PAGE_SIZE){sent.textContent='— end · '+arr.length+' coins —';} else sent.textContent=''; }
+  document.querySelectorAll('#cards .card[data-card-id]').forEach(el=>{const old=oldPos[el.dataset.cardId];if(old==null)return;const now=el.getBoundingClientRect().top;const dy=old-now;if(Math.abs(dy)>2){el.style.transform=`translateY(${dy}px)`;el.style.transition='none';requestAnimationFrame(()=>{el.style.transition='transform .45s cubic-bezier(.2,.8,.2,1)';el.style.transform='translateY(0)'})}});
 }
-function renderConfigs(){
-  const el=$('configsPanel'); if(!el)return;
-  const c=window.TORO_ONCHAIN_CONFIGS;
-  if(!c||!c.meteoraDbc){el.innerHTML='<h3>On-chain config index</h3><div class="muted small">waiting for reindex.cjs — configs.js not loaded yet</div>';return}
-  const dbc=c.meteoraDbc, ray=c.raydiumLaunchlab;
-  const partners=(dbc.partnerMetadata||[]).slice(0,12).map(p=>`<tr><td><b>${p.name||'unnamed partner'}</b><div class="muted small mono">${p.pubkey.slice(0,10)}…</div></td><td class="mono">${p.feeClaimer?p.feeClaimer.slice(0,10)+'…':'—'}</td><td>${p.website?`<a href="${p.website}" target="_blank" rel="noreferrer" style="color:var(--cyan)">${p.website.replace(/^https?:\/\//,'').slice(0,28)}</a>`:'—'}</td></tr>`).join('');
-  const pools=(dbc.poolConfigs||[]).map(p=>`<tr><td><b class="mono">${p.pubkey.slice(0,10)}…</b></td><td class="mono">${p.quoteMint.slice(0,10)}…</td><td class="mono">${p.feeClaimer.slice(0,10)}…</td></tr>`).join('');
-  const platforms=(ray.platformConfigs||[]).slice(0,12).map(p=>`<tr><td><b>${p.name||p.pubkey.slice(0,10)+'…'}</b><div class="muted small mono">${p.pubkey.slice(0,12)}…</div></td><td class="mono">${(Number(p.feeRate)/10000).toFixed(2)}%</td><td class="mono">${p.platformFeeWallet?p.platformFeeWallet.slice(0,10)+'…':'—'}</td><td>${p.website?`<a href="${p.website}" target="_blank" rel="noreferrer" style="color:var(--cyan)">${p.website.replace(/^https?:\/\//,'').slice(0,24)}</a>`:'—'}</td></tr>`).join('');
-  el.innerHTML=`<div class="row between" style="margin-bottom:8px"><div><h3>On-chain protocol / partner config index</h3><div class="muted small">live RPC indexed · updated ${c.ts||''}</div></div><div class="row"><span class="pill met">Meteora DBC · ${dbc.partnerConfigCount} partner configs · ${dbc.poolConfigCount} protocol configs</span><span class="pill ray">Raydium LaunchLab · ${ray.platformConfigCount} platforms · ${ray.globalConfigCount} globals</span></div></div>
-  <div class="formGrid2" style="grid-template-columns:1fr 1fr;gap:12px">
-    <div style="overflow:auto"><div class="small muted" style="font-weight:800;margin-bottom:4px">METEORA DBC · PROTOCOL CONFIGS (live)</div><table><thead><tr><th>config</th><th>quote mint</th><th>fee claimer</th></tr></thead><tbody>${pools}</tbody></table>
-    <div class="small muted" style="font-weight:800;margin:10px 0 4px">METEORA DBC · PERMISSIONLESS PARTNER CONFIGS (live slice of ${dbc.partnerConfigCount})</div>
-    <table><thead><tr><th>partner</th><th>fee claimer</th><th>site</th></tr></thead><tbody>${partners}</tbody></table></div>
-    <div style="overflow:auto"><div class="small muted" style="font-weight:800;margin-bottom:4px">RAYDIUM LAUNCHLAB · PLATFORM CONFIGS (live indexed)</div><table><thead><tr><th>platform</th><th>fee</th><th>fee wallet</th><th>site</th></tr></thead><tbody>${platforms}</tbody></table>
-    <div class="launchpadNote" style="margin-top:10px">Source: real mainnet accounts queried by <span class="mono">reindex.cjs</span> (Meteora DBC <span class="mono">dbcij3…</span> PoolConfig + 882 PartnerMetadata accounts; Raydium LaunchLab <span class="mono">LanMV9…</span> platform configs). Includes permissionless partner/platform configs; refresh every 10 min via launchd.</div></div>
-  </div>`;
-}
+function renderConfigs(){/* config index removed: degens only care about cooked coins */}
 const NASH_MODELS=[
  {id:'split', title:'Launch fee split: creator vs dev stacc', players:['Creator','Dev stacc'], rows:['Fair split (dev ≥ 5%)','Extract (dev < 5%)'], cols:['Build / lock LP','Dump / farm fees'], payoffs:[[[8,8],[2,9]],[[9,1],[3,2]]], note:'With the 500 bps dev floor + locked positions, (Extract, Dump) is blocked; commitment shifts equilibrium to (Fair, Build).'},
  {id:'lock', title:'Lock game: creator commitment vs buyer trust', players:['Creator','Buyer'], rows:['Lock creator LP (lock_position)','Keep LP liquid'], cols:['Buy / hold','Avoid / snipe-dump'], payoffs:[[[7,7],[4,3]],[[8,2],[5,1]]], note:'Locking converts an empty promise into a costly signal; when buyer payoff of Buy exceeds Avoid only under lock, (Lock, Buy) is the coordination NE.'},
@@ -560,8 +563,8 @@ function readSplits(){const ids=['sBuy','sBack','sGe','sLp','sBounty','sTreas'];
   return {v,sum,c,d};
 }
 function renderSplit(){readSplits()}
-const QUOTE_POLICY={orca:[{order:1,key:'CENTRAL',mint:'CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump'},{order:2,key:'TOROSOL',mint:'Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt'},{order:3,key:'VRF_NASH_RANDOM',rule:'after CENTRAL + toroSOL: sha256(vrf/Nash seed) selects from eligible quotes'}],pump:{rule:'if it can quote, do quote',scope:'player/daemon strategy only — program + users unrestricted',candidates:['CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump','Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt','So11111111111111111111111111111111111111112','EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v']}};
-const VRF_QUOTE_UNIVERSE=[['CENTRAL','CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump'],['toroSOL','Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt'],['WSOL','So11111111111111111111111111111111111111112'],['USDC','EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v']];
+const QUOTE_POLICY={orca:[{order:1,key:'WIRE',mint:'CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump'},{order:2,key:'TOROSOL',mint:'Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt'},{order:3,key:'VRF_NASH_RANDOM',rule:'after WIRE + toroSOL: sha256(vrf/Nash seed) selects from eligible quotes'}],pump:{rule:'if it can quote, do quote',scope:'player/daemon strategy only — program + users unrestricted',candidates:['CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump','Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt','So11111111111111111111111111111111111111112','EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v']}};
+const VRF_QUOTE_UNIVERSE=[['WIRE','CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump'],['toroSOL','Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt'],['WSOL','So11111111111111111111111111111111111111112'],['USDC','EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v']];
 async function vrfPickQuote(seedHex){const bytes=new Uint8Array(seedHex.match(/.{1,2}/g).map(h=>parseInt(h,16)));const d=await crypto.subtle.digest('SHA-256',bytes);const pick=d[0]%VRF_QUOTE_UNIVERSE.length;return {name:VRF_QUOTE_UNIVERSE[pick][0],mint:VRF_QUOTE_UNIVERSE[pick][1],digest:[...new Uint8Array(d)].slice(0,4).map(x=>x.toString(16).padStart(2,'0')).join('')};}
 function rollVrfSeed(){const a=crypto.getRandomValues(new Uint8Array(16));$('fVrfSeed').value=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');updateQuote();}
 async function updateQuote(){const sel=$('fQuote');if(sel.value==='random'){if(!$('fVrfSeed').value)rollVrfSeed();const p=await vrfPickQuote($('fVrfSeed').value.trim());$('fCustomQuote').value=p.mint;toast('VRF/Nash pick: '+p.name+' via sha256 seed '+p.digest+'…');return;}if(sel.value!=='custom'){$('fCustomQuote').value='';if(sel.value.startsWith('Gmd2'))$('fProtocol').value='7f194XfjynGkn3ayWmfzBqBssBFyUep31We6GtXfFVC'}}
@@ -632,19 +635,19 @@ function bragFromChart(){if(curChart){quickBragById(curChart.id)}closeChart()}
 
 // ---------- BRAG (real launch metrics only) ----------
 function bragTextFor(s){if(!s)return '';if(s.isExt)return `$${s.sym} (${s.name}) on ${s.pad} · live mainnet: liq ${fmtUsd(s.liqUsd)} · 24h vol ${fmtUsd(s.vol24Usd)} · mcap ${fmtUsd(s.mcUsd||s.fdvUsd)} · 24h ${Number(s.chgH24||0).toFixed(1)}%. indexed live with generated metadata on nash.trading`;
-  return `$${s.sym} (${s.name}) live on toro compose · fees routed ${fmt(s.feesUi,4)} ${quoteInfo(s).s} · burned ${fmt(s.burnedUi,2)} · split ${s.split.buyback}/${s.split.backToCreator}/${s.split.graphExtend}/${s.split.lpAdd}/${s.split.bounty}/${s.split.treasury} · creator LP ${s.creatorLpShareBps/100}% + stacc ${s.devLpShareBps/100}% locked. real mainnet route ${s.route}`}
+  return `$${s.sym} (${s.name}) live on toro compose · fees juiced ${s.feesUsd!=null?fmtUsd(s.feesUsd):fmt(s.feesUi,4)+' '+quoteInfo(s).s} · burned ${s.burnedUsd!=null?fmtUsd(s.burnedUsd):fmt(s.burnedUi,2)} · split ${s.split.buyback}/${s.split.backToCreator}/${s.split.graphExtend}/${s.split.lpAdd}/${s.split.bounty}/${s.split.treasury} · creator LP ${s.creatorLpShareBps/100}% + stacc ${s.devLpShareBps/100}% locked. real mainnet route ${s.route}`}
 let curBrag=null;
 function bragText(){return bragTextFor(curBrag)}
 function renderBrag(){if(!curBrag)curBrag=launches[0];const s=curBrag;if(!s){$('bragCard').innerHTML='<div class="muted">no live launches indexed yet</div>';return}
   const title=s.isExt?`$${s.sym} is live on ${s.pad}.`:`I launched $${s.sym} on toro compose.`;
-  const line=s.isExt?`${s.name} · liq ${fmtUsd(s.liqUsd)} · vol24 ${fmtUsd(s.vol24Usd)} · mcap ${fmtUsd(s.mcUsd||s.fdvUsd)} · 24h ${Number(s.chgH24||0).toFixed(1)}%`:`${s.name} · fees routed ${fmt(s.feesUi,4)} ${quoteInfo(s).s} · burned ${fmt(s.burnedUi,2)} · LP adds ${s.lpAdds} · buybacks ${s.buybacks}`;
-  $('bragCard').innerHTML=`<div class="row between"><span class="pill live"><span class="dot"></span> LIVE MAINNET PROOF</span><span class="badge ${PADCLS[s.pad]||'orca'}">${s.pad}</span></div><h2 style="margin:12px 0 6px">${title}</h2>${s.img?`<img src="${s.img}" style="width:100%;max-height:140px;object-fit:cover;border-radius:12px;margin:6px 0" alt="generated metadata"/>`:''}<div class="muted" id="bragLine" style="font-weight:700">${line}</div><div class="row" style="margin-top:14px;gap:8px">${s.isExt?`<span class="pill">quote ${s.quoteSymbol||'—'}</span><span class="pill">pool ${String(s.pool).slice(0,8)}…</span><span class="pill">generated metadata ✓</span>`:`<span class="pill">🔒 creator LP ${s.creatorLpShareBps/100}%</span><span class="pill">🛡 stacc LP ≥5%</span><span class="pill">🔥 buyback ${s.split.buyback/100}%</span><span class="pill">⚡ graph + LP split</span>`}</div>`;
+  const line=s.isExt?`${s.name} · liq ${fmtUsd(s.liqUsd)} · vol24 ${fmtUsd(s.vol24Usd)} · mcap ${fmtUsd(s.mcUsd||s.fdvUsd)} · 24h ${Number(s.chgH24||0).toFixed(1)}%`:`${s.name} · fees juiced ${s.feesUsd!=null?fmtUsd(s.feesUsd):fmt(s.feesUi,4)+' '+quoteInfo(s).s} · burned ${s.burnedUsd!=null?fmtUsd(s.burnedUsd):fmt(s.burnedUi,2)} · LP added ${s.lpAddedUsd!=null?fmtUsd(s.lpAddedUsd):'—'} · buybacks ${s.buybackUsd!=null?fmtUsd(s.buybackUsd):'—'}`;
+  $('bragCard').innerHTML=`<div class="row between"><span class="pill live"><span class="dot"></span> LIVE MAINNET PROOF</span><span class="badge ${PADCLS[s.pad]||'composer'}">${padLabel(s.pad)}</span></div><h2 style="margin:12px 0 6px">${title}</h2>${s.img?`<img src="${s.img}" style="width:100%;max-height:140px;object-fit:cover;border-radius:12px;margin:6px 0" alt="generated metadata"/>`:''}<div class="muted" id="bragLine" style="font-weight:700">${line}</div><div class="row" style="margin-top:14px;gap:8px">${s.isExt?`<span class="pill">quote ${s.quoteSymbol||'—'}</span><span class="pill">pool ${String(s.pool).slice(0,8)}…</span><span class="pill">generated metadata ✓</span>`:`<span class="pill">🔒 creator LP ${s.creatorLpShareBps/100}%</span><span class="pill">🛡 stacc LP ≥5%</span><span class="pill">🔥 buyback ${s.split.buyback/100}%</span><span class="pill">⚡ graph + LP split</span>`}</div>`;
   $('bragOut').textContent=bragText()}
 function randomBrag(){if(!launches.length)return;curBrag=launches[Math.floor(Math.random()*launches.length)];renderBrag();toast('new real launch loaded')}
 function shareBrag(){const text=bragText();window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text),'_blank');$('bragOut').textContent=text}
 function quickBragById(id){const l=launches.find(x=>x.id===id);if(!l)return;curBrag=l;renderBrag();go('brag');toast('brag ready → hit X')}
 let shareCanvas=null;
-function genShareCard(){const s=curBrag;if(!s)return;const c=document.createElement('canvas');c.width=1200;c.height=900;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,1200,900);g.addColorStop(0,'#10151f');g.addColorStop(.5,'#0a0c11');g.addColorStop(1,'#2a1234');x.fillStyle=g;x.fillRect(0,0,1200,900);const rg=x.createRadialGradient(980,120,10,980,120,520);rg.addColorStop(0,'#b8ff3d55');rg.addColorStop(1,'#00000000');x.fillStyle=rg;x.fillRect(0,0,1200,900);x.fillStyle='#b8ff3d';x.font='900 26px monospace';x.fillText('TORO COMPOSE · LIVE MAINNET PROOF',60,80);x.fillStyle='#fff';x.font='900 92px sans-serif';x.fillText('$'+s.sym,60,220);x.fillStyle='#48e6ff';x.font='700 36px sans-serif';x.fillText(s.name+' · '+s.pad,60,280);const stats=s.isExt?[['LIQUIDITY',fmtUsd(s.liqUsd)],['VOL 24H',fmtUsd(s.vol24Usd)],['MCAP',fmtUsd(s.mcUsd||s.fdvUsd)],['PRICE','$'+Number(s.priceUsd||0).toPrecision(4)],['24H',Number(s.chgH24||0).toFixed(1)+'%'],['QUOTE',s.quoteSymbol||'—']]:[['FEES ROUTED',fmt(s.feesUi,4)],['BURNED',fmt(s.burnedUi,2)],['LP ADDS',String(s.lpAdds)],['CREATOR LP',(s.creatorLpShareBps/100)+'%'],['STACC LP',(s.devLpShareBps/100)+'%'],['BUYBACKS',String(s.buybacks)]];stats.forEach(([k,v],i)=>{const cx=60+(i%3)*370,cy=390+Math.floor(i/3)*170;x.fillStyle='#ffffff12';x.beginPath();x.roundRect(cx,cy,340,140,24);x.fill();x.fillStyle='#8b94a7';x.font='800 20px monospace';x.fillText(k,cx+24,cy+44);x.fillStyle=i===5?'#b8ff3d':'#fff';x.font='900 40px monospace';x.fillText(String(v).slice(0,14),cx+24,cy+104)});x.fillStyle='#fff';x.font='700 24px sans-serif';x.fillText('real mainnet data · CENTRAL → toroSOL → VRF/Nash · nash.trading',60,820);x.fillStyle='#8b94a7';x.font='600 20px monospace';x.fillText('mint '+s.mint,60,860);shareCanvas=c;$('sharePreview').innerHTML=`<img src="${c.toDataURL('image/png')}" alt="brag card"/>`;toast('share image generated')}
+function genShareCard(){const s=curBrag;if(!s)return;const c=document.createElement('canvas');c.width=1200;c.height=900;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,1200,900);g.addColorStop(0,'#10151f');g.addColorStop(.5,'#0a0c11');g.addColorStop(1,'#2a1234');x.fillStyle=g;x.fillRect(0,0,1200,900);const rg=x.createRadialGradient(980,120,10,980,120,520);rg.addColorStop(0,'#b8ff3d55');rg.addColorStop(1,'#00000000');x.fillStyle=rg;x.fillRect(0,0,1200,900);x.fillStyle='#b8ff3d';x.font='900 26px monospace';x.fillText('TORO COMPOSE · LIVE MAINNET PROOF',60,80);x.fillStyle='#fff';x.font='900 92px sans-serif';x.fillText('$'+s.sym,60,220);x.fillStyle='#48e6ff';x.font='700 36px sans-serif';x.fillText(s.name+' · '+s.pad,60,280);const stats=s.isExt?[['LIQUIDITY',fmtUsd(s.liqUsd)],['VOL 24H',fmtUsd(s.vol24Usd)],['MCAP',fmtUsd(s.mcUsd||s.fdvUsd)],['PRICE','$'+Number(s.priceUsd||0).toPrecision(4)],['24H',Number(s.chgH24||0).toFixed(1)+'%'],['QUOTE',s.quoteSymbol||'—']]:[['FEES ROUTED',fmt(s.feesUi,4)],['BURNED',fmt(s.burnedUi,2)],['LP ADDS',String(s.lpAdds)],['CREATOR LP',(s.creatorLpShareBps/100)+'%'],['STACC LP',(s.devLpShareBps/100)+'%'],['BUYBACKS',String(s.buybacks)]];stats.forEach(([k,v],i)=>{const cx=60+(i%3)*370,cy=390+Math.floor(i/3)*170;x.fillStyle='#ffffff12';x.beginPath();x.roundRect(cx,cy,340,140,24);x.fill();x.fillStyle='#8b94a7';x.font='800 20px monospace';x.fillText(k,cx+24,cy+44);x.fillStyle=i===5?'#b8ff3d':'#fff';x.font='900 40px monospace';x.fillText(String(v).slice(0,14),cx+24,cy+104)});x.fillStyle='#fff';x.font='700 24px sans-serif';x.fillText('real mainnet data · WIRE → toroSOL → VRF/Nash · nash.trading',60,820);x.fillStyle='#8b94a7';x.font='600 20px monospace';x.fillText('mint '+s.mint,60,860);shareCanvas=c;$('sharePreview').innerHTML=`<img src="${c.toDataURL('image/png')}" alt="brag card"/>`;toast('share image generated')}
 function downloadShareCard(){if(!shareCanvas){genShareCard();return}const a=document.createElement('a');a.href=shareCanvas.toDataURL('image/png');a.download='toro-brag-'+curBrag.sym+'.png';a.click()}
 
 // ---------- E2E MAINNET LAUNCH via connected wallet ----------
@@ -682,11 +685,85 @@ async function executeLaunch(){
 
 function updateNashModelLabels(){/* nash matrices are mechanism models, not market data */}
 if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this}}
-function go(tab){state.tab=tab;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));['explore','create','swap','arb','nash','brag'].forEach(t=>$('tab-'+t).classList.toggle('hide',t!==tab)); if(tab==='nash')renderNash(); if(tab==='swap')routePreview(); window.scrollTo({top:0,behavior:'instant'})}
-$('search').addEventListener('input',e=>{state.search=e.target.value;renderCards()});
-$('sort').addEventListener('change',e=>{state.sort=e.target.value;renderCards()});
-$('onlyComposer').addEventListener('change',e=>{state.onlyComposer=e.target.checked;renderCards()});
+function go(tab){state.tab=tab;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));['explore','create','portfolio','swap','arb','nash','brag'].forEach(t=>$('tab-'+t).classList.toggle('hide',t!==tab)); if(tab==='nash')renderNash(); if(tab==='swap')routePreview(); if(tab==='portfolio')loadPortfolio(); window.scrollTo({top:0,behavior:'instant'})}
+$('search').addEventListener('input',e=>{state.search=e.target.value;state.page=1;renderCards()});
+$('sort').addEventListener('change',e=>{state.sort=e.target.value;state.page=1;renderCards()});
+$('onlyComposer').addEventListener('change',e=>{state.onlyComposer=e.target.checked;state.page=1;renderCards()});
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)go(b.dataset.tab)});
+// ---------- PORTFOLIO (real mainnet wallet holdings + real Atlas prices) ----------
+const ECOSYSTEM_QUOTES=[
+  {mint:'CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump',sym:'WIRE',name:'WIRE',prog:'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb',img:'/metadata/CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump.svg',dec:6},
+  {mint:'Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt',sym:'toroSOL',name:'toroSOL',prog:'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb',dec:9},
+  {mint:'So11111111111111111111111111111111111111112',sym:'SOL',name:'Wrapped SOL',prog:'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA',dec:9},
+  {mint:'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',sym:'USDC',name:'USD Coin',prog:'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA',dec:6},
+];
+let PF_STATE={ts:null,holdings:[],totalUsd:0,solLamports:0};
+function pfRenderBags(){
+  const withBags=PF_STATE.holdings.filter(h=>h.amount>0);
+  const bagsHtml=withBags.map(h=>`<article class="card" style="padding:12px"><div class="cardTop"><img src="${h.img||'/favicon.svg'}" style="width:42px;height:42px;border-radius:10px;object-fit:cover;border:1px solid #222a36" alt="${h.sym}"/><div style="flex:1;min-width:0"><div class="sym">$${h.sym} <span class="pill">${h.group}</span></div><div class="name">${h.name} · <span class="mono">${h.mint.slice(0,8)}…</span></div></div></div><div class="heroRow"><div><div class="heroK">balance</div><div class="heroV">${fmt(h.amount, h.amount<1?4:2)}</div></div><div style="text-align:right"><div class="heroK">value</div><div class="heroV">${h.usd!=null?fmtUsd(h.usd):'—'}</div></div></div><div class="cardFoot"><span>price ${h.priceUsd!=null?'$'+Number(h.priceUsd).toPrecision(4):'not indexed'}</span><a class="btn sm" target="_blank" rel="noreferrer" href="https://solscan.io/token/${h.mint}">solscan ↗</a></div></article>`).join('');
+  $('pfBags').innerHTML=bagsHtml||'<div class="panel muted" style="grid-column:1/-1">no bags in this wallet yet — go ape something or cook a coin.</div>';
+  const myLaunches=launches.filter(l=>WALLET&&(l.creator===WALLET.publicKey));
+  const myRoutes=(liveData.edges||[]).filter(e=>WALLET&&e.createdBy===WALLET.publicKey);
+  $('pfLaunches').innerHTML=`<div class="row between"><h3>your on-chain footprint</h3><div class="row"><span class="pill">${myLaunches.length} creator routes</span><span class="pill">${myRoutes.length} edges created</span></div></div><div class="row" style="margin-top:10px">${myLaunches.slice(0,8).map(l=>`<button class="btn sm" onclick="quickBragById('${l.id}')">$${l.sym} · ${l.pad}</button>`).join('')||'<span class="muted small">not a creator on this wallet yet — hit Create to launch one.</span>'}</div>`;
+}
+async function loadPortfolio(){
+  if(!WALLET){ try{const w=await connectWallet()}catch(_){} }
+  if(!WALLET){ $('pfWallet').textContent='wallet not connected'; $('pfStats').innerHTML=''; $('pfBags').innerHTML='<div class="panel muted" style="grid-column:1/-1">connect your wallet to load live mainnet bags.</div>'; $('pfLaunches').innerHTML=''; return }
+  $('pfWallet').textContent=WALLET.publicKey.slice(0,4)+'…'+WALLET.publicKey.slice(-4);
+  $('pfBags').innerHTML='<div class="panel muted" style="grid-column:1/-1">loading live balances…</div>';
+  try{
+    const [lam, tokA, tokB, pricesJ]=await Promise.all([
+      rpcCall('getBalance',[WALLET.publicKey]),
+      rpcCall('getTokenAccountsByOwner',[WALLET.publicKey,{programId:'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA'},{encoding:'jsonParsed',commitment:'confirmed'}]).catch(()=>({value:[]})),
+      rpcCall('getTokenAccountsByOwner',[WALLET.publicKey,{programId:'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'},{encoding:'jsonParsed',commitment:'confirmed'}]).catch(()=>({value:[]})),
+      atlas('/live/price?ids='+encodeURIComponent(['So11111111111111111111111111111111111111112','CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump','Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt','EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'].join(','))).then(j=>j.data?.prices||{}).catch(()=>({})),
+    ]);
+    const P=liveData.prices||{}; const px=mint=>{const v=P[mint]; if(v&&isFinite(v)&&v>0)return Number(v); const a=pricesJ[mint]?.usdPrice; return a!=null?Number(a):null};
+    const solBal=(lam||0)/1e9; const solPrice=px('So11111111111111111111111111111111111111112');
+    const tokenMap=new Map();
+    for(const tu of [...(tokA.value||[]),...(tokB.value||[])]){const info=tu.account.data.parsed.info; const amt=Number(info.tokenAmount.uiAmount||0); if(amt>0) tokenMap.set(info.mint,{amount:amt,dec:info.tokenAmount.decimals});}
+    const launchesByMint=new Map(launches.map(l=>[l.mint,l]));
+    const holdings=[]; holdings.push({mint:'SOL',sym:'SOL',name:'Solana',group:'native',img:null,amount:solBal,priceUsd:solPrice,usd:solPrice!=null?solBal*solPrice:null});
+    for(const q of ECOSYSTEM_QUOTES){ if(q.sym==='SOL')continue; const bal=tokenMap.get(q.mint); if(!bal)continue; const pv=px(q.mint); holdings.push({mint:q.mint,sym:q.sym,name:q.name,group:'quote',img:q.img,amount:bal.amount,priceUsd:pv,usd:pv!=null?bal.amount*pv:null}); }
+    for(const [mint,bal] of tokenMap){ if(ECOSYSTEM_QUOTES.some(q=>q.mint===mint))continue; const l=launchesByMint.get(mint); if(!l)continue; const pv=px(mint)??(l.baseUsd!=null?Number(l.baseUsd):null); holdings.push({mint,sym:l.sym,name:l.name,group:'program coin',img:l.img,amount:bal.amount,priceUsd:pv,usd:pv!=null?bal.amount*pv:null}); }
+    PF_STATE={ts:new Date().toISOString(),holdings,totalUsd:holdings.reduce((a,h)=>a+(h.usd||0),0),solLamports:lam||0};
+    $('pfStats').innerHTML=[
+      ['SOL', 'purple', fmt(solBal,4), solPrice!=null?fmtUsd(solPrice)+' / SOL':'price —'],
+      ['bags', 'lime', fmt(holdings.filter(h=>h.amount>0).length,0), 'held in wallet'],
+      ['portfolio value', 'cyan', PF_STATE.totalUsd?fmtUsd(PF_STATE.totalUsd):'—', 'priced live via Atlas'],
+      ['tracked', 'gold', fmt(launches.length,0), 'program coins + quotes'],
+    ].map(([k,cl,v,d])=>`<div class="stat ${cl}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join('');
+    pfRenderBags();
+  }catch(e){ $('pfBags').innerHTML=`<div class="panel muted" style="grid-column:1/-1">portfolio load failed: ${String(e.message||e).slice(0,120)}</div>`; }
+}
+
+// ---------- LIVE BUMP ORDER (real mainnet Route account polling → reorder cards in realtime) ----------
+function decodeRouteLive(bytes){
+  const dv=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+  const u64=o=>Number(dv.getBigUint64(o,true));
+  return {launchSlot:u64(264),lastCrankSlot:u64(272),totalFees:u64(288),totalBuyback:u64(296),totalBack:u64(304),totalGraph:u64(312),totalBounty:u64(320),totalTreasury:u64(328),totalBurned:u64(336),buybacks:u64(344),graphEdges:u64(352),lpAdds:u64(360)};
+}
+async function pollBumps(){
+  try{
+    const list=launches.filter(l=>l.route && !l.isExt); if(!list.length)return;
+    const routes=list.map(l=>l.route);
+    const r=await rpcCall('getMultipleAccounts',[routes,{encoding:'base64',commitment:'confirmed'}]);
+    if(!r||!r.value)return; let changed=false;
+    list.forEach((l,i)=>{const v=r.value[i]; if(!v||!v.data)return; const bytes=Uint8Array.from(atob(v.data[0]),c=>c.charCodeAt(0)); if(bytes.length!==400)return; const d=decodeRouteLive(bytes);
+      const qdec=l.quoteDecimals||6,bdec=l.baseDecimals||6; const nf=d.totalFees/Math.pow(10,qdec), nb=d.totalBurned/Math.pow(10,bdec);
+      const oldScore=l.bumpScore||0;
+      if(d.totalFees!==Number(l.feesRaw||-1) || d.buybacks!==Number(l.buybacks||-1) || d.lpAdds!==Number(l.lpAdds||-1) || d.graphEdges!==Number(l.graphEdges||-1)){
+        changed=true; l.feesRaw=String(d.totalFees); l.buybacks=String(d.buybacks); l.lpAdds=String(d.lpAdds); l.graphEdges=String(d.graphEdges); l.launchSlot=String(d.launchSlot); l.burnedRaw=String(d.totalBurned); l.feesUi=nf; l.burnedUi=nb; l.buybackRaw=String(d.totalBuyback); l.backRaw=String(d.totalBack); l.graphRaw=String(d.totalGraph); l.bountyRaw=String(d.totalBounty); l.treasuryRaw=String(d.totalTreasury);
+        l.bumpScore=nf*10000+d.buybacks*50+d.lpAdds*40+d.graphEdges*30+nb*10+Math.max(0,(d.launchSlot%1000000)/1e6);
+        if(l.bumpScore>oldScore){ l._bumped=true; setTimeout(()=>{l._bumped=false},1400); }
+      }
+    });
+    if(changed){ liveData.ts=new Date().toISOString(); renderStats(); renderCards(); }
+    const ls=$('liveSlot'); if(ls) ls.textContent='live · '+new Date().toLocaleTimeString();
+  }catch(_){}
+}
+setInterval(pollBumps, 4000); setTimeout(pollBumps, 1200);
+(function(){const sent=$('cardsSentinel'); if(!sent||!('IntersectionObserver' in window))return; const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)&&state.page*PAGE_SIZE<lastFilteredCount){state.page++;renderCards();}},{rootMargin:'320px'}); io.observe(sent);})();
 loadLiveData(); renderAll(); renderBrag(); renderToros(); startLiveStream(); routePreview();
 </script>
 </body>

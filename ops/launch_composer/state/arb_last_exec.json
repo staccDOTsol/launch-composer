@@ -1,0 +1,6 @@
+{
+  "ts": "2026-12-17T17:47:57.038Z",
+  "exit": 1,
+  "out": "king tick 2281 → cold targetTick 4800 coldPool GKsKnUW1hQQFviXiWP741rpiQvjMziB5PpqgRXyU71ui\ncold pool tick 3030 liq 51276986 tokenA 4NwYP7 tokenB CafNJD\ncold pool liquidity 51276986 tick 3030\ncrank_arb sim err {\"InstructionError\":[1,{\"Custom\":6020}]} Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success | Program data: 4cpJr5MroJbjtKjquU/g41cgK7JfEl36loCcdDWnpKe3kktIUgWPEQHQ/unAIRzjKQEAAAAAAAAANhuvguJ8+SQBAAAAAAAAAN9UCwAAAAAAugMPAAAAAAAAAAAAAAAAAAAAAAAAAAAAgg4AAAAAAAAAAAAAAAAAAA== | Program whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc consumed 37501 of 1350399 compute units | Program whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc success | Program GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68 consumed 87119 of 1399850 compute units | Progra\n",
+  "err": ""
+}

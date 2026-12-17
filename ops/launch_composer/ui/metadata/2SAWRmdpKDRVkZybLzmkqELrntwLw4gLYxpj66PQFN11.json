@@ -1,0 +1,47 @@
+{
+  "name": "Kingmaker Bull",
+  "symbol": "KMBL",
+  "description": "Kingmaker Bull — 600bp Kingmaker fee cascade launch on Pump curves + Orca",
+  "image": "https://nash.trading/metadata/2SAWRmdpKDRVkZybLzmkqELrntwLw4gLYxpj66PQFN11.svg",
+  "external_url": "https://solscan.io/token/2SAWRmdpKDRVkZybLzmkqELrntwLw4gLYxpj66PQFN11",
+  "attributes": [
+    {
+      "trait_type": "launchpad",
+      "value": "pump.fun"
+    },
+    {
+      "trait_type": "quote",
+      "value": "So11111111111111111111111111111111111111112"
+    },
+    {
+      "trait_type": "program",
+      "value": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68"
+    },
+    {
+      "trait_type": "route",
+      "value": "YR8mhctw2Go9nKStrkVaeL1734zXbHW3qVivvRLTRc2"
+    },
+    {
+      "trait_type": "quote_decimals",
+      "value": "9"
+    },
+    {
+      "trait_type": "creator_lp_share_bps",
+      "value": "1000"
+    },
+    {
+      "trait_type": "dev_stacc_lp_share_bps",
+      "value": "500"
+    },
+    {
+      "trait_type": "launch_slot",
+      "value": "482692021"
+    },
+    {
+      "trait_type": "onchain_metadata_uri",
+      "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/KMBL.json"
+    }
+  ],
+  "generated_at": "2026-12-17T17:57:40.763Z",
+  "generator": "toro-compose-generative-metadata-v1"
+}

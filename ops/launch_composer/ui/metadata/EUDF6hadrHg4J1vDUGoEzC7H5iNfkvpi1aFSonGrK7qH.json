@@ -1,0 +1,43 @@
+{
+  "name": "Mint EUDF…K7qH",
+  "symbol": "EUDF",
+  "description": "Mint EUDF…K7qH (EUDF) · composer route HkxnSExfoYHQPqZCXUABbjMznV7WXEdMuUEmy3HAe1Yt · quote Gmd2… · hosted metadata by toro compose",
+  "image": "https://nash.trading/metadata/EUDF6hadrHg4J1vDUGoEzC7H5iNfkvpi1aFSonGrK7qH.svg",
+  "external_url": "https://solscan.io/token/EUDF6hadrHg4J1vDUGoEzC7H5iNfkvpi1aFSonGrK7qH",
+  "attributes": [
+    {
+      "trait_type": "launchpad",
+      "value": "composer"
+    },
+    {
+      "trait_type": "quote",
+      "value": "Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt"
+    },
+    {
+      "trait_type": "program",
+      "value": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68"
+    },
+    {
+      "trait_type": "route",
+      "value": "HkxnSExfoYHQPqZCXUABbjMznV7WXEdMuUEmy3HAe1Yt"
+    },
+    {
+      "trait_type": "quote_decimals",
+      "value": "9"
+    },
+    {
+      "trait_type": "creator_lp_share_bps",
+      "value": "1500"
+    },
+    {
+      "trait_type": "dev_stacc_lp_share_bps",
+      "value": "700"
+    },
+    {
+      "trait_type": "launch_slot",
+      "value": "482683356"
+    }
+  ],
+  "generated_at": "2026-12-17T17:57:40.815Z",
+  "generator": "toro-compose-generative-metadata-v1"
+}

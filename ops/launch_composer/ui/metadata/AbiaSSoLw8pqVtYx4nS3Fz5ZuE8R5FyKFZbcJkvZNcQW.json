@@ -1,0 +1,43 @@
+{
+  "name": "Mint Abia…NcQW",
+  "symbol": "ABIA",
+  "description": "Mint Abia…NcQW (ABIA) · composer route 8gqfQyEdssVdhhNwkscCqaEHVRh5TiEEjFBq8QA2mESy · quote CafN… · hosted metadata by toro compose",
+  "image": "https://nash.trading/metadata/AbiaSSoLw8pqVtYx4nS3Fz5ZuE8R5FyKFZbcJkvZNcQW.svg",
+  "external_url": "https://solscan.io/token/AbiaSSoLw8pqVtYx4nS3Fz5ZuE8R5FyKFZbcJkvZNcQW",
+  "attributes": [
+    {
+      "trait_type": "launchpad",
+      "value": "composer"
+    },
+    {
+      "trait_type": "quote",
+      "value": "CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump"
+    },
+    {
+      "trait_type": "program",
+      "value": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68"
+    },
+    {
+      "trait_type": "route",
+      "value": "8gqfQyEdssVdhhNwkscCqaEHVRh5TiEEjFBq8QA2mESy"
+    },
+    {
+      "trait_type": "quote_decimals",
+      "value": "6"
+    },
+    {
+      "trait_type": "creator_lp_share_bps",
+      "value": "1500"
+    },
+    {
+      "trait_type": "dev_stacc_lp_share_bps",
+      "value": "700"
+    },
+    {
+      "trait_type": "launch_slot",
+      "value": "482670264"
+    }
+  ],
+  "generated_at": "2026-12-17T17:57:40.994Z",
+  "generator": "toro-compose-generative-metadata-v1"
+}

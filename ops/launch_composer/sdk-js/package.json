@@ -1,6 +1,6 @@
 {
   "name": "launch-composer-sdk",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Launch Composer SDK + CLI: Anchor v2 fee-splitting, Orca graph/LP, locked creator/dev positions, Pump create_v2 custom quotes, commit-reveal/VRF randomness",
   "license": "Apache-2.0",
   "main": "./index.cjs",

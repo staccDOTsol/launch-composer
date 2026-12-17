@@ -1,0 +1,47 @@
+{
+  "name": "Toro Sendit",
+  "symbol": "SENDIT",
+  "description": "Mainnet UAT launch SENDIT with generated metadata and locked creator/dev LP",
+  "image": "https://nash.trading/metadata/Dm4v2thXTmVjKZdexsTgmDcXtyXz4NBSzn8HAiLnV9s3.svg",
+  "external_url": "https://solscan.io/token/Dm4v2thXTmVjKZdexsTgmDcXtyXz4NBSzn8HAiLnV9s3",
+  "attributes": [
+    {
+      "trait_type": "launchpad",
+      "value": "pump.fun"
+    },
+    {
+      "trait_type": "quote",
+      "value": "So11111111111111111111111111111111111111112"
+    },
+    {
+      "trait_type": "program",
+      "value": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68"
+    },
+    {
+      "trait_type": "route",
+      "value": "CRda6sfHodrcQgAhcBuoaiU77MVF4B355hF1mP8Bk4YS"
+    },
+    {
+      "trait_type": "quote_decimals",
+      "value": "9"
+    },
+    {
+      "trait_type": "creator_lp_share_bps",
+      "value": "1000"
+    },
+    {
+      "trait_type": "dev_stacc_lp_share_bps",
+      "value": "500"
+    },
+    {
+      "trait_type": "launch_slot",
+      "value": "482678501"
+    },
+    {
+      "trait_type": "onchain_metadata_uri",
+      "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/SENDIT.json"
+    }
+  ],
+  "generated_at": "2026-12-17T17:57:40.923Z",
+  "generator": "toro-compose-generative-metadata-v1"
+}

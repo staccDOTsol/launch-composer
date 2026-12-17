@@ -1,0 +1,47 @@
+{
+  "name": "Stacc Flow",
+  "symbol": "STCF",
+  "description": "Stacc Flow — stacc dev LP floor 5%, buyback burn, permissionless crank economy",
+  "image": "https://nash.trading/metadata/EYtto4DSk6nPeWJ5X2RBVXcgpbK5JwyFjdLE6zrCsLwG.svg",
+  "external_url": "https://solscan.io/token/EYtto4DSk6nPeWJ5X2RBVXcgpbK5JwyFjdLE6zrCsLwG",
+  "attributes": [
+    {
+      "trait_type": "launchpad",
+      "value": "pump.fun"
+    },
+    {
+      "trait_type": "quote",
+      "value": "So11111111111111111111111111111111111111112"
+    },
+    {
+      "trait_type": "program",
+      "value": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68"
+    },
+    {
+      "trait_type": "route",
+      "value": "5oSbRgxbU4JM95wqAMcoB2S2N4c8e3Q76k2KEnQn85pT"
+    },
+    {
+      "trait_type": "quote_decimals",
+      "value": "9"
+    },
+    {
+      "trait_type": "creator_lp_share_bps",
+      "value": "1000"
+    },
+    {
+      "trait_type": "dev_stacc_lp_share_bps",
+      "value": "500"
+    },
+    {
+      "trait_type": "launch_slot",
+      "value": "482692027"
+    },
+    {
+      "trait_type": "onchain_metadata_uri",
+      "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/STCF.json"
+    }
+  ],
+  "generated_at": "2026-12-17T17:57:40.741Z",
+  "generator": "toro-compose-generative-metadata-v1"
+}

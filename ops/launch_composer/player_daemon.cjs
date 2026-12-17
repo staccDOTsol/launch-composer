@@ -55,17 +55,22 @@ async function runCycle(cycle, matrix, st) {
   actions.fee_cranker = pick('fee_arb_cranker');
   actions.lock_manager = pick('lock_manager');
   // 2) real Pump curve buy + sell (rotating live program launch + player)
-  let pumpTrade = null;
-  try {
+  let pumpTrade = null; const pumpTrades = [];
+  {
     const pj = JSON.parse(fs.readFileSync(path.join(STATE, 'mainnet_pump_launches.json'), 'utf8'));
     const pLaunches = (pj.launches || []).filter((l) => l.quoteMint === 'So11111111111111111111111111111111111111112');
     const players = JSON.parse(fs.readFileSync(path.join(STATE, 'mainnet_players.json'), 'utf8')).map((s) => require('/Users/stacc/.gemini/antigravity/scratch/kash-longtail-stack/ops/pump-sdk-deps/node_modules/@solana/web3.js').Keypair.fromSecretKey(Uint8Array.from(s)));
-    if (pLaunches.length) {
-      const target = pLaunches[(cycle - 1) % pLaunches.length]; const trader = players[1 + ((cycle - 1) % 4)];
-      pumpTrade = await pumpBuySell({ user: trader, mint: target.mint, quoteAtoms: 1_000_000n, slippage: 25 });
-      log(`[grid] pump_buy_sell ${target.symbol || target.mint.slice(0, 6)} actor=${trader.publicKey.toBase58().slice(0, 8)} buy=${pumpTrade.buySig.slice(0, 10)} sell=${pumpTrade.sellSig.slice(0, 10)}`);
+    const TRADES_PER_CYCLE = Number(process.env.PLAYER_PUMP_TRADES || 3);
+    for (let k = 0; k < TRADES_PER_CYCLE && pLaunches.length; k++) {
+      try {
+        const target = pLaunches[(cycle * 3 + k - 1) % pLaunches.length]; const trader = players[1 + ((cycle + k - 1) % 4)];
+        const tr = await pumpBuySell({ user: trader, mint: target.mint, quoteAtoms: 1_000_000n, slippage: 25 });
+        tr.mint = target.mint; tr.symbol = target.symbol; tr.actor = trader.publicKey.toBase58(); pumpTrades.push(tr); if (!pumpTrade) pumpTrade = tr;
+        log(`[grid] fast_pump_trade ${k + 1}/${TRADES_PER_CYCLE} ${target.symbol || target.mint.slice(0, 6)} actor=${tr.actor.slice(0, 8)} buy=${tr.buySig.slice(0, 10)} sell=${tr.sellSig.slice(0, 10)}`);
+      } catch (e) { log(`[grid] fast_pump_trade ${k + 1} FAIL ${String(e.message || e).slice(0, 180)}`); }
     }
-  } catch (e) { log(`[grid] pump_buy_sell FAIL ${String(e.message || e).slice(0, 200)}`); pumpTrade = { ok: false, error: String(e.message || e).slice(0, 300) }; }
+    if (!pumpTrade) pumpTrade = { ok: false, error: 'no pump trades succeeded' };
+  }
   // attach pump trade to one buy-side actor cell that isn't already backed by an Orca receipt
   actions.pump_buyer = pumpTrade;
   // 3) creator channel idea
@@ -107,7 +112,7 @@ async function runCycle(cycle, matrix, st) {
       saveState(st);
       const status = { ts: now, cycle, channel: channel.id, ok: true, e2eActions: out.receipts.length, pumpBuySig: pumpTrade && pumpTrade.buySig || null, pumpSellSig: pumpTrade && pumpTrade.sellSig || null, durationMs: Date.now() - t0, modesComplete: Object.values(st.cells).filter((c) => c.status === 'live_ok' || c.status === 'live_eval').length, modesTotal: (matrix.cells || []).length };
       fs.writeFileSync(STATUS, JSON.stringify(status, null, 2));
-      log(`[grid] cycle ${cycle} DONE channel=${channel.id} e2e=${out.receipts.length} pump=${pumpTrade && pumpTrade.buySig ? pumpTrade.buySig.slice(0, 8) : 'fail'} modes=${status.modesComplete}/${status.modesTotal} in ${Date.now() - t0}ms`);
+      log(`[grid] cycle ${cycle} DONE channel=${channel.id} e2e=${out.receipts.length} pumpTrades=${pumpTrades.length} modes=${status.modesComplete}/${status.modesTotal} in ${Date.now() - t0}ms`);
     } catch (e) {
       const now = new Date().toISOString(); const err = String(e.message || e).slice(0, 600);
       st.cycle = cycle; st.runs = [{ ts: now, cycle, channel: channel ? channel.id : null, ok: false, error: err, durationMs: Date.now() - t0 }, ...(st.runs || [])].slice(0, 50); saveState(st);

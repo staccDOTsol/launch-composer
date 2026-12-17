@@ -1,0 +1,37 @@
+{
+  "name": "Hornvault",
+  "symbol": "HVAULT",
+  "description": "Chrome bull swallowed the creator key. Liquidity cascades in WSOL and the lock stays shut.",
+  "image": "https://nash.trading/metadata/8XikjJPnvBvSB8WTtY25ceZ84KQhjQreRFipn1fXFSr3.jpg",
+  "external_url": "https://solscan.io/token/8XikjJPnvBvSB8WTtY25ceZ84KQhjQreRFipn1fXFSr3",
+  "attributes": [
+    {
+      "trait_type": "program",
+      "value": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68"
+    },
+    {
+      "trait_type": "ai_generated",
+      "value": "true"
+    },
+    {
+      "trait_type": "ai_cli",
+      "value": "agent"
+    },
+    {
+      "trait_type": "ai_prompt",
+      "value": "A square crypto-twitter profile picture of a single glossy obsidian bull skull facing forward, a huge polished chrome padlock clamped through a thick nose ring, liquid electric-green light cascading o"
+    },
+    {
+      "trait_type": "generated_at",
+      "value": "2026-12-17T17:56:40.203Z"
+    }
+  ],
+  "ai_generated": true,
+  "ai_cli": "agent",
+  "ai_image_prompt": "A square crypto-twitter profile picture of a single glossy obsidian bull skull facing forward, a huge polished chrome padlock clamped through a thick nose ring, liquid electric-green light cascading off both curved horns like a frozen waterfall. Bold iconic mascot, high-contrast neon magenta rim light against a deep black void, crisp 3D sticker render with thick clean edges, saturated chrome highlights, eye-catching and centered, a pure pictorial emblem with an empty background and no signage.",
+  "imageFile": "8XikjJPnvBvSB8WTtY25ceZ84KQhjQreRFipn1fXFSr3.jpg",
+  "mint": "8XikjJPnvBvSB8WTtY25ceZ84KQhjQreRFipn1fXFSr3",
+  "metadataUrl": "https://nash.trading/metadata/8XikjJPnvBvSB8WTtY25ceZ84KQhjQreRFipn1fXFSr3.json",
+  "imageUrl": "https://nash.trading/metadata/8XikjJPnvBvSB8WTtY25ceZ84KQhjQreRFipn1fXFSr3.jpg",
+  "ms": 77604
+}

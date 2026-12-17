@@ -87,6 +87,110 @@ const randomnessPda = (requestKey) => pda(['randomness', pk(requestKey).toBuffer
 const mk = (pubkey, isSigner = false, isWritable = false) => ({ pubkey: pk(pubkey), isSigner, isWritable });
 const ix = (name, disc, parts, keys) => new TransactionInstruction({ programId: PROGRAM_ID, keys, data: Buffer.concat([Buffer.from(Array.isArray(disc) ? disc : [disc]), ...parts]) });
 
+// ---------- Generic local generative-AI CLI discovery (for ANY CLI/SDK user, not hardcoded to one machine) ----------
+const CHILD = require('child_process');
+const OS = require('os');
+const KNOWN_AI_CLIS = {
+  grok: { name: 'Grok Build CLI', text: true, image: true, video: true, adapter: 'grok', versionArgs: ['--version'], authPaths: ['~/.grok/auth.json'], imageHint: /GenerateImage|imagine/i },
+  gork: { name: 'Grok Build CLI (gork alias)', text: true, image: true, video: true, adapter: 'grok', versionArgs: ['--version'], authPaths: ['~/.grok/auth.json'], imageHint: /GenerateImage|imagine/i },
+  agent: { name: 'Grok Build CLI (agent alias)', text: true, image: true, video: true, adapter: 'grok', versionArgs: ['--version'], authPaths: ['~/.grok/auth.json'], imageHint: /GenerateImage|imagine/i },
+  codex: { name: 'Codex CLI', text: true, image: true, adapter: 'codex', versionArgs: ['--version'], authPaths: ['~/.codex/auth.json'], imageHint: /image_gen|imagegen/i },
+  claude: { name: 'Claude Code CLI', text: true, image: false, adapter: 'claude', versionArgs: ['--version'], authPaths: ['~/.claude/settings.json'] },
+  goose: { name: 'Goose CLI', text: true, image: false, adapter: 'goose', versionArgs: ['--version'], authPaths: ['~/.config/goose/config.yaml'] },
+  aichat: { name: 'aichat gateway CLI', text: true, image: false, adapter: 'aichat', versionArgs: ['--help'], authPaths: [] },
+  hermes: { name: 'Hermes Agent CLI', text: true, image: true, video: true, adapter: 'hermes', versionArgs: ['--version'], authPaths: ['~/.hermes/auth.json', '~/.hermes/.env'], imageHint: /image_gen|Image Generation/i },
+  divebar: { name: 'divebar provider CLI', text: true, image: false, adapter: 'divebar', versionArgs: ['--help'], authPaths: [] },
+  'llama-diffusion-cli': { name: 'llama-diffusion-cli', text: false, image: true, local: true, adapter: 'llama-diffusion', versionArgs: ['--version'], authPaths: [] },
+  ollama: { name: 'Ollama', text: true, image: false, local: true, adapter: 'ollama', versionArgs: ['--version'], authPaths: [] },
+  'cursor-agent': { name: 'Cursor Agent CLI', text: true, image: false, adapter: 'cursor', versionArgs: ['--version'], authPaths: [] },
+  opencode: { name: 'OpenCode CLI', text: true, image: false, adapter: 'opencode', versionArgs: ['--version'], authPaths: [] },
+  aider: { name: 'Aider CLI', text: true, image: false, adapter: 'aider', versionArgs: ['--version'], authPaths: [] },
+  gemini: { name: 'Gemini CLI', text: true, image: false, adapter: 'gemini', versionArgs: ['--version'], authPaths: [] },
+  llama: { name: 'llama-cli', text: true, image: false, local: true, adapter: 'llama', versionArgs: ['--version'], authPaths: [] },
+};
+const DISCOVERY_NAME_RE = /(^|[-_.])(ai|agent|llm|claude|codex|grok|gork|goose|gemini|qwen|hermes|divebar|ollama|lmstudio|cursor|opencode|aider|amp|chatgpt|openai|imagegen|imagen|imagine|flux|diffus|mflux|comfy|draw|vision|replicate|fal|fabric|mods|llama)([-_.]|$)/i;
+const CAP_IMAGE_RE = /image[_ -]?gen|generateimage|imagine|gpt-image|text-to-image|image generation|diffusion|flux|sdxl|dall-?e|--image|draw a picture/i;
+const CAP_TEXT_RE = /prompt|chat|completion|llm|agent|model/i;
+function whichAll(bin) {
+  const dirs = [...new Set([...(process.env.PATH || '').split(path.delimiter), path.join(OS.homedir(), '.local/bin'), path.join(OS.homedir(), '.grok/bin'), '/opt/homebrew/bin', '/usr/local/bin'].filter(Boolean))];
+  const out = [];
+  for (const d of dirs) { try { const p = path.join(d, bin); const st = fs.statSync(p); if (st.isFile() || st.isSymbolicLink()) out.push(p); } catch (_) {} }
+  return [...new Set(out)];
+}
+function probeExec(bin, args, timeoutMs = 2500) {
+  try { const r = CHILD.spawnSync(bin, args || ['--version'], { encoding: 'utf8', timeout: timeoutMs, stdio: ['ignore', 'pipe', 'pipe'] }); return { ok: r.status === 0 || (r.stdout || r.stderr || '').length > 0, status: r.status, out: ((r.stdout || '') + '\n' + (r.stderr || '')).trim().slice(0, 500) }; } catch (e) { return { ok: false, status: -1, out: String(e.message || e).slice(0, 200) }; }
+}
+function discoverGenerativeCLIs(opts = {}) {
+  const timeoutMs = opts.timeoutMs || 2500;
+  const found = new Map();
+  const dirs = [...new Set([...(process.env.PATH || '').split(path.delimiter), path.join(OS.homedir(), '.local/bin'), path.join(OS.homedir(), '.grok/bin'), '/opt/homebrew/bin', '/usr/local/bin', ...(opts.extraDirs || [])].filter(Boolean))];
+  const names = new Set(Object.keys(KNOWN_AI_CLIS));
+  for (const d of dirs) { try { for (const f of fs.readdirSync(d)) { if (names.has(f) || DISCOVERY_NAME_RE.test(f)) { try { const st = fs.statSync(path.join(d, f)); if (st.isFile() || st.isSymbolicLink()) names.add(f); } catch (_) {} } } } catch (_) {} }
+  for (const name of names) {
+    const paths = whichAll(name); if (!paths.length) continue;
+    const real = (() => { try { return fs.realpathSync(paths[0]); } catch (_) { return paths[0]; } })();
+    const key = real + '|' + name;
+    if (found.has(key)) continue;
+    const spec = KNOWN_AI_CLIS[name] || {};
+    const v = probeExec(paths[0], spec.versionArgs || ['--version'], timeoutMs);
+    const h = probeExec(paths[0], ['--help'], timeoutMs);
+    const help = (v.out || '') + '\n' + (h.out || '');
+    const imageCap = spec.image === true || CAP_IMAGE_RE.test(help) || (/imagine|imagegen/i.test(name));
+    const textCap = spec.text !== false;
+    const local = spec.local === true;
+    let auth = 'not-required';
+    if (spec.authPaths && spec.authPaths.length) {
+      let present = false; for (const ap of spec.authPaths) { try { const p = ap.replace(/^~/, OS.homedir()); const st = fs.statSync(p); if (st.size > 2) present = true; } catch (_) {} }
+      auth = present ? 'credentials-present' : 'login-missing';
+    }
+    const usable = !!v.ok && !(spec.authPaths && spec.authPaths.length && auth === 'login-missing');
+    found.set(key, { id: name, name: spec.name || name, path: paths[0], realpath: real, version: (v.out || h.out || '').split('\n')[0].slice(0, 120), usable, auth, capabilities: { text: textCap, image: imageCap, video: spec.video === true, local }, adapter: spec.adapter || 'generic', known: !!KNOWN_AI_CLIS[name] });
+  }
+  return [...found.values()].sort((a, b) => Number(b.capabilities.image) - Number(a.capabilities.image) || Number(b.usable) - Number(a.usable) || a.id.localeCompare(b.id));
+}
+function generateImageWithCLI({ prompt, outPath, cliId = null, timeoutMs = 180000 } = {}) {
+  const clis = discoverGenerativeCLIs();
+  const pick = cliId ? clis.find((c) => c.id === cliId) : clis.find((c) => c.usable && c.capabilities.image && !c.capabilities.local);
+  if (!pick) throw new Error('no usable image-capable generative CLI discovered');
+  const full = `Use your image generation tool to generate ONE image for this prompt, then save/copy the generated image file to exactly this path: ${outPath}\nPrompt: ${prompt}\nReply with the saved path only.`;
+  let args;
+  if (pick.adapter === 'grok') args = ['--always-approve', '-p', full];
+  else if (pick.adapter === 'hermes') args = ['--yolo', '-z', full];
+  else if (pick.adapter === 'codex') args = ['exec', '--skip-git-repo-check', '--dangerously-bypass-approvals-and-sandbox', full];
+  else throw new Error('no non-interactive image adapter for discovered CLI: ' + pick.id);
+  const r = CHILD.spawnSync(pick.path, args, { encoding: 'utf8', timeout: timeoutMs, stdio: ['ignore', 'pipe', 'pipe'] });
+  return { cli: pick.id, path: pick.path, status: r.status, stdout: (r.stdout || '').slice(-500), stderr: (r.stderr || '').slice(-300), saved: fs.existsSync(outPath) };
+}
+// ---------- Autonomous pre-launch generative metadata (name/symbol/desc/image BEFORE launch) ----------
+function parseJsonBlock(text) { const ms=[...String(text||'').matchAll(/\{[\s\S]*?\}/g)].map(m=>m[0]); for(let i=ms.length-1;i>=0;i--){try{const j=JSON.parse(ms[i]); if(j&&j.name&&j.symbol)return j}catch(_){}} return null; }
+function generateTokenMetadata({ mint, outDir, publicBase = 'https://nash.trading/metadata', concept = '', cliId = null, timeoutMs = 240000, fresh = false } = {}) {
+  if (!mint || !outDir) throw new Error('mint and outDir required');
+  const fs = require('fs');
+  fs.mkdirSync(outDir, { recursive: true });
+  const metaJsonPath = path.join(outDir, mint + '.json');
+  if (!fresh && fs.existsSync(metaJsonPath)) { try { const j = JSON.parse(fs.readFileSync(metaJsonPath, 'utf8')); if (j.ai_generated) return { ...j, metadataUrl: `${publicBase}/${mint}.json`, cached: true }; } catch (_) {} }
+  const clis = discoverGenerativeCLIs();
+  const pick = cliId ? clis.find((c) => c.id === cliId) : (clis.find((c) => c.usable && c.capabilities.image && !c.capabilities.local && c.adapter === 'grok') || clis.find((c) => c.usable && c.capabilities.image && !c.capabilities.local));
+  if (!pick) throw new Error('no usable non-local image-capable generative CLI discovered');
+  const imgPath = path.join(outDir, mint + '.jpg');
+  try { if (fresh) fs.unlinkSync(imgPath); } catch (_) {}
+  const prompt = `You are the launch metadata engine for a real Solana mainnet token launch. Mint: ${mint}. ${concept ? 'Concept: ' + concept + '. ' : ''}Invent degen crypto-twitter metadata: a fresh name (max 20 chars), ticker (3-6 uppercase letters), a punchy 1-2 sentence description, and an image concept. Then use your GenerateImage tool to generate ONE square 1:1 crypto-twitter pfp-quality degen mascot/concept illustration: bold iconic character or object, high-contrast neon/dark palette, crisp sticker or 3D render energy, eye-catching, NO text, NO letters, NO watermarks. Save the generated image to exactly ${imgPath} (use cp if needed; JPEG/PNG content fine). Reply with ONLY one JSON object on the last line: {"name":"...","symbol":"...","description":"...","image_prompt":"..."}`;
+  let args; if (pick.adapter === 'grok') args = ['--always-approve', '-p', prompt]; else if (pick.adapter === 'hermes') args = ['--yolo', '-z', prompt]; else if (pick.adapter === 'codex') args = ['exec', '--skip-git-repo-check', '--dangerously-bypass-approvals-and-sandbox', prompt]; else throw new Error('no non-interactive adapter for ' + pick.id);
+  const started = Date.now();
+  const r = CHILD.spawnSync(pick.path, args, { cwd: outDir, encoding: 'utf8', timeout: timeoutMs, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 8 * 1024 * 1024 });
+  const stdout = (r.stdout || '') + '\n' + (r.stderr || '');
+  let img = fs.existsSync(imgPath) ? imgPath : null;
+  if (!img) { try { const cands = fs.readdirSync(outDir).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).map((f) => ({ p: path.join(outDir, f), m: fs.statSync(path.join(outDir, f)).mtimeMs })).filter((x) => x.m >= started - 5000).sort((a, b) => b.m - a.m); if (cands[0]) { fs.copyFileSync(cands[0].p, imgPath); img = imgPath; } } catch (_) {} }
+  const meta = parseJsonBlock(stdout);
+  if (!img || !meta) throw new Error(`metadata generation failed via ${pick.id}: image=${!!img} json=${!!meta} :: ${stdout.slice(-300)}`);
+  const b = fs.readFileSync(img); let ext = '.jpg'; if (b[0] === 0x89 && b[1] === 0x50) ext = '.png'; else if (b.slice(8, 12).toString() === 'WEBP') ext = '.webp';
+  const finalImg = path.join(outDir, mint + ext); if (finalImg !== img) fs.copyFileSync(img, finalImg);
+  const name = String(meta.name).slice(0, 32), symbol = String(meta.symbol).replace(/[^A-Za-z0-9]/g, '').slice(0, 8).toUpperCase() || 'COIN';
+  const imageFile = mint + ext;
+  const record = { name, symbol, description: String(meta.description || '').slice(0, 280), image: `${publicBase}/${imageFile}`, external_url: `https://solscan.io/token/${mint}`, attributes: [{ trait_type: 'program', value: 'GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68' }, { trait_type: 'ai_generated', value: 'true' }, { trait_type: 'ai_cli', value: pick.id }, { trait_type: 'ai_prompt', value: String(meta.image_prompt || '').slice(0, 200) }, { trait_type: 'generated_at', value: new Date().toISOString() }], ai_generated: true, ai_cli: pick.id, ai_image_prompt: String(meta.image_prompt || ''), imageFile, mint, metadataUrl: `${publicBase}/${mint}.json`, imageUrl: `${publicBase}/${imageFile}`, ms: Date.now() - started };
+  fs.writeFileSync(metaJsonPath, JSON.stringify(record, null, 2));
+  return record;
+}
 function defaultSplitArgs(p = {}) {
   return [u16le(p.buybackBps ?? 5000), u16le(p.backToCreatorBps ?? 2000), u16le(p.graphExtendBps ?? 1000), u16le(p.lpAddBps ?? 500), u16le(p.bountyBps ?? 500), u16le(p.treasuryBps ?? 1000), (p.backTo ? pk(p.backTo) : DEFAULTS).toBuffer()];
 }
@@ -149,4 +253,4 @@ class LaunchComposerClient {
   decodeAccount(type, data) { return decodeAccount(type, data); }
   async fetchAccount(type, address) { const info = await this.connection.getAccountInfo(pk(address)); if (!info) return null; return decodeAccount(type, info.data); }
 }
-module.exports = { PROGRAM_ID, IDL, CONSTANTS, CENTRAL, TOROSOL, KINGMAKER, COLD, DEV_WALLET, ORCA, PUMP, PUMP_AMM, SWITCHBOARD, TOKEN, TOKEN22, ATA, WSOL, USDC, QUOTE_POLICY, VRF_QUOTE_UNIVERSE, selectOrcaQuote, selectQuote, pumpQuotePlan, configPda, routePda, creatorAuthPda, devAuthPda, graphVaultPda, edgePda, randomnessPda, buildInstruction, encodeInstruction, decodeAccount, READERS, LaunchComposerClient, builders, ixAliases };
+module.exports = { PROGRAM_ID, IDL, CONSTANTS, CENTRAL, TOROSOL, KINGMAKER, COLD, DEV_WALLET, ORCA, PUMP, PUMP_AMM, SWITCHBOARD, TOKEN, TOKEN22, ATA, WSOL, USDC, QUOTE_POLICY, VRF_QUOTE_UNIVERSE, selectOrcaQuote, selectQuote, pumpQuotePlan, discoverGenerativeCLIs, generateImageWithCLI, generateTokenMetadata, KNOWN_AI_CLIS, configPda, routePda, creatorAuthPda, devAuthPda, graphVaultPda, edgePda, randomnessPda, buildInstruction, encodeInstruction, decodeAccount, READERS, LaunchComposerClient, builders, ixAliases };

@@ -53,7 +53,7 @@ function parsePool(data) {
 (async () => {
   if (!fs.existsSync(STATE)) { log('[arb-crank] no reindex state yet'); return; }
   const st = JSON.parse(fs.readFileSync(STATE, 'utf8'));
-  let edgeKeys = (st.composer && st.composer.edgeKeys) || [];
+  let edgeKeys = (st.composer && st.composer.edgeKeys) || (st.edges || []).map((e) => e.edge || e);
   // Also support direct GPA discovery from env/flag (RPC-permitting)
   if (process.env.LAUNCH_COMPOSER_GPA === '1') {
     try {
@@ -85,8 +85,24 @@ function parsePool(data) {
     const priceRaw = Number(p.sqrtPrice * p.sqrtPrice) / Math.pow(2, 128);
     const quoteIsA = p.mintA.b58 === e.quoteMint.b58;
     const quoteVault = quoteIsA ? p.vaultA.b58 : p.vaultB.b58;
-    rows.push({ edge: e.key, baseMint: e.baseMint.b58, quoteMint: e.quoteMint.b58, pool: p.key, tick: p.tick, ts: p.ts, liquidity: p.liquidity.toString(), priceRaw, quoteReserve: vaultBal[quoteVault] || 0, seedBps: e.seedBps, lpAdds: e.lpAdds });
+    rows.push({ edge: e.key, baseMint: e.baseMint.b58, quoteMint: e.quoteMint.b58, pool: p.key, tick: p.tick, ts: p.ts, liquidity: p.liquidity.toString(), priceRaw, quoteReserve: vaultBal[quoteVault], feeBps: Math.round(p.feeRate / 100) || 0, seedBps: e.seedBps, lpAdds: e.lpAdds });
   }
+  // include configured second Orca pool (state/arb_pair.json) for same base/quote
+  try {
+    const extra = JSON.parse(fs.readFileSync(path.join(BASE, 'state', 'arb_pair.json'), 'utf8'));
+    if (extra && extra.coldPool && extra.baseMint && extra.quoteMint) {
+      const acks = await getMultiple([extra.coldPool]);
+      if (acks[0] && acks[0].data.length >= 653) {
+        const p = parsePool(acks[0].data); p.key = extra.coldPool; pools[extra.coldPool] = p;
+        const vks = [p.vaultA.b58, p.vaultB.b58]; const vacks = await getMultiple(vks);
+        vks.forEach((k, i) => { const a = vacks[i]; vaultBal[k] = a && a.data.length >= 72 ? U64(a.data, 64) : 0; });
+        const priceRaw = Number(p.sqrtPrice * p.sqrtPrice) / Math.pow(2, 128);
+        const quoteIsA = p.mintA.b58 === extra.quoteMint;
+        const quoteVault = quoteIsA ? p.vaultA.b58 : p.vaultB.b58;
+        rows.push({ edge: 'cold-pool:' + extra.coldPool.slice(0, 8), baseMint: extra.baseMint, quoteMint: extra.quoteMint, pool: p.key, tick: p.tick, ts: p.ts, liquidity: p.liquidity.toString(), priceRaw, quoteReserve: vaultBal[quoteVault], feeBps: Math.round(p.feeRate / 100), source: 'arb_pair.json' });
+      }
+    }
+  } catch (_) {}
   // pair edges by base/quote
   const pairs = [];
   for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length; j++) {
@@ -94,9 +110,10 @@ function parsePool(data) {
     const a = rows[i], b = rows[j];
     const cheap = a.priceRaw < b.priceRaw ? a : b, rich = a.priceRaw < b.priceRaw ? b : a;
     const spreadBps = Math.abs(rich.priceRaw / cheap.priceRaw - 1) * 10000;
-    const netBps = spreadBps - 1200; // two 600bp legs
+    const feeBps = (a.feeBps ?? 600) + (b.feeBps ?? 600);
+    const netBps = spreadBps - feeBps;
     const profit = Math.min(cheap.quoteReserve, rich.quoteReserve) * Math.max(0, netBps) / 10000 * 0.01;
-    pairs.push({ baseMint: a.baseMint, quoteMint: a.quoteMint, buyPool: cheap.pool, sellPool: rich.pool, spreadBps: Math.round(spreadBps), netBps: Math.round(netBps), estProfitQuote: Math.round(profit), edgeBuy: cheap.edge, edgeSell: rich.edge });
+    pairs.push({ baseMint: a.baseMint, quoteMint: a.quoteMint, buyPool: cheap.pool, sellPool: rich.pool, spreadBps: Math.round(spreadBps), feeBps, netBps: Math.round(netBps), estProfitQuote: Math.round(profit), edgeBuy: cheap.edge, edgeSell: rich.edge });
   }
   pairs.sort((x, y) => y.netBps - x.netBps);
   const armed = process.env.LAUNCH_COMPOSER_ARMED === '1';
@@ -106,18 +123,14 @@ function parsePool(data) {
   for (const p of pairs.slice(0, 3)) log(`  pair ${p.baseMint.slice(0, 8)} spread=${p.spreadBps}bps net=${p.netBps}bps estProfit=${p.estProfitQuote}`);
   if (!pairs.length) { log('  no two-pool same-base edge pair yet (need 2 pools for one base/quote to arb)'); return; }
   if (!armed) return;
-  // ARMED submission path via uat_lib crank_arb builder (requires funded cranker keypair)
-  const kpPath = process.env.LAUNCH_COMPOSER_KEYPAIR;
-  if (!kpPath) { log('[arb-crank] ARMED but LAUNCH_COMPOSER_KEYPAIR missing — refusing'); process.exit(0); }
-  process.env.UAT_RPC = RPC; process.env.UAT_PAYER = kpPath;
-  process.env.NODE_PATH = '/Users/stacc/.gemini/antigravity/scratch/kash-longtail-stack/ops/pump-sdk-deps/node_modules';
-  require('module').Module._initPaths();
-  const L = require('./uat_lib.cjs'); const O = require('./orca_helpers.cjs');
-  const { Keypair } = require('/Users/stacc/.gemini/antigravity/scratch/kash-longtail-stack/ops/pump-sdk-deps/node_modules/@solana/web3.js');
-  const cranker = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(fs.readFileSync(kpPath, 'utf8'))));
   const best = pairs.find((p) => p.netBps > 50);
-  if (!best) { log('[arb-crank] no net-positive pair above threshold'); return; }
-  log(`[arb-crank] ARMED best pair base=${best.baseMint.slice(0, 8)} net=${best.netBps}bps — submit crank_arb`);
-  // Full account assembly is delegated to buildArbTx (implemented below); keeps launchd safe unless explicitly armed.
-  log('[arb-crank] armed submit ready (requires two-pool base/quote edges + cranker token accounts)');
+  if (!best) { log('[arb-crank] ARMED — no net-positive pair above threshold'); return; }
+  const lastPath = path.join(BASE, 'state', 'arb_last_exec.json');
+  try { const le = JSON.parse(fs.readFileSync(lastPath, 'utf8')); if (Date.now() - Date.parse(le.ts) < 12000) { log('[arb-crank] cooldown'); return; } } catch (_) {}
+  log(`[arb-crank] ARMED executing pair base=${best.baseMint.slice(0, 8)} net=${best.netBps}bps — real crank_arb`);
+  const { spawnSync } = require('child_process');
+  const r = spawnSync(process.execPath, [path.join(BASE, 'mainnet_arb_pair.cjs')], { cwd: BASE, env: { ...process.env, UAT_RPC: process.env.LAUNCH_COMPOSER_EXEC_RPC || 'https://solana-rpc.publicnode.com', UAT_PAYER: process.env.UAT_PAYER || (process.env.HOME || '/Users/stacc') + '/.config/holoio/vault.json', NODE_PATH: '/Users/stacc/.gemini/antigravity/scratch/kash-longtail-stack/ops/pump-sdk-deps/node_modules' }, encoding: 'utf8', timeout: 150000 });
+  const lastLine = ((r.stdout || '').trim().split('\n').filter(Boolean).pop() || (r.stderr || '').trim().split('\n').filter(Boolean).pop() || '').slice(0, 260);
+  fs.writeFileSync(lastPath, JSON.stringify({ ts: new Date().toISOString(), exit: r.status, out: (r.stdout || '').slice(-900), err: (r.stderr || '').slice(-400) }, null, 2));
+  log(`[arb-crank] exec exit=${r.status} ${lastLine}`);
 })().catch((e) => { log(`[arb-crank] error ${e.message || e}`); process.exitCode = 1; });

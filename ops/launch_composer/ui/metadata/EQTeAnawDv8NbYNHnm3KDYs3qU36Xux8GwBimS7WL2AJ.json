@@ -1,0 +1,43 @@
+{
+  "name": "Mint EQTe…L2AJ",
+  "symbol": "EQTE",
+  "description": "Mint EQTe…L2AJ (EQTE) · composer route AXR1SJjUNXrjrpijQLbgCPTCErodBr9NKkDa7yDXrdHt · quote Gmd2… · hosted metadata by toro compose",
+  "image": "https://nash.trading/metadata/EQTeAnawDv8NbYNHnm3KDYs3qU36Xux8GwBimS7WL2AJ.svg",
+  "external_url": "https://solscan.io/token/EQTeAnawDv8NbYNHnm3KDYs3qU36Xux8GwBimS7WL2AJ",
+  "attributes": [
+    {
+      "trait_type": "launchpad",
+      "value": "composer"
+    },
+    {
+      "trait_type": "quote",
+      "value": "Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt"
+    },
+    {
+      "trait_type": "program",
+      "value": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68"
+    },
+    {
+      "trait_type": "route",
+      "value": "AXR1SJjUNXrjrpijQLbgCPTCErodBr9NKkDa7yDXrdHt"
+    },
+    {
+      "trait_type": "quote_decimals",
+      "value": "9"
+    },
+    {
+      "trait_type": "creator_lp_share_bps",
+      "value": "1500"
+    },
+    {
+      "trait_type": "dev_stacc_lp_share_bps",
+      "value": "700"
+    },
+    {
+      "trait_type": "launch_slot",
+      "value": "482683623"
+    }
+  ],
+  "generated_at": "2026-12-17T17:57:40.815Z",
+  "generator": "toro-compose-generative-metadata-v1"
+}

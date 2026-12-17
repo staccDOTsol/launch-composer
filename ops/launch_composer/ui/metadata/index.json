@@ -1,0 +1,217 @@
+{
+  "ts": "2026-12-17T17:57:40.995Z",
+  "program": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68",
+  "count": 30,
+  "items": [
+    {
+      "mint": "EYtto4DSk6nPeWJ5X2RBVXcgpbK5JwyFjdLE6zrCsLwG",
+      "name": "Stacc Flow",
+      "symbol": "STCF",
+      "metadata": "https://nash.trading/metadata/EYtto4DSk6nPeWJ5X2RBVXcgpbK5JwyFjdLE6zrCsLwG.json",
+      "image": "https://nash.trading/metadata/EYtto4DSk6nPeWJ5X2RBVXcgpbK5JwyFjdLE6zrCsLwG.svg"
+    },
+    {
+      "mint": "2SAWRmdpKDRVkZybLzmkqELrntwLw4gLYxpj66PQFN11",
+      "name": "Kingmaker Bull",
+      "symbol": "KMBL",
+      "metadata": "https://nash.trading/metadata/2SAWRmdpKDRVkZybLzmkqELrntwLw4gLYxpj66PQFN11.json",
+      "image": "https://nash.trading/metadata/2SAWRmdpKDRVkZybLzmkqELrntwLw4gLYxpj66PQFN11.svg"
+    },
+    {
+      "mint": "CxPjNPtpcZJB2SVSpcyUDfn696r2vVLnETT6fFiajZzg",
+      "name": "Graph Cascade",
+      "symbol": "CASC",
+      "metadata": "https://nash.trading/metadata/CxPjNPtpcZJB2SVSpcyUDfn696r2vVLnETT6fFiajZzg.json",
+      "image": "https://nash.trading/metadata/CxPjNPtpcZJB2SVSpcyUDfn696r2vVLnETT6fFiajZzg.svg"
+    },
+    {
+      "mint": "CGaoe865M3mnmFtVHJQ8gWnr8Uyhn899EVsCW8S1QEWf",
+      "name": "Toro Dip",
+      "symbol": "DIPR",
+      "metadata": "https://nash.trading/metadata/CGaoe865M3mnmFtVHJQ8gWnr8Uyhn899EVsCW8S1QEWf.json",
+      "image": "https://nash.trading/metadata/CGaoe865M3mnmFtVHJQ8gWnr8Uyhn899EVsCW8S1QEWf.svg"
+    },
+    {
+      "mint": "EQTeAnawDv8NbYNHnm3KDYs3qU36Xux8GwBimS7WL2AJ",
+      "name": "Mint EQTe…L2AJ",
+      "symbol": "EQTE",
+      "metadata": "https://nash.trading/metadata/EQTeAnawDv8NbYNHnm3KDYs3qU36Xux8GwBimS7WL2AJ.json",
+      "image": "https://nash.trading/metadata/EQTeAnawDv8NbYNHnm3KDYs3qU36Xux8GwBimS7WL2AJ.svg"
+    },
+    {
+      "mint": "EUDF6hadrHg4J1vDUGoEzC7H5iNfkvpi1aFSonGrK7qH",
+      "name": "Mint EUDF…K7qH",
+      "symbol": "EUDF",
+      "metadata": "https://nash.trading/metadata/EUDF6hadrHg4J1vDUGoEzC7H5iNfkvpi1aFSonGrK7qH.json",
+      "image": "https://nash.trading/metadata/EUDF6hadrHg4J1vDUGoEzC7H5iNfkvpi1aFSonGrK7qH.svg"
+    },
+    {
+      "mint": "EXQaH3WFSAZRyTpa8js4DvpuxDi9pAF63wiebrTquUFC",
+      "name": "Mint EXQa…uUFC",
+      "symbol": "EXQA",
+      "metadata": "https://nash.trading/metadata/EXQaH3WFSAZRyTpa8js4DvpuxDi9pAF63wiebrTquUFC.json",
+      "image": "https://nash.trading/metadata/EXQaH3WFSAZRyTpa8js4DvpuxDi9pAF63wiebrTquUFC.svg"
+    },
+    {
+      "mint": "CLsnKKb8rbixaHmh3gPfHToVVvZcuMXqLbPpogTE76Ac",
+      "name": "Mint CLsn…76Ac",
+      "symbol": "CLSN",
+      "metadata": "https://nash.trading/metadata/CLsnKKb8rbixaHmh3gPfHToVVvZcuMXqLbPpogTE76Ac.json",
+      "image": "https://nash.trading/metadata/CLsnKKb8rbixaHmh3gPfHToVVvZcuMXqLbPpogTE76Ac.svg"
+    },
+    {
+      "mint": "FdyMRkMW9UJLmQfrVJBf3xdymfVJwe9YN14Dkogu47vQ",
+      "name": "PumpSwap Chad",
+      "symbol": "CHADQ",
+      "metadata": "https://nash.trading/metadata/FdyMRkMW9UJLmQfrVJBf3xdymfVJwe9YN14Dkogu47vQ.json",
+      "image": "https://nash.trading/metadata/FdyMRkMW9UJLmQfrVJBf3xdymfVJwe9YN14Dkogu47vQ.svg"
+    },
+    {
+      "mint": "DhCSXKNQg4H9wxZ4rp4Ajt5XF4aUzsmXFNkWWDRdvwBm",
+      "name": "Kingmaker Wif",
+      "symbol": "KMWIF",
+      "metadata": "https://nash.trading/metadata/DhCSXKNQg4H9wxZ4rp4Ajt5XF4aUzsmXFNkWWDRdvwBm.json",
+      "image": "https://nash.trading/metadata/DhCSXKNQg4H9wxZ4rp4Ajt5XF4aUzsmXFNkWWDRdvwBm.svg"
+    },
+    {
+      "mint": "9v6eA18qvwyL7vNEVFnRZS6oShFH5qk3rgfASwnnVDi",
+      "name": "Meteora Cat",
+      "symbol": "METCAT",
+      "metadata": "https://nash.trading/metadata/9v6eA18qvwyL7vNEVFnRZS6oShFH5qk3rgfASwnnVDi.json",
+      "image": "https://nash.trading/metadata/9v6eA18qvwyL7vNEVFnRZS6oShFH5qk3rgfASwnnVDi.svg"
+    },
+    {
+      "mint": "Dm4v2thXTmVjKZdexsTgmDcXtyXz4NBSzn8HAiLnV9s3",
+      "name": "Toro Sendit",
+      "symbol": "SENDIT",
+      "metadata": "https://nash.trading/metadata/Dm4v2thXTmVjKZdexsTgmDcXtyXz4NBSzn8HAiLnV9s3.json",
+      "image": "https://nash.trading/metadata/Dm4v2thXTmVjKZdexsTgmDcXtyXz4NBSzn8HAiLnV9s3.svg"
+    },
+    {
+      "mint": "4NwYP7vqniMFqPYWYW7sygySMHRVWHvpBLx4nmCrCGG5",
+      "name": "Mint 4NwY…CGG5",
+      "symbol": "4NWY",
+      "metadata": "https://nash.trading/metadata/4NwYP7vqniMFqPYWYW7sygySMHRVWHvpBLx4nmCrCGG5.json",
+      "image": "https://nash.trading/metadata/4NwYP7vqniMFqPYWYW7sygySMHRVWHvpBLx4nmCrCGG5.svg"
+    },
+    {
+      "mint": "5bcdjo5D7WNZEkimghopetLNtRDy1gMQS9jH7P6w9HY2",
+      "name": "Mint 5bcd…9HY2",
+      "symbol": "5BCD",
+      "metadata": "https://nash.trading/metadata/5bcdjo5D7WNZEkimghopetLNtRDy1gMQS9jH7P6w9HY2.json",
+      "image": "https://nash.trading/metadata/5bcdjo5D7WNZEkimghopetLNtRDy1gMQS9jH7P6w9HY2.svg"
+    },
+    {
+      "mint": "GvoLkmDtHidsFmRDUsxpW566cenNQfvyjd6dY1qb2w5",
+      "name": "Mint GvoL…b2w5",
+      "symbol": "GVOL",
+      "metadata": "https://nash.trading/metadata/GvoLkmDtHidsFmRDUsxpW566cenNQfvyjd6dY1qb2w5.json",
+      "image": "https://nash.trading/metadata/GvoLkmDtHidsFmRDUsxpW566cenNQfvyjd6dY1qb2w5.svg"
+    },
+    {
+      "mint": "4rjGgiQmJ8n9hxNerrWwSRveAFJYyrPKf1UyjryAVv2h",
+      "name": "Mint 4rjG…Vv2h",
+      "symbol": "4RJG",
+      "metadata": "https://nash.trading/metadata/4rjGgiQmJ8n9hxNerrWwSRveAFJYyrPKf1UyjryAVv2h.json",
+      "image": "https://nash.trading/metadata/4rjGgiQmJ8n9hxNerrWwSRveAFJYyrPKf1UyjryAVv2h.svg"
+    },
+    {
+      "mint": "6kcLRRrCwgTbQhyQZ4kuHuzaTYZuw9Qf6AjhcdzueCtn",
+      "name": "Mint 6kcL…eCtn",
+      "symbol": "6KCL",
+      "metadata": "https://nash.trading/metadata/6kcLRRrCwgTbQhyQZ4kuHuzaTYZuw9Qf6AjhcdzueCtn.json",
+      "image": "https://nash.trading/metadata/6kcLRRrCwgTbQhyQZ4kuHuzaTYZuw9Qf6AjhcdzueCtn.svg"
+    },
+    {
+      "mint": "BjsxsPv5JDRpBH9JEcjPb5Jfg6zn6jg7CMtwACY8Wzna",
+      "name": "Mint Bjsx…Wzna",
+      "symbol": "BJSX",
+      "metadata": "https://nash.trading/metadata/BjsxsPv5JDRpBH9JEcjPb5Jfg6zn6jg7CMtwACY8Wzna.json",
+      "image": "https://nash.trading/metadata/BjsxsPv5JDRpBH9JEcjPb5Jfg6zn6jg7CMtwACY8Wzna.svg"
+    },
+    {
+      "mint": "A7X3K4KgByXagN4oN1WMhJkjqpuiUm9whRWM1TGKzdA2",
+      "name": "Mint A7X3…zdA2",
+      "symbol": "A7X3",
+      "metadata": "https://nash.trading/metadata/A7X3K4KgByXagN4oN1WMhJkjqpuiUm9whRWM1TGKzdA2.json",
+      "image": "https://nash.trading/metadata/A7X3K4KgByXagN4oN1WMhJkjqpuiUm9whRWM1TGKzdA2.svg"
+    },
+    {
+      "mint": "B3bh8yNCpkDJSejxZ6vGDkSdXm8XwkCNpazNUpn1eSvb",
+      "name": "Mint B3bh…eSvb",
+      "symbol": "B3BH",
+      "metadata": "https://nash.trading/metadata/B3bh8yNCpkDJSejxZ6vGDkSdXm8XwkCNpazNUpn1eSvb.json",
+      "image": "https://nash.trading/metadata/B3bh8yNCpkDJSejxZ6vGDkSdXm8XwkCNpazNUpn1eSvb.svg"
+    },
+    {
+      "mint": "4W5Ri8rD4hKNMx4bMCXbfkLU7K6czeKrqgMtPeY7u9mf",
+      "name": "Mint 4W5R…u9mf",
+      "symbol": "4W5R",
+      "metadata": "https://nash.trading/metadata/4W5Ri8rD4hKNMx4bMCXbfkLU7K6czeKrqgMtPeY7u9mf.json",
+      "image": "https://nash.trading/metadata/4W5Ri8rD4hKNMx4bMCXbfkLU7K6czeKrqgMtPeY7u9mf.svg"
+    },
+    {
+      "mint": "8phu1mFWqPVQ1yPnopUMF7aF3cpY43PgBuPw49J5vB3K",
+      "name": "Mint 8phu…vB3K",
+      "symbol": "8PHU",
+      "metadata": "https://nash.trading/metadata/8phu1mFWqPVQ1yPnopUMF7aF3cpY43PgBuPw49J5vB3K.json",
+      "image": "https://nash.trading/metadata/8phu1mFWqPVQ1yPnopUMF7aF3cpY43PgBuPw49J5vB3K.svg"
+    },
+    {
+      "mint": "2p35soSGYESsYuZVzm2RtYUHS9jbuS6LjKGvzfWAjUHi",
+      "name": "Mint 2p35…jUHi",
+      "symbol": "2P35",
+      "metadata": "https://nash.trading/metadata/2p35soSGYESsYuZVzm2RtYUHS9jbuS6LjKGvzfWAjUHi.json",
+      "image": "https://nash.trading/metadata/2p35soSGYESsYuZVzm2RtYUHS9jbuS6LjKGvzfWAjUHi.svg"
+    },
+    {
+      "mint": "4SSUG7LgWgGY4VGaePVyHTKpUwJ5tbHt3zJuhqM6wRpH",
+      "name": "Mint 4SSU…wRpH",
+      "symbol": "4SSU",
+      "metadata": "https://nash.trading/metadata/4SSUG7LgWgGY4VGaePVyHTKpUwJ5tbHt3zJuhqM6wRpH.json",
+      "image": "https://nash.trading/metadata/4SSUG7LgWgGY4VGaePVyHTKpUwJ5tbHt3zJuhqM6wRpH.svg"
+    },
+    {
+      "mint": "5NVf4hDJhq7JRuLq6TkNVmMByrUijP6Ractk5NBLpxgK",
+      "name": "Mint 5NVf…pxgK",
+      "symbol": "5NVF",
+      "metadata": "https://nash.trading/metadata/5NVf4hDJhq7JRuLq6TkNVmMByrUijP6Ractk5NBLpxgK.json",
+      "image": "https://nash.trading/metadata/5NVf4hDJhq7JRuLq6TkNVmMByrUijP6Ractk5NBLpxgK.svg"
+    },
+    {
+      "mint": "4QARL1NPuTBLRPGcc7TXEFfUw3K7ySnwXcAUka8epjKT",
+      "name": "Mint 4QAR…pjKT",
+      "symbol": "4QAR",
+      "metadata": "https://nash.trading/metadata/4QARL1NPuTBLRPGcc7TXEFfUw3K7ySnwXcAUka8epjKT.json",
+      "image": "https://nash.trading/metadata/4QARL1NPuTBLRPGcc7TXEFfUw3K7ySnwXcAUka8epjKT.svg"
+    },
+    {
+      "mint": "PmFcWCP16CFDABCiMYvUE7Rrx9shwvs6DVX5UZHVCCU",
+      "name": "Mint PmFc…VCCU",
+      "symbol": "PMFC",
+      "metadata": "https://nash.trading/metadata/PmFcWCP16CFDABCiMYvUE7Rrx9shwvs6DVX5UZHVCCU.json",
+      "image": "https://nash.trading/metadata/PmFcWCP16CFDABCiMYvUE7Rrx9shwvs6DVX5UZHVCCU.svg"
+    },
+    {
+      "mint": "2ojpsWkVB8MGu4GMCDZPqYCrRKD1tv47CbPrq8CPhMH5",
+      "name": "Mint 2ojp…hMH5",
+      "symbol": "2OJP",
+      "metadata": "https://nash.trading/metadata/2ojpsWkVB8MGu4GMCDZPqYCrRKD1tv47CbPrq8CPhMH5.json",
+      "image": "https://nash.trading/metadata/2ojpsWkVB8MGu4GMCDZPqYCrRKD1tv47CbPrq8CPhMH5.svg"
+    },
+    {
+      "mint": "AbiaSSoLw8pqVtYx4nS3Fz5ZuE8R5FyKFZbcJkvZNcQW",
+      "name": "Mint Abia…NcQW",
+      "symbol": "ABIA",
+      "metadata": "https://nash.trading/metadata/AbiaSSoLw8pqVtYx4nS3Fz5ZuE8R5FyKFZbcJkvZNcQW.json",
+      "image": "https://nash.trading/metadata/AbiaSSoLw8pqVtYx4nS3Fz5ZuE8R5FyKFZbcJkvZNcQW.svg"
+    },
+    {
+      "mint": "3scVAwn745KdwxmLX6RpPLJnvKtRFtTym3oqGC73sHF3",
+      "name": "Mint 3scV…sHF3",
+      "symbol": "3SCV",
+      "metadata": "https://nash.trading/metadata/3scVAwn745KdwxmLX6RpPLJnvKtRFtTym3oqGC73sHF3.json",
+      "image": "https://nash.trading/metadata/3scVAwn745KdwxmLX6RpPLJnvKtRFtTym3oqGC73sHF3.svg"
+    }
+  ]
+}
