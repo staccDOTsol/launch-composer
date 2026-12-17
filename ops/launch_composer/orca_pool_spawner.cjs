@@ -20,13 +20,15 @@ function findSeedWithR0(desiredIdx) { for (let i = 0; i < 1000000; i++) { const 
 async function waitAcc(pk, pred = null, ms = 20000) { const end = Date.now() + ms; let a = null; while (Date.now() < end) { a = await L.getAccount(pk).catch(() => null); if (a && (!pred || pred(a))) return a; await sleep(350); } return a; }
 let reqCounter = Math.floor(Date.now() % 100000000);
 const WSOL = new PublicKey('So11111111111111111111111111111111111111112');
+const USDC = new PublicKey('EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v');
 async function spawnOne(l) {
   const quote = new PublicKey(l.quote); const base = new PublicKey(l.mint);
-  if (!quote.equals(L.CENTRAL) && !quote.equals(L.TOROSOL) && !quote.equals(WSOL)) return { skip: 'quote' };
+  if (!quote.equals(L.CENTRAL) && !quote.equals(L.TOROSOL) && !quote.equals(WSOL) && !quote.equals(USDC)) return { skip: 'quote' };
   const [edge] = L.edgePda(base, quote);
   if (await L.getAccount(edge).catch(() => null)) return { skip: 'edge exists' };
   const isWsol = quote.equals(WSOL);
-  const qprog = isWsol ? L.TOKEN : L.TOKEN22;
+  const isUsdc = quote.equals(USDC);
+  const qprog = (isWsol || isUsdc) ? L.TOKEN : L.TOKEN22;
   const gv = L.graphVaultPda(quote)[0];
   if (!(await L.getAccount(gv).catch(() => null))) return { skip: 'no graph vault' };
   const gvAta = await L.ensureAta(quote, gv, qprog); let gvBal = L.tokenBalance(await L.getAccount(gvAta));
@@ -35,7 +37,7 @@ async function spawnOne(l) {
     await L.sendIxs([SystemProgram.transfer({ fromPubkey: L.payer.publicKey, toPubkey: gvAta, lamports: Number(top) }), createSyncNativeInstruction(gvAta)], [], 'fund WSOL GV');
     gvBal = L.tokenBalance(await L.getAccount(gvAta));
   }
-  if (gvBal < (isWsol ? 1_000_000n : 2_000_000n)) return { skip: 'GV quote low ' + gvBal };
+  if (gvBal < (isUsdc ? 100_000n : isWsol ? 1_000_000n : 2_000_000n)) return { skip: 'GV quote low ' + gvBal };
   const cranker = L.payer; const payerSol = await L.conn.getBalance(cranker.publicKey).catch(() => 0); if (payerSol < 70_000_000) return { skip: 'payer SOL low' };
   const crankerAta = await L.ensureAta(quote, cranker.publicKey, qprog);
   const mintAcc = await L.getAccount(base); if (!mintAcc) return { skip: 'base mint missing' };
@@ -69,7 +71,7 @@ async function scanOnce(max = 99) {
   let launched = 0;
   try {
     const j = JSON.parse(fs.readFileSync(path.join(STATE, 'reindex.json'), 'utf8'));
-    const allowed = new Set([L.CENTRAL.toBase58(), L.TOROSOL.toBase58(), WSOL.toBase58()]);
+    const allowed = new Set([L.CENTRAL.toBase58(), L.TOROSOL.toBase58(), WSOL.toBase58(), USDC.toBase58()]);
     let extra = [];
     try { if (process.env.SPAWN_EXTRA_ROUTES) extra = JSON.parse(process.env.SPAWN_EXTRA_ROUTES); } catch (_) {}
     if (!Array.isArray(extra)) extra = [];

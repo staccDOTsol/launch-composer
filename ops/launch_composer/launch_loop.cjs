@@ -45,7 +45,7 @@ function runComposerBatch() {
     const ch = spawn(NODE, [path.join(BASE, 'composer_launch.cjs'), String(COMPOSER_BATCH)], { cwd: BASE, env, stdio: ['ignore', 'pipe', 'pipe'] });
     let out = '', err = '', done = false;
     ch.stdout.on('data', (d) => { out += d; }); ch.stderr.on('data', (d) => { err += d; });
-    const timer = setTimeout(() => { if (!done) { done = true; try { ch.kill('SIGKILL'); } catch (_) {} resolve({ code: -1, out, err: err + '\nTIMEOUT' }); } }, 180000);
+    const timer = setTimeout(() => { if (!done) { done = true; try { ch.kill('SIGKILL'); } catch (_) {} resolve({ code: -1, out, err: err + '\nTIMEOUT' }); } }, 420000);
     ch.on('close', (code) => { if (done) return; done = true; clearTimeout(timer); resolve({ code, out, err }); });
     ch.on('error', (e) => { if (done) return; done = true; clearTimeout(timer); resolve({ code: -1, out, err: err + String(e.message || e) }); });
   });

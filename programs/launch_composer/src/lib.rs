@@ -230,7 +230,8 @@ pub mod launch_composer {
         require!(
             lp_addr_eq(&quote, &CENTRAL_TOKEN_MINT)
                 || lp_addr_eq(&quote, &TOROSOL_MINT)
-                || lp_addr_eq(&quote, &WSOL_MINT),
+                || lp_addr_eq(&quote, &WSOL_MINT)
+                || lp_addr_eq(&quote, &USDC_MINT),
             ComposerError::InvalidQuoteMint
         );
         let (authority, authority_bump) =
@@ -900,7 +901,7 @@ pub mod launch_composer {
         let qprog = *ctx.accounts.quote_token_program.address();
         require!(
             lp_addr_eq(ctx.accounts.quote_mint.address(), &quote)
-                && (lp_addr_eq(&quote, &CENTRAL_TOKEN_MINT) || lp_addr_eq(&quote, &TOROSOL_MINT) || lp_addr_eq(&quote, &WSOL_MINT)),
+                && (lp_addr_eq(&quote, &CENTRAL_TOKEN_MINT) || lp_addr_eq(&quote, &TOROSOL_MINT) || lp_addr_eq(&quote, &WSOL_MINT) || lp_addr_eq(&quote, &USDC_MINT)),
             ComposerError::InvalidQuoteMint
         );
         let (gv_auth, gv_bump) = Address::find_program_address(&[GRAPH_VAULT_SEED, quote.as_ref()], &crate::ID);

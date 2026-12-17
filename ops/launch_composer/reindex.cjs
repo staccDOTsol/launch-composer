@@ -507,7 +507,7 @@ async function main() {
       split: { buyback: r.buybackBps, backToCreator: r.backToCreatorBps, graphExtend: r.graphExtendBps, lpAdd: r.lpAddBps, bounty: r.bountyBps, treasury: r.treasuryBps },
       creatorLpShareBps: r.creatorLpShareBps, devLpShareBps: r.devLpShareBps,
       blessedPrimary: r.blessedPrimary, blessedSecondary: r.blessedSecondary, paused: r.paused,
-      tx: pump ? pump.tx || null : null, uri: pump ? pump.uri || null : ((isPump && meta && meta.uri) ? meta.uri : null),
+      tx: pump ? pump.tx || null : null, uri: pump ? pump.uri || null : ((meta && meta.uri) ? meta.uri : null),
       metadataSource: isPump ? 'pump-onchain-metadata' : (meta ? 'metaplex-onchain' : 'none'),
       edgeCount: baseEdges.length,
       pools: poolsForBase.map((p) => ({ pool: p.pool, liquidity: p.liquidity, tickCurrentIndex: p.tickCurrentIndex, feeRate: p.feeRate, tickSpacing: p.tickSpacing, tokenMintA: p.tokenMintA, tokenMintB: p.tokenMintB, vaultAAmount: p.vaultAAmount, vaultBAmount: p.vaultBAmount, feePolicy: p.feePolicy || null })),
@@ -576,7 +576,11 @@ async function main() {
     if (preMeta) attrs.push({ trait_type: 'ai_generated', value: 'true' }, { trait_type: 'ai_cli', value: preMeta.ai_cli || 'ai' });
     l.generated = makeGeneratedMeta({ name: l.name, sym: l.sym, mint: l.mint, pad: l.pad, quote: l.quote, image: imageUrl, description: desc || `${l.name} (${l.sym}) · ${l.pad} route ${l.route} · quote ${l.quote.slice(0, 4)}… · hosted metadata by toro compose`, extraAttrs: attrs });
     l.generated.image = imageUrl; l.metadata = l.generated; l.imageUrl = imageUrl; l.metadataUrl = preMeta ? (l.uri || expectedMetaUrl) : `${HOST}/metadata/${l.mint}.json`;
-    if (!preMeta) fs.writeFileSync(metaFile, JSON.stringify(l.metadata, null, 2));
+    if (!preMeta) {
+      let keepExistingAi = false;
+      try { const ex = JSON.parse(fs.readFileSync(metaFile, 'utf8')); if (ex && ex.ai_generated) keepExistingAi = true; } catch (_) {}
+      if (!keepExistingAi) fs.writeFileSync(metaFile, JSON.stringify(l.metadata, null, 2));
+    }
   }
   try { const keep = new Set(launches.map((l) => l.mint)); fs.writeFileSync(path.join(META_OUT, 'index.json'), JSON.stringify({ ts: new Date().toISOString(), program: PROGRAM_ID.toBase58(), count: launches.length, items: launches.map((l) => ({ mint: l.mint, name: l.name, symbol: l.sym, metadata: l.metadataUrl, image: l.imageUrl })) }, null, 2)); } catch (_) {}
   // 5c) UI is composer-only (program GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68): no external launch listings.

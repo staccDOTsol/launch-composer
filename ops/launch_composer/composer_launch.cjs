@@ -13,7 +13,64 @@ process.env.NODE_PATH = process.env.NODE_PATH || '/Users/stacc/.gemini/antigravi
 require('module').Module._initPaths();
 const fs = require('fs'), path = require('path');
 const L = require('./uat_lib.cjs');
+const SDK = require('./sdk-js/index.cjs');
+const { PublicKey, TransactionInstruction, SystemProgram, SYSVAR_RENT_PUBKEY } = require('@solana/web3.js');
 const STATE = path.join(__dirname, 'state');
+const UI_META = path.join(__dirname, 'ui', 'metadata');
+const METAPLEX = new PublicKey('metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s');
+const BLOB_UPLOAD_BASE = process.env.BLOB_UPLOAD_BASE || 'https://84-32-248-55.sslip.io/blob';
+function borshString(v) { const b = Buffer.from(String(v || ''), 'utf8'); const len = Buffer.alloc(4); len.writeUInt32LE(b.length); return Buffer.concat([len, b]); }
+function metadataPda(mint) { return PublicKey.findProgramAddressSync([Buffer.from('metadata'), METAPLEX.toBuffer(), mint.toBuffer()], METAPLEX)[0]; }
+async function blobPut(key, body, ct, token) { const r = await fetch(`${BLOB_UPLOAD_BASE}/${key}`, { method: 'PUT', headers: { 'x-blob-token': token, 'content-type': ct }, body }); if (!r.ok) throw new Error(`blob PUT ${key} ${r.status}: ${(await r.text()).slice(0, 120)}`); return r.json().catch(() => ({})); }
+async function hostAiMetadata(mint, quoteKind) {
+  const perDir = path.join(STATE, 'ai_meta_tmp', mint.toBase58());
+  fs.mkdirSync(perDir, { recursive: true });
+  const rec = SDK.generateTokenMetadata({
+    mint: mint.toBase58(),
+    outDir: perDir,
+    publicBase: 'https://live.nash.trading/blob',
+    concept: `degen Solana launch on toro compose direct route, quote ${quoteKind}, locked creator + stacc LP cascade, real Orca Kingmaker pool`,
+  });
+  fs.mkdirSync(UI_META, { recursive: true });
+  fs.copyFileSync(path.join(perDir, mint.toBase58() + '.json'), path.join(UI_META, mint.toBase58() + '.json'));
+  let imgPath = null;
+  if (rec.imageFile) { imgPath = path.join(perDir, rec.imageFile); fs.copyFileSync(imgPath, path.join(UI_META, rec.imageFile)); }
+  let blobTok = ''; try { blobTok = fs.readFileSync(path.join(STATE, 'blob_token.txt'), 'utf8').trim(); } catch (_) {}
+  if (imgPath) {
+    const imgBuf = fs.readFileSync(imgPath); const ext = path.extname(rec.imageFile).toLowerCase();
+    const imgCt = ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg';
+    await blobPut(rec.imageFile, imgBuf, imgCt, blobTok);
+  }
+  const metaRecord = {
+    name: rec.name,
+    symbol: rec.symbol,
+    description: rec.description,
+    image: rec.image,
+    external_url: rec.external_url,
+    attributes: rec.attributes,
+    ai_generated: true,
+    ai_cli: rec.ai_cli,
+    ai_image_prompt: rec.ai_image_prompt || '',
+    mint: mint.toBase58(),
+  };
+  await blobPut(mint.toBase58() + '.json', Buffer.from(JSON.stringify(metaRecord, null, 2)), 'application/json', blobTok);
+  let ok = false;
+  for (let att = 0; att < 15; att++) {
+    try {
+      const [r1, r2] = await Promise.all([fetch(rec.metadataUrl + '?t=' + Date.now()), fetch(rec.imageUrl + '?t=' + Date.now())]);
+      if (r1.ok && r2.ok) { ok = true; break; }
+    } catch (_) {}
+    await sleep(600);
+  }
+  if (!ok) throw new Error('hosted AI metadata not 200');
+  return {
+    name: String(rec.name || 'Toro Coin').slice(0, 32),
+    symbol: String(rec.symbol || mint.toBase58().slice(0, 4)).replace(/[^A-Za-z0-9]/g, '').slice(0, 10).toUpperCase() || 'COIN',
+    uri: `https://live.nash.trading/blob/${mint.toBase58()}.json`,
+    imageUrl: rec.image,
+    aiCli: rec.ai_cli,
+  };
+}
 const RECEIPTS = path.join(STATE, 'composer_launches.json');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (m) => console.log(`${new Date().toISOString()} [composer] ${m}`);
@@ -41,6 +98,13 @@ async function waitAcc(pk, pred = null, ms = 20000) {
     const quoteDecimals = quoteKind === 'WIRE' ? 6 : 9;
     const mintKp = await L.createTestMint(6);
     const mint = mintKp.publicKey;
+    let hostedMeta = null;
+    try {
+      hostedMeta = await hostAiMetadata(mint, quoteKind);
+      log(`META ${hostedMeta.symbol} name="${hostedMeta.name}" image=${hostedMeta.imageUrl} via ${hostedMeta.aiCli}`);
+    } catch (e) {
+      log(`META_WARN ${mint.toBase58().slice(0, 8)} ${String(e.message || e).slice(0, 300)}`);
+    }
     const route = L.routePda(mint)[0];
     const ix = L.IX.launchRouteQuote({
       creator,
@@ -74,8 +138,42 @@ async function waitAcc(pk, pred = null, ms = 20000) {
       try { return L.RouteSchema.read(a.data).base_mint.equals(mint); } catch (_) { return false; }
     });
     if (!routeAcc) throw new Error('route account not confirmed ' + route.toBase58());
+    if (hostedMeta) {
+      try {
+        const mPda = metadataPda(mint);
+        const data = Buffer.concat([
+          Buffer.from([33]),
+          borshString(hostedMeta.name),
+          borshString(hostedMeta.symbol),
+          borshString(hostedMeta.uri),
+          Buffer.from([0, 0]),
+          Buffer.from([0]),
+          Buffer.from([0]),
+          Buffer.from([0]),
+          Buffer.from([1]),
+          Buffer.from([0]),
+        ]);
+        const ixMeta = new TransactionInstruction({
+          programId: METAPLEX,
+          keys: [
+            { pubkey: mPda, isSigner: false, isWritable: true },
+            { pubkey: mint, isSigner: false, isWritable: false },
+            { pubkey: creator.publicKey, isSigner: true, isWritable: false },
+            { pubkey: creator.publicKey, isSigner: true, isWritable: true },
+            { pubkey: creator.publicKey, isSigner: false, isWritable: false },
+            { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
+            { pubkey: SYSVAR_RENT_PUBKEY, isSigner: false, isWritable: false },
+          ],
+          data,
+        });
+        const msig = await L.sendIxs([ixMeta], [], `metadata ${hostedMeta.symbol}`);
+        log(`META_ONCHAIN ${hostedMeta.symbol} pda=${mPda.toBase58()} sig=${msig.slice(0, 12)}`);
+      } catch (e) {
+        log(`META_ONCHAIN_WARN ${mint.toBase58().slice(0, 8)} ${String(e.message || e).slice(0, 300)}`);
+      }
+    }
     const rd = L.RouteSchema.read(routeAcc.data);
-    const sym = mint.toBase58().slice(0, 4).toUpperCase();
+    const sym = hostedMeta ? hostedMeta.symbol : mint.toBase58().slice(0, 4).toUpperCase();
     const rec = {
       ts: new Date().toISOString(),
       id: 'COMPOSER-' + sym,
@@ -88,6 +186,9 @@ async function waitAcc(pk, pred = null, ms = 20000) {
       sig,
       slot: Number(rd.launchSlot || 0),
       sym,
+      name: hostedMeta ? hostedMeta.name : null,
+      imageUrl: hostedMeta ? hostedMeta.imageUrl : null,
+      metadataUri: hostedMeta ? hostedMeta.uri : null,
     };
     launches.push(rec);
     log(`COMPOSER_LAUNCH ${JSON.stringify(rec)}`);

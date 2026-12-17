@@ -37,6 +37,8 @@ pub const ASSOCIATED_TOKEN_PROGRAM_ID: Address =
     anchor_lang::address!("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
 pub const WSOL_MINT: Address =
     anchor_lang::address!("So11111111111111111111111111111111111111112");
+pub const USDC_MINT: Address =
+    anchor_lang::address!("EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v");
 pub const PUMP_GLOBAL: Address =
     anchor_lang::address!("4wTV1YmiEkRvAtNtsSGPtUrqRYQMe5SKy2uB4Jjaxnjf");
 pub const MEMO_PROGRAM_ID: Address =
