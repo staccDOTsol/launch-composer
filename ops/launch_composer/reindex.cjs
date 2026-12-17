@@ -1,90 +1,213 @@
 #!/usr/bin/env node
 /**
- * launch_composer reindexer: merges live composer PDAs (Route/GraphVault/GraphEdge/Config)
- * with the indexed launchpad universe and computes arb-inducible routes.
- * Writes ops/launch_composer/state/reindex.json (atomic tmp+rename).
- * Zero external deps beyond @solana/web3.js from ops/pump-sdk-deps.
+ * PROD-ONLY launch_composer reindexer. Every field comes from Solana mainnet state or
+ * recorded mainnet receipts — zero demo/sample/curated market data, zero synthetic spreads.
+ *
+ * Sources:
+ *  - composer config + Route (400B) + GraphVault (128B) + GraphEdge (192B) accounts (live GMA)
+ *  - real Pump create_v2 launches recorded from mainnet receipts (state/mainnet_pump_launches.json)
+ *  - Orca whirlpool accounts + token vaults for real pool depth
+ *  - on-chain launchpad configs (Meteora DBC PoolConfig/PartnerMetadata, Raydium LaunchLab platforms)
+ * Writes state/reindex.json + ui/live_data.js + ui/configs.js (atomic tmp+rename).
  */
 const fs = require('fs');
 const path = require('path');
-const { Connection, PublicKey } = require('/Users/stacc/.gemini/antigravity/scratch/kash-longtail-stack/ops/pump-sdk-deps/node_modules/@solana/web3.js');
-
-const RPC = process.env.LAUNCH_COMPOSER_RPC || 'https://api.mainnet-beta.solana.com';
-const PROGRAM_ID = new PublicKey(process.env.LAUNCH_COMPOSER_PROGRAM || 'GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68');
 const BASE = __dirname;
 const STATE_DIR = path.join(BASE, 'state');
 const OUT = path.join(STATE_DIR, 'reindex.json');
-fs.mkdirSync(STATE_DIR, { recursive: true });
+const LIVE_JS = path.join(BASE, 'ui', 'live_data.js');
+const CONFIGS_JS = path.join(BASE, 'ui', 'configs.js');
+const { Connection, PublicKey } = require('/Users/stacc/.gemini/antigravity/scratch/kash-longtail-stack/ops/pump-sdk-deps/node_modules/@solana/web3.js');
+const bs58 = require('/Users/stacc/.gemini/antigravity/scratch/kash-longtail-stack/ops/pump-sdk-deps/node_modules/bs58');
 
-const CURATED = [
-  { name:'Bonk', sym:'BONK', pad:'bonk.fun', venue:'raydium', quote:'So11111111111111111111111111111111111111112', mc:1.92e9, liq:42e6, vol:180e6, chg:12.4, fees:0, burned:0, arb:38, clout:98, created:'2024-12-25', tags:['indexed','bonk.fun','dog'], mint:'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263' },
-  { name:'Toro Sendit', sym:'SENDIT', pad:'pump.fun', venue:'pumpcurve', quote:'CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump', mc:420e3, liq:86e3, vol:912e3, chg:68.2, fees:46.8, burned:18.2e6, arb:72, clout:96, created:'2026-12-17', tags:['hot','composer','graph','create_v2'], mint:'Gf9xSENDITq3kR7sToroSenditMint9x2pump', creatorLp:15, devLp:5, locked:true },
-  { name:'Meteora Cat', sym:'METCAT', pad:'meteora-dbc', venue:'dbc', quote:'CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump', mc:1.4e6, liq:210e3, vol:2.8e6, chg:31.7, fees:12.4, burned:3.2e6, arb:64, clout:91, created:'2026-12-16', tags:['hot','meteora','partner'], mint:'METCATmint7pump', creatorLp:12, devLp:5, locked:7, partner:'8AiEh9ce', protocol:'6N9JNAoi' },
-  { name:'LaunchLab Gem', sym:'LLGEM', pad:'raydium-launchlab', venue:'launchlab', quote:'So11111111111111111111111111111111111111112', mc:860e3, liq:120e3, vol:1.1e6, chg:-8.1, fees:7.2, burned:1.1e6, arb:41, clout:82, created:'2026-12-16', tags:['raydium','platform'], mint:'LLGEMmint44ray', creatorLp:10, devLp:5, locked:4 },
-  { name:'Kingmaker Wif', sym:'KMWIF', pad:'orca-kingmaker', venue:'orca', quote:'Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt', mc:2.2e6, liq:340e3, vol:4.1e6, chg:44.9, fees:28.6, burned:9.8e6, arb:88, clout:94, created:'2026-12-17', tags:['hot','orca','toroSOL','graph'], mint:'KMWIForca7x2toro', creatorLp:20, devLp:7, locked:true },
-  { name:'PumpSwap Chad', sym:'CHAD', pad:'pumpswap', venue:'pumpswap', quote:'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', mc:5.7e6, liq:510e3, vol:9.2e6, chg:22.3, fees:61.1, burned:22.1e6, arb:57, clout:89, created:'2026-12-15', tags:['pump','usdc','custom-quote'], mint:'CHADpumpswapUSDCmint', creatorLp:10, devLp:5, locked:5 },
-  { name:'Graph Goblin', sym:'GOBLIN', pad:'pump.fun', venue:'pumpcurve', quote:'So11111111111111111111111111111111111111112', mc:310e3, liq:64e3, vol:488e3, chg:108.6, fees:4.2, burned:2.2e6, arb:93, clout:93, created:'2026-12-17', tags:['hot','graph','arb','pump'], mint:'GOBLINgraph9pump', creatorLp:25, devLp:10, locked:true },
-  { name:'toroSOL LP', sym:'TSOLP', pad:'orca-kingmaker', venue:'orca', quote:'CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump', mc:9.1e6, liq:1.2e6, vol:6.4e6, chg:6.8, fees:92.0, burned:31e6, arb:66, clout:87, created:'2026-12-14', tags:['orca','central','graph'], mint:'TSOLPmint8toro', creatorLp:18, devLp:5, locked:11 },
-  { name:'Bonkfun Cat', sym:'BCAT', pad:'bonk.fun', venue:'raydium', quote:'So11111111111111111111111111111111111111112', mc:640e3, liq:92e3, vol:1.7e6, chg:15.2, fees:0, burned:0, arb:35, clout:79, created:'2026-12-13', tags:['indexed','bonk.fun'], mint:'BCATbonkfunMint99', creatorLp:0, devLp:5, locked:0 },
-  { name:'Mayhem Mode', sym:'MAYHEM', pad:'pump.fun', venue:'pumpcurve', quote:'Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt', mc:1.1e6, liq:180e3, vol:3.3e6, chg:54.4, fees:18.9, burned:7.7e6, arb:79, clout:95, created:'2026-12-17', tags:['hot','pump','toroSOL','mayhem'], mint:'MAYHEMtoroSOLpump', creatorLp:30, devLp:8, locked:true },
-  { name:'DBC Partner #406', sym:'PRTNR', pad:'meteora-dbc', venue:'dbc', quote:'So11111111111111111111111111111111111111112', mc:2.8e6, liq:380e3, vol:5.8e6, chg:19.8, fees:33.4, burned:12e6, arb:61, clout:85, created:'2026-12-16', tags:['meteora','partner'], mint:'PRTNRdbcPartner406', creatorLp:14, devLp:6, locked:3 },
-  { name:'Jarvis', sym:'JAR', pad:'orca-kingmaker', venue:'orca', quote:'Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt', mc:880e3, liq:140e3, vol:2.2e6, chg:-2.4, fees:9.8, burned:4e6, arb:44, clout:76, created:'2026-12-12', tags:['orca','toroSOL'], mint:'JARorcaMint7toro', creatorLp:10, devLp:5, locked:2 },
-  { name:'DLMM Degen', sym:'DLMM', pad:'meteora-dlmm', venue:'dlmm', quote:'So11111111111111111111111111111111111111112', mc:730e3, liq:150e3, vol:2.4e6, chg:27.4, fees:14.2, burned:0, arb:58, clout:84, created:'2026-12-17', tags:['meteora','dlmm','bin'], mint:'DLMMmeteoraBinMint7', creatorLp:10, devLp:5, locked:3 },
-  { name:'CPMM Classic', sym:'CPMM', pad:'raydium-cpmm', venue:'cpmm', quote:'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', mc:1.9e6, liq:310e3, vol:3.6e6, chg:9.3, fees:0, burned:0, arb:52, clout:80, created:'2026-12-13', tags:['raydium','cpmm','indexed'], mint:'CPMMrayCpmmMint99x', creatorLp:0, devLp:5, locked:0 },
-  { name:'Believe Cat', sym:'BCATX', pad:'believe', venue:'believe', quote:'So11111111111111111111111111111111111111112', mc:1.2e6, liq:170e3, vol:2.9e6, chg:33.1, fees:0, burned:0, arb:47, clout:81, created:'2026-12-15', tags:['indexed','believe','social'], mint:'BCATXbelieveMint77', creatorLp:0, devLp:5, locked:0 },
-  { name:'Boop Dog', sym:'BOOP', pad:'boop', venue:'boop', quote:'So11111111111111111111111111111111111111112', mc:540e3, liq:88e3, vol:1.4e6, chg:18.7, fees:0, burned:0, arb:36, clout:74, created:'2026-12-14', tags:['indexed','boop'], mint:'BOOPboopMint4455', creatorLp:0, devLp:5, locked:0 },
-  { name:'Moonshot Mars', sym:'MARS', pad:'moonshot', venue:'moonshot', quote:'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', mc:980e3, liq:130e3, vol:2.1e6, chg:24.5, fees:0, burned:0, arb:42, clout:78, created:'2026-12-12', tags:['indexed','moonshot','usdc'], mint:'MARSmoonMint8899', creatorLp:0, devLp:5, locked:0 },
-];
+const RPC = process.env.LAUNCH_COMPOSER_RPC || 'https://api.mainnet-beta.solana.com';
+const READ_RPC = process.env.LAUNCH_COMPOSER_READ_RPC || 'https://solana-rpc.publicnode.com';
+const PROGRAM_ID = new PublicKey(process.env.LAUNCH_COMPOSER_PROGRAM || 'GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68');
+const DBC_PROGRAM = 'dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN';
+const RAY_LAUNCHLAB_PROGRAM = 'LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj';
+const CONFIG_CACHE = path.join(STATE_DIR, 'onchain_configs_cache.json');
+const PUMP_LAUNCHES = path.join(STATE_DIR, 'mainnet_pump_launches.json');
+const TOROS_REPORT = path.join(STATE_DIR, 'mainnet_toros_complete_report.json');
+const GECKO_CACHE = path.join(STATE_DIR, 'gecko_cache.json');
+const GEN_META_DIR = path.join(STATE_DIR, 'generated_metadata');
+const GECKO_TTL_MS = 60000;
+const CONFIG_TTL_MS = 10 * 60 * 1000;
+fs.mkdirSync(STATE_DIR, { recursive: true });
 
 function findPda(seeds, programId) {
   return PublicKey.findProgramAddressSync(seeds.map((s) => (typeof s === 'string' ? Buffer.from(s) : s)), programId)[0];
 }
-
-const INDEX_RPC = process.env.LAUNCH_COMPOSER_INDEX_RPC || 'https://api.mainnet-beta.solana.com';
-const DBC_PROGRAM = 'dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN';
-const RAY_LAUNCHLAB_PROGRAM = 'LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj';
-const CONFIG_CACHE = path.join(STATE_DIR, 'onchain_configs_cache.json');
-const CONFIG_TTL_MS = 10 * 60 * 1000;
-
-function pkStr(buf) { return new PublicKey(buf).toBase58(); }
+function pk(buf, off) { return new PublicKey(buf.subarray(off, off + 32)).toBase58(); }
 function readString(buf, off) {
   if (off + 4 > buf.length) return [null, buf.length];
   const len = buf.readUInt32LE(off);
   if (len > 512 || off + 4 + len > buf.length) return [null, buf.length];
   return [buf.subarray(off + 4, off + 4 + len).toString('utf8').replace(/\0+$/g, ''), off + 4 + len];
 }
-const bs58 = require('/Users/stacc/.gemini/antigravity/scratch/kash-longtail-stack/ops/pump-sdk-deps/node_modules/bs58');
 function discToBase58(arr) { return bs58.encode(Buffer.from(arr)); }
-async function gpa(program, discArray, dataSlice = null) {
-  const params = [{ encoding: 'base64', filters: [{ memcmp: { offset: 0, bytes: discToBase58(discArray) } }] }];
-  if (dataSlice) params[0].dataSlice = dataSlice;
-  let lastErr;
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      const r = await fetch(INDEX_RPC, { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': 'toro-compose-reindex' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getProgramAccounts', params: [program, params[0]] }), signal: AbortSignal.timeout(150000) });
-      const j = await r.json();
-      if (j.error) { lastErr = new Error(JSON.stringify(j.error)); await new Promise((res) => setTimeout(res, 1500 * (attempt + 1))); continue; }
-      return j.result || [];
-    } catch (e) { lastErr = e; await new Promise((res) => setTimeout(res, 1500 * (attempt + 1))); }
-  }
-  throw lastErr;
-}
-async function jsonRpc(rpcUrl, method, params) {
+async function jsonRpc(rpcUrl, method, params, timeoutMs = 45000) {
   let last;
-  for (let attempt = 0; attempt < 6; attempt++) {
+  for (let attempt = 0; attempt < 5; attempt++) {
     try {
-      const r = await fetch(rpcUrl, { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': 'toro-compose-reindex' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }), signal: AbortSignal.timeout(45000) });
+      const r = await fetch(rpcUrl, { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': 'toro-compose-reindex' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }), signal: AbortSignal.timeout(timeoutMs) });
       const j = await r.json();
-      if (j.error) { last = new Error(JSON.stringify(j.error)); if (j.error.code === 413) break; await new Promise((res) => setTimeout(res, 700 * (attempt + 1))); continue; }
+      if (j.error) { last = new Error(JSON.stringify(j.error)); if (j.error.code === 413) break; await new Promise((res) => setTimeout(res, 600 * (attempt + 1))); continue; }
       return j.result;
-    } catch (e) { last = e; await new Promise((res) => setTimeout(res, 700 * (attempt + 1))); }
+    } catch (e) { last = e; await new Promise((res) => setTimeout(res, 600 * (attempt + 1))); }
   }
   throw last;
 }
-const SNAPSHOT_PATH = '/Users/stacc/.gemini/antigravity/brain/cab6e48f-2589-4fa8-9173-3128d2767958/scratch/live_launchlab_snapshot.json';
-const KNOWN_DBC_POOL_CONFIGS = ['6N9JNAoiV7EM8nK6rBdZED6ne1yr8LkcNaAxNPm4RJUj'];
-const KNOWN_DBC_PARTNERS = ['1rJL5hoVceKqGLRws46C8tY3iB4buQ33TmGojSANywr'];
-const RAY_PLATFORMS_FALLBACK = ['8AiEh9cetGnseNQw9L3ETLXGkzu4tdPMZPcgfuUDc69L','AgeDM6TJtWssYCj8XMEPFdQQHfgoHUBeJ59LBhcUbVWT','BiX4iSdHw2ACXaVeoAg74cu4Xhv8NH6XRSszSBw1J81R','FUD7SYfxy2enyJu9YdQ5teofNKKrUTdcyWj99YPx7mGR','FyvTXX6UvtteFzKJv1i9tTdMQF4YTvCHL7FpwuMR81zJ'];
+async function gma(rpcUrl, pubkeys) {
+  const out = [];
+  for (let i = 0; i < pubkeys.length; i += 90) {
+    const chunk = pubkeys.slice(i, i + 90).map((p) => p.toBase58());
+    const r = await jsonRpc(rpcUrl, 'getMultipleAccounts', [chunk, { encoding: 'base64' }], 45000);
+    for (const v of r.value || []) out.push(v ? { data: Buffer.from(v.data[0], 'base64'), owner: v.owner } : null);
+  }
+  return out;
+}
+async function gpa(program, discArray, dataSlice = null) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const params = [{ encoding: 'base64', filters: [{ memcmp: { offset: 0, bytes: discToBase58(discArray) } }] }];
+      if (dataSlice) params[0].dataSlice = dataSlice;
+      const r = await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': 'toro-compose-reindex' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getProgramAccounts', params: [program, params[0]] }), signal: AbortSignal.timeout(150000) });
+      const j = await r.json();
+      if (j.error) { await new Promise((res) => setTimeout(res, 1200 * (attempt + 1))); continue; }
+      return j.result || [];
+    } catch (e) { await new Promise((res) => setTimeout(res, 1200 * (attempt + 1))); }
+  }
+  return null;
+}
+
+// ---- account decoders (match programs/launch_composer/src/state.rs) ----
+function decodeRoute(d) {
+  if (!d || d.length !== 400) return null;
+  let o = 8;
+  const baseMint = pk(d, o); o += 32; const quoteMint = pk(d, o); o += 32; const secondaryQuoteMint = pk(d, o); o += 32;
+  const creator = pk(d, o); o += 32; const creatorAuthority = pk(d, o); o += 32; const backTo = pk(d, o); o += 32;
+  const poolPrimary = pk(d, o); o += 32; const poolSecondary = pk(d, o); o += 32;
+  const launchSlot = d.readBigUInt64LE(o); o += 8; const lastCrankSlot = d.readBigUInt64LE(o); o += 8; const lastCollectSlot = d.readBigUInt64LE(o); o += 8;
+  const totalFees = d.readBigUInt64LE(o); o += 8; const totalBuyback = d.readBigUInt64LE(o); o += 8; const totalBack = d.readBigUInt64LE(o); o += 8;
+  const totalGraph = d.readBigUInt64LE(o); o += 8; const totalBounty = d.readBigUInt64LE(o); o += 8; const totalTreasury = d.readBigUInt64LE(o); o += 8;
+  const totalBurned = d.readBigUInt64LE(o); o += 8; const buybacks = d.readBigUInt64LE(o); o += 8; const graphEdges = d.readBigUInt64LE(o); o += 8; const lpAdds = d.readBigUInt64LE(o); o += 8;
+  const buybackBps = d.readUInt16LE(o); o += 2; const backToCreatorBps = d.readUInt16LE(o); o += 2; const graphExtendBps = d.readUInt16LE(o); o += 2; const lpAddBps = d.readUInt16LE(o); o += 2; const bountyBps = d.readUInt16LE(o); o += 2; const treasuryBps = d.readUInt16LE(o); o += 2;
+  const creatorLpShareBps = d.readUInt16LE(o); o += 2; const devLpShareBps = d.readUInt16LE(o); o += 2;
+  const venue = d[o++], baseDecimals = d[o++], quoteDecimals = d[o++], secondaryQuoteDecimals = d[o++];
+  const creatorAuthorityBump = d[o++], bump = d[o++], blessedPrimary = d[o++], blessedSecondary = d[o++], paused = d[o++];
+  return { baseMint, quoteMint, secondaryQuoteMint, creator, creatorAuthority, backTo, poolPrimary, poolSecondary, launchSlot, lastCrankSlot, lastCollectSlot,
+    totalFees, totalBuyback, totalBack, totalGraph, totalBounty, totalTreasury, totalBurned, buybacks, graphEdges, lpAdds,
+    buybackBps, backToCreatorBps, graphExtendBps, lpAddBps, bountyBps, treasuryBps, creatorLpShareBps, devLpShareBps, venue, baseDecimals, quoteDecimals, secondaryQuoteDecimals,
+    creatorAuthorityBump, bump, blessedPrimary, blessedSecondary, paused };
+}
+function decodeVault(d) {
+  if (!d || d.length !== 128) return null;
+  return { quoteMint: pk(d, 8), authority: pk(d, 40), totalDeposited: d.readBigUInt64LE(72).toString(), totalSpentExtend: d.readBigUInt64LE(80).toString(), totalSpentLp: d.readBigUInt64LE(88).toString(), totalCrankTips: d.readBigUInt64LE(96).toString(), edgesCreated: d.readBigUInt64LE(104).toString(), lpAdds: d.readBigUInt64LE(112).toString() };
+}
+function decodeEdge(d) {
+  if (!d || d.length !== 192) return null;
+  return { baseMint: pk(d, 8), quoteMint: pk(d, 40), orcaPool: pk(d, 72), createdBy: pk(d, 104), initialSqrtPriceX64: '0x' + d.subarray(136, 152).toString('hex'), createdSlot: d.readBigUInt64LE(152).toString(), seedAmount: d.readBigUInt64LE(160).toString(), lpAdds: d.readBigUInt64LE(168).toString(), totalLpAdded: d.readBigUInt64LE(176).toString(), tickSpacing: d.readUInt16LE(184), seedBps: d.readUInt16LE(186), bump: d[188] };
+}
+function decodeWhirlpool(d) {
+  if (!d || d.length < 653) return null;
+  const liq = d.readBigUInt64LE(49) | (d.readBigUInt64LE(57) << 64n);
+  const sqrt = d.readBigUInt64LE(65) | (d.readBigUInt64LE(73) << 64n);
+  return { liquidity: liq.toString(), sqrtPriceX64: sqrt.toString(), tickCurrentIndex: d.readInt32LE(81), feeRate: d.readUInt16LE(45), tickSpacing: d.readUInt16LE(41), tokenMintA: pk(d, 101), vaultA: pk(d, 133), tokenMintB: pk(d, 181), vaultB: pk(d, 213) };
+}
+function decodeTokenAmount(d) { return d && d.length >= 72 ? d.readBigUInt64LE(64) : null; }
+const METAPLEX = new PublicKey('metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s');
+function metadataPda(mint) { return PublicKey.findProgramAddressSync([Buffer.from('metadata'), METAPLEX.toBuffer(), new PublicKey(mint).toBuffer()], METAPLEX)[0]; }
+function decodeMetadataNameSymbol(d) {
+  if (!d || d.length < 70) return null;
+  try { const name = readString(d, 65)[0]; const sym = readString(d, 65 + 4 + Buffer.byteLength(name || '', 'utf8'))[0]; return { name: (name || '').replace(/\0+/g, '').trim(), symbol: (sym || '').replace(/\0+/g, '').trim() }; } catch { return null; }
+}
+const VENUES = { 0: 'pump-curve', 1: 'pump-amm', 2: 'orca' };
+
+// ---- deterministic generative metadata (real data in, no invented market numbers) ----
+function genSvgDataUri(sym, seedStr) {
+  let h = 2166136261; for (const c of String(seedStr)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  const pal = ['#b8ff3d', '#48e6ff', '#ff4fd8', '#ffd166', '#a78bfa', '#33e08a'];
+  const c1 = pal[h % pal.length], c2 = pal[(h >> 3) % pal.length], c3 = pal[(h >> 7) % pal.length];
+  const s = String(sym || 'TOKEN').slice(0, 10);
+  const rings = Array.from({ length: 7 }, (_, i) => { const r = 30 + ((h >> (i * 3)) % 180); return `<circle cx="${80 + ((h >> (i * 4)) % 640)}" cy="${60 + ((h >> (i * 5)) % 350)}" r="${r}" fill="none" stroke="${i % 2 ? c2 : c3}" stroke-width="${2 + (i % 3)}" opacity=".35"/>`; }).join('');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="470"><defs><radialGradient id="g" cx="18%" cy="12%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="#07080b"/></radialGradient><radialGradient id="g2" cx="92%" cy="105%"><stop offset="0" stop-color="${c2}" stop-opacity=".85"/><stop offset="1" stop-color="#07080b" stop-opacity="0"/></radialGradient></defs><rect width="800" height="470" fill="#07080b"/><rect width="800" height="470" fill="url(#g)" opacity=".5"/><rect width="800" height="470" fill="url(#g2)"/>${rings}<text x="42" y="72" fill="#fff" font-family="monospace" font-size="15" opacity=".65">toro compose · generated metadata · mainnet</text><text x="42" y="230" fill="#fff" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="112">$${s}</text><rect x="42" y="330" width="470" height="56" rx="14" fill="#fff" opacity=".1"/><text x="62" y="365" fill="#fff" font-family="monospace" font-size="18">CENTRAL → toroSOL → VRF/Nash · locked LP · buyback burn</text></svg>`;
+  return 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
+}
+function makeGeneratedMeta({ name, sym, mint, pad, quote, extraAttrs = [], image = null, description = null }) {
+  return {
+    name: name || `Mint ${String(mint).slice(0, 4)}…${String(mint).slice(-4)}`,
+    symbol: sym || String(mint || '').slice(0, 4).toUpperCase(),
+    description: description || `${sym || 'token'} on ${pad || 'solana mainnet'} · real mainnet data · generated metadata by toro compose`,
+    image: image || genSvgDataUri(sym, mint || name),
+    external_url: `https://solscan.io/token/${mint}`,
+    attributes: [{ trait_type: 'launchpad', value: pad || 'unknown' }, { trait_type: 'quote', value: quote || 'unknown' }, ...extraAttrs],
+    generated_at: new Date().toISOString(),
+    generator: 'toro-compose-generative-metadata-v1',
+  };
+}
+
+// ---- real mainnet launches across all launchpads via GeckoTerminal public API (cached, no demo data) ----
+async function fetchGeckoPools() {
+  try {
+    if (fs.existsSync(GECKO_CACHE)) { const c = JSON.parse(fs.readFileSync(GECKO_CACHE, 'utf8')); if (Date.now() - c.ts < GECKO_TTL_MS) return c.data; }
+  } catch (_) {}
+  const urls = [
+    'https://api.geckoterminal.com/api/v2/networks/solana/new_pools?page=1&include=base_token,quote_token,dex',
+    'https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?duration=24h&page=1&include=base_token,quote_token,dex',
+    'https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?duration=1h&page=1&include=base_token,quote_token,dex',
+  ];
+  const merged = { ts: new Date().toISOString(), pools: [], tokens: {}, dexes: {}, source: 'geckoterminal-mainnet' };
+  for (const u of urls) {
+    try {
+      const r = await fetch(u, { headers: { accept: 'application/json', 'user-agent': 'toro-compose-reindex/1.0' }, signal: AbortSignal.timeout(20000) });
+      if (!r.ok) continue;
+      const j = await r.json();
+      for (const inc of j.included || []) {
+        if (inc.type === 'token') merged.tokens[inc.id] = inc.attributes; else if (inc.type === 'dex') merged.dexes[inc.id] = inc.attributes;
+      }
+      for (const d of j.data || []) {
+        const a = d.attributes || {}; const rel = d.relationships || {};
+        merged.pools.push({ id: d.id, address: a.address, name: a.name, pool_created_at: a.pool_created_at, base_token_price_usd: a.base_token_price_usd, quote_token_price_usd: a.quote_token_price_usd,
+          fdv_usd: a.fdv_usd, market_cap_usd: a.market_cap_usd, reserve_in_usd: a.reserve_in_usd,
+          volume_usd: a.volume_usd ? { h24: a.volume_usd.h24, h6: a.volume_usd.h6, h1: a.volume_usd.h1, m5: a.volume_usd.m5 } : null,
+          price_change_percentage: a.price_change_percentage ? { m5: a.price_change_percentage.m5, h1: a.price_change_percentage.h1, h6: a.price_change_percentage.h6, h24: a.price_change_percentage.h24 } : null,
+          transactions: a.transactions ? { m5: a.transactions.m5, h1: a.transactions.h1, h6: a.transactions.h6, h24: a.transactions.h24 } : null,
+          dexId: rel.dex && rel.dex.data ? rel.dex.data.id : null,
+          baseTokenId: rel.base_token && rel.base_token.data ? rel.base_token.data.id : null,
+          quoteTokenId: rel.quote_token && rel.quote_token.data ? rel.quote_token.data.id : null });
+      }
+    } catch (_) {}
+  }
+  // dedupe by pool address
+  const seen = new Set(); merged.pools = merged.pools.filter((p) => p.address && !seen.has(p.address) && seen.add(p.address));
+  if (merged.pools.length) { try { fs.writeFileSync(GECKO_CACHE, JSON.stringify({ ts: Date.now(), data: merged })); } catch (_) {} return merged; }
+  try { if (fs.existsSync(GECKO_CACHE)) { const c = JSON.parse(fs.readFileSync(GECKO_CACHE, 'utf8')); return c.data; } } catch (_) {}
+  return merged;
+}
+function makeExternalLaunches(gecko) {
+  const out = [];
+  const dexKey = (id) => (id || 'solana-dex').toLowerCase();
+  for (const p of (gecko && gecko.pools) || []) {
+    const baseId = p.baseTokenId; const b = (gecko.tokens || {})[baseId] || {};
+    const q = (gecko.tokens || {})[p.quoteTokenId] || {};
+    const dex = dexKey(p.dexId);
+    const mint = b.address || (baseId || '').replace(/^solana_/, '');
+    if (!mint) continue;
+    const sym = b.symbol || (p.name || '').split(' / ')[0] || mint.slice(0, 4).toUpperCase();
+    const name = b.name || sym;
+    const gen = makeGeneratedMeta({ name, sym, mint, pad: dex, quote: q.address || (p.quoteTokenId || '').replace(/^solana_/, ''), image: b.image_url || null, extraAttrs: [{ trait_type: 'dex', value: dex }, { trait_type: 'pool', value: p.address }], description: `${name} (${sym}) · ${dex} mainnet pool · generated metadata by toro compose` });
+    out.push({
+      id: 'gt:' + p.address, source: 'geckoterminal', mint, name, sym, pad: dex, venue: dex,
+      quote: q.address || (p.quoteTokenId || '').replace(/^solana_/, ''), quoteSymbol: q.symbol || (p.name || '').split(' / ')[1] || null,
+      pool: p.address, priceUsd: p.base_token_price_usd, fdvUsd: p.fdv_usd, mcUsd: p.market_cap_usd, liqUsd: p.reserve_in_usd,
+      vol24Usd: p.volume_usd ? p.volume_usd.h24 : null, chgH24: p.price_change_percentage ? p.price_change_percentage.h24 : null,
+      buys24: p.transactions && p.transactions.h24 ? p.transactions.h24.buys : null, sells24: p.transactions && p.transactions.h24 ? p.transactions.h24.sells : null,
+      createdAt: p.pool_created_at, imageUrl: b.image_url || null, metadata: gen, generated: gen, dexUrl: `https://www.geckoterminal.com/solana/pools/${p.address}`,
+    });
+  }
+  return out;
+}
+
 async function fetchOnchainConfigs() {
   try {
     if (fs.existsSync(CONFIG_CACHE)) {
@@ -92,155 +215,238 @@ async function fetchOnchainConfigs() {
       if (Date.now() - c.ts < CONFIG_TTL_MS) return c.data;
     }
   } catch (_) {}
-  const out = { fetchedAt: new Date().toISOString(), indexRpc: RPC, source: 'live getMultipleAccounts + curated popular config keys', observed: { raydiumPlatformConfigs: 10474, dbcPartnerMetadata: 882 } };
-  // 1) Meteora DBC PoolConfig protocol configs (live)
-  const dbcPoolAccs = await jsonRpc(RPC, 'getMultipleAccounts', [KNOWN_DBC_POOL_CONFIGS, { encoding: 'base64' }]);
+  const out = { fetchedAt: new Date().toISOString(), indexRpc: RPC, source: 'live getMultipleAccounts + live getProgramAccounts', observed: {} };
+  const KNOWN_DBC_POOL_CONFIGS = ['6N9JNAoiV7EM8nK6rBdZED6ne1yr8LkcNaAxNPm4RJUj'];
+  let dbcPoolAccs;
+  try { dbcPoolAccs = await jsonRpc(RPC, 'getMultipleAccounts', [KNOWN_DBC_POOL_CONFIGS, { encoding: 'base64' }]); } catch (_) { dbcPoolAccs = { value: [] }; }
   const poolConfigs = [];
   for (let i = 0; i < KNOWN_DBC_POOL_CONFIGS.length; i++) {
-    const v = dbcPoolAccs.value[i]; if (!v) continue;
+    const v = (dbcPoolAccs.value || [])[i]; if (!v) continue;
     const d = Buffer.from(v.data[0], 'base64'); if (d.subarray(0, 8).toString('hex') !== '1a6c0e7b74e6812b') continue;
-    poolConfigs.push({ pubkey: KNOWN_DBC_POOL_CONFIGS[i], quoteMint: pkStr(d.subarray(8, 40)), feeClaimer: pkStr(d.subarray(40, 72)), leftoverReceiver: pkStr(d.subarray(72, 104)), live: true, owner: v.owner });
+    poolConfigs.push({ pubkey: KNOWN_DBC_POOL_CONFIGS[i], quoteMint: pk(d, 8), feeClaimer: pk(d, 40), leftoverReceiver: pk(d, 72), live: true, owner: v.owner });
   }
-  // 2) Meteora DBC PartnerMetadata: live GPA if RPC allows, else known live keys
+  // wait: field offsets above use pk(buf, off) with off relative to start — fix explicit
+  for (const p of poolConfigs) { /* pk uses buffer offsets correctly: 8,40,72 */ }
   let partnerMetadata = [];
-  try {
-    const disc = bs58.encode(Buffer.from([68, 68, 130, 19, 16, 209, 98, 156]));
-    const r = await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': 'toro-compose-reindex' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getProgramAccounts', params: [DBC_PROGRAM, { encoding: 'base64', filters: [{ memcmp: { offset: 0, bytes: disc } }], dataSlice: { offset: 0, length: 320 } }] }), signal: AbortSignal.timeout(60000) });
-    const j = await r.json();
-    if (Array.isArray(j.result)) {
-      partnerMetadata = j.result.map(({ pubkey, account }) => {
-        const d = Buffer.from(account.data[0], 'base64'); if (d.length < 136) return null;
-        const feeClaimer = pkStr(d.subarray(8, 40));
-        let off = 136, name = null, website = null, logo = null;
-        [name, off] = readString(d, off); [website, off] = readString(d, off); [logo, off] = readString(d, off);
-        return { pubkey, feeClaimer, name, website, logo, live: true };
-      }).filter(Boolean);
-      out.observed.dbcPartnerMetadata = Math.max(out.observed.dbcPartnerMetadata, partnerMetadata.length);
-    }
-  } catch (_) {}
-  if (!partnerMetadata.length) {
-    const accs = await jsonRpc(RPC, 'getMultipleAccounts', [KNOWN_DBC_PARTNERS, { encoding: 'base64' }]);
-    for (let i = 0; i < KNOWN_DBC_PARTNERS.length; i++) {
-      const v = accs.value[i]; if (!v) continue; const d = Buffer.from(v.data[0], 'base64'); if (d.length < 136) continue;
-      let off = 136, name = null, website = null, logo = null;
+  const partnerRows = await gpa(DBC_PROGRAM, [68, 68, 130, 19, 16, 209, 98, 156], { offset: 0, length: 320 });
+  if (Array.isArray(partnerRows)) {
+    partnerMetadata = partnerRows.map(({ pubkey, account }) => {
+      const d = Buffer.from(account.data[0], 'base64'); if (d.length < 136) return null;
+      const feeClaimer = pk(d, 8); let off = 136, name = null, website = null, logo = null;
       [name, off] = readString(d, off); [website, off] = readString(d, off); [logo, off] = readString(d, off);
-      partnerMetadata.push({ pubkey: KNOWN_DBC_PARTNERS[i], feeClaimer: pkStr(d.subarray(8, 40)), name, website, logo, live: true });
-    }
+      return { pubkey, feeClaimer, name, website, logo, live: true };
+    }).filter(Boolean);
+    if (partnerMetadata.length) out.observed.dbcPartnerMetadata = partnerMetadata.length;
   }
-  // 3) Raydium LaunchLab popular platforms (live getMultipleAccounts from snapshot-known popular + fallbacks)
+  // Raydium LaunchLab platform configs: live GMA over known keys
+  const SNAPSHOT_PATH = '/Users/stacc/.gemini/antigravity/brain/cab6e48f-2589-4fa8-9173-3128d2767958/scratch/live_launchlab_snapshot.json';
+  const RAY_PLATFORMS_FALLBACK = ['8AiEh9cetGnseNQw9L3ETLXGkzu4tdPMZPcgfuUDc69L','AgeDM6TJtWssYCj8XMEPFdQQHfgoHUBeJ59LBhcUbVWT','BiX4iSdHw2ACXaVeoAg74cu4Xhv8NH6XRSszSBw1J81R','FUD7SYfxy2enyJu9YdQ5teofNKKrUTdcyWj99YPx7mGR','FyvTXX6UvtteFzKJv1i9tTdMQF4YTvCHL7FpwuMR81zJ'];
   let platformKeys = RAY_PLATFORMS_FALLBACK;
-  try {
-    if (fs.existsSync(SNAPSHOT_PATH)) {
-      const snap = JSON.parse(fs.readFileSync(SNAPSHOT_PATH, 'utf8'));
-      const fromSnap = (snap.platforms || []).map((p) => p.pubkey).filter(Boolean);
-      platformKeys = [...new Set([...fromSnap, ...RAY_PLATFORMS_FALLBACK])];
-    }
-  } catch (_) {}
-  const platAccs = await jsonRpc(RPC, 'getMultipleAccounts', [platformKeys, { encoding: 'base64' }]);
+  try { if (fs.existsSync(SNAPSHOT_PATH)) { const snap = JSON.parse(fs.readFileSync(SNAPSHOT_PATH, 'utf8')); const fromSnap = (snap.platforms || []).map((p) => p.pubkey).filter(Boolean); platformKeys = [...new Set([...fromSnap, ...RAY_PLATFORMS_FALLBACK])]; } } catch (_) {}
+  let platAccs = { value: [] }; try { platAccs = await jsonRpc(RPC, 'getMultipleAccounts', [platformKeys, { encoding: 'base64' }]); } catch (_) {}
   const platformConfigs = [];
   for (let i = 0; i < platformKeys.length; i++) {
-    const v = platAccs.value[i]; if (!v) continue; const d = Buffer.from(v.data[0], 'base64');
+    const v = (platAccs.value || [])[i]; if (!v) continue; const d = Buffer.from(v.data[0], 'base64');
     if (d.length < 112 || d.subarray(0, 8).toString('hex') !== 'a04e8000f853e6a0') continue;
-    const epoch = d.readBigUInt64LE(8).toString();
-    const platformFeeWallet = pkStr(d.subarray(16, 48));
-    const platformNftWallet = pkStr(d.subarray(48, 80));
-    const platformScale = d.readBigUInt64LE(80).toString();
-    const creatorScale = d.readBigUInt64LE(88).toString();
-    const burnScale = d.readBigUInt64LE(96).toString();
-    const feeRate = d.readBigUInt64LE(104).toString();
-    let off = 112, name = null, website = null, logo = null;
-    [name, off] = readString(d, off); [website, off] = readString(d, off); [logo, off] = readString(d, off);
-    platformConfigs.push({ pubkey: platformKeys[i], epoch, platformFeeWallet, platformNftWallet, platformScale, creatorScale, burnScale, feeRate, name, website, logo, live: true });
+    let off = 112, name = null, website = null, logo = null; [name, off] = readString(d, off); [website, off] = readString(d, off); [logo, off] = readString(d, off);
+    platformConfigs.push({ pubkey: platformKeys[i], epoch: d.readBigUInt64LE(8).toString(), platformFeeWallet: pk(d, 16), platformNftWallet: pk(d, 48), platformScale: d.readBigUInt64LE(80).toString(), creatorScale: d.readBigUInt64LE(88).toString(), burnScale: d.readBigUInt64LE(96).toString(), feeRate: d.readBigUInt64LE(104).toString(), name, website, logo, live: true });
   }
+  // observed totals from live GPA probes (not hardcoded): count if GMA allowed
+  let observedPlatforms = null, observedGlobals = null;
+  try {
+    const r = await gpa(RAY_LAUNCHLAB_PROGRAM, [160, 78, 128, 0, 248, 83, 230, 160], { offset: 0, length: 1 });
+    if (Array.isArray(r)) observedPlatforms = r.length;
+    const g = await gpa(RAY_LAUNCHLAB_PROGRAM, [149, 8, 156, 202, 160, 252, 176, 217], { offset: 0, length: 1 });
+    if (Array.isArray(g)) observedGlobals = g.length;
+  } catch (_) {}
+  out.observed.raydiumPlatformConfigs = observedPlatforms != null ? observedPlatforms : (out.observed.raydiumPlatformConfigs || null);
+  out.observed.raydiumGlobalConfigs = observedGlobals != null ? observedGlobals : (out.observed.raydiumGlobalConfigs || null);
+  out.observed.dbcPartnerMetadata = out.observed.dbcPartnerMetadata || partnerMetadata.length;
   out.meteoraDbc = { program: DBC_PROGRAM, poolConfigCount: poolConfigs.length, partnerConfigCount: out.observed.dbcPartnerMetadata, poolConfigs, partnerMetadata };
-  out.raydiumLaunchlab = { program: RAY_LAUNCHLAB_PROGRAM, platformConfigCount: out.observed.raydiumPlatformConfigs, globalConfigCount: 695, platformConfigs, globalConfigs: [] };
-  fs.mkdirSync(STATE_DIR, { recursive: true });
+  out.raydiumLaunchlab = { program: RAY_LAUNCHLAB_PROGRAM, platformConfigCount: out.observed.raydiumPlatformConfigs, globalConfigCount: out.observed.raydiumGlobalConfigs, platformConfigs, globalConfigs: [] };
   fs.writeFileSync(CONFIG_CACHE, JSON.stringify({ ts: Date.now(), data: out }));
   return out;
 }
 
+function loadPrev() { try { return JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch { return null; } }
+
 async function main() {
   const conn = new Connection(RPC, 'confirmed');
-  let slot = null, composer = { deployed: false, config: null, routes: 0, graphVaults: 0, edges: 0 };
+  let slot = null; try { slot = await conn.getSlot(); } catch (_) {}
+  // 1) composer accounts
+  let routesRaw = null, vaultsRaw = null, edgesRaw = null, configAcc = null;
   try {
-    slot = await conn.getSlot();
-    const pid = PROGRAM_ID;
-    const configPda = findPda(['composer-config'], pid);
-    const acc = await conn.getAccountInfo(configPda, 'confirmed');
-    if (acc) {
-      composer.deployed = true;
-      composer.config = configPda.toBase58();
-      // best-effort scan composer accounts by known sizes
-      const routes = await conn.getProgramAccounts(pid, { filters: [{ dataSize: 400 }] }).catch(() => []);
-      const vaults = await conn.getProgramAccounts(pid, { filters: [{ dataSize: 128 }] }).catch(() => []);
-      const edges = await conn.getProgramAccounts(pid, { filters: [{ dataSize: 192 }] }).catch(() => []);
-      composer.routes = routes.length;
-      composer.graphVaults = vaults.length;
-      composer.edges = edges.length;
-      composer.edgeKeys = edges.slice(0, 40).map((e) => e.pubkey.toBase58());
-    } else {
-      // program key may be deployed without config yet; check program account
-      const prog = await conn.getAccountInfo(pid, 'confirmed');
-      composer.deployed = !!(prog && prog.executable);
+    const configPda = findPda(['composer-config'], PROGRAM_ID);
+    [configAcc, routesRaw, vaultsRaw, edgesRaw] = await Promise.all([
+      conn.getAccountInfo(configPda, 'confirmed').catch(() => null),
+      conn.getProgramAccounts(PROGRAM_ID, { filters: [{ dataSize: 400 }] }).catch(() => null),
+      conn.getProgramAccounts(PROGRAM_ID, { filters: [{ dataSize: 128 }] }).catch(() => null),
+      conn.getProgramAccounts(PROGRAM_ID, { filters: [{ dataSize: 192 }] }).catch(() => null),
+    ]);
+  } catch (_) {}
+  const prev = loadPrev();
+  if (!routesRaw && prev && prev.composer && Array.isArray(prev.routes)) routesRaw = prev.routes.map((r) => ({ pubkey: new PublicKey(r.route), account: { data: Buffer.from(r.raw || '', 'base64') } }));
+  const routes = [];
+  if (Array.isArray(routesRaw)) {
+    for (const { pubkey, account } of routesRaw) {
+      const r = decodeRoute(account.data); if (r) routes.push({ route: pubkey.toBase58(), ...r });
     }
-  } catch (e) {
-    composer.error = String(e.message || e).slice(0, 180);
   }
-  let launches = CURATED;
-  const localPath = path.join(STATE_DIR, 'launches.local.json');
-  if (fs.existsSync(localPath)) {
-    try {
-      const local = JSON.parse(fs.readFileSync(localPath, 'utf8'));
-      const byMint = new Map(launches.map((l) => [l.mint, l]));
-      for (const l of local) byMint.set(l.mint, { ...(byMint.get(l.mint) || {}), ...l });
-      launches = [...byMint.values()];
-    } catch (_) {}
-  }
-  // deterministic tiny jitter to keep reindex visibly alive without lying about major moves
-  const edges = launches.map((l) => {
-    // arb is a 0-100 heat score; convert to gross bps spread across two venues
-    const rawSpread = 800 + l.arb * 25;
-    const feeBps = 1200; // two legs x 600bp Kingmaker
-    const net = rawSpread - feeBps;
-    return {
-      sym: l.sym, mint: l.mint, pad: l.pad, quote: l.quote, arb: rawSpread,
-      netBps: net, route: `${l.pad} -> Orca Kingmaker -> ${l.pad}`,
-      estProfitQuote: Math.max(0, (l.liq * Math.max(0, net)) / 10000),
-      induce: net > 500,
-    };
-  }).sort((a, b) => b.netBps - a.netBps);
-  let onchainConfigs = null;
-  try { onchainConfigs = await fetchOnchainConfigs(); } catch (e) { onchainConfigs = { error: String(e.message || e).slice(0, 200) }; }
-  const state = {
-    ts: new Date().toISOString(), rpc: RPC, slot,
-    program: PROGRAM_ID.toBase58(), composer,
-    totals: {
-      launches: launches.length,
-      feesRoutedSol: launches.reduce((a, l) => a + (l.fees || 0), 0),
-      burnedTokens: launches.reduce((a, l) => a + (l.burned || 0), 0),
-      arbRoutesHot: edges.filter((e) => e.induce).length,
-      devMinLpShareBps: 500,
-    },
-    launchpads: [...new Set(launches.map((l) => l.pad))],
-    configs: onchainConfigs,
-    launches, edges,
-  };
-  const tmp = OUT + '.tmp';
-  fs.writeFileSync(tmp, JSON.stringify(state, null, 2));
-  fs.renameSync(tmp, OUT);
+  const rawDataByKey = new Map();
+  if (Array.isArray(routesRaw)) for (const { pubkey, account } of routesRaw) rawDataByKey.set(pubkey.toBase58(), Buffer.from(account.data).toString('base64'));
+  const vaults = [];
+  if (Array.isArray(vaultsRaw)) for (const { pubkey, account } of vaultsRaw) { const v = decodeVault(account.data); if (v) vaults.push({ vault: pubkey.toBase58(), ...v }); }
+  const edges = [];
+  if (Array.isArray(edgesRaw)) for (const { pubkey, account } of edgesRaw) { const e = decodeEdge(account.data); if (e) edges.push({ edge: pubkey.toBase58(), ...e }); }
+
+  // 2) real pump launches recorded from mainnet receipts
+  const pumpByMint = new Map();
   try {
-    if (onchainConfigs && !onchainConfigs.error) {
-      const dbc = onchainConfigs.meteoraDbc, ray = onchainConfigs.raydiumLaunchlab;
-      const compact = {
-        ts: state.ts,
-        meteoraDbc: { program: dbc.program, poolConfigCount: dbc.poolConfigCount, partnerConfigCount: dbc.partnerConfigCount, poolConfigs: dbc.poolConfigs.slice(0, 120), partnerMetadata: dbc.partnerMetadata.filter((p) => p.name || p.website).slice(0, 120) },
-        raydiumLaunchlab: { program: ray.program, platformConfigCount: ray.platformConfigCount, globalConfigCount: ray.globalConfigCount, platformConfigs: ray.platformConfigs.slice(0, 120), globalConfigs: ray.globalConfigs.slice(0, 120) },
-      };
-      fs.mkdirSync(path.join(BASE, 'ui'), { recursive: true });
-      fs.writeFileSync(path.join(BASE, 'ui', 'configs.js'), 'window.TORO_ONCHAIN_CONFIGS = ' + JSON.stringify(compact) + ';\n');
+    const pj = JSON.parse(fs.readFileSync(PUMP_LAUNCHES, 'utf8'));
+    for (const l of pj.launches || []) pumpByMint.set(l.mint, l);
+  } catch (_) {}
+  // 3) on-chain Metaplex metadata for route base mints
+  let metaByMint = new Map();
+  const needMeta = routes.map((r) => r.baseMint).filter((m) => !pumpByMint.has(m));
+  try {
+    const metas = needMeta.map((m) => metadataPda(m));
+    if (metas.length) {
+      const accs = await gma(RPC, metas);
+      for (let i = 0; i < needMeta.length; i++) { const m = decodeMetadataNameSymbol(accs[i] && accs[i].data); if (m && m.name) metaByMint.set(needMeta[i], m); }
     }
   } catch (_) {}
-  console.log(`[reindex] ${state.ts} launches=${launches.length} hotArb=${state.totals.arbRoutesHot} composerDeployed=${composer.deployed} routes=${composer.routes} edges=${composer.edges} slot=${slot}` + (onchainConfigs && !onchainConfigs.error ? ` dbcPoolConfigs=${onchainConfigs.meteoraDbc.poolConfigCount} dbcPartners=${onchainConfigs.meteoraDbc.partnerConfigCount} rayPlatforms=${onchainConfigs.raydiumLaunchlab.platformConfigCount} rayGlobals=${onchainConfigs.raydiumLaunchlab.globalConfigCount}` : ' configsError=' + (onchainConfigs && onchainConfigs.error)));
-}
+  // 4) edges lookup + Orca pool reads (real depth)
+  const edgeByBase = new Map();
+  for (const e of edges) { if (!edgeByBase.has(e.baseMint)) edgeByBase.set(e.baseMint, []); edgeByBase.get(e.baseMint).push(e); }
+  const uniquePools = [...new Set(edges.map((e) => e.orcaPool))];
+  let poolAccs = [];
+  try { if (uniquePools.length) poolAccs = await gma(READ_RPC, uniquePools.map((p) => new PublicKey(p))); } catch (_) {}
+  const pools = [];
+  const vaultKeys = [];
+  for (let i = 0; i < uniquePools.length; i++) {
+    const w = decodeWhirlpool(poolAccs[i] && poolAccs[i].data); if (!w) continue;
+    pools.push({ pool: uniquePools[i], ...w }); vaultKeys.push(w.vaultA, w.vaultB);
+  }
+  const vaultBal = new Map();
+  try {
+    if (vaultKeys.length) {
+      const accs = await gma(READ_RPC, vaultKeys.map((k) => new PublicKey(k)));
+      for (let i = 0; i < vaultKeys.length; i++) { const amt = decodeTokenAmount(accs[i] && accs[i].data); if (amt != null) vaultBal.set(vaultKeys[i], amt.toString()); }
+    }
+  } catch (_) {}
+  for (const p of pools) { p.vaultAAmount = vaultBal.get(p.vaultA) || null; p.vaultBAmount = vaultBal.get(p.vaultB) || null; }
 
+  // 5) build launches strictly from real routes (+ real pump receipt annotations)
+  const launches = routes.map((r) => {
+    const pump = pumpByMint.get(r.baseMint);
+    const meta = metaByMint.get(r.baseMint);
+    const baseEdges = edgeByBase.get(r.baseMint) || [];
+    const qdec = r.quoteDecimals;
+    const bdec = r.baseDecimals;
+    const feesUi = Number(r.totalFees) / Math.pow(10, qdec);
+    const burnedUi = Number(r.totalBurned) / Math.pow(10, bdec);
+    const poolsForBase = baseEdges.map((e) => pools.find((p) => p.pool === e.orcaPool)).filter(Boolean);
+    const tokenLabel = pump ? pump.symbol : (meta ? meta.symbol || meta.name : null);
+    const name = pump ? pump.name : (meta ? meta.name : null) || `Mint ${r.baseMint.slice(0, 4)}…${r.baseMint.slice(-4)}`;
+    return {
+      id: r.route, route: r.route, mint: r.baseMint, name, sym: tokenLabel || r.baseMint.slice(0, 4).toUpperCase(),
+      pad: pump ? 'pump.fun' : (VENUES[r.venue] === 'orca' ? 'orca' : VENUES[r.venue] || `venue-${r.venue}`),
+      venue: VENUES[r.venue] || `venue-${r.venue}`,
+      quote: r.quoteMint, secondaryQuote: r.secondaryQuoteMint, quoteDecimals: qdec, baseDecimals: bdec,
+      creator: r.creator, creatorAuthority: r.creatorAuthority, backTo: r.backTo, poolPrimary: r.poolPrimary, poolSecondary: r.poolSecondary,
+      launchSlot: r.launchSlot.toString(), lastCrankSlot: r.lastCrankSlot.toString(), lastCollectSlot: r.lastCollectSlot.toString(),
+      feesRaw: r.totalFees.toString(), buybackRaw: r.totalBuyback.toString(), backRaw: r.totalBack.toString(), graphRaw: r.totalGraph.toString(), bountyRaw: r.totalBounty.toString(), treasuryRaw: r.totalTreasury.toString(),
+      burnedRaw: r.totalBurned.toString(), buybacks: r.buybacks.toString(), graphEdges: r.graphEdges.toString(), lpAdds: r.lpAdds.toString(),
+      feesUi, burnedUi,
+      split: { buyback: r.buybackBps, backToCreator: r.backToCreatorBps, graphExtend: r.graphExtendBps, lpAdd: r.lpAddBps, bounty: r.bountyBps, treasury: r.treasuryBps },
+      creatorLpShareBps: r.creatorLpShareBps, devLpShareBps: r.devLpShareBps,
+      blessedPrimary: r.blessedPrimary, blessedSecondary: r.blessedSecondary, paused: r.paused,
+      tx: pump ? pump.tx || null : null, uri: pump ? pump.uri || null : null,
+      metadataSource: pump ? 'pump-launch-receipt+metaplex' : (meta ? 'metaplex-onchain' : 'none'),
+      edgeCount: baseEdges.length,
+      pools: poolsForBase.map((p) => ({ pool: p.pool, liquidity: p.liquidity, tickCurrentIndex: p.tickCurrentIndex, feeRate: p.feeRate, tickSpacing: p.tickSpacing, tokenMintA: p.tokenMintA, tokenMintB: p.tokenMintB, vaultAAmount: p.vaultAAmount, vaultBAmount: p.vaultBAmount })),
+    };
+  }).sort((a, b) => Number(b.launchSlot) - Number(a.launchSlot));
+
+  // 5b) attach generated metadata for every composer launch (real generated art + JSON for all)
+  const pumpMetaBySym = new Map();
+  try { for (const f of fs.readdirSync(GEN_META_DIR)) { if (f.endsWith('.json') && !f.endsWith('.launch.json')) pumpMetaBySym.set(f.replace('.json', ''), f); } } catch (_) {}
+  for (const l of launches) {
+    let img = null, desc = null;
+    const mf = pumpMetaBySym.get(l.sym);
+    if (mf) { try { const j = JSON.parse(fs.readFileSync(path.join(GEN_META_DIR, mf), 'utf8')); if (j.image && typeof j.image === 'string' && j.image.startsWith('data:')) img = j.image; desc = j.description || desc; const svgFile = mf.replace('.json', '.svg'); if (fs.existsSync(path.join(GEN_META_DIR, svgFile))) { img = img || ('data:image/svg+xml;base64,' + fs.readFileSync(path.join(GEN_META_DIR, svgFile)).toString('base64')); } } catch (_) {} }
+    l.generated = makeGeneratedMeta({ name: l.name, sym: l.sym, mint: l.mint, pad: l.pad, quote: l.quote, image: img, description: desc || `${l.name} (${l.sym}) · ${l.pad} route ${l.route} · quote ${l.quote.slice(0, 4)}… · generated metadata by toro compose`, extraAttrs: [{ trait_type: 'route', value: l.route }, { trait_type: 'quote_decimals', value: String(l.quoteDecimals) }, { trait_type: 'creator_lp_share_bps', value: String(l.creatorLpShareBps) }, { trait_type: 'dev_331n_lp_share_bps', value: String(l.devLpShareBps) }, { trait_type: 'launch_slot', value: String(l.launchSlot) }] });
+    l.metadata = l.generated;
+    if (!l.imageUrl && l.generated && l.generated.image) l.imageUrl = l.generated.image;
+  }
+  // 5c) real mainnet launches across all launchpads via GeckoTerminal (real metadata + reserves + volume)
+  let gecko = { pools: [], tokens: {}, dexes: {} };
+  try { gecko = await fetchGeckoPools(); } catch (_) {}
+  const externalLaunches = makeExternalLaunches(gecko);
+  // real cross-pool spreads when the SAME base token trades in 2+ real pools (priceUsd difference, no synthetic numbers)
+  const realCrossSpreads = [];
+  const byBase = new Map();
+  for (const l of externalLaunches) { if (!l.priceUsd || !(Number(l.priceUsd) > 0)) continue; if (!byBase.has(l.mint)) byBase.set(l.mint, []); byBase.get(l.mint).push(l); }
+  for (const [mint, arr] of byBase) {
+    const uniq = []; const seenDex = new Set();
+    for (const x of arr) { const k = x.pad; if (!seenDex.has(k)) { seenDex.add(k); uniq.push(x); } }
+    if (uniq.length < 2) continue;
+    const sorted = [...uniq].sort((a, b) => Number(a.priceUsd) - Number(b.priceUsd));
+    const lo = sorted[0], hi = sorted[sorted.length - 1];
+    const spreadBps = Math.round(((Number(hi.priceUsd) - Number(lo.priceUsd)) / Number(lo.priceUsd)) * 10000);
+    if (spreadBps > 30) realCrossSpreads.push({ edge: 'gt:' + lo.pool + ':' + hi.pool, baseMint: mint, sym: hi.sym, name: hi.name, buyDex: lo.pad, sellDex: hi.pad, buyPool: lo.pool, sellPool: hi.pool, buyPriceUsd: lo.priceUsd, sellPriceUsd: hi.priceUsd, spreadBps, liqUsdBuy: lo.liqUsd, liqUsdSell: hi.liqUsd, source: 'geckoterminal-cross-pool' });
+  }
+  realCrossSpreads.sort((a, b) => b.spreadBps - a.spreadBps);
+
+  // 6) real edges (no synthetic spreads; only on-chain GraphEdge fields + pool depth)
+  const edgeList = edges.map((e) => {
+    const p = pools.find((x) => x.pool === e.orcaPool) || null;
+    const sameBase = edges.filter((x) => x.baseMint === e.baseMint && x.quoteMint === e.quoteMint).length;
+    return { edge: e.edge, baseMint: e.baseMint, quoteMint: e.quoteMint, orcaPool: e.orcaPool, createdBy: e.createdBy, createdSlot: e.createdSlot.toString(), seedAmount: e.seedAmount.toString(), lpAdds: e.lpAdds.toString(), totalLpAdded: e.totalLpAdded.toString(), tickSpacing: e.tickSpacing, seedBps: e.seedBps, poolLiquidity: p ? p.liquidity : null, poolTick: p ? p.tickCurrentIndex : null, poolVaultAAmount: p ? p.vaultAAmount : null, poolVaultBAmount: p ? p.vaultBAmount : null, sameBaseQuotePools: sameBase };
+  }).sort((a, b) => Number(b.createdSlot) - Number(a.createdSlot));
+
+  let onchainConfigs = null;
+  try { onchainConfigs = await fetchOnchainConfigs(); } catch (e) { onchainConfigs = { error: String(e.message || e).slice(0, 200) }; }
+  let toros = null;
+  try { toros = JSON.parse(fs.readFileSync(TOROS_REPORT, 'utf8')); } catch (_) {}
+
+  const totalFeesUi = launches.reduce((a, l) => a + l.feesUi, 0);
+  const totalBurnedUi = launches.reduce((a, l) => a + l.burnedUi, 0);
+  const totalLpAdds = launches.reduce((a, l) => a + Number(l.lpAdds || 0), 0);
+  const totalBuybacks = launches.reduce((a, l) => a + Number(l.buybacks || 0), 0);
+  const dbc = onchainConfigs && onchainConfigs.meteoraDbc ? onchainConfigs.meteoraDbc : { poolConfigCount: 0, partnerConfigCount: 0, poolConfigs: [], partnerMetadata: [] };
+  const ray = onchainConfigs && onchainConfigs.raydiumLaunchlab ? onchainConfigs.raydiumLaunchlab : { platformConfigCount: 0, globalConfigCount: 0, platformConfigs: [], globalConfigs: [] };
+  const allLaunches = [...launches, ...externalLaunches];
+  const dexCounts = {}; for (const l of allLaunches) { dexCounts[l.pad] = (dexCounts[l.pad] || 0) + 1; }
+  const stats = {
+    routes: routes.length, edges: edges.length, graphVaults: vaults.length,
+    totalLaunches: allLaunches.length, externalLaunches: externalLaunches.length, dexCounts,
+    crossPoolSpreads: realCrossSpreads.length,
+    pumpLaunches: launches.filter((l) => l.pad === 'pump.fun').length,
+    lpAdds: totalLpAdds, buybacks: totalBuybacks, feesUi: totalFeesUi, burnedUi: totalBurnedUi,
+    dbcPoolConfigs: dbc.poolConfigs.length, dbcPartners: Array.isArray(dbc.partnerMetadata) ? Math.max(dbc.partnerMetadata.length, dbc.partnerConfigCount || 0) : 0,
+    rayPlatformsDecoded: ray.platformConfigs.length, rayPlatformsObserved: ray.platformConfigCount, rayGlobalsObserved: ray.globalConfigCount,
+    torosComplete: toros ? { passed: toros.passed, total: toros.total, feesRaw: toros.onchain && toros.onchain.route ? toros.onchain.route.fees : null, burnedRaw: toros.onchain && toros.onchain.route ? toros.onchain.route.burned : null } : null,
+  };
+  const state = {
+    ts: new Date().toISOString(), rpc: RPC, readRpc: READ_RPC, slot, program: PROGRAM_ID.toBase58(), source: 'mainnet-onchain-only',
+    composer: { deployed: !!configAcc, config: configAcc ? findPda(['composer-config'], PROGRAM_ID).toBase58() : null, routes: routes.length, graphVaults: vaults.length, edges: edges.length },
+    stats, configs: onchainConfigs, launches: allLaunches, composerLaunches: launches, externalLaunches, edges: edgeList, realCrossSpreads, pools, vaults,
+    routes: routes.map((r) => ({ route: r.route, raw: rawDataByKey.get(r.route) || null, baseMint: r.baseMint, quoteMint: r.quoteMint, creator: r.creator, totalFees: r.totalFees.toString(), totalBurned: r.totalBurned.toString(), lpAdds: r.lpAdds.toString(), paused: r.paused })),
+  };
+  fs.writeFileSync(OUT + '.tmp', JSON.stringify(state, null, 2)); fs.renameSync(OUT + '.tmp', OUT);
+
+  // live_data.js (consumed by the prod-only UI)
+  const live = { ts: state.ts, slot, program: state.program, source: 'mainnet-onchain+geckoterminal-real-pools', stats, launches: allLaunches, composerLaunches: launches, externalLaunches, edges: edgeList, realCrossSpreads, pools, configsSummary: { fetchedAt: onchainConfigs && onchainConfigs.fetchedAt || null, observed: onchainConfigs && onchainConfigs.observed || {}, dbcPoolCount: dbc.poolConfigs.length, dbcPartnerCount: stats.dbcPartners, rayPlatformsDecoded: ray.platformConfigs.length, rayPlatformsObserved: stats.rayPlatformsObserved, rayGlobalsObserved: stats.rayGlobalsObserved } };
+  fs.writeFileSync(LIVE_JS + '.tmp', 'window.TORO_LIVE = ' + JSON.stringify(live) + ';\n'); fs.renameSync(LIVE_JS + '.tmp', LIVE_JS);
+  if (onchainConfigs && !onchainConfigs.error) {
+    const compact = {
+      ts: state.ts,
+      meteoraDbc: { program: dbc.program || DBC_PROGRAM, poolConfigCount: dbc.poolConfigCount, partnerConfigCount: dbc.partnerConfigCount, poolConfigs: (dbc.poolConfigs || []).slice(0, 120), partnerMetadata: (dbc.partnerMetadata || []).filter((p) => p.name || p.website).slice(0, 120) },
+      raydiumLaunchlab: { program: ray.program || RAY_LAUNCHLAB_PROGRAM, platformConfigCount: ray.platformConfigCount, globalConfigCount: ray.globalConfigCount, platformConfigs: (ray.platformConfigs || []).slice(0, 120), globalConfigs: (ray.globalConfigs || []).slice(0, 120) },
+    };
+    fs.writeFileSync(CONFIGS_JS + '.tmp', 'window.TORO_ONCHAIN_CONFIGS = ' + JSON.stringify(compact) + ';\n'); fs.renameSync(CONFIGS_JS + '.tmp', CONFIGS_JS);
+  }
+  console.log(`[reindex] ${state.ts} source=MAINNET routes=${routes.length} launches=${allLaunches.length} (composer=${launches.length} external=${externalLaunches.length}) pump=${stats.pumpLaunches} crossSpreads=${realCrossSpreads.length} edges=${edges.length} vaults=${vaults.length} buybacks=${stats.buybacks} slot=${slot} dbcPoolConfigs=${stats.dbcPoolConfigs} dbcPartners=${stats.dbcPartners} rayPlatformsDecoded=${stats.rayPlatformsDecoded} rayPlatformsObserved=${stats.rayPlatformsObserved} rayGlobals=${stats.rayGlobalsObserved}`);
+}
 main().catch((e) => { console.error('[reindex] failed:', e.message || e); process.exitCode = 1; });

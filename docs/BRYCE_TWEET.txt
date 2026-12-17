@@ -3,10 +3,10 @@ CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump is the central quote asset of toro 
 We didn't build another launchpad. We built the mechanism-design layer that turns launch fees into locked Orca liquidity, burns, and a permissionless crank economy. Live on Solana mainnet.
 
 Repo: https://github.com/staccDOTsol/launch-composer
-UI: https://nash-trading.jarettrsdunn.workers.dev (nash.trading DNS propagation pending)
+UI: https://nash.trading (DNS live, TLS cert pending) / https://nash-trading.jarettrsdunn.workers.dev
 Program: GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68
 
-HYPOTHESIS (stated before the build): Launchpads don't fail on throughput, they fail on incentive compatibility. If every actor — creator, dev, buyer, seller, sniper, copytrader, cranker, arbitrageur — faces a truthful on-chain payoff (5% hard floor for dev 331n, permanently locked creator/dev Orca positions, six-bucket fee split validated on-chain, random graph extension, arb profit shared with the graph vault), permissionless actors do the work a team would otherwise do by hand. The chain is commodity. Mechanism design is the product.
+HYPOTHESIS (stated before the build): Launchpads don't fail on throughput, they fail on incentive compatibility. If every actor — creator, dev, buyer, seller, sniper, copytrader, cranker, arbitrageur — faces a truthful on-chain payoff (5% hard floor for dev stacc, permanently locked creator/dev Orca positions, six-bucket fee split validated on-chain, random graph extension, arb profit shared with the graph vault), permissionless actors do the work a team would otherwise do by hand. The chain is commodity. Mechanism design is the product.
 
 1/ WHAT WE SET OUT TO DO — painpoints, ethos, provenance
 
@@ -19,7 +19,7 @@ Ethos:
 • Truth on-chain or it didn't happen: every claim has a program account, a tx signature, or an executable test.
 • Mechanism over marketing: instead of writing "aligned incentives" in a deck, put a payoff matrix on the page and compute every pure and mixed Nash equilibrium live in JS.
 • Permissionless and unrestricted: no admin custody; pause is bounded to route creation; configs and partner metadata are indexed from chain; any quote mint can be passed to launch_route_quote / launch_pump_v2 — the program enforces payoffs, not a preferred-asset list.
-• The dev floor is non-negotiable: 331n gets ≥5% of every LP add (500 bps), combined creator+dev ≤50%, both locked separately forever via Orca lock_position. Creators can't vote themselves out of the floor.
+• The dev floor is non-negotiable: stacc gets ≥5% of every LP add (500 bps), combined creator+dev ≤50%, both locked separately forever via Orca lock_position. Creators can't vote themselves out of the floor.
 
 Provenance:
 • Anchor v2 (anchor-lang 2.0.0-rc.4) + Pinocchio, built and deployed as SBPFv3. Mainnet rejects v0/1/2; local Solana CLI refuses v3 — so we wrote our own JS loader deployer with ExtendProgram and slot-gated upgrades.
@@ -37,11 +37,11 @@ Spec hit rate: 13 shipped, 1 partial (npm staged publish processing), 1 external
 
 ✅ Six-bucket fee split on-chain with hard validation (sum 10,000; bounty ≤2,000; graph buckets ≤6,000).
 
-✅ Creator + dev 331n LP shares, dev floor 500 bps, combined cap 5,000 bps; three separate Orca positions in one instruction (crank_lp_add_split, 45 remaining accounts, v0 + Address Lookup Table on mainnet).
+✅ Creator + dev stacc LP shares, dev floor 500 bps, combined cap 5,000 bps; three separate Orca positions in one instruction (crank_lp_add_split, 45 remaining accounts, v0 + Address Lookup Table on mainnet).
 
 ✅ Permanent locks via real Orca lock_position. Issue: Orca requires both funder and position_authority as signers — fixed with dual PDA seeds; frozen state=2 + LockConfig verified on-chain.
 
-✅ Fee claims: Orca update_fees_and_rewards then collect_fees_v2, 15 remaining accounts; mainnet claims paid creator +44,995, dev 331n +20,997, GraphVault +233,976.
+✅ Fee claims: Orca update_fees_and_rewards then collect_fees_v2, 15 remaining accounts; mainnet claims paid creator +44,995, dev stacc +20,997, GraphVault +233,976.
 
 ✅ crank_fees: routes 6 buckets, swaps buyback leg through real Orca swap_v2, burns the bought base. CENTRAL Phase 5 totals: fees 5,000,000 / bought 1,500,000 / burned 1,282,148.
 
@@ -53,17 +53,17 @@ Spec hit rate: 13 shipped, 1 partial (npm staged publish processing), 1 external
 
 ✅ On-chain config index: 10,474 Raydium LaunchLab platform configs / 695 globals observed, 882 Meteora DBC PartnerMetadata + 1 PoolConfig decoded live, 5 LaunchLab platforms decoded, persisted to cache + UI every 8 s in launchd.
 
-✅ Mechanism-design UI: Explore, Create (all launchpad paths + inputs), Arb Reindex, Nash Tables (12 matrices, pure NE by enumeration + 2×2 mixed NE by closed form), Clout Brag; deployed as Cloudflare Worker + assets (nash-trading.jarettrsdunn.workers.dev). Issue: Cloudflare Pages API 500'd on the old endpoint → Worker + assets with custom domain route; nash.trading DNS still propagating.
+✅ Prod-only live UI at nash.trading + nash-trading.jarettrsdunn.workers.dev: 76 real mainnet launches indexed (26 composer routes + 50 live DEX pools across pump.fun, Meteora, Raydium, Orca and more via GeckoTerminal), generated metadata (art + JSON) for every single launch, real OHLCV charts, Atlas Router/swap widget, wallet connect (Phantom/Backpack/Solflare/OKX injected) and an end-to-end mainnet launch flow (wallet builds + signs launch_route_quote + set_lp_shares with a real new mint). No demo/sample data anywhere. Issues: Cloudflare Pages API 500'd → Worker + assets; DNS for nash.trading now resolves (A 104.21.37.7 / 172.67.202.41, HTTP 200) while edge TLS cert issuance finishes; local ISP resolver cache flushed.
 
 ✅ toroSOL full cycle — 11/11 verified on mainnet (initial flow 8/11 + resume 3/3):
   • real toroSOL-quoted Orca Kingmaker pool 3mkDuoLA…, GraphVault seeded from 50M toroSOL gross → 44,458,425 net after the Token-2022 transfer fee;
   • 3 real Orca positions, split LP adds 1500/700 → later split into LOCKED creator/dev positions;
-  • locks landed on mainnet: creator sig 39RuEpMT2g…, dev 331n sig 3fcrBXWR5r… — both token accounts state=2 (frozen) with real Orca LockConfig accounts;
-  • real Orca swaps 3aBBYNDaTM… and 2pYxaKKAJa…; collect_lp_fees paid creator +24,188, dev 331n +11,287, GraphVault +162,474 (first pass) and +8,767 / +4,091 / +45,590 (second pass);
+  • locks landed on mainnet: creator sig 39RuEpMT2g…, dev stacc sig 3fcrBXWR5r… — both token accounts state=2 (frozen) with real Orca LockConfig accounts;
+  • real Orca swaps 3aBBYNDaTM… and 2pYxaKKAJa…; collect_lp_fees paid creator +24,188, dev stacc +11,287, GraphVault +162,474 (first pass) and +8,767 / +4,091 / +45,590 (second pass);
   • crank_fees sig fdnDQuGqAq…: feeVaultReceived 1,188,000 → split + real buyback swap + burn; cumulative route totals fees 5,643,000 / buyback 1,692,900 / burned 1,367,059 / buybacks 3, fee vault zero, GraphVault toroSOL ATA 29,773,027.
   Issues overcome: Token-2022 toroSOL accounts need 182 bytes for the TransferFeeAmount extension (165 fails); dynamic tick arrays are the new cheap sparse version (148 bytes empty / 260 bytes with one initialized tick, not the old dense arrays) and a swap only has 3 tick arrays in the sequence — pushing price past the initialized liquidity band at tick 2816 ran out of initialized dynamic arrays → TickArraySequenceInvalidIndex 6038. Fixed with fresh pool reads, adaptive in-range swaps, and polling past stale RPC reads.
 
-🟡 SDK/CLI: crates.io launch-composer-sdk 0.1.1 and PyPI launch-composer-sdk 0.1.1 live, adding the quote policy (CENTRAL → toroSOL → VRF/Nash random; Pump plan "if it can quote, do quote" for daemons) across JS/Rust/Python SDKs + CLI quote command. npm launch-composer-sdk 0.1.1 was accepted by npm staged publishing (temporary 0.0.0-stage placeholder is live while the 0.1.1 tarball finishes processing).
+🟡 SDK/CLI: crates.io launch-composer-sdk 0.1.1 and PyPI launch-composer-sdk 0.1.1 live, adding the quote policy (CENTRAL → toroSOL → VRF/Nash random; Pump plan "if it can quote, do quote" for daemons) across JS/Rust/Python SDKs + CLI quote command. npm launch-composer-sdk 0.1.1 was accepted by npm staged publishing; the registry currently shows only the temporary 0.0.0-stage placeholder while the 0.1.1 tarball finishes processing (real npm status, no spin).
 
 ✅ Pump "if it can quote, do quote" (daemon/player strategy): our launch daemons try the requested quote on Pump create_v2 and let Pump QuoteControl decide. Reality check from probes: QuoteControl accepts WSOL/USDC and rejects CENTRAL/toroSOL with 6063 — recorded as a capability fact, not a blocker. The daemon falls back per plan; the program and users are not restricted: launch_route_quote puts CENTRAL first on Orca, toroSOL second, and arbitrary quote mints always work.
 
@@ -77,9 +77,9 @@ No spin — still cooking: more mainnet Pump launches + real buys and sells, arm
 
 • Dynamic tick arrays turned out to be the cheap sparse version — 148 bytes empty, 260 bytes with one initialized tick, versus the old dense arrays — and the 6038 after crossing the liquidity edge became a precise mechanism insight: swap sizing must stay inside initialized liquidity or explicitly extend dynamic arrays.
 
-• toroSOL through the Token-2022 transfer fee worked end-to-end on real Orca — graph extend, split LP into permanently locked creator/dev positions, direct fee claims for creator/331n/GraphVault, and crank_fees buyback swap + burn, all verified on-chain 11/11.
+• toroSOL through the Token-2022 transfer fee worked end-to-end on real Orca — graph extend, split LP into permanently locked creator/dev positions, direct fee claims for creator/stacc/GraphVault, and crank_fees buyback swap + burn, all verified on-chain 11/11.
 
-• On-chain config index with zero backend: two discriminators and curated keys surfaced 10,474 LaunchLab platform configs and 882 DBC partners into the UI from public RPC, refreshed on a launchd timer.
+• Prod-only indexing with zero backend: live mainnet composer accounts + GeckoTerminal pools give 76 real launches across launchpads with generated art/JSON for every one; 10,481 LaunchLab platform configs observed, 5 decoded live, 882 DBC PartnerMetadata decoded, refreshed on a launchd timer; UI streams mainnet slot every 2.5s + Atlas toroSOL SSE every 5s, charts real OHLCV, and swaps/lauches through your own wallet.
 
 • Pump create_v2 CPI with real metadata and real players as creators: 4 live coins on the first mainnet batch; the CENTRAL/toroSOL probe produced a concrete QuoteControl fact (6063) and a clean daemon fallback instead of a silent failure.
 
