@@ -146,12 +146,12 @@ tr:hover td{background:rgba(255,255,255,.018)}
   <div class="top">
     <div class="brand"><div class="logo">T</div> toro<span style="color:var(--muted);font-weight:600">compose</span> <span class="pill live"><span class="dot"></span> LIVE MAINNET</span></div>
     <div class="nav" id="nav">
-      <button data-tab="explore" class="on">Explore</button>
-      <button data-tab="create">Create</button>
-      <button data-tab="portfolio">Portfolio</button>
-      <button data-tab="arb">Arb Reindex</button>
-      <button data-tab="swap">Swap</button>
-      <button data-tab="brag">Brag</button>
+      <button data-tab="explore" class="on">🔥 Explore</button>
+      <button data-tab="create">🚀 Create</button>
+      <button data-tab="portfolio">💼 Bags</button>
+      <button data-tab="arb">👑 Arb</button>
+      <button data-tab="swap">⚡ Swap</button>
+      <button data-tab="brag">𝕏 Brag</button>
     </div>
     <div class="row">
       <button class="btn sm walletBtn" id="walletBtn" onclick="connectWallet()">Connect Wallet</button>
@@ -165,7 +165,7 @@ tr:hover td{background:rgba(255,255,255,.018)}
   <!-- EXPLORE -->
   <section id="tab-explore">
     <div class="row between" style="margin-bottom:10px">
-      <div><h2>🔥 cooked on mainnet <span class="pill live pulse" id="livePulse"><span class="dot"></span> <span id="liveSlot">streaming</span></span></h2><div class="muted small" id="liveSub">Kingmaker cascade · LP locked · fees → buyback + burn · bumping live</div></div>
+      <div><h2>🔥 freshly cooked <span class="pill live pulse" id="livePulse"><span class="dot"></span> LIVE</span></h2><div class="muted small" id="liveSub">fees → buyback burn · LP locked · 20min bag rule · bumping live</div></div>
       <div class="row">
         <input class="input" id="search" placeholder="search name / symbol / mint…" style="width:220px"/>
         <select id="sort" style="width:180px">
@@ -434,11 +434,11 @@ function renderStats(){
     ['coins cooked','lime',fmt(launches.length,0),'live on mainnet · 0 demo'],
     ['fees juiced','cyan',fmtUsd(st.feesUsd),'USD at tx time · historical candles'],
     ['bags burned','pink',fmtUsd(st.burnedUsd),'USD spent at buyback time'],
-    ['Kingmaker pools','purple',fmt(st.edges||0,0),'Orca infra · 600bp cascade'],
-    ['LP added','gold',fmtUsd(st.lpAddedUsd),'USD at LP-add time · locked LP'],
-    ['buybacks','lime',fmtUsd(st.buybackUsd),`USD at crank time · ${fmt(st.buybacks||0,0)} cranks · ${fmt(st.pumpLaunches||0,0)} pump.fun`],
+    ['degen volume','purple',fmtUsd((st.liveActivity||{}).pumpVolumeUsd||0),`${(st.liveActivity||{}).pumpTrades||0} pump roundtrips · ${(st.liveActivity||{}).orcaSwaps||0} Orca swaps`],
+    ['LP locked','gold',fmtUsd(st.lpAddedUsd),'USD at LP-add time · graph + creator + stacc'],
+    ['player actions','lime',fmt((st.liveActivity||{}).actions||0,0),`${(st.liveActivity||{}).claimsCount||0} claims · ${(st.liveActivity||{}).crankFeesCount||0} fee cranks · ${st.buybacks||0} buybacks`],
   ].map(([k,cl,v,d])=>`<div class="stat ${cl}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join('');
-  $('ticker').innerHTML=`<span class="pulse">🟢 <b id="slotTicker">${liveData.slot||'…'}</b> mainnet slot</span><span>🍳 <b>${st.routes||launches.length}</b> coins cooked</span><span>🎯 <b>${st.pumpLaunches||0}</b> on pump.fun</span><span>👑 <b>${st.edges||0}</b> Kingmaker pools</span><span>💸 <b>${fmtUsd(st.feesUsd)}</b> fees juiced</span><span>🔥 <b>${fmtUsd(st.burnedUsd)}</b> burned</span><span>🔒 <b>${fmtUsd(st.lpAddedUsd)}</b> LP added</span><span>🎨 <b>${launches.length}</b> real arts</span>`;
+  $('ticker').innerHTML=`<span>🍳 <b>${st.routes||launches.length}</b> coins cooked</span><span>🎯 <b>${st.pumpLaunches||0}</b> pump.fun</span><span>👑 <b>${st.edges||0}</b> Kingmaker pools</span><span>💸 <b>${fmtUsd(st.feesUsd)}</b> fees juiced</span><span>🔥 <b>${fmtUsd(st.burnedUsd)}</b> burned</span><span>🔒 <b>${fmtUsd(st.lpAddedUsd)}</b> LP locked</span><span>📈 <b>${fmtUsd((st.liveActivity||{}).pumpVolumeUsd||0)}</b> degen volume</span><span>⚡ <b>${(st.liveActivity||{}).actions||0}</b> player actions</span><span>🤖 <b>${st.aiGenerated||0}</b> AI-cooked</span>`;
 }
 function renderRails(){
   const counts={};launches.forEach(l=>counts[l.pad]=(counts[l.pad]||0)+1);
@@ -609,8 +609,6 @@ async function routePreview(){const q=`/live/route?inputMint=${$('swapIn').value
 async function executeSwap(){try{if(!WALLET)await connectWallet();if(!WALLET)return;const st=$('swapStatus');st.textContent='building swap tx…';const j=await atlas(`/live/swap?inputMint=${$('swapIn').value}&outputMint=${$('swapOut').value}&amount=${encodeURIComponent($('swapAmount').value||'0')}&slippageBps=100&userPublicKey=${WALLET.publicKey}`);const d=j.data||j;if(!d.swapTransaction){st.textContent='no swap tx: '+(j.error?.code||j.error?.detail||'route unavailable');$('routeOut').textContent=JSON.stringify(j,null,2).slice(0,1200);return}st.textContent='waiting for wallet signature…';const sig=await signAndSend(d.swapTransaction);st.textContent='confirming '+sig.slice(0,10)+'…';await waitSigMainnet(sig);st.textContent='swapped ✓ '+sig.slice(0,10)+'…';toast('swap confirmed '+sig.slice(0,8)+'…');$('routeOut').textContent=JSON.stringify({sig,adapter:d.adapter||d.routeKind,explorer:'https://solscan.io/tx/'+sig},null,2)}catch(e){$('swapStatus').textContent='swap failed: '+(e.message||e)}}
 function renderToros(){const t=ATLAS_STATE.toros;const el=$('torosLive');if(!el)return;if(!t){el.textContent='waiting for Atlas toroSOL stream…';return}el.innerHTML=`<div class="numBig">${fmtUsd(t.priceUsd||t.price?.usdPrice)}</div><div class="row" style="margin:8px 0"><span class="pill">24h ${t.priceChange24hPct!=null?Number(t.priceChange24hPct).toFixed(2)+'%':'—'}</span><span class="pill">liq ${fmtUsd(t.liquidityUsd||t.liquidity)}</span><span class="pill">vol ${fmtUsd(t.volume24hUsd||t.volume24h)}</span></div><div class="term" style="font-size:10px;max-height:160px">${JSON.stringify({provider:t.priceSource||'Atlas',mint:t.mint||'Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt',pairs:(t.pairs||[]).slice(0,3).map(p=>({dex:p.dexId,price:p.priceUsd,liq:p.liquidityUsd||p.liquidity}))},null,2)}</div>`}
 function startLiveStream(){
-  // real mainnet slot ticker (2s)
-  setInterval(async()=>{try{const slot=await rpcCall('getSlot');ATLAS_STATE.slot=slot;const e=$('slotTicker');if(e)e.textContent=slot;const ls=$('liveSlot');if(ls)ls.textContent='slot '+slot}catch(_){}},2500);
   // Atlas SSE live stream (real providers: toroSOL + toroSOL pairs)
   try{const es=new EventSource('https://atlas.holosol.xyz/live/stream?channels=torosOL&intervalMs=5000');es.addEventListener('torosOL',ev=>{try{const d=JSON.parse(ev.data);ATLAS_STATE.toros=d.data||d;renderToros();renderStats()}catch(_){}});es.onerror=()=>{};}catch(_){}
   atlas('/live/torosOL').then(j=>{ATLAS_STATE.toros=j.data||j;renderToros()}).catch(()=>{});
@@ -622,10 +620,12 @@ function startLiveStream(){
 function openChartById(id){const l=launches.find(x=>x.id===id);if(l)openChart(l)}
 async function openChart(l){curChart=l;$('chartModal').classList.remove('hide');$('chartTitle').textContent='$'+l.sym+' · '+l.name;$('chartSub').textContent=l.pad+' · '+l.mint;$('chartPrice').textContent=l.priceUsd?'$'+Number(l.priceUsd).toPrecision(4):'price via router';$('chartLiq').textContent='liq '+(l.isExt?fmtUsd(l.liqUsd):(l.pools?.length?l.pools.length+' orca pool':'—'));$('chartVol').textContent='vol24 '+(l.isExt?fmtUsd(l.vol24Usd):'—');$('chartMeta').textContent=(l.generated?'metadata ✓ generated':'metadata pending');$('chartLink').href=l.isExt?`https://www.geckoterminal.com/solana/pools/${l.pool}`:`https://solscan.io/account/${l.route||l.mint}`;const art=$('chartArt');if(l.img){art.src=l.img;art.style.display='block'}else art.style.display='none';const canvas=$('chartCanvas');const ctx=canvas.getContext('2d');canvas.width=canvas.clientWidth*2||1200;canvas.height=480;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#8b94a7';ctx.font='16px monospace';ctx.fillText('loading live candles…',20,40);
   try{let bars=[];if(l.pool){const r=await fetch('/api/gecko/networks/solana/pools/'+l.pool+'/ohlcv/minute?aggregate=1&limit=120');const j=await r.json();bars=(j.data?.attributes?.ohlcv_list||[]).slice().reverse()}if(!bars.length&&l.mint){const pj=await atlas('/live/pairs?mint='+l.mint);const pairs=pj.data?.pairs||[];if(pairs[0]){const pool=pairs[0].pairAddress;const r=await fetch('/api/gecko/networks/solana/pools/'+pool+'/ohlcv/minute?aggregate=1&limit=120');const j=await r.json();bars=(j.data?.attributes?.ohlcv_list||[]).slice().reverse();if(l.isExt===false&&pairs[0]){$('chartSub').textContent=l.pad+' · '+l.mint+' · live DEX pair '+pairs[0].dexId}}}
-    if(!bars.length){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#8b94a7';ctx.font='16px monospace';ctx.fillText('no public OHLCV candles for this pool yet — launching/liquidity is real on-chain',20,40);return}
+    if(!bars.length && l.trades && l.trades.length){drawTradeChart(ctx,l.trades,canvas.width,canvas.height);$('chartPrice').textContent='real fills';return}
+    if(!bars.length){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#8b94a7';ctx.font='16px monospace';ctx.fillText('no trades recorded yet — be first',20,40);return}
     drawCandles(ctx,bars,canvas.width,canvas.height);$('chartPrice').textContent='$'+Number(bars[bars.length-1][4]).toPrecision(4);
   }catch(e){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#ff7c8a';ctx.font='16px monospace';ctx.fillText('chart unavailable: '+String(e.message||e).slice(0,80),20,40)}}
 function drawCandles(ctx,bars,W,H){ctx.clearRect(0,0,W,H);const pad=24,ph=H-pad*2,pw=W-pad*2;const hi=Math.max(...bars.map(b=>b[2])),lo=Math.min(...bars.map(b=>b[3]));const rng=(hi-lo)||hi||1;const y=v=>pad+ph-(v-lo)/rng*ph;ctx.strokeStyle='#1a1f28';for(let i=0;i<=4;i++){const yy=pad+ph*i/4;ctx.beginPath();ctx.moveTo(pad,yy);ctx.lineTo(W-pad,yy);ctx.stroke()}const cw=pw/bars.length;bars.forEach((b,i)=>{const [t,o,h,l2,c]=b;const up=c>=o;const x=pad+i*cw+cw/2;ctx.strokeStyle=up?'#33e08a':'#ff4f6d';ctx.fillStyle=up?'#33e08a':'#ff4f6d';ctx.beginPath();ctx.moveTo(x,y(h));ctx.lineTo(x,y(l2));ctx.stroke();const bw=Math.max(2,cw*0.62);const y1=y(Math.max(o,c)),y2=y(Math.min(o,c));ctx.fillRect(x-bw/2,y1,bw,Math.max(1,y2-y1))});ctx.fillStyle='#8b94a7';ctx.font='13px monospace';ctx.fillText('H '+Number(hi).toPrecision(5),pad,16);ctx.fillText('L '+Number(lo).toPrecision(5),pad,H-6);ctx.fillText(bars.length+' real minute candles · GeckoTerminal',W-360,16)}
+function drawTradeChart(ctx,tr,W,H){ctx.clearRect(0,0,W,H);const pad=26,ph=H-pad*2,pw=W-pad*2;const prices=tr.map(t=>t.price);const hi=Math.max(...prices),lo=Math.min(...prices);const rng=(hi-lo)||hi||1;const maxQ=Math.max(...tr.map(t=>t.quoteIn||1));const x=i=>pad+(tr.length===1?pw/2:pw*i/(tr.length-1));const y=v=>pad+ph-(v-lo)/rng*ph;ctx.strokeStyle='#1a1f28';for(let i=0;i<=4;i++){const yy=pad+ph*i/4;ctx.beginPath();ctx.moveTo(pad,yy);ctx.lineTo(W-pad,yy);ctx.stroke()}tr.forEach((t,i)=>{const bh=(t.quoteIn/maxQ)*(ph*0.22);ctx.fillStyle=((t.buySig&&!t.sellSig)||i%2===0)?'rgba(60,224,138,.28)':'rgba(255,92,122,.25)';ctx.fillRect(x(i)-(tr.length>1?pw/tr.length*0.3:8),H-pad-bh,tr.length>1?pw/tr.length*0.6:16,bh)});ctx.strokeStyle='#c8ff3d';ctx.lineWidth=3;ctx.beginPath();tr.forEach((t,i)=>{const xx=x(i),yy=y(t.price);if(i===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy)});ctx.stroke();ctx.fillStyle='#c8ff3d';tr.forEach((t,i)=>{ctx.beginPath();ctx.arc(x(i),y(t.price),4,0,7);ctx.fill()});ctx.fillStyle='#8b94a7';ctx.font='13px monospace';ctx.fillText('real recorded trades · '+tr.length+' fills · price SOL/token',pad,16);ctx.fillText('hi '+hi.toExponential(2)+' · lo '+lo.toExponential(2),pad,H-6)}
 function closeChart(){$('chartModal').classList.add('hide')}
 function bragFromChart(){if(curChart){quickBragById(curChart.id)}closeChart()}
 
@@ -750,7 +750,7 @@ function renderCoinPage(l){const el=$('coinPage');if(!el)return;if(!l){el.innerH
   <div class="formGrid" style="grid-template-columns:.9fr 1.1fr;gap:16px">
     <div class="panel" style="padding:0;overflow:hidden">
       ${l.img?`<img src="${l.img}" alt="${l.name} art" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"/>`:''}
-      <div style="padding:14px"><div class="symBig" style="font-size:30px;color:#fff">$${l.sym}</div><div class="muted" style="font-weight:600">${l.name}</div>${l.description?`<div class="small muted" style="margin-top:8px">${l.description}</div>`:''}
+      <div style="padding:14px"><div class="symBig" style="font-size:30px;color:#fff">$${l.sym}</div><div class="muted" style="font-weight:600">${l.name}</div>${l.description?`<div class="small" style="margin-top:8px;font-weight:600">${l.description}</div>`:''}
       <div class="row" style="margin-top:10px"><button class="btn sm primary" onclick="openSwapFor('${l.mint}',false)">🟢 BUY</button><button class="btn sm cyan" onclick="openSwapFor('${l.mint}',true)">🔴 SELL</button><button class="btn sm" onclick="copyText('${l.mint}')">copy CA</button><button class="btn sm pink" onclick="quickBragById('${l.id}')">𝕏 brag</button></div></div>
     </div>
     <div style="display:flex;flex-direction:column;gap:12px">
@@ -759,12 +759,12 @@ function renderCoinPage(l){const el=$('coinPage');if(!el)return;if(!l){el.innerH
       <div class="bar" style="margin-top:8px">${[l.split.buyback,l.split.backToCreator,l.split.graphExtend,l.split.lpAdd,l.split.bounty,l.split.treasury].map((x,i)=>`<i style="width:${Math.max(2,x/100)}%;background:${['var(--pink)','var(--lime)','var(--cyan)','var(--purple)','var(--gold)','#6d7785'][i]}"></i>`).join('')}</div>
       <div class="row" style="margin-top:8px"><span class="pill">creator LP ${l.creatorLpShareBps/100}%</span><span class="pill">stacc LP ${l.devLpShareBps/100}%</span><span class="pill">LP adds ${l.lpAdds||'0'}</span><span class="pill">launch slot ${l.launchSlot}</span></div></div>
       <div class="panel"><div class="row between" style="margin-bottom:8px"><h3>📈 live chart</h3><button class="btn sm cyan" onclick="openChartById('${l.id}')">open full chart</button></div><canvas id="coinChart" style="width:100%;height:200px;background:#060708;border-radius:10px;border:1px solid var(--line)"></canvas></div>
-      <div class="panel"><h3 style="margin-bottom:6px">🔗 on-chain</h3><div class="small mono muted">route ${l.route}</div><div class="small mono muted">mint ${l.mint}</div><div class="small mono muted">metadata ${l.metadataUrl||'—'}</div><div class="row" style="margin-top:8px"><a class="btn sm" target="_blank" rel="noreferrer" href="https://solscan.io/token/${l.mint}">solscan ↗</a><a class="btn sm" target="_blank" rel="noreferrer" href="${l.metadataUrl||'#'}">metadata json ↗</a>${l.tx?`<a class="btn sm" target="_blank" rel="noreferrer" href="https://solscan.io/tx/${l.tx}">launch tx ↗</a>`:''}<button class="btn sm" onclick="openChartById('${l.id}')">generated metadata ↗</button></div></div>
+      <div class="panel"><h3 style="margin-bottom:6px">🔗 CA</h3><div class="small mono" style="word-break:break-all">${l.mint}</div><div class="row" style="margin-top:8px"><button class="btn sm primary" onclick="openSwapFor('${l.mint}',false)">🟢 BUY</button><button class="btn sm cyan" onclick="openSwapFor('${l.mint}',true)">🔴 SELL</button><button class="btn sm" onclick="copyText('${l.mint}')">copy CA</button><a class="btn sm" target="_blank" rel="noreferrer" href="https://solscan.io/token/${l.mint}">solscan ↗</a><a class="btn sm" target="_blank" rel="noreferrer" href="${l.metadataUrl||'#'}">art metadata ↗</a>${l.tx?`<a class="btn sm" target="_blank" rel="noreferrer" href="https://solscan.io/tx/${l.tx}">launch tx ↗</a>`:''}</div></div>
     </div>
   </div>
   <div class="panel" style="margin-top:16px"><div class="row between" style="margin-bottom:8px"><div><h3>♻️ Nashism for $${l.sym}</h3><div class="muted small">every mechanic of this launch expressed as a game · payoffs are mechanism models, facts above are on-chain + at-time USD</div></div><span class="pill lime">${models.length} games</span></div><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${models.map(m=>`<article class="card" style="padding:12px;gap:8px"><div class="row between"><h3 style="font-size:13px">${m.title}</h3><span class="badge met">${m.players.join(' vs ')}</span></div>${nashMatrixHtml(m)}</article>`).join('')}</div></div>`;
   // lazy-load real candles into coinChart if pool indexed
-  (async()=>{try{const cv=$('coinChart');if(!cv)return;cv.width=cv.clientWidth*2||1000;cv.height=400;const ctx=cv.getContext('2d');let bars=[];if(l.pools&&l.pools[0]){const r=await fetch('/api/gecko/networks/solana/pools/'+l.pools[0].pool+'/ohlcv/minute?aggregate=1&limit=120');const j=await r.json();bars=(j.data?.attributes?.ohlcv_list||[]).slice().reverse()}if(bars.length)drawCandles(ctx,bars,cv.width,cv.height);else{ctx.fillStyle='#8b94a7';ctx.font='16px monospace';ctx.fillText('no public OHLCV candles for this pool yet',20,40)}}catch(_){}})();
+  (async()=>{try{const cv=$('coinChart');if(!cv)return;cv.width=cv.clientWidth*2||1000;cv.height=400;const ctx=cv.getContext('2d');let bars=[];if(l.pools&&l.pools[0]){const r=await fetch('/api/gecko/networks/solana/pools/'+l.pools[0].pool+'/ohlcv/minute?aggregate=1&limit=120');const j=await r.json();bars=(j.data?.attributes?.ohlcv_list||[]).slice().reverse()}if(bars.length)drawCandles(ctx,bars,cv.width,cv.height);else if(l.trades&&l.trades.length)drawTradeChart(ctx,l.trades,cv.width,cv.height);else{ctx.fillStyle='#8b94a7';ctx.font='16px monospace';ctx.fillText('no trades recorded yet — be first',20,40)}}catch(_){}})();
 }
 function openSwapFor(mint,sell){try{const l=launches.find(x=>x.mint===mint);const qSel=$('swapIn'),o=$('swapOut');const has=[...o.options].some(x=>x.value===mint);if(!has)o.add(new Option('$'+(l?l.sym:mint.slice(0,4)),mint));const hasIn=[...qSel.options].some(x=>x.value===mint);if(!hasIn)qSel.add(new Option('$'+(l?l.sym:mint.slice(0,4)),mint));if(sell){qSel.value=mint;o.value='CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump'}else{qSel.value='CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump';o.value=mint}}catch(_){}go('swap');toast(sell?'sell $'+ (launches.find(x=>x.mint===mint)?.sym||'') : 'buy $'+(launches.find(x=>x.mint===mint)?.sym||''));}
 function routeCoinHash(){const m=location.hash.match(/#\/coin\/([1-9A-HJ-NP-Za-km-z]+)/);if(!m)return false;const l=launches.find(x=>x.mint===m[1]);if(!l)return false;state.coinMint=m[1];go('coin');renderCoinPage(l);return true;}
@@ -792,7 +792,6 @@ async function pollBumps(){
       }
     });
     if(changed){ liveData.ts=new Date().toISOString(); renderStats(); renderCards(); }
-    const ls=$('liveSlot'); if(ls) ls.textContent='live · '+new Date().toLocaleTimeString();
   }catch(_){}
 }
 setInterval(pollBumps, 4000); setTimeout(pollBumps, 1200);

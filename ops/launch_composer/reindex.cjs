@@ -438,6 +438,10 @@ async function main() {
     if (b) { l.feesUsd = b.feesUsdAtTime; l.burnedUsd = b.burnedUsdAtTime; l.buybackUsd = b.buybackUsdAtTime; l.lpAddedUsd = b.lpAddedUsdAtTime; l.claimsUsd = b.claimsUsdAtTime; l.arbProfitUsd = b.arbProfitUsdAtTime; l.usdSource = 'at-time:blockTime-candles'; l.eventsIndexed = b.events; }
     else { l.feesUsd = 0; l.burnedUsd = 0; l.buybackUsd = 0; l.lpAddedUsd = 0; l.claimsUsd = 0; l.arbProfitUsd = 0; l.usdSource = 'at-time:no-events'; l.eventsIndexed = 0; }
   }
+  // 5a-3) real recorded Pump trades per launch (for charts when no public OHLCV exists yet)
+  let pumpTradeReceipts = { trades: [] }; try { pumpTradeReceipts = JSON.parse(fs.readFileSync(path.join(STATE_DIR, 'pump_trade_receipts.json'), 'utf8')); } catch (_) {}
+  const tradesByMint = {}; for (const tr of (pumpTradeReceipts.trades || [])) { if (!tr.mint) continue; (tradesByMint[tr.mint] ||= []).push({ ts: Date.parse(tr.ts || 0) || 0, quoteIn: Number(tr.quoteIn || 0), tokensBought: Number(tr.tokensBought || 0), price: Number(tr.quoteIn || 0) / Math.max(1, Number(tr.tokensBought || 0)), buySig: tr.buySig, sellSig: tr.sellSig, player: tr.player }); }
+  for (const l of launches) { const arr = (tradesByMint[l.mint] || []).sort((a, b) => a.ts - b.ts); if (arr.length) { l.trades = arr.slice(-100); l.tradesVolumeSol = arr.reduce((a, t) => a + t.quoteIn, 0) / 1e9; } }
   // 5b) attach generated metadata for every composer launch (real generated art + JSON for all)
   const pumpMetaBySym = new Map();
   try { for (const f of fs.readdirSync(GEN_META_DIR)) { if (f.endsWith('.json') && !f.endsWith('.launch.json')) pumpMetaBySym.set(f.replace('.json', ''), f); } } catch (_) {}
@@ -504,12 +508,21 @@ async function main() {
   const ray = onchainConfigs && onchainConfigs.raydiumLaunchlab ? onchainConfigs.raydiumLaunchlab : { platformConfigCount: 0, globalConfigCount: 0, platformConfigs: [], globalConfigs: [] };
   const allLaunches = [...launches]; // composer routes only
   const dexCounts = {}; for (const l of allLaunches) { dexCounts[l.pad] = (dexCounts[l.pad] || 0) + 1; }
+  // live player-daemon activity (real actions + at-time SOL-priced pump volume)
+  let greedy = {}; try { greedy = JSON.parse(fs.readFileSync(path.join(STATE_DIR, 'player_greedy_status.json'), 'utf8')); } catch (_) {}
+  let pumpReceipts = { trades: [] }; try { pumpReceipts = JSON.parse(fs.readFileSync(path.join(STATE_DIR, 'pump_trade_receipts.json'), 'utf8')); } catch (_) {}
+  let solCandles = []; try { const oc = JSON.parse(fs.readFileSync(path.join(STATE_DIR, 'ohlcv_cache.json'), 'utf8')); solCandles = (oc.data && oc.data['So11111111111111111111111111111111111111112']) || []; } catch (_) {}
+  const solPriceAt = (tsSec) => { if (!solCandles.length) return priceFeed.prices[L_WSOL] || null; let lo = 0, hi = solCandles.length - 1; if (tsSec <= solCandles[0][0]) return solCandles[0][1]; if (tsSec >= solCandles[hi][0]) return solCandles[hi][1]; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (solCandles[m][0] <= tsSec) lo = m; else hi = m - 1; } return solCandles[lo][1]; };
+  const trades = (pumpReceipts.trades || []).slice(0, 200);
+  let pumpVolumeUsd = 0; for (const tr of trades) { const q = Number(tr.quoteIn || 0) / 1e9; const ts = Math.floor(Date.parse(tr.ts || 0) / 1000) || Math.floor(Date.now() / 1000); const px = solPriceAt(ts); if (px) pumpVolumeUsd += q * px; }
+  const liveActions = greedy.actions || 0; const byKind = greedy.byKind || {};
+  const liveActivity = { actions: liveActions, byKind, pumpTrades: trades.length, pumpVolumeUsd: Math.round(pumpVolumeUsd * 100) / 100, orcaSwaps: (byKind.orca_buy || 0) + (byKind.orca_sell || 0), claimsCount: byKind.claim_lp_fees || 0, crankFeesCount: byKind.crank_fees || 0, riskFunds: byKind.risk_fund || 0, lockChecks: byKind.lock_monitor || 0, updatedAt: greedy.updatedAt || null };
   const stats = {
     routes: routes.length, edges: edges.length, graphVaults: vaults.length,
     totalLaunches: allLaunches.length, externalLaunches: 0, dexCounts, generatedMetadata: launches.length,
     crossPoolSpreads: realCrossSpreads.length,
     pumpLaunches: launches.filter((l) => l.pad === 'pump.fun').length,
-    lpAdds: totalLpAdds, totalLpAdded, buybacks: totalBuybacks, feesUi: totalFeesUi, burnedUi: totalBurnedUi, feesUsd, burnedUsd, lpAddedUsd, buybackUsd, claimsUsd, arbProfitUsd, eventsIndexed: eventsUsd && eventsUsd.eventsCount || 0, pricesAsOf: eventsUsd && eventsUsd.ts || null, aiGenerated: launches.filter((l) => l.aiGenerated).length,
+    lpAdds: totalLpAdds, totalLpAdded, buybacks: totalBuybacks, feesUi: totalFeesUi, burnedUi: totalBurnedUi, feesUsd, burnedUsd, lpAddedUsd, buybackUsd, claimsUsd, arbProfitUsd, liveActivity, eventsIndexed: eventsUsd && eventsUsd.eventsCount || 0, pricesAsOf: eventsUsd && eventsUsd.ts || null, aiGenerated: launches.filter((l) => l.aiGenerated).length,
     dbcPoolConfigs: dbc.poolConfigs.length, dbcPartners: Array.isArray(dbc.partnerMetadata) ? Math.max(dbc.partnerMetadata.length, dbc.partnerConfigCount || 0) : 0,
     rayPlatformsDecoded: ray.platformConfigs.length, rayPlatformsObserved: ray.platformConfigCount, rayGlobalsObserved: ray.globalConfigCount,
     torosComplete: toros ? { passed: toros.passed, total: toros.total, feesRaw: toros.onchain && toros.onchain.route ? toros.onchain.route.fees : null, burnedRaw: toros.onchain && toros.onchain.route ? toros.onchain.route.burned : null } : null,

@@ -1,8 +1,8 @@
 {
-  "ts": "2026-12-17T18:06:19.676Z",
+  "ts": "2026-12-17T18:08:45.024Z",
   "rpc": "https://api.mainnet-beta.solana.com",
   "readRpc": "https://solana-rpc.publicnode.com",
-  "slot": 482699967,
+  "slot": 482700574,
   "program": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68",
   "source": "mainnet-onchain-only",
   "composer": {
@@ -36,8 +36,24 @@
     "buybackUsd": 0.3234844285209434,
     "claimsUsd": 0.050975624281157886,
     "arbProfitUsd": 9.836429009729026e-7,
-    "eventsIndexed": 134,
-    "pricesAsOf": "2026-12-17T18:01:45.734Z",
+    "liveActivity": {
+      "actions": 92,
+      "byKind": {
+        "lock_monitor": 23,
+        "pump_buy_sell": 34,
+        "risk_fund": 35
+      },
+      "pumpTrades": 67,
+      "pumpVolumeUsd": 197.92,
+      "orcaSwaps": 0,
+      "claimsCount": 0,
+      "crankFeesCount": 0,
+      "riskFunds": 35,
+      "lockChecks": 23,
+      "updatedAt": "2026-12-17T18:08:44.480Z"
+    },
+    "eventsIndexed": 213,
+    "pricesAsOf": "2026-12-17T18:08:43.680Z",
     "aiGenerated": 1,
     "dbcPoolConfigs": 1,
     "dbcPartners": 882,
@@ -7282,6 +7298,45 @@
       "arbProfitUsd": 0,
       "usdSource": "at-time:no-events",
       "eventsIndexed": 0,
+      "trades": [
+        {
+          "ts": 1797530551467,
+          "quoteIn": 1200000,
+          "tokensBought": 41843041573,
+          "price": 0.000028678603535702872,
+          "buySig": "4cw5mUM4qPwUWvqtDJ88ymC8Fqk2TneJuRUXUAe1F6jpjRPam8VUKxwfLai4vnqEf2nyecYtktos9Yjb2BhBL4uu",
+          "sellSig": "2jQ7bgNHw95SfJyugLPyMFugnoybFkuBPoxUyRNagoXqP49SdKCtjcWz3sWzmndwv7i1RwFd8dasXBvGGvpAkW7k",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530679838,
+          "quoteIn": 60158219,
+          "tokensBought": 2110667083584,
+          "price": 0.000028501993264541207,
+          "buySig": "2Jhjoj8CcWoTZjmNDVamqpichdTcufhHB4zekePVWEvXCyYsAPqLdfzagSW4kn7msP9t9KQP7RoNFfpQfKK3eREB",
+          "sellSig": "4HXA8Q3xSkjPGyvMpBcMVQVJSCqP9qdUJinpBxbkPRbooz1imuam2U8vTHNRoy4Qsaw3Lr2FnDGUD3LowK2CUhVF",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530741753,
+          "quoteIn": 67526199,
+          "tokensBought": 2368602624698,
+          "price": 0.000028508876202317677,
+          "buySig": "MpNwVJLoHUiG8BpS9v5h2MT16ZJnVSvoDY58mSjTRUX5QLnupL5a9FipupAhSQPo4Z1xfsfRW3SDFEC2vH98i5B",
+          "sellSig": "31Tu78A7Dtf7SPHnoJ8tT5tgYMhMYfVhJVSvFszr1f4QB3tRxuiJjnu9hpSptZGYUwRsNjtxxFPPhTFqJWvnZAgw",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530859365,
+          "quoteIn": 75056623,
+          "tokensBought": 2632079063591,
+          "price": 0.000028516097422088337,
+          "buySig": "2pF1dsW6BysCZR3F9tjdPxnjopfxkjRjeqS1Ma1wkmQ5raUsessJTaUdeTuCZjnecfCyoqemPrBVgEMTvSSg2NmZ",
+          "sellSig": "5eCigtdkKBXj374t12GtM7CXmGsAGeVo8Jan92ZpJu4S3iqe1PV9BjQtsSMyi4PB3grJ9Q8kyiaVKLLq4cRUWzaS",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        }
+      ],
+      "tradesVolumeSol": 0.203941041,
       "originalName": "CASCABULL",
       "originalSym": "CBULL",
       "description": "Creator locked. The bull stair-steps the LP in WSOL until the chart is one neon cascade.",
@@ -7336,7 +7391,7 @@
             "value": "agent"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.664Z",
+        "generated_at": "2026-12-17T18:08:44.813Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -7387,7 +7442,7 @@
             "value": "agent"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.664Z",
+        "generated_at": "2026-12-17T18:08:44.813Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS.jpg",
@@ -7462,6 +7517,90 @@
       "arbProfitUsd": 0,
       "usdSource": "at-time:no-events",
       "eventsIndexed": 0,
+      "trades": [
+        {
+          "ts": 1797529080960,
+          "quoteIn": 1500000,
+          "tokensBought": 35570643917,
+          "price": 0.00004216960489948052,
+          "buySig": "2UXT2J2cfPPcpBig3rKCatVUwqjvnRGMuLpqNkek6Qoutr39sMmf4weSUtSMt7bikqgtL4FNKC8oPaDb2NGWkR5U",
+          "sellSig": "3wWBeWTMu5NPzEZkJj9ggmYPV94QXnXUTeypZnVJ7TZFQcuddw6xdZvMczbmT8wYcXDReQMG8tHxUSaHKMZnMB44",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530192847,
+          "quoteIn": 15000000,
+          "tokensBought": 494712270466,
+          "price": 0.000030320654844220005,
+          "buySig": "5gAuigHv1Syv17HDZ9kwr2fuR7xtzhHwb5a1tMVRFnzKV6tzgfUNbbqBoU7QMVjhxj6s6pjEuiVFwpFtZw9LFx7C",
+          "sellSig": "aHaSbqSgLX5v1iLh4wkZxVLdagpW8k2H8a72ij1KYfyGwWfCnhyoEhUwAvn44fseULAU5ZEwTJrTd1SDCRaXR1j",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530290026,
+          "quoteIn": 38300918,
+          "tokensBought": 1286545908770,
+          "price": 0.00002977034689466894,
+          "buySig": "4AKXtT6ZB5t8RWQKRh5rkPBAFF36ygU2kBPWyH8AtUDjUUpPBvwD8qqvBKsKxcQpwVxTyCaQbjjJ1PYW7pP37A6P",
+          "sellSig": "4ZDrwibj77TymD573sFTJxSgVjMQ7Hb7bSqqwp7jhhmnjJDNLtrrUCWoq3h6eS9TF1LVXbaxTS6Rm1EQb4SBVqNn",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530419716,
+          "quoteIn": 92077733,
+          "tokensBought": 3087607317288,
+          "price": 0.000029821710968374205,
+          "buySig": "3MytZr37zSJ39Pwjp7YR2uQr64tc6RW4pgTRJjAnhPK82MdFjKugi55vPPLxfeoceH4GgbEKZxpENWNHyQCumbiq",
+          "sellSig": "5ph9EyfhR9HvMAU63ThX6ZHAHGBzY41Vys14cDmZLKya6FdwZkE5QDxW3icdrZn5iPZ2CkTKkjD21fTcbnLPbB4g",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530511180,
+          "quoteIn": 49943208,
+          "tokensBought": 1676989534497,
+          "price": 0.000029781466713195724,
+          "buySig": "2oVZGhZMu3zer4Df8Nck7VKEEVJgv4LvXdwGED7csGSJbbBZh9YD1qs3UJm9SLrqasqHymrPsTardT771AjBpT9R",
+          "sellSig": "61wpqtzhY8t82dRB3iabdRjnvgnyDSVSyQ6MvRaada6BZdRsZrx7vMAaLsiBhwQvzFHjnbunrHMPmGVejMVHyYBn",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530594491,
+          "quoteIn": 90619964,
+          "tokensBought": 3038866420390,
+          "price": 0.000029820318323952547,
+          "buySig": "tfL5My3JJnEzAEPW6BmTYfgqioULGbcLjR1ghyap37viwYdMKwyNFc2PtrQsZ7d3vdWLUhQkVjHzYgiA6khCtqa",
+          "sellSig": "4YWsae5sEqu6pXB2Loonto87TysCUHaRmsccYUXHWoFazi3UW8aeEyRvQk7BWRPie5YAxsDCittZaAuXVtjwirZP",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530665699,
+          "quoteIn": 39300108,
+          "tokensBought": 1320066844128,
+          "price": 0.00002977130148735807,
+          "buySig": "261N25WfpdoFCkukJhLHSuCrux5WqXR7Fk7P3RjGdMDe6mZU47NfM8k57PxCvxip4JvQ9achRaCP2HvcxkTBgkyF",
+          "sellSig": "MDk1wvojSXKrabAUJkYeDVKjyf9HstT48nv9Vtn9ZZEhWfhjaYfXs7LMuDadQytxqgMY9LX8EXVkZWUkzMLRVNX",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530723353,
+          "quoteIn": 52838973,
+          "tokensBought": 1774871877294,
+          "price": 0.000029770584387510383,
+          "buySig": "39PbAqLCG6Anr2qnYVGA65PJNkqYkJC2nk44EbdHoLLh9egNv57aQcBeTZAms7NTMCPQzdw7q6VWypRs4bDmNt6k",
+          "sellSig": "2s2SwVDsa3eLzFtWKx3xJLUNiHaS84RP3ADFKUE63usCot6vk31fqXYNy9bA6acU7NSGUZz7rdLB5cGnoAgeoLn8",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530843418,
+          "quoteIn": 49439659,
+          "tokensBought": 1660869291247,
+          "price": 0.000029767338863180576,
+          "buySig": "4x7TQTzjNXSoFx9s5JBuXAZyYfUwsvzQNyhdjJynavCuZayX2psd5Hade61yM4V1JHUFPQNw2u7YbMCcRFZHzoPm",
+          "sellSig": "3YV3gz2TWYm5n6yXqoRf6xnVKYbrq4vru8CwQRMEVWU62UkvsyAPptWDNUgu4zaZRg7DVgEmcw9icaNGxjoxdoHR",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        }
+      ],
+      "tradesVolumeSol": 0.429020563,
       "aiGenerated": false,
       "generated": {
         "name": "Stacc Flow",
@@ -7507,7 +7646,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/STCF.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.667Z",
+        "generated_at": "2026-12-17T18:08:44.818Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -7554,7 +7693,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/STCF.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.667Z",
+        "generated_at": "2026-12-17T18:08:44.818Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/EYtto4DSk6nPeWJ5X2RBVXcgpbK5JwyFjdLE6zrCsLwG.svg",
@@ -7629,6 +7768,72 @@
       "arbProfitUsd": 0,
       "usdSource": "at-time:no-events",
       "eventsIndexed": 0,
+      "trades": [
+        {
+          "ts": 1797529078391,
+          "quoteIn": 1500000,
+          "tokensBought": 52984984793,
+          "price": 0.000028309907153133115,
+          "buySig": "552BvDK1SDusv7JZc3QwPf8kixqNXyVEKyWFbGcB7UcCuk6GXuGAU4o4ZKwcjQ9LpHmpAFh7ht9wxNSGGhRnHZpC",
+          "sellSig": "bncChWNgim1tevGSdt93ijq4Nvqf5qSVUmrmWfHRydfCTcS3ip2K1s4Bqk6Y7r9cDoyPZjo3GniC1vGq7NGrQxb",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530188344,
+          "quoteIn": 15000000,
+          "tokensBought": 529614940072,
+          "price": 0.000028322463860178835,
+          "buySig": "67kS7FwcrewYVtS4sWsVYpXsQXecvMmaeQiY76DbK4FTwQRyAyHNCo4UJmDKyTL54N9T7ojXVp9PnXGQ2SXL5jpd",
+          "sellSig": "5mGTKBToY4ZVCRm1d3fpDq245cRmfkcwhtetVMgXXcqdKcA9baiVKfuGpTfoDGUGr2UQio1VCZAZCWBepzntzufY",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530274698,
+          "quoteIn": 38204877,
+          "tokensBought": 1347895796405,
+          "price": 0.000028344087949452024,
+          "buySig": "3Y7LGUwALqG2xuRd19rVi11tDjfbp9GGSq555w8PEvUqyN3VsnUWxxzLwiMXcE5FxauGm7V9Syzg3FYWdC6yRQp1",
+          "sellSig": "4utCmYPFzExHc88Dq5QCgmsFAKYGm9nqdYDc3kTWgpUvuna4gJSZa863E598jcsUfkTQJGZ7fBfnUyB9guKoiMEw",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530412707,
+          "quoteIn": 43102738,
+          "tokensBought": 1520451052259,
+          "price": 0.00002834865215553003,
+          "buySig": "3d5svGkFqmesw4GQVnCuTgirkFjMdHD5hPQ72xxcyGkwoMDojZ8kDFeuuYAZSunXkbs3pW1qy5gf31rN31qX9UTv",
+          "sellSig": "2NfdJvt4bTMaWexcFNoGAsjc62PLMZJvaa49BYVc6TDsRVyYN4P6ZuFZuRnzQQd5gYVCocyWUNqbQdgvQcWkwFGm",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530503566,
+          "quoteIn": 55069566,
+          "tokensBought": 1941817524074,
+          "price": 0.000028359804830920548,
+          "buySig": "4RMX1eoW9xkEi6LYDHDnvFtYTy5dZs86eFHKFNWHVqPrzcWDJJxEBgJHZVcGWBQJ9Xd8c86PF5uP24GWrVZAjDpQ",
+          "sellSig": "Jm7mxuaqhgyTz9pLK9WwquNEzLNuLt2ANjVevypY7FmnDZDg2j4uErjdrrDvTPrPVnWuZemyJNLns7U6LiJgeu1",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530713821,
+          "quoteIn": 74335638,
+          "tokensBought": 2592426145267,
+          "price": 0.00002867415842712233,
+          "buySig": "ED6i3GA3p9Q5axydMSehnpPifQesQs1R3vx77y2JwFWUEJUah2gcZqbfbDRqEjtHYQGuV8mLTyRCCBYfZnsCpeG",
+          "sellSig": "53kbQU6uoRQZK8BrowLmZDxQVyX5MK9UtodSGbH2czaoj4DYXGw73LVe2KdQ5dTd2415NSM4ozsnsy1L6mR65PRE",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530836956,
+          "quoteIn": 82800000,
+          "tokensBought": 2886819091154,
+          "price": 0.000028682088272771146,
+          "buySig": "5q7vh2we4CqdSxZRrWN5VjyyLYyzv16kvsUdAghCLFaK2rzXKkdsdmXTahiHcwVqP81QDaPqA1DkpS3CB3Qdoq5P",
+          "sellSig": "5SHpm7XUvzWT6WVnDjqUZXPbnFN7snx2kyU2o4uG97mdYFjjT7X3FHeqGoqgR8k9EPrQ9BvuHb2Qn6DxjCvZJv1D",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        }
+      ],
+      "tradesVolumeSol": 0.310012819,
       "aiGenerated": false,
       "generated": {
         "name": "Kingmaker Bull",
@@ -7674,7 +7879,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/KMBL.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.667Z",
+        "generated_at": "2026-12-17T18:08:44.841Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -7721,7 +7926,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/KMBL.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.667Z",
+        "generated_at": "2026-12-17T18:08:44.841Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/2SAWRmdpKDRVkZybLzmkqELrntwLw4gLYxpj66PQFN11.svg",
@@ -7796,6 +8001,99 @@
       "arbProfitUsd": 0,
       "usdSource": "at-time:no-events",
       "eventsIndexed": 0,
+      "trades": [
+        {
+          "ts": 1797529075670,
+          "quoteIn": 1500000,
+          "tokensBought": 52984984793,
+          "price": 0.000028309907153133115,
+          "buySig": "2v5QzF8NVXcGjupg6vGoVddHchy2FTNNvvcQEp21fbHRsbaduFRj9HRF3vHyT3TWdf91a6P9AkqpMNEDtrEHMWut",
+          "sellSig": "zQarjGQbeNM3B3P4VH1DpAsmj1Fji7et4cWs23BftXUhf69paG1YmZfMzBZeEpPm2wG1CX5DvmmfrsGHgbr9Dgv",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530184301,
+          "quoteIn": 15000000,
+          "tokensBought": 529614940072,
+          "price": 0.000028322463860178835,
+          "buySig": "4CZrjk2XMjzefzbo4pPFof9FuAFyWN6NLCjrM9p94DHgBkFziZF2reHsuwMEEda8vLu4X8xCkads4PSR4NPkFcb",
+          "sellSig": "dAQEbQ255qbrWX7uqP5HU9CRYxb8ZE2en29ktqYpK2eYqxaFcuCE3nzYUWduTCwScJaCBfswnrUJhK6UpA86Lrj",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530265758,
+          "quoteIn": 60013024,
+          "tokensBought": 2115785956917,
+          "price": 0.000028364411723125094,
+          "buySig": "4MdseQ9Ae5rFqxpJwTrEb3XAX8kSxfhuHeAfHXYFKbz4TQHuubPy8iJ3ofm56LBFtfa93KoZx3oNixQ4iRmXz2r4",
+          "sellSig": "zWKUGbjVEevaKG85MP6zTRoryjMWJEGYwxYZdNqWxGtiBMvKFQioWuMMgdeVQCt693kAhzMF6QHwXL3zfis67Cn",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530401036,
+          "quoteIn": 46627567,
+          "tokensBought": 1635676234073,
+          "price": 0.00002850659930657097,
+          "buySig": "55vTp8ffNfBziMRxsckSBYHE7hb3bAwdMrFLNfTrvuK6tgLv3UkHgJAagHQmXdBozHnWRzsP5u2gTzuKt7xQhtu6",
+          "sellSig": "7vkm6oKLG3tKStkwqWKHTMXHA1WKGTitZehmw8ZEi1P924p9N8wtMMKrwqZAWyVCopCCfo1VdcgMYmtNJCof2o5",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530495679,
+          "quoteIn": 55800000,
+          "tokensBought": 1956853076474,
+          "price": 0.000028515170950158655,
+          "buySig": "7t4g5nvHEjujYBzFQGJAVeVfDALwLHgHXX7MqePHLzYTyMyUoSD5rrFNYfDiheGNt9w1iK4VWkWBiLSkwRuKAtm",
+          "sellSig": "4Cwt2s1khNeHGoYTjpTEcjyGhEzoi1DX2Z5vX7RruE1q3rAQa3i4vNVBGdhNUWnnEwNKJmYNSNBK3Yu6GJ3UDseJ",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530573852,
+          "quoteIn": 55055564,
+          "tokensBought": 1930793496593,
+          "price": 0.000028514475575533488,
+          "buySig": "5CRN6BtmTt57CUxhYfGWza1CVoSqFr5zpdMpBDwgaDG2Vy81iH42DNbKmAde95qp7Jk6uQLX51uvvENLi5R4rEXQ",
+          "sellSig": "2tm8E6KoFNuyA7RW8RUuGAEohPtqSwUmkj1mteW1paybDH1iBZUmcmXsXwnrvh7WNUagJLG6dJKPAkMifHEXptLs",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530649179,
+          "quoteIn": 47565281,
+          "tokensBought": 1668508615095,
+          "price": 0.000028507662813171495,
+          "buySig": "3BQen4G2iLZyCpaJAgsP8kkLNQ3ZnkfFwpMjKo7FgvuqWMePMNrgYpCWMXa3CjYuSTFXsBRLae2EtaMaguaQp864",
+          "sellSig": "1K5esoiPaB5ZxydSVj1yLjhuoS3zdqi6L2xFg5LJ9FduQcSaDWdK4fdmc7eq6Eevw3GS9pf4kv9NWyWxacxEMYN",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530709200,
+          "quoteIn": 49060569,
+          "tokensBought": 1720876383782,
+          "price": 0.00002850906053587576,
+          "buySig": "3FB83rDqUFn4Q4BA95V4QEaUfimwxHj3dd2FKcX7Mg343tbt3ygpKzv4mz8d9eztCeQ8D1eCcrgdxcP1W3648xDm",
+          "sellSig": "2Fa8dnK9PW4kE9Un3sq7u5iRkGndboiJ9XVoQHJ3ZsaBUmbfY9PFggyGFNqoxxduyZ4UzSSuMk4ADs2VSEBKzidD",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530814116,
+          "quoteIn": 54931521,
+          "tokensBought": 1926438534534,
+          "price": 0.000028514546410528367,
+          "buySig": "3N9ouZEhy33GxhFPMYd9A5hCWWnP7gJD8cPfMdcNyAwp55AvKpWNv4aZwcaN2z7fqx3TtjZfyVDdRMQnuukABYCp",
+          "sellSig": "57BQsYzcGQaBGsMttL2jsWxC3175qDCnrWoPFxtgZQpbPC5iKxdr3dczZv5rg8T57tAbQEp94GQwo2KSV4mezS1H",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530921264,
+          "quoteIn": 61061223,
+          "tokensBought": 2140975959532,
+          "price": 0.000028520274937298918,
+          "buySig": "fov6R1N5cBtXioBkqfi7hxPAykVT9K8auVUMdBher6fJ8XbopYCCQgdxTd9eanNDxSDAxMPsFa7VT9ncoXg8wrF",
+          "sellSig": "3Vgr3JsEP5Jgc839jw5ZTrNXac14ccs84w1T727anKotEYpz9NYoikHQHUsFE7qE4qideLUUYs3bFddFARVmTjZQ",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        }
+      ],
+      "tradesVolumeSol": 0.446614749,
       "aiGenerated": false,
       "generated": {
         "name": "Graph Cascade",
@@ -7841,7 +8139,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/CASC.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.668Z",
+        "generated_at": "2026-12-17T18:08:44.864Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -7888,7 +8186,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/CASC.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.668Z",
+        "generated_at": "2026-12-17T18:08:44.864Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/CxPjNPtpcZJB2SVSpcyUDfn696r2vVLnETT6fFiajZzg.svg",
@@ -7963,6 +8261,117 @@
       "arbProfitUsd": 0,
       "usdSource": "at-time:no-events",
       "eventsIndexed": 0,
+      "trades": [
+        {
+          "ts": 1797529072891,
+          "quoteIn": 1500000,
+          "tokensBought": 50280412779,
+          "price": 0.00002983269064621694,
+          "buySig": "3F7ryha5gmG2MDBxxjQJjYg9m3yJ8CFxjVzswRk8kcHb4BXdoZFGh7NfDwhtswQKi7V9A1iGkJQc3XcKBAVByDdA",
+          "sellSig": "gViHHWGE2BQhRFv1vdZwnrkfUFkGkCkQc5eV8W5Cfvt4nhS1KZbYfNkKM79trMGBvbwwLB83J9t7uB5qoAUxV49",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530180656,
+          "quoteIn": 15000000,
+          "tokensBought": 519181970637,
+          "price": 0.00002889160419341228,
+          "buySig": "634Mai9R4rKFReRE6SeF8NuHmQihkzNaMT7E4zJkZKBdHqZXa7A2C9GeFXrJ8tm5d2K75ExXpX7iuY3RgNNB4QkT",
+          "sellSig": "o8ZpDJodWgNKYsyKFVSbkET6aVZ6FJiLsL4f6jaXZo5PNpXRDp9h59Cj3mEBthgSkviE7bRP2uxi5sXEW7cckuL",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530221367,
+          "quoteIn": 56048974,
+          "tokensBought": 1937383638131,
+          "price": 0.000028930240194487563,
+          "buySig": "saaYytSh6Ea3v56MgE9XpFrUsE44GjHDLcsfSZRLN3qaj3fWznBTtcmC8yqhXUssnn7cgtFfQhyG3ZwacRKMzxM",
+          "sellSig": "4UcgNWrogFaSrgJ69ZYUwjdkEkEDLPfWuP24kkH8KtDQ9KcWCHfbAxFN28yK44WCSA6toUG6NVP4vJoXSk3rvNFK",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530254952,
+          "quoteIn": 45700251,
+          "tokensBought": 1580202699747,
+          "price": 0.00002892049925450506,
+          "buySig": "4zNYs4LvwiSiUbYD7JN9Me6A62wgDFouRUqVJSqkutSNDYQmsNnba54HfUQuR2EgvA9YiGnjRfW9KTULjt4RVXLA",
+          "sellSig": "2nQhNgRhCwUCb2fKGDR7Z4XG3KJhVQbXPpwrnSxNjp584W293rKrWA1ZAk8dfmjq8y1Sa6swMoQijYpcfwLwYB5V",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530394608,
+          "quoteIn": 67474593,
+          "tokensBought": 2318918333171,
+          "price": 0.000029097442559666173,
+          "buySig": "3GMmWS5USTZzMLkrG253nZ3TxFdw9x65pKdQZYDy6DhGcyr1FKXbDSz8MDJcsgUht1yWdDW7FtiGjx7sn2s221yg",
+          "sellSig": "61QmJxpXaW3bn7xZ9pZXZ1jgLmNTYQn7eQ1Pi41vmoA5j7caGgYZtJ8fHnJJzLAnYSFtD37Ao58XG3rTwC2DCdAU",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530489339,
+          "quoteIn": 82799100,
+          "tokensBought": 2833889975386,
+          "price": 0.000029217471644685873,
+          "buySig": "diD826hQEEw4Nq5LvgB4Wiuzq7qSZYA79kUMw1XhMxq1fCt2N7WP79u3AepVbGdZDdEDySY3H6eqj7DEpye4yEs",
+          "sellSig": "aVxKcQpYFLBrkvt5qMCSoDNwSSWUGtt7DXdFcQfuzW8pvoT7DaA5a8MfaY5iiEFa5Wp6MZYJh9LhBKjRsJzkoAU",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530561972,
+          "quoteIn": 44549233,
+          "tokensBought": 1526636072059,
+          "price": 0.000029181305103000543,
+          "buySig": "3cjfhTE58gm7Bh3EDH7VMrYuHfQ7QHMer7V48DpMf1yzkwM4aqGuCKFjis2vXh7ZUrKHBcCScCmrdArKLEFhmng3",
+          "sellSig": "41G1NfDndo71geK5V1BGHMcFyfpeeJvHdUEkCJmZ9xdopWnqAhEx1xWPWkuzirsXA4VdMziWQK8t3PUitssKMqfk",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530565238,
+          "quoteIn": 91566907,
+          "tokensBought": 3133088807791,
+          "price": 0.00002922576173784225,
+          "buySig": "2biA6gFsrewJKFyPx9YRCm4w4szuBG1pdiVLcuiymsCG9Vpzf1AeYZexxG4ZHdBeweQysYJSgFPd9BBm7YJTMUEn",
+          "sellSig": "3e4uD6mruWRerx11CMNaAi2Uy86rFg3cL6p3WA1EXeFVETEUUFDepDcAvrkCXd2PCd2YFjiPh2ugJTRFaaVF3oAN",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530630996,
+          "quoteIn": 73765692,
+          "tokensBought": 2525449983141,
+          "price": 0.000029208930088670675,
+          "buySig": "4NWhUsq9WGA4mXLCSAV5nN8qkiTaFDbfHAxs27DNzFptR83ThPFKNEAcnmShtaSwYoAWaBx4chButwjGJKhNQpsk",
+          "sellSig": "eBKx9D6PDXTkMmneyv3ca4birLJs3PS2qLCf8MMdG682H3JKAejGkExqR6uRzki5oezTUK3eBo9jaitKyzWhd29",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530701335,
+          "quoteIn": 82800000,
+          "tokensBought": 2833920699801,
+          "price": 0.00002921747245990838,
+          "buySig": "5dfb7MtizeXYcv3kupWVvBLrjPV6a9xKVPviWnB3L3YQUVhzsxETqFZpb3gtMrgEN27P9EYYLANgJMhmyDWnBc3i",
+          "sellSig": "4vzW7PuuqQrZqXMnGTubXUJHKxUpr1JGqKcgGSVhWQFA51U6cexsva9DLTKQ3HS9bbUAtfqcSJsPJncQQwZnfoNF",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530791214,
+          "quoteIn": 92059974,
+          "tokensBought": 3149909539982,
+          "price": 0.0000292262278746348,
+          "buySig": "RhkA4xmRoUYcFWMrVGYKE7nU1EAqf7a48jMKhAQfqy22kjFHFHvhzacmF2VHFmzkd4U251zag1Swh7dCeGpZQk4",
+          "sellSig": "4sWqbn5mb7dzKx7zqM3sc6wp1NwgR5raJBw1fWL5kapTW9Rr8G7RNEjwVJda6veE9iFGijCWFnWmKvah7nxbGutM",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530906488,
+          "quoteIn": 40318988,
+          "tokensBought": 1381861254308,
+          "price": 0.00002917730551768795,
+          "buySig": "5XGURnGuMXd41bxYnT2t7Cuo6VW2tbceFuqLPR32tU8kmSVPRaAL5CqvyzfZNYGEtcjAUsAMDS4bBjTnZP4beD1C",
+          "sellSig": "2bAMm6Lv8mSmhX3GhMcYCnao9DwkM8dArjwoN6AmEpzET6thqN19qzgFuyNcioCUbG8fHJLR4nyp44NnAdcMB28c",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        }
+      ],
+      "tradesVolumeSol": 0.693583712,
       "aiGenerated": false,
       "generated": {
         "name": "Toro Dip",
@@ -8008,7 +8417,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/DIPR.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.668Z",
+        "generated_at": "2026-12-17T18:08:44.872Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -8055,7 +8464,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/DIPR.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.668Z",
+        "generated_at": "2026-12-17T18:08:44.872Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/CGaoe865M3mnmFtVHJQ8gWnr8Uyhn899EVsCW8S1QEWf.svg",
@@ -8183,7 +8592,7 @@
             "value": "482683623"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.668Z",
+        "generated_at": "2026-12-17T18:08:44.872Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -8226,7 +8635,7 @@
             "value": "482683623"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.668Z",
+        "generated_at": "2026-12-17T18:08:44.872Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/EQTeAnawDv8NbYNHnm3KDYs3qU36Xux8GwBimS7WL2AJ.svg",
@@ -8354,7 +8763,7 @@
             "value": "482683356"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.669Z",
+        "generated_at": "2026-12-17T18:08:44.872Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -8397,7 +8806,7 @@
             "value": "482683356"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.669Z",
+        "generated_at": "2026-12-17T18:08:44.872Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/EUDF6hadrHg4J1vDUGoEzC7H5iNfkvpi1aFSonGrK7qH.svg",
@@ -8513,7 +8922,7 @@
             "value": "482682018"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.669Z",
+        "generated_at": "2026-12-17T18:08:44.873Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -8556,7 +8965,7 @@
             "value": "482682018"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.669Z",
+        "generated_at": "2026-12-17T18:08:44.873Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/EXQaH3WFSAZRyTpa8js4DvpuxDi9pAF63wiebrTquUFC.svg",
@@ -8672,7 +9081,7 @@
             "value": "482681932"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.669Z",
+        "generated_at": "2026-12-17T18:08:44.873Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -8715,7 +9124,7 @@
             "value": "482681932"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.669Z",
+        "generated_at": "2026-12-17T18:08:44.873Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/CLsnKKb8rbixaHmh3gPfHToVVvZcuMXqLbPpogTE76Ac.svg",
@@ -8835,7 +9244,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/CHADQ.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.669Z",
+        "generated_at": "2026-12-17T18:08:44.895Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -8882,7 +9291,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/CHADQ.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.669Z",
+        "generated_at": "2026-12-17T18:08:44.895Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/FdyMRkMW9UJLmQfrVJBf3xdymfVJwe9YN14Dkogu47vQ.svg",
@@ -8957,6 +9366,99 @@
       "arbProfitUsd": 0,
       "usdSource": "at-time:no-events",
       "eventsIndexed": 0,
+      "trades": [
+        {
+          "ts": 1797530176731,
+          "quoteIn": 15000000,
+          "tokensBought": 529614940090,
+          "price": 0.000028322463859216243,
+          "buySig": "gpmgs2hHqhz6o5qjqMUxHYWSe9J9u8aeMjynKEhgQDog5SYzM2NbsrySZGAa8EmdoiuU4Ce4jamDx2kCRtTS6Fy",
+          "sellSig": "n7SXRSrSMqTBAahqEUCMhX39VxVBtqN3Av7mAcsGoMKDBFtAN2kCipwPgvanku7JqhSjLTpsmLo6UmQKurTjJND",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530217314,
+          "quoteIn": 57588947,
+          "tokensBought": 2030485765682,
+          "price": 0.00002836215253183861,
+          "buySig": "2yGpUcr4aWVSEZqwvVUsZEvrCfCGoig6Ho1epW5GMNbhN4eJnPwjjbSwmGE1518W48vBDAoVTutbgZu5yPHxaMvV",
+          "sellSig": "2w12gsu1iygGkbQqdPL8EjNeBmZy5hh2bqJdUEb3eou4pnhmSorzRWj3icFV9ZMmahDnFiKoTEfpeJC4n7fMA6ug",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530247313,
+          "quoteIn": 46965186,
+          "tokensBought": 1656488731664,
+          "price": 0.000028352252026985933,
+          "buySig": "67nSvvLZM1atP2eiP3kuAXKVTMhhKkxhaXDDWz7z3SHuS9AdvMBMV42C1DhM49Ck7xMiqRnyKD8LEzqwL48t2n4A",
+          "sellSig": "ismsdmWfUNvkGuH4aBbbfcyxM44qdgtVshSsKqRhKsYzEgu4p6JZMpGKzK1d1tBiFCvLyU9jN32m5yRpreqwRsA",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530316193,
+          "quoteIn": 48942155,
+          "tokensBought": 1726105381747,
+          "price": 0.000028354094435685844,
+          "buySig": "2KAr5kfEjJcyvJzhHQGxoY8pdhtWVpFzhimL5nRU8H7W5Ci73LWv53cbpwHTmNj3bDLHM6GqCJYE1EX4rb1e2bk3",
+          "sellSig": "24H5bccVCbRHtyE3rnoHE5DcvBuR6qabLsYMsurAohULJ6WYk6K2va9iPBk3ztHFjDJ7zzVMtqiakSxsERxpxSrA",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530376258,
+          "quoteIn": 52852977,
+          "tokensBought": 1863793779708,
+          "price": 0.000028357738702336726,
+          "buySig": "4kLfdUYENv9AtdKJ8zyzjBHbC4MM54Z5tHWuns4MWUdz7d9BnnqchTyZMw1WiyJPAJwjo912bPq9jhjkcQBGD6ux",
+          "sellSig": "62LqTQZ2QCtTQ86bm2oeL8mrGChaYzdmchk4x9PYscyJRnJyPm3EB6upTnua9QxAmhUpogGB7f5vAeAyASbPzdp3",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530449526,
+          "quoteIn": 75092706,
+          "tokensBought": 2646115813726,
+          "price": 0.000028378465375731927,
+          "buySig": "57jFejiZdf4gSXWhWY4P2j9Wmse5xTDtQVKRy4xf3yS17M2uB7nMmHirHFWHYU2kQL8T33Equ4T9wcPFHCfL7dnZ",
+          "sellSig": "2MangGUUwKD1PmfuoK4NfvAgvCCNH5FPTrfTr7EBa7DsTPnxhC9V42a8XdPTiSNxWTEthdgX6QtPnbna4bX1h8zb",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530478906,
+          "quoteIn": 61240473,
+          "tokensBought": 2158973137522,
+          "price": 0.000028365555798572764,
+          "buySig": "3gTz6xPEXUnE6CH2XEPvxkS6Jx8T1gjmzUQn3xS4ggPhL7mUXLidenEn7NdT2Ranpu4o3x3HNxEm8W2tcqp7GpbS",
+          "sellSig": "55AZg3AabZ8PyFqe1ht25fzt724uVo2vY8pbUu59FojgYsPwVSer7iFXtA4JHHEWpeCSA8apJuH5djDUEDoLBi2D",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530548803,
+          "quoteIn": 92595099,
+          "tokensBought": 3260990541458,
+          "price": 0.000028394776931367734,
+          "buySig": "5GNYW2PUMpqAaETEc2jz4L7zo3oRcosAUeqKpNW4vzccV7cXUwnQHdV6h2iRsF87YHNSu5L7aUKm4vePn2Gnywtt",
+          "sellSig": "5bi644BU2V7waK44x7j2skWMBjKnULNCmCnS4h8u3xwQdLHj59Aa7ZMr3zyw94BNxG7qhZXi2tmw1LUKS9UTSwVv",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530623968,
+          "quoteIn": 48190351,
+          "tokensBought": 1699632566455,
+          "price": 0.000028353393522290984,
+          "buySig": "TK9EjYTT6M27SYWEMbxQ33SYtzwiAQX1UpZJcgTnbC6GqBMMWd68ZAPnXeUi49er9m9x4dsLNQFGefutJKMZ61L",
+          "sellSig": "4tcrkJ7w1hewBy6ZFfQJHhyKzGVtbyP18ToQAEEGH2KJEciq2a2fiD5nMwmr9WtTY5cAez3ZtQQLLFqHRQ9tgujf",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530771672,
+          "quoteIn": 60623042,
+          "tokensBought": 2137249579466,
+          "price": 0.000028364980198123092,
+          "buySig": "3GNGKC7drUKgVV8HrNs5WdG2w43u6h199jnvLLU8krqSAg1LpQhLb4G1YGs73PZJua9xTFWv2A6aL6CFig3N5hNy",
+          "sellSig": "GTYRDJVrUACm13xXj2av6Xg7JvFNp3zjDRnPVkNEyTwcoA8qzf56wP72fJg9TBQrxVxUvC1hbtf3w7sr4MnW8z8",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        }
+      ],
+      "tradesVolumeSol": 0.559090936,
       "aiGenerated": false,
       "generated": {
         "name": "Kingmaker Wif",
@@ -9002,7 +9504,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/KMWIF.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.670Z",
+        "generated_at": "2026-12-17T18:08:44.918Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -9049,7 +9551,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/KMWIF.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.670Z",
+        "generated_at": "2026-12-17T18:08:44.918Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/DhCSXKNQg4H9wxZ4rp4Ajt5XF4aUzsmXFNkWWDRdvwBm.svg",
@@ -9169,7 +9671,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/METCAT.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.670Z",
+        "generated_at": "2026-12-17T18:08:44.928Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -9216,7 +9718,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/METCAT.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.670Z",
+        "generated_at": "2026-12-17T18:08:44.928Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/9v6eA18qvwyL7vNEVFnRZS6oShFH5qk3rgfASwnnVDi.svg",
@@ -9291,6 +9793,144 @@
       "arbProfitUsd": 0,
       "usdSource": "at-time:no-events",
       "eventsIndexed": 0,
+      "trades": [
+        {
+          "ts": 1797529025682,
+          "quoteIn": 2000000,
+          "tokensBought": 69835907129,
+          "price": 0.000028638562628042126,
+          "buySig": "3F1gaZnhZpPe38hsCw4uiiRoMdeEkAGpUTPTqSVAqySossDrKNK77RDTbTdaZkYwhGVwKrqZf558Nr4S22TuPZuK",
+          "sellSig": "5xdexPokyznKi4qkmTJ9e37ZnWMQWJzh5eRQk8r2JiDPAcF2rf2NX8UawVUQ61AKpXgdH3JgB3LAYXr6GDVaqPBM",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797529121709,
+          "quoteIn": 1000000,
+          "tokensBought": 34919078804,
+          "price": 0.00002863763977317321,
+          "buySig": "5oukKCGq2jegb1LKHb1SYSSaQsNmWM1FDvzUMJjG8LbdaWJ8wBXjcxJ4gutPKyN6WaUfJPAYSmHpsYLpTpZh3jjG",
+          "sellSig": "4ANXNDUCv5mby4G3bK3bNsCvhJ1ZVAcN48rgSpK4qvR9pkyUCM9v7mxtAhFfXSE1tReJTDhhMZWz9TNeR4SBbQBv",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530173224,
+          "quoteIn": 15000000,
+          "tokensBought": 523548844384,
+          "price": 0.000028650621925541223,
+          "buySig": "2rsPn5wHoUwK5iDoZtNV3rMLqgQe5t4xTG7L6jFePEQJVx9oyxU7KdJs4o13uJKwjPjnwogQ8uEgNL3WAn7wv8kj",
+          "sellSig": "391YzgVpdRUFdPSoWWAPYgpvfut7vrQ12k6fLi39Tzh8ZJF2svehgGhZJKffE3L92bfpgMHSEUr6EbHWdLy6dA5k",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530212204,
+          "quoteIn": 57444554,
+          "tokensBought": 2000258943776,
+          "price": 0.000028718558753977482,
+          "buySig": "2ydH6P4UpMyAcEp45uo8PjjPdDso2aNF2wxUqPsSgzpStFwkf8PbFaT1SoZT61r3bU4q5Ab1JWuuTT8vkKL3ZPzC",
+          "sellSig": "44uPLeHTpBz2pQYGsgxy6MKugbqBuRe85N77jkkijgMPTJnoNZL2dn8UqBoGdNZPYLXeY9YmhefGEDaBC3kWriT9",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530235695,
+          "quoteIn": 46847425,
+          "tokensBought": 1631824303263,
+          "price": 0.000028708620717514606,
+          "buySig": "3zpbPeRJFkuUJ2i8oPptPqbL12E9fthRM4vphjJQMkZD8uZVZKyNXvNx3oziwvxffEYMVUEGbnXcc2WxudiyVMWc",
+          "sellSig": "4D21ZjrqKNpRHiwraHAAuhJoMmnneVuUTgE4pJrHQfikqoZUTa2QtP4dfqCA7bgjj9vrxu2izqQr99jq5C95ZAN3",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530301451,
+          "quoteIn": 82791900,
+          "tokensBought": 2880486783216,
+          "price": 0.00002874232941543466,
+          "buySig": "5iaudsY5gffHjpF6v2B4Nc6MXM1B7U2m8cEpBxF1z3mDeZ4VCk3YBNmhD4NFR7TNWcbqVH2Zggec5dAAeNGSKurS",
+          "sellSig": "4aCM3ff6QVAzNCphThcBYWaYv2G1MLQGiKNyPUSWekfoaPgWvj8NdBVSE82yUqYAWbFth5xpN4BcANUAzMfrdeDo",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530357728,
+          "quoteIn": 52852977,
+          "tokensBought": 1840653079994,
+          "price": 0.000028714252334922498,
+          "buySig": "3rQK5vMk9sUuK9gTadL6hfDy44KitPq8vKcRYoDvFYm4QLjfDwo8nmrgBK6vGm5dB4SrbSku3qhor4xpg1paUaFK",
+          "sellSig": "34Q8cgy2HdYYqVgfFk7CyHo91FttcTPsKdqdaYSbu2QAfsMVssjGZ6ACLsnVirVrtgWK6cWuHkiY6sQpSyvmBjYi",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530422992,
+          "quoteIn": 55020279,
+          "tokensBought": 1915995719269,
+          "price": 0.000028716284930423332,
+          "buySig": "3LGSuYHytVfnmLuP575nYVev7y3EksguuGL8mrqDTXmQyTgFMqdFs9JafAv75cUFK1xaBuigDuXqfAi6uHrs2u4Y",
+          "sellSig": "7JCdrNC1cXgVrtfXF4Zzw33QGgGxD3p91oGJa4MoJ1tfGuBsVF4rdffqgRCpStZgaiytUQU4RoFrr2S2QRCKpCt",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530441905,
+          "quoteIn": 82800000,
+          "tokensBought": 2880767835901,
+          "price": 0.000028742337014500566,
+          "buySig": "hJN6iwzcMMbph9m4CqDz64BYXGQwaBtPzHtR4Mpks3WEMULjKhyF2JyiMHK26LH31b4y7ngDiEoHu2c91ekMH9D",
+          "sellSig": "Urg13WeshsTjhL3tukqfYXSbKLqpwWiwHxU7NdTiPxgGk34J7Hj82t6YR98cmt28e2Ybr2wYRWJxbsDHdofQXTx",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530468541,
+          "quoteIn": 67526199,
+          "tokensBought": 2350534966333,
+          "price": 0.000028728012970317827,
+          "buySig": "acw8xK6zaia2bnouXGCkHVvkHDjKHcQLfXVfTGdRuQAbZznATmxBPKgXRBvCdCUCFtXZXNjWxEatQHkZQ6YVFq3",
+          "sellSig": "qLFTuAcMvgrHjjFHNDRJ9qk4P1gA8d39TrXDLEoqWSfcC4uVSUzQ95ratHqbv7csiegBzmokkBn1YjuAk4Q3dYM",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530528013,
+          "quoteIn": 67520065,
+          "tokensBought": 2350321891453,
+          "price": 0.0000287280075318782,
+          "buySig": "31W4RxaeUwY38Xm2o2LYdRrKB8pK7U8zcdkSskf1W8ZiAN7MGLMmPrEhG4rShGKjSKkuQhReqMXEqtMdZjKZNRjQ",
+          "sellSig": "4agVKBH9eRryWeNwHfw15rBWahLZLMxt6tDjUxga9mKyt1vTFTFkGwLvFJNMuqZLK7CoBBb9J6jVXjHUWrRASd8o",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530612233,
+          "quoteIn": 44753747,
+          "tokensBought": 1559002382583,
+          "price": 0.00002870665721873414,
+          "buySig": "3HUn5nQaC7py8K6xJtiHjsy6pJrC3uiJLgRdJHX8DHjW3CwUT8oGCs2QMejvmMtywEG7JgW32WvJ9i5KcfPFgUGQ",
+          "sellSig": "5RRrrkMZieSdj4VXTyb4WDD2ctZK5x8khaps91rEeKHTsHg6nwizWjVPo8cvKTfBbKUktUFpWwVDzzyjMRGit5xZ",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530696094,
+          "quoteIn": 91149448,
+          "tokensBought": 3170397169214,
+          "price": 0.00002875016697753286,
+          "buySig": "4GvhDTQpPStimigFqNcupLt5CN2wJU3v7Ko9VRTJiL93cHXmcHjjAnksCz6nSJ6oHnaQ4avkqfDijSVUqAUMw25f",
+          "sellSig": "51RuAhx6RcuqGoeUywv3WmXtaWtydiFgme2GAPFskgVKby7sTAvgzJmi8rMqqwrFDAATV2mRjor9JrGqxQ3uQcbN",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530753136,
+          "quoteIn": 40009819,
+          "tokensBought": 1393963084069,
+          "price": 0.000028702208442429276,
+          "buySig": "4WJqAcB2uuwaeqkmuHDas4Y3hBCdWQUPeJYWQxfSJ3RuPidDiqpQzvUZwy3fy6eCHBGYXqLf4DXXFjjF899s11Qx",
+          "sellSig": "2Kaq1ubB2bwgD6kr4MYXeaGmMUsBZJAj8i4NQZ9f7qPWYTXsT5qj86EMvHP41g5UFRUUznevF57wNVLBWudNSfZt",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530870668,
+          "quoteIn": 44797906,
+          "tokensBought": 1560538421602,
+          "price": 0.000028706698521406393,
+          "buySig": "4vR5XizTifJHFD2ooTdVokUp1XnKxWvMcP4x5PczstKz55SVrkGURqnedGWJ8ZrjJGp32jGDFjL83qMajbHYUMsw",
+          "sellSig": "5jDyPf3XqaV1x4AhkfLt6dzwb8LpgJodV4ztoHwEXhy3VmCsQfwf29XEQ7YLQJTyK8HoGLmAeJs87uRxuJqqNR62",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        }
+      ],
+      "tradesVolumeSol": 0.751514319,
       "aiGenerated": false,
       "generated": {
         "name": "Toro Sendit",
@@ -9336,7 +9976,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/SENDIT.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.670Z",
+        "generated_at": "2026-12-17T18:08:44.950Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -9383,7 +10023,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/SENDIT.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.670Z",
+        "generated_at": "2026-12-17T18:08:44.950Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/Dm4v2thXTmVjKZdexsTgmDcXtyXz4NBSzn8HAiLnV9s3.svg",
@@ -9469,7 +10109,7 @@
       "claimsUsd": 0.000008772245585552642,
       "arbProfitUsd": 9.836429009729026e-7,
       "usdSource": "at-time:blockTime-candles",
-      "eventsIndexed": 112,
+      "eventsIndexed": 191,
       "aiGenerated": false,
       "generated": {
         "name": "Mint 4NwY…CGG5",
@@ -9511,7 +10151,7 @@
             "value": "482676143"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.670Z",
+        "generated_at": "2026-12-17T18:08:44.951Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -9554,7 +10194,7 @@
             "value": "482676143"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.670Z",
+        "generated_at": "2026-12-17T18:08:44.951Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/4NwYP7vqniMFqPYWYW7sygySMHRVWHvpBLx4nmCrCGG5.svg",
@@ -9682,7 +10322,7 @@
             "value": "482675670"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.951Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -9725,7 +10365,7 @@
             "value": "482675670"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.951Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/5bcdjo5D7WNZEkimghopetLNtRDy1gMQS9jH7P6w9HY2.svg",
@@ -9841,7 +10481,7 @@
             "value": "482675150"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.951Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -9884,7 +10524,7 @@
             "value": "482675150"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.951Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/GvoLkmDtHidsFmRDUsxpW566cenNQfvyjd6dY1qb2w5.svg",
@@ -10000,7 +10640,7 @@
             "value": "482675135"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.951Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -10043,7 +10683,7 @@
             "value": "482675135"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.951Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/4rjGgiQmJ8n9hxNerrWwSRveAFJYyrPKf1UyjryAVv2h.svg",
@@ -10159,7 +10799,7 @@
             "value": "482675108"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.952Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -10202,7 +10842,7 @@
             "value": "482675108"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.952Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/6kcLRRrCwgTbQhyQZ4kuHuzaTYZuw9Qf6AjhcdzueCtn.svg",
@@ -10318,7 +10958,7 @@
             "value": "482675083"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.952Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -10361,7 +11001,7 @@
             "value": "482675083"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.952Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/BjsxsPv5JDRpBH9JEcjPb5Jfg6zn6jg7CMtwACY8Wzna.svg",
@@ -10477,7 +11117,7 @@
             "value": "482675054"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.952Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -10520,7 +11160,7 @@
             "value": "482675054"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.952Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/A7X3K4KgByXagN4oN1WMhJkjqpuiUm9whRWM1TGKzdA2.svg",
@@ -10636,7 +11276,7 @@
             "value": "482670582"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.952Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -10679,7 +11319,7 @@
             "value": "482670582"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.952Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/B3bh8yNCpkDJSejxZ6vGDkSdXm8XwkCNpazNUpn1eSvb.svg",
@@ -10795,7 +11435,7 @@
             "value": "482670564"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.952Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -10838,7 +11478,7 @@
             "value": "482670564"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.952Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/4W5Ri8rD4hKNMx4bMCXbfkLU7K6czeKrqgMtPeY7u9mf.svg",
@@ -10954,7 +11594,7 @@
             "value": "482670537"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -10997,7 +11637,7 @@
             "value": "482670537"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/8phu1mFWqPVQ1yPnopUMF7aF3cpY43PgBuPw49J5vB3K.svg",
@@ -11113,7 +11753,7 @@
             "value": "482670498"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -11156,7 +11796,7 @@
             "value": "482670498"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/2p35soSGYESsYuZVzm2RtYUHS9jbuS6LjKGvzfWAjUHi.svg",
@@ -11272,7 +11912,7 @@
             "value": "482670463"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -11315,7 +11955,7 @@
             "value": "482670463"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/4SSUG7LgWgGY4VGaePVyHTKpUwJ5tbHt3zJuhqM6wRpH.svg",
@@ -11431,7 +12071,7 @@
             "value": "482670345"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -11474,7 +12114,7 @@
             "value": "482670345"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/5NVf4hDJhq7JRuLq6TkNVmMByrUijP6Ractk5NBLpxgK.svg",
@@ -11590,7 +12230,7 @@
             "value": "482670324"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.673Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -11633,7 +12273,7 @@
             "value": "482670324"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.673Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/4QARL1NPuTBLRPGcc7TXEFfUw3K7ySnwXcAUka8epjKT.svg",
@@ -11749,7 +12389,7 @@
             "value": "482670306"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.673Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -11792,7 +12432,7 @@
             "value": "482670306"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.673Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/PmFcWCP16CFDABCiMYvUE7Rrx9shwvs6DVX5UZHVCCU.svg",
@@ -11908,7 +12548,7 @@
             "value": "482670284"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.673Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -11951,7 +12591,7 @@
             "value": "482670284"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.673Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/2ojpsWkVB8MGu4GMCDZPqYCrRKD1tv47CbPrq8CPhMH5.svg",
@@ -12067,7 +12707,7 @@
             "value": "482670264"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.673Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -12110,7 +12750,7 @@
             "value": "482670264"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.673Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/AbiaSSoLw8pqVtYx4nS3Fz5ZuE8R5FyKFZbcJkvZNcQW.svg",
@@ -12226,7 +12866,7 @@
             "value": "482670221"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.673Z",
+        "generated_at": "2026-12-17T18:08:44.954Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -12269,7 +12909,7 @@
             "value": "482670221"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.673Z",
+        "generated_at": "2026-12-17T18:08:44.954Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/3scVAwn745KdwxmLX6RpPLJnvKtRFtTym3oqGC73sHF3.svg",
@@ -12346,6 +12986,45 @@
       "arbProfitUsd": 0,
       "usdSource": "at-time:no-events",
       "eventsIndexed": 0,
+      "trades": [
+        {
+          "ts": 1797530551467,
+          "quoteIn": 1200000,
+          "tokensBought": 41843041573,
+          "price": 0.000028678603535702872,
+          "buySig": "4cw5mUM4qPwUWvqtDJ88ymC8Fqk2TneJuRUXUAe1F6jpjRPam8VUKxwfLai4vnqEf2nyecYtktos9Yjb2BhBL4uu",
+          "sellSig": "2jQ7bgNHw95SfJyugLPyMFugnoybFkuBPoxUyRNagoXqP49SdKCtjcWz3sWzmndwv7i1RwFd8dasXBvGGvpAkW7k",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530679838,
+          "quoteIn": 60158219,
+          "tokensBought": 2110667083584,
+          "price": 0.000028501993264541207,
+          "buySig": "2Jhjoj8CcWoTZjmNDVamqpichdTcufhHB4zekePVWEvXCyYsAPqLdfzagSW4kn7msP9t9KQP7RoNFfpQfKK3eREB",
+          "sellSig": "4HXA8Q3xSkjPGyvMpBcMVQVJSCqP9qdUJinpBxbkPRbooz1imuam2U8vTHNRoy4Qsaw3Lr2FnDGUD3LowK2CUhVF",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530741753,
+          "quoteIn": 67526199,
+          "tokensBought": 2368602624698,
+          "price": 0.000028508876202317677,
+          "buySig": "MpNwVJLoHUiG8BpS9v5h2MT16ZJnVSvoDY58mSjTRUX5QLnupL5a9FipupAhSQPo4Z1xfsfRW3SDFEC2vH98i5B",
+          "sellSig": "31Tu78A7Dtf7SPHnoJ8tT5tgYMhMYfVhJVSvFszr1f4QB3tRxuiJjnu9hpSptZGYUwRsNjtxxFPPhTFqJWvnZAgw",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530859365,
+          "quoteIn": 75056623,
+          "tokensBought": 2632079063591,
+          "price": 0.000028516097422088337,
+          "buySig": "2pF1dsW6BysCZR3F9tjdPxnjopfxkjRjeqS1Ma1wkmQ5raUsessJTaUdeTuCZjnecfCyoqemPrBVgEMTvSSg2NmZ",
+          "sellSig": "5eCigtdkKBXj374t12GtM7CXmGsAGeVo8Jan92ZpJu4S3iqe1PV9BjQtsSMyi4PB3grJ9Q8kyiaVKLLq4cRUWzaS",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        }
+      ],
+      "tradesVolumeSol": 0.203941041,
       "originalName": "CASCABULL",
       "originalSym": "CBULL",
       "description": "Creator locked. The bull stair-steps the LP in WSOL until the chart is one neon cascade.",
@@ -12400,7 +13079,7 @@
             "value": "agent"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.664Z",
+        "generated_at": "2026-12-17T18:08:44.813Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -12451,7 +13130,7 @@
             "value": "agent"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.664Z",
+        "generated_at": "2026-12-17T18:08:44.813Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS.jpg",
@@ -12526,6 +13205,90 @@
       "arbProfitUsd": 0,
       "usdSource": "at-time:no-events",
       "eventsIndexed": 0,
+      "trades": [
+        {
+          "ts": 1797529080960,
+          "quoteIn": 1500000,
+          "tokensBought": 35570643917,
+          "price": 0.00004216960489948052,
+          "buySig": "2UXT2J2cfPPcpBig3rKCatVUwqjvnRGMuLpqNkek6Qoutr39sMmf4weSUtSMt7bikqgtL4FNKC8oPaDb2NGWkR5U",
+          "sellSig": "3wWBeWTMu5NPzEZkJj9ggmYPV94QXnXUTeypZnVJ7TZFQcuddw6xdZvMczbmT8wYcXDReQMG8tHxUSaHKMZnMB44",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530192847,
+          "quoteIn": 15000000,
+          "tokensBought": 494712270466,
+          "price": 0.000030320654844220005,
+          "buySig": "5gAuigHv1Syv17HDZ9kwr2fuR7xtzhHwb5a1tMVRFnzKV6tzgfUNbbqBoU7QMVjhxj6s6pjEuiVFwpFtZw9LFx7C",
+          "sellSig": "aHaSbqSgLX5v1iLh4wkZxVLdagpW8k2H8a72ij1KYfyGwWfCnhyoEhUwAvn44fseULAU5ZEwTJrTd1SDCRaXR1j",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530290026,
+          "quoteIn": 38300918,
+          "tokensBought": 1286545908770,
+          "price": 0.00002977034689466894,
+          "buySig": "4AKXtT6ZB5t8RWQKRh5rkPBAFF36ygU2kBPWyH8AtUDjUUpPBvwD8qqvBKsKxcQpwVxTyCaQbjjJ1PYW7pP37A6P",
+          "sellSig": "4ZDrwibj77TymD573sFTJxSgVjMQ7Hb7bSqqwp7jhhmnjJDNLtrrUCWoq3h6eS9TF1LVXbaxTS6Rm1EQb4SBVqNn",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530419716,
+          "quoteIn": 92077733,
+          "tokensBought": 3087607317288,
+          "price": 0.000029821710968374205,
+          "buySig": "3MytZr37zSJ39Pwjp7YR2uQr64tc6RW4pgTRJjAnhPK82MdFjKugi55vPPLxfeoceH4GgbEKZxpENWNHyQCumbiq",
+          "sellSig": "5ph9EyfhR9HvMAU63ThX6ZHAHGBzY41Vys14cDmZLKya6FdwZkE5QDxW3icdrZn5iPZ2CkTKkjD21fTcbnLPbB4g",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530511180,
+          "quoteIn": 49943208,
+          "tokensBought": 1676989534497,
+          "price": 0.000029781466713195724,
+          "buySig": "2oVZGhZMu3zer4Df8Nck7VKEEVJgv4LvXdwGED7csGSJbbBZh9YD1qs3UJm9SLrqasqHymrPsTardT771AjBpT9R",
+          "sellSig": "61wpqtzhY8t82dRB3iabdRjnvgnyDSVSyQ6MvRaada6BZdRsZrx7vMAaLsiBhwQvzFHjnbunrHMPmGVejMVHyYBn",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530594491,
+          "quoteIn": 90619964,
+          "tokensBought": 3038866420390,
+          "price": 0.000029820318323952547,
+          "buySig": "tfL5My3JJnEzAEPW6BmTYfgqioULGbcLjR1ghyap37viwYdMKwyNFc2PtrQsZ7d3vdWLUhQkVjHzYgiA6khCtqa",
+          "sellSig": "4YWsae5sEqu6pXB2Loonto87TysCUHaRmsccYUXHWoFazi3UW8aeEyRvQk7BWRPie5YAxsDCittZaAuXVtjwirZP",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530665699,
+          "quoteIn": 39300108,
+          "tokensBought": 1320066844128,
+          "price": 0.00002977130148735807,
+          "buySig": "261N25WfpdoFCkukJhLHSuCrux5WqXR7Fk7P3RjGdMDe6mZU47NfM8k57PxCvxip4JvQ9achRaCP2HvcxkTBgkyF",
+          "sellSig": "MDk1wvojSXKrabAUJkYeDVKjyf9HstT48nv9Vtn9ZZEhWfhjaYfXs7LMuDadQytxqgMY9LX8EXVkZWUkzMLRVNX",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530723353,
+          "quoteIn": 52838973,
+          "tokensBought": 1774871877294,
+          "price": 0.000029770584387510383,
+          "buySig": "39PbAqLCG6Anr2qnYVGA65PJNkqYkJC2nk44EbdHoLLh9egNv57aQcBeTZAms7NTMCPQzdw7q6VWypRs4bDmNt6k",
+          "sellSig": "2s2SwVDsa3eLzFtWKx3xJLUNiHaS84RP3ADFKUE63usCot6vk31fqXYNy9bA6acU7NSGUZz7rdLB5cGnoAgeoLn8",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530843418,
+          "quoteIn": 49439659,
+          "tokensBought": 1660869291247,
+          "price": 0.000029767338863180576,
+          "buySig": "4x7TQTzjNXSoFx9s5JBuXAZyYfUwsvzQNyhdjJynavCuZayX2psd5Hade61yM4V1JHUFPQNw2u7YbMCcRFZHzoPm",
+          "sellSig": "3YV3gz2TWYm5n6yXqoRf6xnVKYbrq4vru8CwQRMEVWU62UkvsyAPptWDNUgu4zaZRg7DVgEmcw9icaNGxjoxdoHR",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        }
+      ],
+      "tradesVolumeSol": 0.429020563,
       "aiGenerated": false,
       "generated": {
         "name": "Stacc Flow",
@@ -12571,7 +13334,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/STCF.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.667Z",
+        "generated_at": "2026-12-17T18:08:44.818Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -12618,7 +13381,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/STCF.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.667Z",
+        "generated_at": "2026-12-17T18:08:44.818Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/EYtto4DSk6nPeWJ5X2RBVXcgpbK5JwyFjdLE6zrCsLwG.svg",
@@ -12693,6 +13456,72 @@
       "arbProfitUsd": 0,
       "usdSource": "at-time:no-events",
       "eventsIndexed": 0,
+      "trades": [
+        {
+          "ts": 1797529078391,
+          "quoteIn": 1500000,
+          "tokensBought": 52984984793,
+          "price": 0.000028309907153133115,
+          "buySig": "552BvDK1SDusv7JZc3QwPf8kixqNXyVEKyWFbGcB7UcCuk6GXuGAU4o4ZKwcjQ9LpHmpAFh7ht9wxNSGGhRnHZpC",
+          "sellSig": "bncChWNgim1tevGSdt93ijq4Nvqf5qSVUmrmWfHRydfCTcS3ip2K1s4Bqk6Y7r9cDoyPZjo3GniC1vGq7NGrQxb",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530188344,
+          "quoteIn": 15000000,
+          "tokensBought": 529614940072,
+          "price": 0.000028322463860178835,
+          "buySig": "67kS7FwcrewYVtS4sWsVYpXsQXecvMmaeQiY76DbK4FTwQRyAyHNCo4UJmDKyTL54N9T7ojXVp9PnXGQ2SXL5jpd",
+          "sellSig": "5mGTKBToY4ZVCRm1d3fpDq245cRmfkcwhtetVMgXXcqdKcA9baiVKfuGpTfoDGUGr2UQio1VCZAZCWBepzntzufY",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530274698,
+          "quoteIn": 38204877,
+          "tokensBought": 1347895796405,
+          "price": 0.000028344087949452024,
+          "buySig": "3Y7LGUwALqG2xuRd19rVi11tDjfbp9GGSq555w8PEvUqyN3VsnUWxxzLwiMXcE5FxauGm7V9Syzg3FYWdC6yRQp1",
+          "sellSig": "4utCmYPFzExHc88Dq5QCgmsFAKYGm9nqdYDc3kTWgpUvuna4gJSZa863E598jcsUfkTQJGZ7fBfnUyB9guKoiMEw",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530412707,
+          "quoteIn": 43102738,
+          "tokensBought": 1520451052259,
+          "price": 0.00002834865215553003,
+          "buySig": "3d5svGkFqmesw4GQVnCuTgirkFjMdHD5hPQ72xxcyGkwoMDojZ8kDFeuuYAZSunXkbs3pW1qy5gf31rN31qX9UTv",
+          "sellSig": "2NfdJvt4bTMaWexcFNoGAsjc62PLMZJvaa49BYVc6TDsRVyYN4P6ZuFZuRnzQQd5gYVCocyWUNqbQdgvQcWkwFGm",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530503566,
+          "quoteIn": 55069566,
+          "tokensBought": 1941817524074,
+          "price": 0.000028359804830920548,
+          "buySig": "4RMX1eoW9xkEi6LYDHDnvFtYTy5dZs86eFHKFNWHVqPrzcWDJJxEBgJHZVcGWBQJ9Xd8c86PF5uP24GWrVZAjDpQ",
+          "sellSig": "Jm7mxuaqhgyTz9pLK9WwquNEzLNuLt2ANjVevypY7FmnDZDg2j4uErjdrrDvTPrPVnWuZemyJNLns7U6LiJgeu1",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530713821,
+          "quoteIn": 74335638,
+          "tokensBought": 2592426145267,
+          "price": 0.00002867415842712233,
+          "buySig": "ED6i3GA3p9Q5axydMSehnpPifQesQs1R3vx77y2JwFWUEJUah2gcZqbfbDRqEjtHYQGuV8mLTyRCCBYfZnsCpeG",
+          "sellSig": "53kbQU6uoRQZK8BrowLmZDxQVyX5MK9UtodSGbH2czaoj4DYXGw73LVe2KdQ5dTd2415NSM4ozsnsy1L6mR65PRE",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530836956,
+          "quoteIn": 82800000,
+          "tokensBought": 2886819091154,
+          "price": 0.000028682088272771146,
+          "buySig": "5q7vh2we4CqdSxZRrWN5VjyyLYyzv16kvsUdAghCLFaK2rzXKkdsdmXTahiHcwVqP81QDaPqA1DkpS3CB3Qdoq5P",
+          "sellSig": "5SHpm7XUvzWT6WVnDjqUZXPbnFN7snx2kyU2o4uG97mdYFjjT7X3FHeqGoqgR8k9EPrQ9BvuHb2Qn6DxjCvZJv1D",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        }
+      ],
+      "tradesVolumeSol": 0.310012819,
       "aiGenerated": false,
       "generated": {
         "name": "Kingmaker Bull",
@@ -12738,7 +13567,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/KMBL.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.667Z",
+        "generated_at": "2026-12-17T18:08:44.841Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -12785,7 +13614,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/KMBL.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.667Z",
+        "generated_at": "2026-12-17T18:08:44.841Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/2SAWRmdpKDRVkZybLzmkqELrntwLw4gLYxpj66PQFN11.svg",
@@ -12860,6 +13689,99 @@
       "arbProfitUsd": 0,
       "usdSource": "at-time:no-events",
       "eventsIndexed": 0,
+      "trades": [
+        {
+          "ts": 1797529075670,
+          "quoteIn": 1500000,
+          "tokensBought": 52984984793,
+          "price": 0.000028309907153133115,
+          "buySig": "2v5QzF8NVXcGjupg6vGoVddHchy2FTNNvvcQEp21fbHRsbaduFRj9HRF3vHyT3TWdf91a6P9AkqpMNEDtrEHMWut",
+          "sellSig": "zQarjGQbeNM3B3P4VH1DpAsmj1Fji7et4cWs23BftXUhf69paG1YmZfMzBZeEpPm2wG1CX5DvmmfrsGHgbr9Dgv",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530184301,
+          "quoteIn": 15000000,
+          "tokensBought": 529614940072,
+          "price": 0.000028322463860178835,
+          "buySig": "4CZrjk2XMjzefzbo4pPFof9FuAFyWN6NLCjrM9p94DHgBkFziZF2reHsuwMEEda8vLu4X8xCkads4PSR4NPkFcb",
+          "sellSig": "dAQEbQ255qbrWX7uqP5HU9CRYxb8ZE2en29ktqYpK2eYqxaFcuCE3nzYUWduTCwScJaCBfswnrUJhK6UpA86Lrj",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530265758,
+          "quoteIn": 60013024,
+          "tokensBought": 2115785956917,
+          "price": 0.000028364411723125094,
+          "buySig": "4MdseQ9Ae5rFqxpJwTrEb3XAX8kSxfhuHeAfHXYFKbz4TQHuubPy8iJ3ofm56LBFtfa93KoZx3oNixQ4iRmXz2r4",
+          "sellSig": "zWKUGbjVEevaKG85MP6zTRoryjMWJEGYwxYZdNqWxGtiBMvKFQioWuMMgdeVQCt693kAhzMF6QHwXL3zfis67Cn",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530401036,
+          "quoteIn": 46627567,
+          "tokensBought": 1635676234073,
+          "price": 0.00002850659930657097,
+          "buySig": "55vTp8ffNfBziMRxsckSBYHE7hb3bAwdMrFLNfTrvuK6tgLv3UkHgJAagHQmXdBozHnWRzsP5u2gTzuKt7xQhtu6",
+          "sellSig": "7vkm6oKLG3tKStkwqWKHTMXHA1WKGTitZehmw8ZEi1P924p9N8wtMMKrwqZAWyVCopCCfo1VdcgMYmtNJCof2o5",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530495679,
+          "quoteIn": 55800000,
+          "tokensBought": 1956853076474,
+          "price": 0.000028515170950158655,
+          "buySig": "7t4g5nvHEjujYBzFQGJAVeVfDALwLHgHXX7MqePHLzYTyMyUoSD5rrFNYfDiheGNt9w1iK4VWkWBiLSkwRuKAtm",
+          "sellSig": "4Cwt2s1khNeHGoYTjpTEcjyGhEzoi1DX2Z5vX7RruE1q3rAQa3i4vNVBGdhNUWnnEwNKJmYNSNBK3Yu6GJ3UDseJ",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530573852,
+          "quoteIn": 55055564,
+          "tokensBought": 1930793496593,
+          "price": 0.000028514475575533488,
+          "buySig": "5CRN6BtmTt57CUxhYfGWza1CVoSqFr5zpdMpBDwgaDG2Vy81iH42DNbKmAde95qp7Jk6uQLX51uvvENLi5R4rEXQ",
+          "sellSig": "2tm8E6KoFNuyA7RW8RUuGAEohPtqSwUmkj1mteW1paybDH1iBZUmcmXsXwnrvh7WNUagJLG6dJKPAkMifHEXptLs",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530649179,
+          "quoteIn": 47565281,
+          "tokensBought": 1668508615095,
+          "price": 0.000028507662813171495,
+          "buySig": "3BQen4G2iLZyCpaJAgsP8kkLNQ3ZnkfFwpMjKo7FgvuqWMePMNrgYpCWMXa3CjYuSTFXsBRLae2EtaMaguaQp864",
+          "sellSig": "1K5esoiPaB5ZxydSVj1yLjhuoS3zdqi6L2xFg5LJ9FduQcSaDWdK4fdmc7eq6Eevw3GS9pf4kv9NWyWxacxEMYN",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530709200,
+          "quoteIn": 49060569,
+          "tokensBought": 1720876383782,
+          "price": 0.00002850906053587576,
+          "buySig": "3FB83rDqUFn4Q4BA95V4QEaUfimwxHj3dd2FKcX7Mg343tbt3ygpKzv4mz8d9eztCeQ8D1eCcrgdxcP1W3648xDm",
+          "sellSig": "2Fa8dnK9PW4kE9Un3sq7u5iRkGndboiJ9XVoQHJ3ZsaBUmbfY9PFggyGFNqoxxduyZ4UzSSuMk4ADs2VSEBKzidD",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530814116,
+          "quoteIn": 54931521,
+          "tokensBought": 1926438534534,
+          "price": 0.000028514546410528367,
+          "buySig": "3N9ouZEhy33GxhFPMYd9A5hCWWnP7gJD8cPfMdcNyAwp55AvKpWNv4aZwcaN2z7fqx3TtjZfyVDdRMQnuukABYCp",
+          "sellSig": "57BQsYzcGQaBGsMttL2jsWxC3175qDCnrWoPFxtgZQpbPC5iKxdr3dczZv5rg8T57tAbQEp94GQwo2KSV4mezS1H",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530921264,
+          "quoteIn": 61061223,
+          "tokensBought": 2140975959532,
+          "price": 0.000028520274937298918,
+          "buySig": "fov6R1N5cBtXioBkqfi7hxPAykVT9K8auVUMdBher6fJ8XbopYCCQgdxTd9eanNDxSDAxMPsFa7VT9ncoXg8wrF",
+          "sellSig": "3Vgr3JsEP5Jgc839jw5ZTrNXac14ccs84w1T727anKotEYpz9NYoikHQHUsFE7qE4qideLUUYs3bFddFARVmTjZQ",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        }
+      ],
+      "tradesVolumeSol": 0.446614749,
       "aiGenerated": false,
       "generated": {
         "name": "Graph Cascade",
@@ -12905,7 +13827,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/CASC.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.668Z",
+        "generated_at": "2026-12-17T18:08:44.864Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -12952,7 +13874,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/CASC.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.668Z",
+        "generated_at": "2026-12-17T18:08:44.864Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/CxPjNPtpcZJB2SVSpcyUDfn696r2vVLnETT6fFiajZzg.svg",
@@ -13027,6 +13949,117 @@
       "arbProfitUsd": 0,
       "usdSource": "at-time:no-events",
       "eventsIndexed": 0,
+      "trades": [
+        {
+          "ts": 1797529072891,
+          "quoteIn": 1500000,
+          "tokensBought": 50280412779,
+          "price": 0.00002983269064621694,
+          "buySig": "3F7ryha5gmG2MDBxxjQJjYg9m3yJ8CFxjVzswRk8kcHb4BXdoZFGh7NfDwhtswQKi7V9A1iGkJQc3XcKBAVByDdA",
+          "sellSig": "gViHHWGE2BQhRFv1vdZwnrkfUFkGkCkQc5eV8W5Cfvt4nhS1KZbYfNkKM79trMGBvbwwLB83J9t7uB5qoAUxV49",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530180656,
+          "quoteIn": 15000000,
+          "tokensBought": 519181970637,
+          "price": 0.00002889160419341228,
+          "buySig": "634Mai9R4rKFReRE6SeF8NuHmQihkzNaMT7E4zJkZKBdHqZXa7A2C9GeFXrJ8tm5d2K75ExXpX7iuY3RgNNB4QkT",
+          "sellSig": "o8ZpDJodWgNKYsyKFVSbkET6aVZ6FJiLsL4f6jaXZo5PNpXRDp9h59Cj3mEBthgSkviE7bRP2uxi5sXEW7cckuL",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530221367,
+          "quoteIn": 56048974,
+          "tokensBought": 1937383638131,
+          "price": 0.000028930240194487563,
+          "buySig": "saaYytSh6Ea3v56MgE9XpFrUsE44GjHDLcsfSZRLN3qaj3fWznBTtcmC8yqhXUssnn7cgtFfQhyG3ZwacRKMzxM",
+          "sellSig": "4UcgNWrogFaSrgJ69ZYUwjdkEkEDLPfWuP24kkH8KtDQ9KcWCHfbAxFN28yK44WCSA6toUG6NVP4vJoXSk3rvNFK",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530254952,
+          "quoteIn": 45700251,
+          "tokensBought": 1580202699747,
+          "price": 0.00002892049925450506,
+          "buySig": "4zNYs4LvwiSiUbYD7JN9Me6A62wgDFouRUqVJSqkutSNDYQmsNnba54HfUQuR2EgvA9YiGnjRfW9KTULjt4RVXLA",
+          "sellSig": "2nQhNgRhCwUCb2fKGDR7Z4XG3KJhVQbXPpwrnSxNjp584W293rKrWA1ZAk8dfmjq8y1Sa6swMoQijYpcfwLwYB5V",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530394608,
+          "quoteIn": 67474593,
+          "tokensBought": 2318918333171,
+          "price": 0.000029097442559666173,
+          "buySig": "3GMmWS5USTZzMLkrG253nZ3TxFdw9x65pKdQZYDy6DhGcyr1FKXbDSz8MDJcsgUht1yWdDW7FtiGjx7sn2s221yg",
+          "sellSig": "61QmJxpXaW3bn7xZ9pZXZ1jgLmNTYQn7eQ1Pi41vmoA5j7caGgYZtJ8fHnJJzLAnYSFtD37Ao58XG3rTwC2DCdAU",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530489339,
+          "quoteIn": 82799100,
+          "tokensBought": 2833889975386,
+          "price": 0.000029217471644685873,
+          "buySig": "diD826hQEEw4Nq5LvgB4Wiuzq7qSZYA79kUMw1XhMxq1fCt2N7WP79u3AepVbGdZDdEDySY3H6eqj7DEpye4yEs",
+          "sellSig": "aVxKcQpYFLBrkvt5qMCSoDNwSSWUGtt7DXdFcQfuzW8pvoT7DaA5a8MfaY5iiEFa5Wp6MZYJh9LhBKjRsJzkoAU",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530561972,
+          "quoteIn": 44549233,
+          "tokensBought": 1526636072059,
+          "price": 0.000029181305103000543,
+          "buySig": "3cjfhTE58gm7Bh3EDH7VMrYuHfQ7QHMer7V48DpMf1yzkwM4aqGuCKFjis2vXh7ZUrKHBcCScCmrdArKLEFhmng3",
+          "sellSig": "41G1NfDndo71geK5V1BGHMcFyfpeeJvHdUEkCJmZ9xdopWnqAhEx1xWPWkuzirsXA4VdMziWQK8t3PUitssKMqfk",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530565238,
+          "quoteIn": 91566907,
+          "tokensBought": 3133088807791,
+          "price": 0.00002922576173784225,
+          "buySig": "2biA6gFsrewJKFyPx9YRCm4w4szuBG1pdiVLcuiymsCG9Vpzf1AeYZexxG4ZHdBeweQysYJSgFPd9BBm7YJTMUEn",
+          "sellSig": "3e4uD6mruWRerx11CMNaAi2Uy86rFg3cL6p3WA1EXeFVETEUUFDepDcAvrkCXd2PCd2YFjiPh2ugJTRFaaVF3oAN",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530630996,
+          "quoteIn": 73765692,
+          "tokensBought": 2525449983141,
+          "price": 0.000029208930088670675,
+          "buySig": "4NWhUsq9WGA4mXLCSAV5nN8qkiTaFDbfHAxs27DNzFptR83ThPFKNEAcnmShtaSwYoAWaBx4chButwjGJKhNQpsk",
+          "sellSig": "eBKx9D6PDXTkMmneyv3ca4birLJs3PS2qLCf8MMdG682H3JKAejGkExqR6uRzki5oezTUK3eBo9jaitKyzWhd29",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530701335,
+          "quoteIn": 82800000,
+          "tokensBought": 2833920699801,
+          "price": 0.00002921747245990838,
+          "buySig": "5dfb7MtizeXYcv3kupWVvBLrjPV6a9xKVPviWnB3L3YQUVhzsxETqFZpb3gtMrgEN27P9EYYLANgJMhmyDWnBc3i",
+          "sellSig": "4vzW7PuuqQrZqXMnGTubXUJHKxUpr1JGqKcgGSVhWQFA51U6cexsva9DLTKQ3HS9bbUAtfqcSJsPJncQQwZnfoNF",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530791214,
+          "quoteIn": 92059974,
+          "tokensBought": 3149909539982,
+          "price": 0.0000292262278746348,
+          "buySig": "RhkA4xmRoUYcFWMrVGYKE7nU1EAqf7a48jMKhAQfqy22kjFHFHvhzacmF2VHFmzkd4U251zag1Swh7dCeGpZQk4",
+          "sellSig": "4sWqbn5mb7dzKx7zqM3sc6wp1NwgR5raJBw1fWL5kapTW9Rr8G7RNEjwVJda6veE9iFGijCWFnWmKvah7nxbGutM",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530906488,
+          "quoteIn": 40318988,
+          "tokensBought": 1381861254308,
+          "price": 0.00002917730551768795,
+          "buySig": "5XGURnGuMXd41bxYnT2t7Cuo6VW2tbceFuqLPR32tU8kmSVPRaAL5CqvyzfZNYGEtcjAUsAMDS4bBjTnZP4beD1C",
+          "sellSig": "2bAMm6Lv8mSmhX3GhMcYCnao9DwkM8dArjwoN6AmEpzET6thqN19qzgFuyNcioCUbG8fHJLR4nyp44NnAdcMB28c",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        }
+      ],
+      "tradesVolumeSol": 0.693583712,
       "aiGenerated": false,
       "generated": {
         "name": "Toro Dip",
@@ -13072,7 +14105,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/DIPR.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.668Z",
+        "generated_at": "2026-12-17T18:08:44.872Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -13119,7 +14152,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/DIPR.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.668Z",
+        "generated_at": "2026-12-17T18:08:44.872Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/CGaoe865M3mnmFtVHJQ8gWnr8Uyhn899EVsCW8S1QEWf.svg",
@@ -13247,7 +14280,7 @@
             "value": "482683623"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.668Z",
+        "generated_at": "2026-12-17T18:08:44.872Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -13290,7 +14323,7 @@
             "value": "482683623"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.668Z",
+        "generated_at": "2026-12-17T18:08:44.872Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/EQTeAnawDv8NbYNHnm3KDYs3qU36Xux8GwBimS7WL2AJ.svg",
@@ -13418,7 +14451,7 @@
             "value": "482683356"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.669Z",
+        "generated_at": "2026-12-17T18:08:44.872Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -13461,7 +14494,7 @@
             "value": "482683356"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.669Z",
+        "generated_at": "2026-12-17T18:08:44.872Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/EUDF6hadrHg4J1vDUGoEzC7H5iNfkvpi1aFSonGrK7qH.svg",
@@ -13577,7 +14610,7 @@
             "value": "482682018"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.669Z",
+        "generated_at": "2026-12-17T18:08:44.873Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -13620,7 +14653,7 @@
             "value": "482682018"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.669Z",
+        "generated_at": "2026-12-17T18:08:44.873Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/EXQaH3WFSAZRyTpa8js4DvpuxDi9pAF63wiebrTquUFC.svg",
@@ -13736,7 +14769,7 @@
             "value": "482681932"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.669Z",
+        "generated_at": "2026-12-17T18:08:44.873Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -13779,7 +14812,7 @@
             "value": "482681932"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.669Z",
+        "generated_at": "2026-12-17T18:08:44.873Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/CLsnKKb8rbixaHmh3gPfHToVVvZcuMXqLbPpogTE76Ac.svg",
@@ -13899,7 +14932,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/CHADQ.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.669Z",
+        "generated_at": "2026-12-17T18:08:44.895Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -13946,7 +14979,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/CHADQ.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.669Z",
+        "generated_at": "2026-12-17T18:08:44.895Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/FdyMRkMW9UJLmQfrVJBf3xdymfVJwe9YN14Dkogu47vQ.svg",
@@ -14021,6 +15054,99 @@
       "arbProfitUsd": 0,
       "usdSource": "at-time:no-events",
       "eventsIndexed": 0,
+      "trades": [
+        {
+          "ts": 1797530176731,
+          "quoteIn": 15000000,
+          "tokensBought": 529614940090,
+          "price": 0.000028322463859216243,
+          "buySig": "gpmgs2hHqhz6o5qjqMUxHYWSe9J9u8aeMjynKEhgQDog5SYzM2NbsrySZGAa8EmdoiuU4Ce4jamDx2kCRtTS6Fy",
+          "sellSig": "n7SXRSrSMqTBAahqEUCMhX39VxVBtqN3Av7mAcsGoMKDBFtAN2kCipwPgvanku7JqhSjLTpsmLo6UmQKurTjJND",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530217314,
+          "quoteIn": 57588947,
+          "tokensBought": 2030485765682,
+          "price": 0.00002836215253183861,
+          "buySig": "2yGpUcr4aWVSEZqwvVUsZEvrCfCGoig6Ho1epW5GMNbhN4eJnPwjjbSwmGE1518W48vBDAoVTutbgZu5yPHxaMvV",
+          "sellSig": "2w12gsu1iygGkbQqdPL8EjNeBmZy5hh2bqJdUEb3eou4pnhmSorzRWj3icFV9ZMmahDnFiKoTEfpeJC4n7fMA6ug",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530247313,
+          "quoteIn": 46965186,
+          "tokensBought": 1656488731664,
+          "price": 0.000028352252026985933,
+          "buySig": "67nSvvLZM1atP2eiP3kuAXKVTMhhKkxhaXDDWz7z3SHuS9AdvMBMV42C1DhM49Ck7xMiqRnyKD8LEzqwL48t2n4A",
+          "sellSig": "ismsdmWfUNvkGuH4aBbbfcyxM44qdgtVshSsKqRhKsYzEgu4p6JZMpGKzK1d1tBiFCvLyU9jN32m5yRpreqwRsA",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530316193,
+          "quoteIn": 48942155,
+          "tokensBought": 1726105381747,
+          "price": 0.000028354094435685844,
+          "buySig": "2KAr5kfEjJcyvJzhHQGxoY8pdhtWVpFzhimL5nRU8H7W5Ci73LWv53cbpwHTmNj3bDLHM6GqCJYE1EX4rb1e2bk3",
+          "sellSig": "24H5bccVCbRHtyE3rnoHE5DcvBuR6qabLsYMsurAohULJ6WYk6K2va9iPBk3ztHFjDJ7zzVMtqiakSxsERxpxSrA",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530376258,
+          "quoteIn": 52852977,
+          "tokensBought": 1863793779708,
+          "price": 0.000028357738702336726,
+          "buySig": "4kLfdUYENv9AtdKJ8zyzjBHbC4MM54Z5tHWuns4MWUdz7d9BnnqchTyZMw1WiyJPAJwjo912bPq9jhjkcQBGD6ux",
+          "sellSig": "62LqTQZ2QCtTQ86bm2oeL8mrGChaYzdmchk4x9PYscyJRnJyPm3EB6upTnua9QxAmhUpogGB7f5vAeAyASbPzdp3",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530449526,
+          "quoteIn": 75092706,
+          "tokensBought": 2646115813726,
+          "price": 0.000028378465375731927,
+          "buySig": "57jFejiZdf4gSXWhWY4P2j9Wmse5xTDtQVKRy4xf3yS17M2uB7nMmHirHFWHYU2kQL8T33Equ4T9wcPFHCfL7dnZ",
+          "sellSig": "2MangGUUwKD1PmfuoK4NfvAgvCCNH5FPTrfTr7EBa7DsTPnxhC9V42a8XdPTiSNxWTEthdgX6QtPnbna4bX1h8zb",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530478906,
+          "quoteIn": 61240473,
+          "tokensBought": 2158973137522,
+          "price": 0.000028365555798572764,
+          "buySig": "3gTz6xPEXUnE6CH2XEPvxkS6Jx8T1gjmzUQn3xS4ggPhL7mUXLidenEn7NdT2Ranpu4o3x3HNxEm8W2tcqp7GpbS",
+          "sellSig": "55AZg3AabZ8PyFqe1ht25fzt724uVo2vY8pbUu59FojgYsPwVSer7iFXtA4JHHEWpeCSA8apJuH5djDUEDoLBi2D",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530548803,
+          "quoteIn": 92595099,
+          "tokensBought": 3260990541458,
+          "price": 0.000028394776931367734,
+          "buySig": "5GNYW2PUMpqAaETEc2jz4L7zo3oRcosAUeqKpNW4vzccV7cXUwnQHdV6h2iRsF87YHNSu5L7aUKm4vePn2Gnywtt",
+          "sellSig": "5bi644BU2V7waK44x7j2skWMBjKnULNCmCnS4h8u3xwQdLHj59Aa7ZMr3zyw94BNxG7qhZXi2tmw1LUKS9UTSwVv",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530623968,
+          "quoteIn": 48190351,
+          "tokensBought": 1699632566455,
+          "price": 0.000028353393522290984,
+          "buySig": "TK9EjYTT6M27SYWEMbxQ33SYtzwiAQX1UpZJcgTnbC6GqBMMWd68ZAPnXeUi49er9m9x4dsLNQFGefutJKMZ61L",
+          "sellSig": "4tcrkJ7w1hewBy6ZFfQJHhyKzGVtbyP18ToQAEEGH2KJEciq2a2fiD5nMwmr9WtTY5cAez3ZtQQLLFqHRQ9tgujf",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530771672,
+          "quoteIn": 60623042,
+          "tokensBought": 2137249579466,
+          "price": 0.000028364980198123092,
+          "buySig": "3GNGKC7drUKgVV8HrNs5WdG2w43u6h199jnvLLU8krqSAg1LpQhLb4G1YGs73PZJua9xTFWv2A6aL6CFig3N5hNy",
+          "sellSig": "GTYRDJVrUACm13xXj2av6Xg7JvFNp3zjDRnPVkNEyTwcoA8qzf56wP72fJg9TBQrxVxUvC1hbtf3w7sr4MnW8z8",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        }
+      ],
+      "tradesVolumeSol": 0.559090936,
       "aiGenerated": false,
       "generated": {
         "name": "Kingmaker Wif",
@@ -14066,7 +15192,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/KMWIF.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.670Z",
+        "generated_at": "2026-12-17T18:08:44.918Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -14113,7 +15239,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/KMWIF.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.670Z",
+        "generated_at": "2026-12-17T18:08:44.918Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/DhCSXKNQg4H9wxZ4rp4Ajt5XF4aUzsmXFNkWWDRdvwBm.svg",
@@ -14233,7 +15359,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/METCAT.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.670Z",
+        "generated_at": "2026-12-17T18:08:44.928Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -14280,7 +15406,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/METCAT.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.670Z",
+        "generated_at": "2026-12-17T18:08:44.928Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/9v6eA18qvwyL7vNEVFnRZS6oShFH5qk3rgfASwnnVDi.svg",
@@ -14355,6 +15481,144 @@
       "arbProfitUsd": 0,
       "usdSource": "at-time:no-events",
       "eventsIndexed": 0,
+      "trades": [
+        {
+          "ts": 1797529025682,
+          "quoteIn": 2000000,
+          "tokensBought": 69835907129,
+          "price": 0.000028638562628042126,
+          "buySig": "3F1gaZnhZpPe38hsCw4uiiRoMdeEkAGpUTPTqSVAqySossDrKNK77RDTbTdaZkYwhGVwKrqZf558Nr4S22TuPZuK",
+          "sellSig": "5xdexPokyznKi4qkmTJ9e37ZnWMQWJzh5eRQk8r2JiDPAcF2rf2NX8UawVUQ61AKpXgdH3JgB3LAYXr6GDVaqPBM",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797529121709,
+          "quoteIn": 1000000,
+          "tokensBought": 34919078804,
+          "price": 0.00002863763977317321,
+          "buySig": "5oukKCGq2jegb1LKHb1SYSSaQsNmWM1FDvzUMJjG8LbdaWJ8wBXjcxJ4gutPKyN6WaUfJPAYSmHpsYLpTpZh3jjG",
+          "sellSig": "4ANXNDUCv5mby4G3bK3bNsCvhJ1ZVAcN48rgSpK4qvR9pkyUCM9v7mxtAhFfXSE1tReJTDhhMZWz9TNeR4SBbQBv",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        },
+        {
+          "ts": 1797530173224,
+          "quoteIn": 15000000,
+          "tokensBought": 523548844384,
+          "price": 0.000028650621925541223,
+          "buySig": "2rsPn5wHoUwK5iDoZtNV3rMLqgQe5t4xTG7L6jFePEQJVx9oyxU7KdJs4o13uJKwjPjnwogQ8uEgNL3WAn7wv8kj",
+          "sellSig": "391YzgVpdRUFdPSoWWAPYgpvfut7vrQ12k6fLi39Tzh8ZJF2svehgGhZJKffE3L92bfpgMHSEUr6EbHWdLy6dA5k",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530212204,
+          "quoteIn": 57444554,
+          "tokensBought": 2000258943776,
+          "price": 0.000028718558753977482,
+          "buySig": "2ydH6P4UpMyAcEp45uo8PjjPdDso2aNF2wxUqPsSgzpStFwkf8PbFaT1SoZT61r3bU4q5Ab1JWuuTT8vkKL3ZPzC",
+          "sellSig": "44uPLeHTpBz2pQYGsgxy6MKugbqBuRe85N77jkkijgMPTJnoNZL2dn8UqBoGdNZPYLXeY9YmhefGEDaBC3kWriT9",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530235695,
+          "quoteIn": 46847425,
+          "tokensBought": 1631824303263,
+          "price": 0.000028708620717514606,
+          "buySig": "3zpbPeRJFkuUJ2i8oPptPqbL12E9fthRM4vphjJQMkZD8uZVZKyNXvNx3oziwvxffEYMVUEGbnXcc2WxudiyVMWc",
+          "sellSig": "4D21ZjrqKNpRHiwraHAAuhJoMmnneVuUTgE4pJrHQfikqoZUTa2QtP4dfqCA7bgjj9vrxu2izqQr99jq5C95ZAN3",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530301451,
+          "quoteIn": 82791900,
+          "tokensBought": 2880486783216,
+          "price": 0.00002874232941543466,
+          "buySig": "5iaudsY5gffHjpF6v2B4Nc6MXM1B7U2m8cEpBxF1z3mDeZ4VCk3YBNmhD4NFR7TNWcbqVH2Zggec5dAAeNGSKurS",
+          "sellSig": "4aCM3ff6QVAzNCphThcBYWaYv2G1MLQGiKNyPUSWekfoaPgWvj8NdBVSE82yUqYAWbFth5xpN4BcANUAzMfrdeDo",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530357728,
+          "quoteIn": 52852977,
+          "tokensBought": 1840653079994,
+          "price": 0.000028714252334922498,
+          "buySig": "3rQK5vMk9sUuK9gTadL6hfDy44KitPq8vKcRYoDvFYm4QLjfDwo8nmrgBK6vGm5dB4SrbSku3qhor4xpg1paUaFK",
+          "sellSig": "34Q8cgy2HdYYqVgfFk7CyHo91FttcTPsKdqdaYSbu2QAfsMVssjGZ6ACLsnVirVrtgWK6cWuHkiY6sQpSyvmBjYi",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530422992,
+          "quoteIn": 55020279,
+          "tokensBought": 1915995719269,
+          "price": 0.000028716284930423332,
+          "buySig": "3LGSuYHytVfnmLuP575nYVev7y3EksguuGL8mrqDTXmQyTgFMqdFs9JafAv75cUFK1xaBuigDuXqfAi6uHrs2u4Y",
+          "sellSig": "7JCdrNC1cXgVrtfXF4Zzw33QGgGxD3p91oGJa4MoJ1tfGuBsVF4rdffqgRCpStZgaiytUQU4RoFrr2S2QRCKpCt",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530441905,
+          "quoteIn": 82800000,
+          "tokensBought": 2880767835901,
+          "price": 0.000028742337014500566,
+          "buySig": "hJN6iwzcMMbph9m4CqDz64BYXGQwaBtPzHtR4Mpks3WEMULjKhyF2JyiMHK26LH31b4y7ngDiEoHu2c91ekMH9D",
+          "sellSig": "Urg13WeshsTjhL3tukqfYXSbKLqpwWiwHxU7NdTiPxgGk34J7Hj82t6YR98cmt28e2Ybr2wYRWJxbsDHdofQXTx",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530468541,
+          "quoteIn": 67526199,
+          "tokensBought": 2350534966333,
+          "price": 0.000028728012970317827,
+          "buySig": "acw8xK6zaia2bnouXGCkHVvkHDjKHcQLfXVfTGdRuQAbZznATmxBPKgXRBvCdCUCFtXZXNjWxEatQHkZQ6YVFq3",
+          "sellSig": "qLFTuAcMvgrHjjFHNDRJ9qk4P1gA8d39TrXDLEoqWSfcC4uVSUzQ95ratHqbv7csiegBzmokkBn1YjuAk4Q3dYM",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530528013,
+          "quoteIn": 67520065,
+          "tokensBought": 2350321891453,
+          "price": 0.0000287280075318782,
+          "buySig": "31W4RxaeUwY38Xm2o2LYdRrKB8pK7U8zcdkSskf1W8ZiAN7MGLMmPrEhG4rShGKjSKkuQhReqMXEqtMdZjKZNRjQ",
+          "sellSig": "4agVKBH9eRryWeNwHfw15rBWahLZLMxt6tDjUxga9mKyt1vTFTFkGwLvFJNMuqZLK7CoBBb9J6jVXjHUWrRASd8o",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530612233,
+          "quoteIn": 44753747,
+          "tokensBought": 1559002382583,
+          "price": 0.00002870665721873414,
+          "buySig": "3HUn5nQaC7py8K6xJtiHjsy6pJrC3uiJLgRdJHX8DHjW3CwUT8oGCs2QMejvmMtywEG7JgW32WvJ9i5KcfPFgUGQ",
+          "sellSig": "5RRrrkMZieSdj4VXTyb4WDD2ctZK5x8khaps91rEeKHTsHg6nwizWjVPo8cvKTfBbKUktUFpWwVDzzyjMRGit5xZ",
+          "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+        },
+        {
+          "ts": 1797530696094,
+          "quoteIn": 91149448,
+          "tokensBought": 3170397169214,
+          "price": 0.00002875016697753286,
+          "buySig": "4GvhDTQpPStimigFqNcupLt5CN2wJU3v7Ko9VRTJiL93cHXmcHjjAnksCz6nSJ6oHnaQ4avkqfDijSVUqAUMw25f",
+          "sellSig": "51RuAhx6RcuqGoeUywv3WmXtaWtydiFgme2GAPFskgVKby7sTAvgzJmi8rMqqwrFDAATV2mRjor9JrGqxQ3uQcbN",
+          "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+        },
+        {
+          "ts": 1797530753136,
+          "quoteIn": 40009819,
+          "tokensBought": 1393963084069,
+          "price": 0.000028702208442429276,
+          "buySig": "4WJqAcB2uuwaeqkmuHDas4Y3hBCdWQUPeJYWQxfSJ3RuPidDiqpQzvUZwy3fy6eCHBGYXqLf4DXXFjjF899s11Qx",
+          "sellSig": "2Kaq1ubB2bwgD6kr4MYXeaGmMUsBZJAj8i4NQZ9f7qPWYTXsT5qj86EMvHP41g5UFRUUznevF57wNVLBWudNSfZt",
+          "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": 1797530870668,
+          "quoteIn": 44797906,
+          "tokensBought": 1560538421602,
+          "price": 0.000028706698521406393,
+          "buySig": "4vR5XizTifJHFD2ooTdVokUp1XnKxWvMcP4x5PczstKz55SVrkGURqnedGWJ8ZrjJGp32jGDFjL83qMajbHYUMsw",
+          "sellSig": "5jDyPf3XqaV1x4AhkfLt6dzwb8LpgJodV4ztoHwEXhy3VmCsQfwf29XEQ7YLQJTyK8HoGLmAeJs87uRxuJqqNR62",
+          "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+        }
+      ],
+      "tradesVolumeSol": 0.751514319,
       "aiGenerated": false,
       "generated": {
         "name": "Toro Sendit",
@@ -14400,7 +15664,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/SENDIT.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.670Z",
+        "generated_at": "2026-12-17T18:08:44.950Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -14447,7 +15711,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/SENDIT.json"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.670Z",
+        "generated_at": "2026-12-17T18:08:44.950Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/Dm4v2thXTmVjKZdexsTgmDcXtyXz4NBSzn8HAiLnV9s3.svg",
@@ -14533,7 +15797,7 @@
       "claimsUsd": 0.000008772245585552642,
       "arbProfitUsd": 9.836429009729026e-7,
       "usdSource": "at-time:blockTime-candles",
-      "eventsIndexed": 112,
+      "eventsIndexed": 191,
       "aiGenerated": false,
       "generated": {
         "name": "Mint 4NwY…CGG5",
@@ -14575,7 +15839,7 @@
             "value": "482676143"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.670Z",
+        "generated_at": "2026-12-17T18:08:44.951Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -14618,7 +15882,7 @@
             "value": "482676143"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.670Z",
+        "generated_at": "2026-12-17T18:08:44.951Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/4NwYP7vqniMFqPYWYW7sygySMHRVWHvpBLx4nmCrCGG5.svg",
@@ -14746,7 +16010,7 @@
             "value": "482675670"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.951Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -14789,7 +16053,7 @@
             "value": "482675670"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.951Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/5bcdjo5D7WNZEkimghopetLNtRDy1gMQS9jH7P6w9HY2.svg",
@@ -14905,7 +16169,7 @@
             "value": "482675150"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.951Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -14948,7 +16212,7 @@
             "value": "482675150"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.951Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/GvoLkmDtHidsFmRDUsxpW566cenNQfvyjd6dY1qb2w5.svg",
@@ -15064,7 +16328,7 @@
             "value": "482675135"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.951Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -15107,7 +16371,7 @@
             "value": "482675135"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.951Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/4rjGgiQmJ8n9hxNerrWwSRveAFJYyrPKf1UyjryAVv2h.svg",
@@ -15223,7 +16487,7 @@
             "value": "482675108"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.952Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -15266,7 +16530,7 @@
             "value": "482675108"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.952Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/6kcLRRrCwgTbQhyQZ4kuHuzaTYZuw9Qf6AjhcdzueCtn.svg",
@@ -15382,7 +16646,7 @@
             "value": "482675083"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.952Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -15425,7 +16689,7 @@
             "value": "482675083"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.952Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/BjsxsPv5JDRpBH9JEcjPb5Jfg6zn6jg7CMtwACY8Wzna.svg",
@@ -15541,7 +16805,7 @@
             "value": "482675054"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.952Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -15584,7 +16848,7 @@
             "value": "482675054"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.671Z",
+        "generated_at": "2026-12-17T18:08:44.952Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/A7X3K4KgByXagN4oN1WMhJkjqpuiUm9whRWM1TGKzdA2.svg",
@@ -15700,7 +16964,7 @@
             "value": "482670582"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.952Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -15743,7 +17007,7 @@
             "value": "482670582"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.952Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/B3bh8yNCpkDJSejxZ6vGDkSdXm8XwkCNpazNUpn1eSvb.svg",
@@ -15859,7 +17123,7 @@
             "value": "482670564"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.952Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -15902,7 +17166,7 @@
             "value": "482670564"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.952Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/4W5Ri8rD4hKNMx4bMCXbfkLU7K6czeKrqgMtPeY7u9mf.svg",
@@ -16018,7 +17282,7 @@
             "value": "482670537"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -16061,7 +17325,7 @@
             "value": "482670537"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/8phu1mFWqPVQ1yPnopUMF7aF3cpY43PgBuPw49J5vB3K.svg",
@@ -16177,7 +17441,7 @@
             "value": "482670498"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -16220,7 +17484,7 @@
             "value": "482670498"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/2p35soSGYESsYuZVzm2RtYUHS9jbuS6LjKGvzfWAjUHi.svg",
@@ -16336,7 +17600,7 @@
             "value": "482670463"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -16379,7 +17643,7 @@
             "value": "482670463"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/4SSUG7LgWgGY4VGaePVyHTKpUwJ5tbHt3zJuhqM6wRpH.svg",
@@ -16495,7 +17759,7 @@
             "value": "482670345"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -16538,7 +17802,7 @@
             "value": "482670345"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.672Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/5NVf4hDJhq7JRuLq6TkNVmMByrUijP6Ractk5NBLpxgK.svg",
@@ -16654,7 +17918,7 @@
             "value": "482670324"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.673Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -16697,7 +17961,7 @@
             "value": "482670324"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.673Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/4QARL1NPuTBLRPGcc7TXEFfUw3K7ySnwXcAUka8epjKT.svg",
@@ -16813,7 +18077,7 @@
             "value": "482670306"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.673Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -16856,7 +18120,7 @@
             "value": "482670306"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.673Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/PmFcWCP16CFDABCiMYvUE7Rrx9shwvs6DVX5UZHVCCU.svg",
@@ -16972,7 +18236,7 @@
             "value": "482670284"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.673Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -17015,7 +18279,7 @@
             "value": "482670284"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.673Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/2ojpsWkVB8MGu4GMCDZPqYCrRKD1tv47CbPrq8CPhMH5.svg",
@@ -17131,7 +18395,7 @@
             "value": "482670264"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.673Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -17174,7 +18438,7 @@
             "value": "482670264"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.673Z",
+        "generated_at": "2026-12-17T18:08:44.953Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/AbiaSSoLw8pqVtYx4nS3Fz5ZuE8R5FyKFZbcJkvZNcQW.svg",
@@ -17290,7 +18554,7 @@
             "value": "482670221"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.673Z",
+        "generated_at": "2026-12-17T18:08:44.954Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -17333,7 +18597,7 @@
             "value": "482670221"
           }
         ],
-        "generated_at": "2026-12-17T18:06:19.673Z",
+        "generated_at": "2026-12-17T18:08:44.954Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/3scVAwn745KdwxmLX6RpPLJnvKtRFtTym3oqGC73sHF3.svg",
