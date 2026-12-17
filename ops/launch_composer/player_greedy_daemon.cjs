@@ -12,10 +12,12 @@ process.env.UAT_PAYER = process.env.UAT_PAYER || process.env.HOME + '/.config/ho
 process.env.NODE_PATH = process.env.NODE_PATH || '/Users/stacc/.gemini/antigravity/scratch/kash-longtail-stack/ops/pump-sdk-deps/node_modules';
 require('module').Module._initPaths();
 const fs = require('fs'), path = require('path');
-const L = require('./uat_lib.cjs'); const O = require('./orca_helpers.cjs'); const IX = L.IX;
+const L = require('./uat_lib.cjs'); const O = require('./orca_helpers.cjs'); const IX = L.IX; const SDK = require('./sdk-js/index.cjs');
 const { pumpBuySell, WSOL } = require('./pump_trade.cjs');
 const { Keypair, PublicKey, Transaction, ComputeBudgetProgram, SystemProgram } = require('../pump-sdk-deps/node_modules/@solana/web3.js');
-const { createTransferCheckedInstruction } = require('../pump-sdk-deps/node_modules/@solana/spl-token');
+const { createTransferCheckedInstruction, getAssociatedTokenAddressSync } = require('../pump-sdk-deps/node_modules/@solana/spl-token');
+const { createRequire } = require('module');
+const pumpSdk = createRequire('/Users/stacc/.gemini/antigravity/scratch/kash-longtail-stack/ops/pump-sdk-deps/package.json')('@pump-fun/pump-sdk');
 const STATE = path.join(__dirname, 'state');
 const BASE = new PublicKey('4NwYP7vqniMFqPYWYW7sygySMHRVWHvpBLx4nmCrCGG5'), Q = L.CENTRAL, QPROG = L.TOKEN22, BPROG = L.TOKEN;
 const ROUTE = new PublicKey('57wBBy7beVzfVsgmBM5DYeqPgLFxa4fFdjmpfyK78ipp'), POOL = new PublicKey('J76dJQ19ybdXNpUJjavyR8PAkPej1m8NCduw83omchgx'), EDGE = new PublicKey('6oGweFKzarhEx3pfamp7dZbdmaMra7ybvtX6qLFJQzwr');
@@ -51,13 +53,13 @@ async function fundLoop(ctx) {
       const vaultSol = await L.conn.getBalance(L.payer.publicKey);
       for (const [name, a] of Object.entries(accts)) {
         const sol = await L.conn.getBalance(a.player.publicKey);
-        if (sol < 250_000_000 && vaultSol > 1_000_000_000) { const top = 500_000_000 - sol; if (top > 10_000_000) { await L.sendIxs([SystemProgram.transfer({ fromPubkey: L.payer.publicKey, toPubkey: a.player.publicKey, lamports: top })], [], `fund ${name} SOL`); log(`funded ${name} SOL +${(top / 1e9).toFixed(3)}`); } }
+        if (sol < 60_000_000 && vaultSol > 300_000_000) { const avail = Math.max(0, Math.floor((vaultSol - 220_000_000) / 5)); const top = Math.min(120_000_000 - sol, avail, 40_000_000); if (top > 5_000_000) { await L.sendIxs([SystemProgram.transfer({ fromPubkey: L.payer.publicKey, toPubkey: a.player.publicKey, lamports: top })], [], `fund ${name} SOL`); log(`funded ${name} SOL +${(top / 1e9).toFixed(3)}`); } }
         const qb = L.tokenBalance(await L.getAccount(a.qAta));
         if (qb < 10_000_000n) { const need = 50_000_000n - qb; await L.sendIxs([createTransferCheckedInstruction(ctx.vaultQ, Q, a.qAta, L.payer.publicKey, need, 6, [], QPROG)], [], `fund ${name} WIRE`); log(`funded ${name} WIRE +${need}`); }
       }
       const vq = L.tokenBalance(await L.getAccount(ctx.vaultQ)); bump('risk_fund', { vaultSol: vaultSol / 1e9, vaultWire: Number(vq) });
     } catch (e) { log(`fundLoop err ${String(e.message || e).slice(0, 160)}`); }
-    await sleep(6000);
+    await sleep(15000);
   }
 }
 // ---------- greedy pump curve trading loop ----------
@@ -127,34 +129,115 @@ async function orcaLoop() {
     await sleep(120);
   }
 }
+// ---------- rotating high-volume pump workers: 2 concurrent RPC-safe workers, all 5 players active ----------
+let pumpTurn = 0;
+async function pumpTradeWorker() {
+  while (true) {
+    const turn = pumpTurn++;
+    const idx = turn % players.length; const trader = players[idx]; const nm = ['creator','buyer','seller','sniper','cranker'][idx];
+    try {
+      const pj = JSON.parse(fs.readFileSync(path.join(STATE, 'mainnet_pump_launches.json'), 'utf8'));
+      const list = (pj.launches || []).filter((l) => l.quoteMint === WSOL.toBase58());
+      if (!list.length) { await sleep(300); continue; }
+      const target = list[(turn * 7 + idx) % list.length];
+      const solBal = await Promise.race([L.conn.getBalance(trader.publicKey), new Promise((_, rej) => setTimeout(() => rej(new Error('getBalance timeout')), 6000))]);
+      const budget = Math.max(0, solBal - 20_000_000); const atoms = BigInt(Math.min(Math.floor(budget * 0.05), 30_000_000)); if (atoms < 1_500_000n) { await sleep(400); continue; }
+      const tr = await Promise.race([pumpBuySell({ user: trader, mint: target.mint, quoteMint: WSOL, quoteAtoms: atoms, slippage: 60 }), new Promise((_, rej) => setTimeout(() => rej(new Error('pumpBuySell timeout ' + target.symbol)), 30000))]);
+      log(`pump_buy_sell ${nm} ${target.symbol || target.mint.slice(0, 6)} buy=${tr.buySig.slice(0, 10)} sell=${tr.sellSig.slice(0, 10)} quoteIn=${tr.quoteIn}`);
+      bump('pump_buy_sell', { actor: nm, mint: target.mint, symbol: target.symbol, buySig: tr.buySig, sellSig: tr.sellSig, quoteAtoms: String(tr.quoteIn) });
+    } catch (e) { const m = String(e.message || e).replace(/\s+/g, ' '); log(`pump[${nm}] err ${m.slice(-420)}`); await sleep(1500); }
+    await sleep(8000);
+  }
+}
+// ---------- per-player parallel pump workers: every player trades continuously ----------
+async function pumpPlayerWorker(trader, idx, nameIdx) {
+  const nm = ['creator','buyer','seller','sniper','cranker'][nameIdx ?? idx] || ('p' + (nameIdx ?? idx));
+  let i = idx;
+  while (true) {
+    try {
+      const pj = JSON.parse(fs.readFileSync(path.join(STATE, 'mainnet_pump_launches.json'), 'utf8'));
+      const list = (pj.launches || []).filter((l) => l.quoteMint === WSOL.toBase58());
+      if (!list.length) { await sleep(250); continue; }
+      const target = list[(i++) % list.length];
+      const solBal = await Promise.race([L.conn.getBalance(trader.publicKey), new Promise((_, rej) => setTimeout(() => rej(new Error('getBalance timeout')), 5000))]); const budget = Math.max(0, solBal - 10_000_000); const atoms = BigInt(Math.min(Math.floor(budget * 0.05), 40_000_000)); if (atoms < 1_200_000n) { await sleep(200); continue; }
+      const tr = await Promise.race([pumpBuySell({ user: trader, mint: target.mint, quoteMint: WSOL, quoteAtoms: atoms, slippage: 45 }), new Promise((_, rej) => setTimeout(() => rej(new Error('pumpBuySell timeout ' + target.symbol)), 25000))]);
+      log(`pump_buy_sell ${nm} ${target.symbol || target.mint.slice(0, 6)} buy=${tr.buySig.slice(0, 10)} sell=${tr.sellSig.slice(0, 10)} quoteIn=${tr.quoteIn}`);
+      bump('pump_buy_sell', { actor: nm, mint: target.mint, symbol: target.symbol, buySig: tr.buySig, sellSig: tr.sellSig, quoteAtoms: String(tr.quoteIn) });
+    } catch (e) { log(`pump[${nm}] err ${String(e.message || e).slice(0, 160)}`); }
+    await sleep(100);
+  }
+}
+// ---------- per-player parallel Orca workers on the live Kingmaker pool ----------
+async function orcaPlayerWorker(a, nm) {
+  let n = 0;
+  while (true) {
+    try {
+      const wpAcc = await waitAcc(POOL, (x) => x && x.owner.equals(L.ORCA), 6000); if (!wpAcc) { await sleep(200); continue; }
+      const wp = O.parseWhirlpool(wpAcc.data); wp.key = POOL;
+      const tick = wp.tickCurrentIndex;
+      const base = L.tokenBalance(await L.getAccount(a.bAta));
+      const quote = L.tokenBalance(await L.getAccount(a.qAta));
+      const age = Date.now() - (BAGS[nm] || Date.now());
+      const forceSell = base > 100_000n && age > MAX_BAG_MS;
+      if (base > 100_000n && (forceSell || tick > -2400 || n % 4 !== 3)) {
+        let wantsell = forceSell ? base : (base * 25n) / 100n;
+        if (!forceSell && base <= 400_000n) wantsell = base;
+        const r = await orcaTry(a.player, a.bAta, a.qAta, wantsell, false, nm);
+        if (r) {
+          const left = base - r.amt; if (left <= 100_000n) delete BAGS[nm]; saveBags();
+          log(`orca_sell ${nm}${forceSell ? ' FORCED_AGE' : ''} tick=${r.tick} tranche=${r.amt}/${base} left=${left} sig=${r.sig.slice(0, 10)}`);
+          bump('orca_sell', { actor: nm, tick: r.tick, sig: r.sig, amount: r.amt.toString(), left: left.toString() });
+        }
+      } else if (quote > 100_000n && tick < 2100) {
+        const desired = (quote * 35n) / 100n;
+        const r = await orcaTry(a.player, a.bAta, a.qAta, desired, true, nm);
+        if (r) {
+          BAGS[nm] = Date.now(); saveBags();
+          log(`orca_buy ${nm} tick=${r.tick} quoteIn=${r.amt} try#${r.attempt} sig=${r.sig.slice(0, 10)}`);
+          bump('orca_buy', { actor: nm, tick: r.tick, sig: r.sig, quoteIn: r.amt.toString() });
+        }
+      }
+    } catch (e) { if (Math.random() < 0.05) log(`orca[${nm}] err ${String(e.message || e).slice(0, 120)}`); }
+    n++; await sleep(2500);
+  }
+}
 // ---------- greedy claims loop ----------
 async function claimsLoop(ctx) {
-  const rData = L.RouteSchema.read((await L.getAccount(ROUTE)).data); const creatorAuth = rData.creator_authority, devAuth = L.pda([Buffer.from('dev'), BASE.toBuffer()])[0], gvAuth = L.graphVaultPda(Q)[0];
-  const p5 = JSON.parse(fs.readFileSync(path.join(STATE, 'mainnet_phase5_report.json'), 'utf8'));
-  const pos = { graph: { pda: new PublicKey(p5.launch.positions.graph.position), ata: new PublicKey(p5.launch.positions.graph.token) }, creator: { pda: new PublicKey(p5.launch.positions.creator.position), ata: new PublicKey(p5.launch.positions.creator.token) }, dev: { pda: new PublicKey(p5.launch.positions.dev.position), ata: new PublicKey(p5.launch.positions.dev.token) } };
-  const taLo = O.deriveTickArrayPda(POOL, O.startTickIndex(TICK_LO, TS)), taHi = O.deriveTickArrayPda(POOL, O.startTickIndex(TICK_HI, TS));
-  const claims = [{ kind: 1, auth: creatorAuth, ben: creator.publicKey, p: pos.creator }, { kind: 2, auth: devAuth, ben: DEV, p: pos.dev }, { kind: 0, auth: gvAuth, ben: gvAuth, p: pos.graph }];
+  let claims = null;
+  while (!claims) {
+    try {
+      const rData = L.RouteSchema.read((await L.getAccount(ROUTE)).data); const creatorAuth = rData.creator_authority, devAuth = L.pda([Buffer.from('dev'), BASE.toBuffer()])[0], gvAuth = L.graphVaultPda(Q)[0];
+      const p5 = JSON.parse(fs.readFileSync(path.join(STATE, 'mainnet_phase5_report.json'), 'utf8'));
+      const pos = { graph: { pda: new PublicKey(p5.launch.positions.graph.position), ata: new PublicKey(p5.launch.positions.graph.token) }, creator: { pda: new PublicKey(p5.launch.positions.creator.position), ata: new PublicKey(p5.launch.positions.creator.token) }, dev: { pda: new PublicKey(p5.launch.positions.dev.position), ata: new PublicKey(p5.launch.positions.dev.token) } };
+      const taLo = O.deriveTickArrayPda(POOL, O.startTickIndex(TICK_LO, TS)), taHi = O.deriveTickArrayPda(POOL, O.startTickIndex(TICK_HI, TS));
+      claims = [{ kind: 1, auth: creatorAuth, ben: creator.publicKey, p: pos.creator }, { kind: 2, auth: devAuth, ben: DEV, p: pos.dev }, { kind: 0, auth: gvAuth, ben: gvAuth, p: pos.graph }];
+    } catch (e) { log(`claimsLoop init retry ${String(e.message || e).slice(0, 80)}`); await sleep(3000); }
+  }
   while (true) {
     try {
       const wp = O.parseWhirlpool((await waitAcc(POOL, (x) => x && x.owner.equals(L.ORCA), 8000)).data); wp.key = POOL;
-      for (const c of claims) {
+      await Promise.all(claims.map(async (c) => {
         try {
+          const payerP = players[c.kind % players.length] || cranker;
           const db = await L.ensureAta(BASE, c.ben, BPROG), dq = await L.ensureAta(Q, c.ben, QPROG);
           const before = L.tokenBalance(await L.getAccount(dq));
           const rem = [L.mk(POOL, false, true), L.mk(c.auth), L.mk(c.p.pda, false, true), L.mk(c.p.ata), L.mk(wp.tokenMintA), L.mk(wp.tokenMintB), L.mk(db, false, true), L.mk(wp.tokenVaultA, false, true), L.mk(dq, false, true), L.mk(wp.tokenVaultB, false, true), L.mk(BPROG), L.mk(QPROG), L.mk(L.MEMO_PROGRAM_ID), L.mk(taLo), L.mk(taHi)];
-          const sig = await sendPlayer(cranker, [IX.collectLpFees({ baseMint: BASE, kind: c.kind, edge: EDGE, remaining: rem, payer: cranker })], `claim k${c.kind}`);
-          await sleep(350); const after = L.tokenBalance(await L.getAccount(dq)); const delta = after - before;
+          const sig = await sendPlayer(payerP, [IX.collectLpFees({ baseMint: BASE, kind: c.kind, edge: EDGE, remaining: rem, payer: payerP })], `claim k${c.kind}`);
+          await sleep(250); const after = L.tokenBalance(await L.getAccount(dq)); const delta = after - before;
           if (delta > 0n) { log(`claim kind${c.kind} +${delta} WIRE sig=${sig.slice(0, 10)}`); bump('claim_lp_fees', { kind: c.kind, sig, quoteDelta: delta.toString() }); }
         } catch (_) {}
-      }
-    } catch (e) { log(`claimsLoop err ${String(e.message || e).slice(0, 160)}`); }
-    await sleep(1500);
+      }));
+    } catch (e) { if (Math.random() < 0.1) log(`claimsLoop err ${String(e.message || e).slice(0, 160)}`); }
+    await sleep(8000);
   }
 }
 // ---------- greedy fee crank loop (creator funds vault; cranker instantly cranks) ----------
 async function feeLoop(ctx) {
-  const feeVault = await L.ensureAta(Q, ROUTE, QPROG); const gvAuth = L.graphVaultPda(Q)[0], gvAta = await L.ensureAta(Q, gvAuth, QPROG);
-  const backAta = await L.ensureAta(Q, creator.publicKey, QPROG), treasAta = await L.ensureAta(Q, ctx.config.treasury, QPROG), baseBuy = await L.ensureAta(BASE, ROUTE, BPROG);
+  let feeVault, gvAuth, gvAta, backAta, treasAta, baseBuy;
+  while (!feeVault) {
+    try { feeVault = await L.ensureAta(Q, ROUTE, QPROG); gvAuth = L.graphVaultPda(Q)[0]; gvAta = await L.ensureAta(Q, gvAuth, QPROG); backAta = await L.ensureAta(Q, creator.publicKey, QPROG); treasAta = await L.ensureAta(Q, ctx.config.treasury, QPROG); baseBuy = await L.ensureAta(BASE, ROUTE, BPROG); }
+    catch (e) { log(`feeLoop init retry ${String(e.message || e).slice(0, 80)}`); await sleep(3000); }
+  }
   let ticks = 0;
   while (true) {
     try {
@@ -176,7 +259,110 @@ async function feeLoop(ctx) {
       log(`crank_fees sig=${sig.slice(0, 10)} fees+=${r1.total_fees - r0.total_fees} burned+=${r1.total_burned - r0.total_burned}`);
       bump('crank_fees', { sig, feesRaw: Number(fv), dFees: String(r1.total_fees - r0.total_fees), dBurned: String(r1.total_burned - r0.total_burned) });
     } catch (e) { log(`feeLoop err ${String(e.message || e).slice(0, 160)}`); }
-    await sleep(200);
+    await sleep(3000);
+  }
+}
+// ---------- live Orca fee policy + protocol fee collector loop (all program Orca pools) ----------
+// Calls program instruction 21 (program decides fee_rate + protocol_fee_rate from live tick EWMA)
+// and instruction 22 (collect protocol fees into program-PDA vaults) across every Orca pool on-chain.
+async function orcaFeeLoop() {
+  const lastCrank = {};
+  const lastErr = {};
+  while (true) {
+    try {
+      const rj = JSON.parse(fs.readFileSync(path.join(STATE, 'reindex.json'), 'utf8'));
+      const pools = [];
+      for (const l of (rj.launches || [])) for (const p of (l.pools || [])) if (p.pool && !pools.some((x) => x.pool === p.pool)) pools.push({ pool: p.pool, sym: l.sym });
+      for (const { pool: poolStr, sym } of pools) {
+        try {
+          const pool = new PublicKey(poolStr);
+          const acc = await L.getAccount(pool); if (!acc || !acc.data || acc.data.length < 653) continue;
+          const d = acc.data;
+          const cfg = new PublicKey(d.subarray(8, 40));
+          const owedA = d.readBigUInt64LE(85), owedB = d.readBigUInt64LE(93);
+          const tick = d.readInt32LE(81), feeRate = d.readUInt16LE(45), protoRate = d.readUInt16LE(47);
+          const now = Date.now();
+          // live policy crank (program decides rates; on-chain cooldown 20 slots)
+          if (!lastCrank[poolStr] || now - lastCrank[poolStr] > 30000) {
+            lastCrank[poolStr] = now;
+            try {
+              const ix = SDK.builders.crankOrcaFeePolicy({ cranker: L.payer.publicKey, orcaPool: pool, orcaConfig: cfg });
+              const sig = await L.sendIxs([ix], [], `orca_fee_policy ${sym}`);
+              const after = await L.getAccount(pool);
+              const nf = after.data.readUInt16LE(45), np = after.data.readUInt16LE(47);
+              log(`orca_fee_policy ${sym} ${poolStr.slice(0, 8)} fee ${feeRate}->${nf} proto ${protoRate}->${np} tick=${tick} sig=${sig.slice(0, 10)}`);
+              bump('orca_fee_policy', { pool: poolStr, sym, sig, feeRate: nf, protocolFeeRate: np });
+            } catch (e) {
+              const msg = String(e.message || e).slice(0, 200);
+              if (!/PolicyCooldown|0x3|cooldown/i.test(msg) && now - (lastErr[poolStr] || 0) > 30000) { lastErr[poolStr] = now; log(`orca_fee_policy skip ${sym}: ${msg.slice(0, 120)}`); }
+            }
+          }
+          // collect protocol fees when owed
+          if (owedA > 0n || owedB > 0n) {
+            const mintA = new PublicKey(d.subarray(101, 133)), vaultA = new PublicKey(d.subarray(133, 165));
+            const mintB = new PublicKey(d.subarray(181, 213)), vaultB = new PublicKey(d.subarray(213, 245));
+            const mintAInfo = await L.getAccount(mintA), mintBInfo = await L.getAccount(mintB);
+            const progA = mintAInfo.owner.equals(L.TOKEN22) ? L.TOKEN22 : L.TOKEN;
+            const progB = mintBInfo.owner.equals(L.TOKEN22) ? L.TOKEN22 : L.TOKEN;
+            const auth = SDK.orcaAuthorityPda()[0];
+            const destA = await L.ensureAta(mintA, auth, progA), destB = await L.ensureAta(mintB, auth, progB);
+            const ix = SDK.builders.crankOrcaCollectProtocolFees({ cranker: L.payer.publicKey, orcaConfig: cfg, orcaPool: pool, tokenMintA: mintA, tokenMintB: mintB, tokenVaultA: vaultA, tokenVaultB: vaultB, tokenDestinationA: destA, tokenDestinationB: destB, tokenProgramA: progA, tokenProgramB: progB });
+            const sig = await L.sendIxs([ix], [], `orca_protocol_collect ${sym}`);
+            log(`orca_protocol_collect ${sym} ${poolStr.slice(0, 8)} owedA=${owedA} owedB=${owedB} sig=${sig.slice(0, 10)}`);
+            bump('orca_protocol_collect', { pool: poolStr, sym, sig, owedA: owedA.toString(), owedB: owedB.toString() });
+          }
+        } catch (e) { /* per-pool errors isolated */ }
+        await sleep(900);
+      }
+    } catch (e) { log(`orcaFeeLoop err ${String(e.message || e).slice(0, 160)}`); }
+    await sleep(8000);
+  }
+}
+// ---------- pump creator fee claim + pump-route crank_fees (buyback + burn) loop ----------
+async function pumpFeeLoop() {
+  const WSOL_PK = new PublicKey('So11111111111111111111111111111111111111112');
+  const PUMP_PROGRAM = new PublicKey('6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P');
+  const BB_RECIPIENT = new PublicKey('5eHhjP8JaYkz83CWwvGU2uMUXefd3AazWGx4gpcuEEYD');
+  const gv = SDK.graphVaultPda(WSOL_PK)[0];
+  if (!(await L.getAccount(gv).catch(() => null))) { try { await L.sendIxs([SDK.builders.initGraphVault({ payer: L.payer.publicKey, quoteMint: WSOL_PK })], [], 'init GV WSOL'); } catch (_) {} }
+  let gvAta, treasuryAta, crankerAta;
+  while (!gvAta) {
+    try { gvAta = await L.ensureAta(WSOL_PK, gv, L.TOKEN); const cfg = L.ConfigSchema.read((await L.getAccount(L.configPda()[0])).data); treasuryAta = await L.ensureAta(WSOL_PK, cfg.treasury, L.TOKEN); crankerAta = await L.ensureAta(WSOL_PK, L.payer.publicKey, L.TOKEN); }
+    catch (e) { log(`pumpFeeLoop init retry ${String(e.message || e).slice(0, 80)}`); await sleep(3000); }
+  }
+  while (true) {
+    try {
+      const vaultSol = await L.conn.getBalance(L.payer.publicKey).catch(() => 0);
+      if (vaultSol < 25_000_000) { await sleep(10000); continue; }
+      const rj = JSON.parse(fs.readFileSync(path.join(STATE, 'reindex.json'), 'utf8'));
+      const list = (rj.launches || []).filter((l) => l.pad === 'pump.fun' && l.venue === 'pump-curve' && Number(l.accruedCreatorSol || 0) > 0.004).sort((a, b) => Number(b.accruedCreatorSol || 0) - Number(a.accruedCreatorSol || 0));
+      for (const l of list.slice(0, 6)) {
+        try {
+          const mint = new PublicKey(l.mint); const route = new PublicKey(l.route);
+          const mintAcc = await L.getAccount(mint); if (!mintAcc) continue; const baseProg = mintAcc.owner.equals(L.TOKEN22) ? L.TOKEN22 : L.TOKEN;
+          const creatorAuth = SDK.creatorAuthPda(mint)[0]; const creatorVault = pumpSdk.creatorVaultPda(creatorAuth); const creatorVaultAta = await L.ensureAta(WSOL_PK, creatorVault, L.TOKEN); const creatorTokenAta = await L.ensureAta(WSOL_PK, creatorAuth, L.TOKEN);
+          const feeVault = await L.ensureAta(WSOL_PK, route, L.TOKEN); const backTo = l.backTo ? new PublicKey(l.backTo) : (l.creator ? new PublicKey(l.creator) : L.payer.publicKey); const backAta = await L.ensureAta(WSOL_PK, backTo, L.TOKEN); const baseBuy = await L.ensureAta(mint, route, baseProg);
+          const remClaim = [L.mk(creatorAuth, false, true), L.mk(creatorTokenAta, false, true), L.mk(creatorVault, false, true), L.mk(creatorVaultAta, false, true), L.mk(WSOL_PK), L.mk(L.TOKEN), L.mk(L.ATA_PROG), L.mk(SystemProgram.programId), L.mk(pumpSdk.PUMP_EVENT_AUTHORITY_PDA), L.mk(PUMP_PROGRAM)];
+          const claimIx = SDK.builders.collectFees({ payer: L.payer.publicKey, baseMint: mint, kind: 0, quoteMint: WSOL_PK, quoteFeeVault: feeVault, quoteTokenProgram: L.TOKEN, orcaProgram: L.ORCA, remaining: remClaim });
+          const csig = await L.sendIxs([claimIx], [], `pump claim ${l.sym}`);
+          const fvi = await L.getAccount(feeVault); const fvBal = fvi && fvi.data.length >= 72 ? fvi.data.readBigUInt64LE(64) : 0n;
+          if (fvBal > 0n) {
+            const [pumpUser] = PublicKey.findProgramAddressSync([Buffer.from('pump-user'), mint.toBuffer()], SDK.PROGRAM_ID);
+            const puBase = await L.ensureAta(mint, pumpUser, baseProg); const puQuote = await L.ensureAta(WSOL_PK, pumpUser, L.TOKEN);
+            const puBal = await L.conn.getBalance(pumpUser); if (puBal < 2_000_000) await L.sendIxs([SystemProgram.transfer({ fromPubkey: L.payer.publicKey, toPubkey: pumpUser, lamports: 5_000_000 - puBal })], [], 'fund pumpUser');
+            const bc = pumpSdk.bondingCurvePda(mint); const eventAuth = pumpSdk.PUMP_EVENT_AUTHORITY_PDA;
+            const rem14 = [L.mk(pumpSdk.GLOBAL_PDA), L.mk(bc, false, true), L.mk(getAssociatedTokenAddressSync(mint, bc, true, baseProg), false, true), L.mk(getAssociatedTokenAddressSync(WSOL_PK, bc, true, L.TOKEN), false, true), L.mk(pumpSdk.userVolumeAccumulatorPda(pumpUser), false, true), L.mk(pumpSdk.PUMP_FEE_CONFIG_PDA), L.mk(BB_RECIPIENT, false, true), L.mk(SystemProgram.programId), L.mk(eventAuth), L.mk(PUMP_PROGRAM), L.mk(pumpUser, false, true), L.mk(puBase, false, true), L.mk(puQuote, false, true), L.mk(L.ATA_PROG)];
+            const crankIx = L.IX.crankFees({ cranker: L.payer, baseMint: mint, quoteMint: WSOL_PK, quoteTokenProgram: L.TOKEN, baseTokenProgram: baseProg, feeVault, backAta, crankerAta, graphVaultAta: gvAta, treasuryAta, baseBuybackVault: baseBuy, graphVault: gv, remaining: rem14, minTokensOut: 1n });
+            const ksig = await L.sendIxs([crankIx], [], `pump crank ${l.sym}`);
+            log(`pump_fee_claim ${l.sym} claim=${csig.slice(0, 8)} crank=${ksig.slice(0, 8)} wrapped=${fvBal}`);
+            bump('pump_fee_claim', { sym: l.sym, mint: l.mint, sig: csig });
+            bump('crank_fees', { sym: l.sym, mint: l.mint, sig: ksig, amount: fvBal.toString() });
+          }
+        } catch (e) { if (Math.random() < 0.35) log(`pumpFeeLoop ${l.sym} err ${String(e.message || e).slice(0, 120)}`); }
+        await sleep(700);
+      }
+    } catch (e) { log(`pumpFeeLoop err ${String(e.message || e).slice(0, 140)}`); }
+    await sleep(6500);
   }
 }
 // ---------- lock / safety monitor ----------
@@ -190,4 +376,10 @@ async function lockLoop() {
     await sleep(20000);
   }
 }
-(async () => { const ctx = await setup(); log('greedy player daemon starting — independent loops: pump/orca/claims/fees/funding/locks'); await Promise.all([fundLoop(ctx), pumpLoop(), orcaLoop(), claimsLoop(ctx), feeLoop(ctx), lockLoop()]); })().catch((e) => { log('FATAL ' + (e.message || e)); process.exit(1); });
+(async () => {
+  let ctx = null;
+  while (!ctx) { try { ctx = await setup(); } catch (e) { log(`setup retry ${String(e.message || e).slice(0, 100)}`); await new Promise((r) => setTimeout(r, 3000)); } }
+  log('greedy player daemon starting — parallel workers + pumpFeeLoop + orcaFee + claims + fees + funding + locks');
+  const guard = (name, p) => Promise.resolve(p).catch((e) => log(`${name} stopped ${String(e.message || e).slice(0, 120)}`));
+  await Promise.all([guard('fundLoop', fundLoop(ctx)), guard('pumpW0', pumpTradeWorker()), ...Object.values(accts).map((a, i) => guard('orca' + i, orcaPlayerWorker(a, ['creator','buyer','seller','sniper','cranker'][i]))), guard('claimsLoop', claimsLoop(ctx)), guard('feeLoop', feeLoop(ctx)), guard('orcaFeeLoop', orcaFeeLoop()), guard('pumpFeeLoop', pumpFeeLoop()), guard('lockLoop', lockLoop())]);
+})().catch((e) => { log('FATAL ' + (e.message || e)); process.exit(1); });

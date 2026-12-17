@@ -49,7 +49,26 @@ pub const CREATOR_SEED: &[u8] = b"creator";
 pub const GRAPH_VAULT_SEED: &[u8] = b"graph-vault";
 pub const RANDOMNESS_SEED: &[u8] = b"randomness";
 pub const EDGE_SEED: &[u8] = b"edge";
+/// Dedicated signer PDA for Pump buyback swaps `[PUMP_USER_SEED, base_mint]` (not a loaded Account).
+pub const PUMP_USER_SEED: &[u8] = b"pump-user";
 pub const DEV_SEED: &[u8] = b"dev";
+/// Program PDA that owns the reassigned grandfathered Orca WhirlpoolsConfig authorities.
+pub const ORCA_AUTH_SEED: &[u8] = b"orca-authority";
+/// Per-pool live Orca fee policy PDA `[ORCA_POLICY_SEED, whirlpool]`.
+pub const ORCA_POLICY_SEED: &[u8] = b"orca-fee-policy";
+
+/// Orca fee_rate is stored in hundredths of a basis point: 60_000 = 600 bps (Orca MAX_FEE_RATE).
+pub const ORCA_MAX_FEE_RATE: u16 = 60_000;
+pub const ORCA_MIN_POLICY_FEE_RATE: u16 = 3_000; // 30 bps live floor
+/// Orca protocol_fee_rate is bps of the swap fee: 2_500 = 25% (Orca MAX_PROTOCOL_FEE_RATE).
+pub const ORCA_MAX_PROTOCOL_FEE_RATE: u16 = 2_500;
+pub const ORCA_MIN_PROTOCOL_FEE_RATE: u16 = 100; // 1% of swap fee
+/// Minimum slots between live policy updates (~8s).
+pub const ORCA_POLICY_MIN_INTERVAL_SLOTS: u64 = 20;
+/// Max fee_rate change per live crank (100 bps in Orca hundredths-of-bp units).
+pub const ORCA_FEE_RATE_MAX_STEP: u16 = 10_000;
+/// Max protocol_fee_rate change per live crank (5% of swap fee).
+pub const ORCA_PROTOCOL_RATE_MAX_STEP: u16 = 500;
 
 /// Dev wallet (331n) receiving the mandatory minimum share of Orca LP adds in a separate locked position.
 pub const DEV_WALLET: Address =
@@ -245,6 +264,28 @@ pub struct RandomnessState {
     pub _pad: [u8; 4],
 }
 
+/// Live per-pool Orca fee controller state PDA `[ORCA_POLICY_SEED, whirlpool]`.
+/// The program (not the caller) computes both the pool LP fee_rate and the protocol_fee_rate
+/// from live pool tick velocity and stores the EWMA here.
+#[account]
+pub struct OrcaFeePolicy {
+    pub whirlpool: Address,
+    pub orca_config: Address,
+    pub last_slot: u64,
+    pub last_update_ts: i64,
+    pub updates: u64,
+    pub total_collected_a: u64,
+    pub total_collected_b: u64,
+    pub last_collected_slot: u64,
+    pub ema_tick_velocity: u32,
+    pub last_tick: i32,
+    pub last_vol_bps: u16,
+    pub last_fee_rate: u16,
+    pub last_protocol_fee_rate: u16,
+    pub bump: u8,
+    pub _pad: [u8; 1],
+}
+
 /// Pure split validation used at launch, configure and distribution.
 pub fn validate_split_bps(
     buyback_bps: u16,
@@ -290,6 +331,57 @@ pub fn split_amount(amount: u64, b_buy: u16, b_back: u16, b_ge: u16, b_lp: u16, 
         .checked_add(u64::try_from(dust).map_err(|_| ComposerError::MathOverflow)?)
         .ok_or(ComposerError::MathOverflow)?;
     Ok(out)
+}
+
+#[inline]
+pub fn ratchet_u16(cur: u16, target: u16, max_step: u16) -> u16 {
+    if target > cur {
+        cur.saturating_add(max_step.min(target - cur))
+    } else {
+        cur.saturating_sub(max_step.min(cur - target))
+    }
+}
+
+/// Program-decided live Orca fee maths (no caller-supplied rates).
+/// - vol_bps rises with EWMA tick velocity normalized by tick_spacing (1 spacing/slot = 10_000).
+/// - per-pool LP fee_rate is pro-cyclical: floor 30 bps in quiet markets, up to Orca max 600 bps.
+/// - protocol_fee_rate is counter-cyclical: 1% of swap fees when volatile, up to 25% when quiet.
+/// Both ratchet by bounded steps per crank and are clamped to Orca's on-chain bounds.
+/// Returns (new_ema_tick_velocity, vol_bps, new_fee_rate, new_protocol_fee_rate).
+pub fn compute_orca_fee_policy(
+    current_fee_rate: u16,
+    current_protocol_fee_rate: u16,
+    tick_spacing: u16,
+    current_tick: i32,
+    last_tick: i32,
+    slot_delta: u64,
+    ema_prev: u32,
+    first_update: bool,
+) -> Result<(u32, u16, u16, u16)> {
+    let dt = slot_delta.max(1);
+    let tick_move = (current_tick as i64 - last_tick as i64).unsigned_abs();
+    let inst = tick_move.saturating_mul(1_000).checked_div(dt).unwrap_or(0).min(1_000_000);
+    let prev = ema_prev as u64;
+    let ema = if first_update {
+        inst
+    } else if tick_move == 0 {
+        prev.saturating_mul(3).checked_add(inst).unwrap_or(u64::MAX) / 4
+    } else {
+        prev.saturating_mul(7).checked_add(inst).unwrap_or(u64::MAX) / 8
+    }.min(1_000_000);
+    let spacing = (tick_spacing.max(1) as u64).saturating_mul(1_000);
+    let vol_bps = ema.saturating_mul(10_000).checked_div(spacing).unwrap_or(10_000).min(10_000);
+    let fee_span = (ORCA_MAX_FEE_RATE - ORCA_MIN_POLICY_FEE_RATE) as u64;
+    let target_fee = ORCA_MIN_POLICY_FEE_RATE as u64 + fee_span * vol_bps / 10_000;
+    let proto_span = (ORCA_MAX_PROTOCOL_FEE_RATE - ORCA_MIN_PROTOCOL_FEE_RATE) as u64;
+    let target_proto = ORCA_MIN_PROTOCOL_FEE_RATE as u64 + proto_span * (10_000 - vol_bps) / 10_000;
+    let cur_fee = current_fee_rate.clamp(ORCA_MIN_POLICY_FEE_RATE, ORCA_MAX_FEE_RATE);
+    let cur_proto = current_protocol_fee_rate.clamp(ORCA_MIN_PROTOCOL_FEE_RATE, ORCA_MAX_PROTOCOL_FEE_RATE);
+    let new_fee = ratchet_u16(cur_fee, target_fee as u16, ORCA_FEE_RATE_MAX_STEP)
+        .clamp(ORCA_MIN_POLICY_FEE_RATE, ORCA_MAX_FEE_RATE);
+    let new_proto = ratchet_u16(cur_proto, target_proto as u16, ORCA_PROTOCOL_RATE_MAX_STEP)
+        .clamp(ORCA_MIN_PROTOCOL_FEE_RATE, ORCA_MAX_PROTOCOL_FEE_RATE);
+    Ok((ema as u32, vol_bps as u16, new_fee, new_proto))
 }
 
 /// Map VRF/commit-reveal bytes into deterministic bounded choices for graph cranks.
@@ -484,6 +576,31 @@ pub struct LpPositionLocked {
 }
 
 #[event]
+pub struct OrcaFeePolicyUpdated {
+    pub pool: Address,
+    pub orca_config: Address,
+    pub fee_rate: u16,
+    pub protocol_fee_rate: u16,
+    pub vol_bps: u16,
+    pub ema_tick_velocity: u32,
+    pub tick: i32,
+    pub updates: u64,
+    pub cranker: Address,
+    pub slot: u64,
+}
+
+#[event]
+pub struct OrcaProtocolFeesCollected {
+    pub pool: Address,
+    pub mint_a: Address,
+    pub mint_b: Address,
+    pub amount_a: u64,
+    pub amount_b: u64,
+    pub cranker: Address,
+    pub slot: u64,
+}
+
+#[event]
 pub struct ArbExecuted {
     pub base_mint: Address,
     pub quote_mint: Address,
@@ -553,4 +670,8 @@ pub enum ComposerError {
     InvalidProgram,
     #[msg("Insufficient graph vault balance")]
     InsufficientGraphVault,
+    #[msg("Orca fee policy cooldown active")]
+    PolicyCooldown,
+    #[msg("Nothing to collect")]
+    NothingToCollect,
 }

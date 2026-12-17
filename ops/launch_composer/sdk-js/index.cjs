@@ -82,6 +82,9 @@ const routePda = (baseMint) => pda(['route', pk(baseMint).toBuffer()]);
 const creatorAuthPda = (baseMint) => pda(['creator', pk(baseMint).toBuffer()]);
 const devAuthPda = (baseMint) => pda(['dev', pk(baseMint).toBuffer()]);
 const graphVaultPda = (quoteMint) => pda(['graph-vault', pk(quoteMint).toBuffer()]);
+const orcaAuthorityPda = () => pda(['orca-authority']);
+const orcaFeePolicyPda = (whirlpool) => pda(['orca-fee-policy', pk(whirlpool).toBuffer()]);
+const pumpUserPda = (baseMint) => pda(['pump-user', pk(baseMint).toBuffer()]);
 const edgePda = (baseMint, quoteMint) => pda(['edge', pk(baseMint).toBuffer(), pk(quoteMint).toBuffer()]);
 const randomnessPda = (requestKey) => pda(['randomness', pk(requestKey).toBuffer()]);
 const mk = (pubkey, isSigner = false, isWritable = false) => ({ pubkey: pk(pubkey), isSigner, isWritable });
@@ -206,7 +209,7 @@ const builders = {
   setLpShares(p = {}) { return ix('setLpShares', 15, [u16le(p.creatorLpShareBps ?? 1000), u16le(p.devLpShareBps ?? 500)], [mk(p.creator, true), mk(configPda()[0]), mk(routePda(p.baseMint)[0], false, true)]); },
   initGraphVault(p = {}) { return ix('initGraphVault', 3, [], [mk(p.payer, true, true), mk(configPda()[0]), mk(p.quoteMint), mk(graphVaultPda(p.quoteMint)[0], false, true), mk(SYSTEM_PROGRAM_ID)]); },
   blessOrcaPool(p = {}) { const keys = [mk(p.payer, true, true), mk(configPda()[0]), mk(routePda(p.baseMint)[0], false, true), mk(p.baseMint), mk(p.quoteMint), mk(p.orcaProgram ?? ORCA), mk(p.orcaConfig ?? KINGMAKER), mk(p.orcaPool, false, true), ...(p.remaining || [])]; return ix('blessOrcaPool', 4, [Buffer.from([p.slotKind ?? 0]), u16le(p.tickSpacing ?? 64), u128le(p.initialSqrtPriceX64 ?? (1n << 64n))], keys); },
-  collectFees(p = {}) { const base = p.baseMint; return ix('collectFees', 5, [Buffer.from([p.kind ?? 0])], [mk(p.payer, true), mk(configPda()[0]), mk(routePda(base)[0], false, true), mk(p.creatorAuthority || creatorAuthPda(base)[0]), mk(p.quoteMint || CENTRAL), mk(p.quoteFeeVault, false, true), mk(p.quoteTokenProgram || TOKEN22), mk(p.orcaProgram || ORCA), ...(p.remaining || [])]); },
+  collectFees(p = {}) { const base = p.baseMint; return ix('collectFees', 5, [Buffer.from([p.kind ?? 0])], [mk(p.payer, true), mk(configPda()[0]), mk(routePda(base)[0], false, true), mk(p.creatorAuthority || creatorAuthPda(base)[0], false, true), mk(p.quoteMint || CENTRAL), mk(p.quoteFeeVault, false, true), mk(p.quoteTokenProgram || TOKEN22), mk(p.orcaProgram || ORCA), ...(p.remaining || [])]); },
   crankFees(p = {}) { const q = p.quoteMint || CENTRAL; const keys = [mk(p.cranker, true, true), mk(configPda()[0], false, true), mk(routePda(p.baseMint)[0], false, true), mk(p.graphVault || graphVaultPda(q)[0], false, true), mk(q), mk(p.quoteTokenProgram || TOKEN22), mk(p.quoteFeeVault, false, true), mk(p.creatorBackAta, false, true), mk(p.crankerQuoteAta, false, true), mk(p.graphVaultAta, false, true), mk(p.treasuryAta, false, true), mk(p.baseMint, false, true), mk(p.baseTokenProgram || TOKEN), mk(p.baseBuybackVault, false, true), mk(p.orcaProgram || ORCA), ...(p.remaining || [])]; return ix('crankFees', 6, [u64le(p.minTokensOut ?? 0)], keys); },
   commitRandomness(p = {}) { return ix('commitRandomness', 7, [u64le(p.requestId ?? 0), Buffer.from(p.seedHash || new Uint8Array(32)), Buffer.from([p.mode ?? 0]), (p.vrfAccount ? pk(p.vrfAccount) : DEFAULTS).toBuffer()], [mk(p.requester, true, true), mk(p.requestKey), mk(randomnessPda(p.requestKey)[0], false, true), mk(SYSTEM_PROGRAM_ID)]); },
   revealRandomness(p = {}) { return ix('revealRandomness', 8, [u64le(p.requestId ?? 0), Buffer.from(p.seed)], [mk(p.payer || p.requester, true), mk(p.requestKey), mk(randomnessPda(p.requestKey)[0], false, true)]); },
@@ -220,12 +223,34 @@ const builders = {
   crankLpAddSplit(p = {}) { const q = p.quoteMint || CENTRAL; return ix('crankLpAddSplit', 17, [u64le(p.requestId ?? 0), u128le(p.liquidityGraph), u128le(p.liquidityCreator), u128le(p.liquidityDev), u64le(p.quoteAmount), u64le(p.tokenMaxA), u64le(p.tokenMaxB)], [mk(p.cranker, true, true), mk(configPda()[0], false, true), mk(p.orcaProgram || ORCA), mk(routePda(p.baseMint)[0], false, true), mk(p.requestKey), mk(randomnessPda(p.requestKey)[0], false, true), mk(p.graphVault || graphVaultPda(q)[0], false, true), mk(q), mk(p.quoteTokenProgram || TOKEN22), mk(p.graphVaultAta, false, true), mk(p.crankerQuoteAta, false, true), mk(p.edge, false, true), ...(p.remaining || [])]); },
   collectLpFees(p = {}) { return ix('collectLpFees', 18, [Buffer.from([p.kind ?? 0])], [mk(p.payer, true), mk(configPda()[0]), mk(routePda(p.baseMint)[0]), mk(p.edge), mk(p.orcaProgram || ORCA), ...(p.remaining || [])]); },
   launchPumpV2(p = {}) { return ix('launchPumpV2', 19, [borshString(p.name), borshString(p.symbol), borshString(p.uri), pk(p.quoteMint).toBuffer(), pk(p.quoteTokenProgram || (pk(p.quoteMint).equals(WSOL) ? TOKEN : TOKEN22)).toBuffer(), Buffer.from([p.isMayhemMode ? 1 : 0, p.isCashbackEnabled ? 1 : 0]), u64le(p.creatorFeeBps ?? 0), Buffer.from([p.isHolderReward ? 1 : 0])], [mk(p.creator, true, true), mk(configPda()[0], false, true), mk(p.mint, true, true), mk(routePda(p.mint)[0], false, true), mk(SYSTEM_PROGRAM_ID), ...(p.remaining || [])]); },
+  // Live Orca fee controller (program decides protocol + per-pool fee rates; caller passes no rates)
+  crankOrcaFeePolicy(p = {}) {
+    const auth = p.orcaAuthority || orcaAuthorityPda()[0];
+    const policy = p.feePolicy || orcaFeePolicyPda(p.orcaPool)[0];
+    return ix('crankOrcaFeePolicy', 21, [], [
+      mk(p.cranker, true, true), mk(p.config || configPda()[0], false, false), mk(p.orcaProgram || ORCA, false, false),
+      mk(p.orcaConfig || KINGMAKER, false, false), mk(p.orcaPool, false, true), mk(auth, false, false),
+      mk(policy, false, true), mk(SYSTEM_PROGRAM_ID, false, false),
+    ]);
+  },
+  crankOrcaCollectProtocolFees(p = {}) {
+    const auth = p.orcaAuthority || orcaAuthorityPda()[0];
+    const policy = p.feePolicy || orcaFeePolicyPda(p.orcaPool)[0];
+    return ix('crankOrcaCollectProtocolFees', 22, [], [
+      mk(p.cranker, true, false), mk(p.config || configPda()[0], false, false), mk(p.orcaProgram || ORCA, false, false),
+      mk(p.orcaConfig || KINGMAKER, false, false), mk(p.orcaPool, false, true), mk(auth, false, false), mk(policy, false, true),
+      mk(p.tokenMintA, false, false), mk(p.tokenMintB, false, false), mk(p.tokenVaultA, false, true), mk(p.tokenVaultB, false, true),
+      mk(p.tokenDestinationA, false, true), mk(p.tokenDestinationB, false, true), mk(p.tokenProgramA, false, false),
+      mk(p.tokenProgramB, false, false), mk(p.memoProgram || MEMO_PROGRAM_ID, false, false),
+    ]);
+  },
 };
 for (const [name, fn] of Object.entries(builders)) builders[name] = fn;
 const ixAliases = { init_config: 'initConfig', launch_route: 'launchRoute', launch_route_quote: 'launchRouteQuote', configure_split: 'configureSplit', set_lp_shares: 'setLpShares', init_graph_vault: 'initGraphVault', bless_orca_pool: 'blessOrcaPool', collect_fees: 'collectFees', crank_fees: 'crankFees', commit_randomness: 'commitRandomness', reveal_randomness: 'revealRandomness', fulfill_vrf: 'fulfillVrf', crank_graph_extend: 'crankGraphExtend', crank_lp_add: 'crankLpAdd', crank_arb: 'crankArb', set_config: 'setConfig', set_route_paused: 'setRoutePaused', lock_lp_position: 'lockLpPosition', crank_lp_add_split: 'crankLpAddSplit', collect_lp_fees: 'collectLpFees', launch_pump_v2: 'launchPumpV2' };
 
 // Account decoders
 const READERS = {
+  OrcaFeePolicy: [['whirlpool','pubkey'],['orca_config','pubkey'],['last_slot','u64'],['last_update_ts','i64'],['updates','u64'],['total_collected_a','u64'],['total_collected_b','u64'],['last_collected_slot','u64'],['ema_tick_velocity','u32'],['last_tick','i32'],['last_vol_bps','u16'],['last_fee_rate','u16'],['last_protocol_fee_rate','u16'],['bump','u8'],['_pad','bytes:1']],
   ComposerConfig: [[ 'authority','pubkey'],['central_token_mint','pubkey'],['secondary_quote_mint','pubkey'],['orca_program','pubkey'],['orca_kingmaker_config','pubkey'],['orca_cold_config','pubkey'],['pump_program','pubkey'],['pump_amm_program','pubkey'],['vrf_program','pubkey'],['vrf_authority','pubkey'],['treasury','pubkey'],['min_crank_amount','u64'],['total_fees_routed','u64'],['total_buyback','u64'],['total_back_to_creator','u64'],['total_graph_alloc','u64'],['total_bounty','u64'],['total_treasury','u64'],['total_burned','u64'],['total_graph_edges','u64'],['total_lp_adds','u64'],['total_randomness_consumed','u64'],['default_buyback_bps','u16'],['default_back_bps','u16'],['default_graph_extend_bps','u16'],['default_lp_add_bps','u16'],['default_bounty_bps','u16'],['default_treasury_bps','u16'],['graph_crank_tip_bps','u16'],['arb_fee_bps','u16'],['max_slippage_bps','u16'],['paused','u8'],['bump','u8'],['_pad','bytes:4'] ],
   Route: [[ 'base_mint','pubkey'],['quote_mint','pubkey'],['secondary_quote_mint','pubkey'],['creator','pubkey'],['creator_authority','pubkey'],['back_to','pubkey'],['orca_pool_primary','pubkey'],['orca_pool_secondary','pubkey'],['launch_slot','u64'],['last_crank_slot','u64'],['last_collect_slot','u64'],['total_fees','u64'],['total_buyback','u64'],['total_back','u64'],['total_graph','u64'],['total_bounty','u64'],['total_treasury','u64'],['total_burned','u64'],['buybacks','u64'],['graph_edges','u64'],['lp_adds','u64'],['buyback_bps','u16'],['back_to_creator_bps','u16'],['graph_extend_bps','u16'],['lp_add_bps','u16'],['bounty_bps','u16'],['treasury_bps','u16'],['creator_lp_share_bps','u16'],['dev_lp_share_bps','u16'],['venue','u8'],['base_decimals','u8'],['quote_decimals','u8'],['secondary_quote_decimals','u8'],['creator_authority_bump','u8'],['bump','u8'],['blessed_primary','u8'],['blessed_secondary','u8'],['paused','u8'],['_pad','bytes:7'] ],
   GraphVault: [[ 'quote_mint','pubkey'],['authority','pubkey'],['total_deposited','u64'],['total_spent_extend','u64'],['total_spent_lp','u64'],['total_crank_tips','u64'],['edges_created','u64'],['lp_adds','u64'],['authority_bump','u8'],['bump','u8'],['_pad','bytes:6'] ],
@@ -241,6 +266,9 @@ function decodeAccount(type, data) {
     else if (t === 'u16') { o[name] = b.readUInt16LE(off); off += 2; }
     else if (t === 'u64') { o[name] = b.readBigUInt64LE(off); off += 8; }
     else if (t === 'u128') { o[name] = b.readBigUInt64LE(off) | (b.readBigUInt64LE(off + 8) << 64n); off += 16; }
+    else if (t === 'u32') { o[name] = b.readUInt32LE(off); off += 4; }
+    else if (t === 'i32') { o[name] = b.readInt32LE(off); off += 4; }
+    else if (t === 'i64') { o[name] = b.readBigInt64LE(off); off += 8; }
     else if (t.startsWith('bytes:')) { const n = Number(t.split(':')[1]); o[name] = Buffer.from(b.subarray(off, off + n)); off += n; }
   }
   return o;
@@ -253,4 +281,4 @@ class LaunchComposerClient {
   decodeAccount(type, data) { return decodeAccount(type, data); }
   async fetchAccount(type, address) { const info = await this.connection.getAccountInfo(pk(address)); if (!info) return null; return decodeAccount(type, info.data); }
 }
-module.exports = { PROGRAM_ID, IDL, CONSTANTS, CENTRAL, TOROSOL, KINGMAKER, COLD, DEV_WALLET, ORCA, PUMP, PUMP_AMM, SWITCHBOARD, TOKEN, TOKEN22, ATA, WSOL, USDC, QUOTE_POLICY, VRF_QUOTE_UNIVERSE, selectOrcaQuote, selectQuote, pumpQuotePlan, discoverGenerativeCLIs, generateImageWithCLI, generateTokenMetadata, KNOWN_AI_CLIS, configPda, routePda, creatorAuthPda, devAuthPda, graphVaultPda, edgePda, randomnessPda, buildInstruction, encodeInstruction, decodeAccount, READERS, LaunchComposerClient, builders, ixAliases };
+module.exports = { PROGRAM_ID, IDL, CONSTANTS, CENTRAL, TOROSOL, KINGMAKER, COLD, DEV_WALLET, ORCA, PUMP, PUMP_AMM, SWITCHBOARD, TOKEN, TOKEN22, ATA, WSOL, USDC, orcaAuthorityPda, orcaFeePolicyPda, pumpUserPda, QUOTE_POLICY, VRF_QUOTE_UNIVERSE, selectOrcaQuote, selectQuote, pumpQuotePlan, discoverGenerativeCLIs, generateImageWithCLI, generateTokenMetadata, KNOWN_AI_CLIS, configPda, routePda, creatorAuthPda, devAuthPda, graphVaultPda, edgePda, randomnessPda, buildInstruction, encodeInstruction, decodeAccount, READERS, LaunchComposerClient, builders, ixAliases };

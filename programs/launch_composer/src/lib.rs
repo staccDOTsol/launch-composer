@@ -228,7 +228,9 @@ pub mod launch_composer {
     pub fn init_graph_vault(ctx: &mut Context<InitGraphVault>) -> Result<()> {
         let quote = *ctx.accounts.quote_mint.address();
         require!(
-            lp_addr_eq(&quote, &CENTRAL_TOKEN_MINT) || lp_addr_eq(&quote, &TOROSOL_MINT),
+            lp_addr_eq(&quote, &CENTRAL_TOKEN_MINT)
+                || lp_addr_eq(&quote, &TOROSOL_MINT)
+                || lp_addr_eq(&quote, &WSOL_MINT),
             ComposerError::InvalidQuoteMint
         );
         let (authority, authority_bump) =
@@ -373,11 +375,11 @@ pub mod launch_composer {
         let rem = ctx.remaining_accounts();
         match kind {
             0 => {
-                // Pump collect_creator_fee_v2
+                // Pump collect_creator_fee_v2: Pump requires creator_token_account = ATA(creator_authority, quote_mint);
+                // after claiming, program routes it into the route-owned quote_fee_vault (PDA-signed TransferChecked).
                 require!(rem.len() >= 10, ComposerError::MissingAccounts);
                 require!(
                     lp_addr_eq(rem[0].address(), ctx.accounts.creator_authority.address())
-                        && lp_addr_eq(rem[1].address(), ctx.accounts.quote_fee_vault.address())
                         && lp_addr_eq(rem[4].address(), ctx.accounts.quote_mint.address())
                         && lp_addr_eq(rem[5].address(), &qprog)
                         && lp_addr_eq(rem[9].address(), &PUMP_PROGRAM_ID),
@@ -387,6 +389,19 @@ pub mod launch_composer {
                     &rem[0], &rem[1], &rem[2], &rem[3], &rem[4], &rem[5], &rem[6], &rem[7],
                     &rem[8], &rem[9],
                 ])?;
+                // Pump CollectCreatorFeeV2 for WSOL curves transfers native SOL into the creator
+                // authority PDA. Wrap it into the route-owned WSOL fee vault via System transfer +
+                // SyncNative (both PDAs sign inside this program; no caller-supplied rates/amounts).
+                let ca_ai = &rem[0];
+                let ca_lamports = ca_ai.lamports();
+                let reserve: u64 = 1_000_000;
+                if ca_lamports > reserve {
+                    let claimed = ca_lamports - reserve;
+                    let ca_bump = [ctx.accounts.route.creator_authority_bump];
+                    let ca_seeds: &[&[u8]] = &[CREATOR_SEED, base.as_ref(), &ca_bump];
+                    system_transfer(ca_ai, ctx.accounts.quote_fee_vault.account(), claimed, ca_seeds)?;
+                    token_sync_native(&qprog, ctx.accounts.quote_fee_vault.account())?;
+                }
             }
             2 => {
                 // PumpSwap collect_coin_creator_fee
@@ -575,29 +590,70 @@ pub mod launch_composer {
             )?;
         }
 
+        let (pump_user_key, pump_user_bump) = Address::find_program_address(&[PUMP_USER_SEED, base.as_ref()], &crate::ID);
+        let pu_bump_arr = [pump_user_bump];
+        let pu_seeds: &[&[u8]] = &[PUMP_USER_SEED, base.as_ref(), &pu_bump_arr];
         let mut burned = 0u64;
         if buyback > 0 {
             let venue = ctx.accounts.route.venue;
             match venue {
                 VENUE_PUMP_CURVE => {
-                    require!(rem.len() >= 17, ComposerError::MissingAccounts);
+                    require!(rem.len() >= 14, ComposerError::MissingAccounts);
                     require!(
-                        lp_addr_eq(rem[1].address(), ctx.accounts.base_mint.address())
-                            && lp_addr_eq(rem[2].address(), ctx.accounts.quote_mint.address())
-                            && lp_addr_eq(rem[8].address(), &route_key)
-                            && lp_addr_eq(rem[9].address(), ctx.accounts.base_buyback_vault.address())
-                            && lp_addr_eq(rem[10].address(), ctx.accounts.quote_fee_vault.address()),
+                        lp_addr_eq(rem[7].address(), &SYSTEM_PROGRAM_ID)
+                            && lp_addr_eq(rem[9].address(), &PUMP_PROGRAM_ID)
+                            && lp_addr_eq(rem[10].address(), &pump_user_key)
+                            && lp_addr_eq(rem[13].address(), &ASSOCIATED_TOKEN_PROGRAM_ID),
                         ComposerError::InvalidAccount
                     );
+                    let _ = verify_token_account(&rem[11], &base, Some(&pump_user_key), &bprog)?;
+                    let _ = verify_token_account(&rem[12], &quote, Some(&pump_user_key), &qprog)?;
+                    // fund pump-user's WSOL ATA, unwrap it into native SOL held by pump_user
+                    // (Pump buy_exact_quote_in_v3 pulls native SOL for WSOL quotes), then recreate
+                    // the empty ATA so Pump's account list stays initialized.
+                    token_transfer_checked(
+                        &qprog,
+                        fee_vault_ai,
+                        qmint_ai,
+                        &rem[12],
+                        route_ai,
+                        buyback,
+                        qdec,
+                        route_seeds,
+                    )?;
+                    token_close_account(&qprog, &rem[12], &rem[10], &rem[10], pu_seeds)?;
+                    create_ata_idempotent(
+                        &rem[10],
+                        &rem[12],
+                        &rem[10],
+                        qmint_ai,
+                        &rem[7],
+                        ctx.accounts.quote_token_program.account(),
+                        pu_seeds,
+                    )?;
                     pump_buy_exact_quote_in_v3(
                         [
-                            &rem[0], &rem[1], &rem[2], &rem[3], &rem[4], &rem[5], &rem[6],
-                            &rem[7], &rem[8], &rem[9], &rem[10], &rem[11], &rem[12], &rem[13],
-                            &rem[14], &rem[15], &rem[16],
+                            &rem[0],
+                            ctx.accounts.base_mint.account(),
+                            qmint_ai,
+                            ctx.accounts.base_token_program.account(),
+                            ctx.accounts.quote_token_program.account(),
+                            &rem[1],
+                            &rem[2],
+                            &rem[3],
+                            &rem[10],
+                            &rem[11],
+                            &rem[12],
+                            &rem[4],
+                            &rem[5],
+                            &rem[6],
+                            &rem[7],
+                            &rem[8],
+                            &rem[9],
                         ],
                         buyback,
                         min_tokens_out,
-                        route_seeds,
+                        pu_seeds,
                     )?;
                 }
                 VENUE_PUMP_AMM => {
@@ -667,15 +723,21 @@ pub mod launch_composer {
                 }
                 _ => return Err(ComposerError::InvalidVenue.into()),
             }
-            let b_before_burn = read_token_balance(ctx.accounts.base_buyback_vault.account())?;
+            let is_pump_curve = ctx.accounts.route.venue == VENUE_PUMP_CURVE;
+            let (burn_ai, burn_auth_ai, burn_seeds): (&AccountView, &AccountView, &[&[u8]]) = if is_pump_curve {
+                (&rem[11], &rem[10], pu_seeds)
+            } else {
+                (ctx.accounts.base_buyback_vault.account(), route_ai, route_seeds)
+            };
+            let b_before_burn = read_token_balance(burn_ai)?;
             if b_before_burn > 0 {
                 token_burn(
                     &bprog,
-                    ctx.accounts.base_buyback_vault.account(),
+                    burn_ai,
                     ctx.accounts.base_mint.account(),
-                    route_ai,
+                    burn_auth_ai,
                     b_before_burn,
-                    route_seeds,
+                    burn_seeds,
                 )?;
                 burned = b_before_burn;
             }
@@ -838,7 +900,7 @@ pub mod launch_composer {
         let qprog = *ctx.accounts.quote_token_program.address();
         require!(
             lp_addr_eq(ctx.accounts.quote_mint.address(), &quote)
-                && (lp_addr_eq(&quote, &CENTRAL_TOKEN_MINT) || lp_addr_eq(&quote, &TOROSOL_MINT)),
+                && (lp_addr_eq(&quote, &CENTRAL_TOKEN_MINT) || lp_addr_eq(&quote, &TOROSOL_MINT) || lp_addr_eq(&quote, &WSOL_MINT)),
             ComposerError::InvalidQuoteMint
         );
         let (gv_auth, gv_bump) = Address::find_program_address(&[GRAPH_VAULT_SEED, quote.as_ref()], &crate::ID);
@@ -1846,6 +1908,233 @@ pub mod launch_composer {
         })?;
         Ok(())
     }
+
+    /// Live Orca fee controller: the PROGRAM decides both the per-pool LP fee_rate and the
+    /// protocol_fee_rate from live pool tick velocity (EWMA stored on-chain). Caller passes no
+    /// rates. Permissionless crank; CPIs Orca set_fee_rate + set_protocol_fee_rate signed by the
+    /// program's ORCA_AUTH_SEED PDA (which owns the reassigned grandfathered Orca config).
+    #[discrim = 21]
+    pub fn crank_orca_fee_policy(ctx: &mut Context<CrankOrcaFeePolicy>) -> Result<()> {
+        let clock = Clock::get()?;
+        let config = &ctx.accounts.config;
+        require!(
+            lp_addr_eq(ctx.accounts.orca_program.address(), &config.orca_program)
+                && ctx.accounts.orca_program.account().executable(),
+            ComposerError::InvalidProgram
+        );
+        let orca_config_key = *ctx.accounts.orca_config.address();
+        let is_kingmaker = lp_addr_eq(&orca_config_key, &config.orca_kingmaker_config);
+        let is_cold = lp_addr_eq(&orca_config_key, &config.orca_cold_config);
+        require!(is_kingmaker || is_cold, ComposerError::InvalidProgram);
+        let (expected_auth, auth_bump) = Address::find_program_address(&[ORCA_AUTH_SEED], &crate::ID);
+        require!(
+            lp_addr_eq(ctx.accounts.orca_authority.address(), &expected_auth),
+            ComposerError::Unauthorized
+        );
+        let pool_key = *ctx.accounts.orca_pool.address();
+        let pool_view = ctx.accounts.orca_pool.account();
+        require!(pool_view.owned_by(&config.orca_program), ComposerError::InvalidProgram);
+        let (tick_spacing, cur_fee_rate, cur_protocol_fee_rate, cur_tick) = {
+            let data = pool_view.try_borrow()?;
+            require!(data.len() >= 653, ComposerError::InvalidAccount);
+            require!(lp_addr_eq(&data[8..40], orca_config_key.as_ref()), ComposerError::InvalidAccount);
+            (
+                u16::from_le_bytes(data[41..43].try_into().unwrap()),
+                u16::from_le_bytes(data[45..47].try_into().unwrap()),
+                u16::from_le_bytes(data[47..49].try_into().unwrap()),
+                i32::from_le_bytes(data[81..85].try_into().unwrap()),
+            )
+        };
+        let first = ctx.accounts.fee_policy.updates == 0
+            && ctx.accounts.fee_policy.whirlpool == Address::default();
+        if !first {
+            require!(
+                lp_addr_eq(ctx.accounts.fee_policy.whirlpool.as_ref(), pool_key.as_ref())
+                    && lp_addr_eq(ctx.accounts.fee_policy.orca_config.as_ref(), orca_config_key.as_ref()),
+                ComposerError::InvalidAccount
+            );
+            require!(
+                clock.slot >= ctx.accounts.fee_policy.last_slot.saturating_add(ORCA_POLICY_MIN_INTERVAL_SLOTS),
+                ComposerError::PolicyCooldown
+            );
+        }
+        let last_tick = if first { cur_tick } else { ctx.accounts.fee_policy.last_tick };
+        let slot_delta = if first { 1 } else { clock.slot.saturating_sub(ctx.accounts.fee_policy.last_slot) };
+        let ema_prev = if first { 0 } else { ctx.accounts.fee_policy.ema_tick_velocity };
+        let (new_ema, vol_bps, new_fee, new_proto) = compute_orca_fee_policy(
+            cur_fee_rate,
+            cur_protocol_fee_rate,
+            tick_spacing,
+            cur_tick,
+            last_tick,
+            slot_delta,
+            ema_prev,
+            first,
+        )?;
+        let bump_arr = [auth_bump];
+        let seeds: &[&[u8]] = &[ORCA_AUTH_SEED, &bump_arr];
+        orca_set_fee_rate(
+            [
+                ctx.accounts.orca_config.account(),
+                ctx.accounts.orca_pool.account(),
+                ctx.accounts.orca_authority.account(),
+            ],
+            new_fee,
+            seeds,
+        )?;
+        orca_set_protocol_fee_rate(
+            [
+                ctx.accounts.orca_config.account(),
+                ctx.accounts.orca_pool.account(),
+                ctx.accounts.orca_authority.account(),
+            ],
+            new_proto,
+            seeds,
+        )?;
+        let fp = &mut ctx.accounts.fee_policy;
+        if first {
+            fp.whirlpool = pool_key;
+            fp.orca_config = orca_config_key;
+            fp.bump = ctx.bumps.fee_policy;
+        }
+        fp.last_slot = clock.slot;
+        fp.last_update_ts = clock.unix_timestamp;
+        fp.last_tick = cur_tick;
+        fp.last_vol_bps = vol_bps;
+        fp.last_fee_rate = new_fee;
+        fp.last_protocol_fee_rate = new_proto;
+        fp.ema_tick_velocity = new_ema;
+        fp.updates = fp.updates.saturating_add(1);
+        log_event(&OrcaFeePolicyUpdated {
+            pool: pool_key,
+            orca_config: orca_config_key,
+            fee_rate: new_fee,
+            protocol_fee_rate: new_proto,
+            vol_bps,
+            ema_tick_velocity: new_ema,
+            tick: cur_tick,
+            updates: fp.updates,
+            cranker: *ctx.accounts.cranker.address(),
+            slot: clock.slot,
+        })?;
+        Ok(())
+    }
+
+    /// Permissionless protocol-fee sweep: CPIs Orca collect_protocol_fees_v2 signed by the
+    /// program's ORCA_AUTH_SEED PDA and sends both pool tokens to program-authority-owned
+    /// protocol vaults. Tracks per-pool lifetime protocol fees in OrcaFeePolicy.
+    #[discrim = 22]
+    pub fn crank_orca_collect_protocol_fees(
+        ctx: &mut Context<CrankOrcaCollectProtocolFees>,
+    ) -> Result<()> {
+        let clock = Clock::get()?;
+        let config = &ctx.accounts.config;
+        require!(
+            lp_addr_eq(ctx.accounts.orca_program.address(), &config.orca_program)
+                && ctx.accounts.orca_program.account().executable(),
+            ComposerError::InvalidProgram
+        );
+        let orca_config_key = *ctx.accounts.orca_config.address();
+        let is_kingmaker = lp_addr_eq(&orca_config_key, &config.orca_kingmaker_config);
+        let is_cold = lp_addr_eq(&orca_config_key, &config.orca_cold_config);
+        require!(is_kingmaker || is_cold, ComposerError::InvalidProgram);
+        let (expected_auth, auth_bump) = Address::find_program_address(&[ORCA_AUTH_SEED], &crate::ID);
+        require!(
+            lp_addr_eq(ctx.accounts.orca_authority.address(), &expected_auth),
+            ComposerError::Unauthorized
+        );
+        require!(
+            lp_addr_eq(ctx.accounts.fee_policy.whirlpool.as_ref(), ctx.accounts.orca_pool.address().as_ref())
+                && lp_addr_eq(ctx.accounts.fee_policy.orca_config.as_ref(), orca_config_key.as_ref()),
+            ComposerError::InvalidAccount
+        );
+        let pool_view = ctx.accounts.orca_pool.account();
+        require!(pool_view.owned_by(&config.orca_program), ComposerError::InvalidProgram);
+        let (mint_a, mint_b, vault_a, vault_b, owed_a, owed_b) = {
+            let data = pool_view.try_borrow()?;
+            require!(data.len() >= 653, ComposerError::InvalidAccount);
+            require!(lp_addr_eq(&data[8..40], orca_config_key.as_ref()), ComposerError::InvalidAccount);
+            let mut ma = [0u8; 32]; ma.copy_from_slice(&data[101..133]);
+            let mut mb = [0u8; 32]; mb.copy_from_slice(&data[181..213]);
+            let mut va = [0u8; 32]; va.copy_from_slice(&data[133..165]);
+            let mut vb = [0u8; 32]; vb.copy_from_slice(&data[213..245]);
+            (
+                Address::new_from_array(ma),
+                Address::new_from_array(mb),
+                Address::new_from_array(va),
+                Address::new_from_array(vb),
+                u64::from_le_bytes(data[85..93].try_into().unwrap()),
+                u64::from_le_bytes(data[93..101].try_into().unwrap()),
+            )
+        };
+        require!(owed_a > 0 || owed_b > 0, ComposerError::NothingToCollect);
+        require!(
+            lp_addr_eq(ctx.accounts.token_mint_a.address(), &mint_a)
+                && lp_addr_eq(ctx.accounts.token_mint_b.address(), &mint_b),
+            ComposerError::InvalidAccount
+        );
+        require!(
+            lp_addr_eq(ctx.accounts.token_vault_a.address(), &vault_a)
+                && lp_addr_eq(ctx.accounts.token_vault_b.address(), &vault_b),
+            ComposerError::InvalidAccount
+        );
+        require!(
+            is_supported_token_program(ctx.accounts.token_program_a.address())
+                && ctx.accounts.token_mint_a.account().owned_by(ctx.accounts.token_program_a.address())
+                && is_supported_token_program(ctx.accounts.token_program_b.address())
+                && ctx.accounts.token_mint_b.account().owned_by(ctx.accounts.token_program_b.address()),
+            ComposerError::InvalidTokenProgram
+        );
+        require!(
+            lp_addr_eq(ctx.accounts.memo_program.address(), &MEMO_PROGRAM_ID),
+            ComposerError::InvalidProgram
+        );
+        for dest in [
+            ctx.accounts.token_destination_a.account(),
+            ctx.accounts.token_destination_b.account(),
+        ] {
+            let d = dest.try_borrow()?;
+            require!(d.len() >= 165, ComposerError::InvalidTokenAccount);
+            require!(lp_addr_eq(&d[32..64], expected_auth.as_ref()), ComposerError::Unauthorized);
+            require!(
+                lp_addr_eq(&d[0..32], mint_a.as_ref()) || lp_addr_eq(&d[0..32], mint_b.as_ref()),
+                ComposerError::InvalidTokenAccount
+            );
+        }
+        let bump_arr = [auth_bump];
+        let seeds: &[&[u8]] = &[ORCA_AUTH_SEED, &bump_arr];
+        orca_collect_protocol_fees_v2(
+            [
+                ctx.accounts.orca_config.account(),
+                ctx.accounts.orca_pool.account(),
+                ctx.accounts.orca_authority.account(),
+                ctx.accounts.token_mint_a.account(),
+                ctx.accounts.token_mint_b.account(),
+                ctx.accounts.token_vault_a.account(),
+                ctx.accounts.token_vault_b.account(),
+                ctx.accounts.token_destination_a.account(),
+                ctx.accounts.token_destination_b.account(),
+                ctx.accounts.token_program_a.account(),
+                ctx.accounts.token_program_b.account(),
+                ctx.accounts.memo_program.account(),
+            ],
+            seeds,
+        )?;
+        let fp = &mut ctx.accounts.fee_policy;
+        fp.total_collected_a = fp.total_collected_a.saturating_add(owed_a);
+        fp.total_collected_b = fp.total_collected_b.saturating_add(owed_b);
+        fp.last_collected_slot = clock.slot;
+        log_event(&OrcaProtocolFeesCollected {
+            pool: *ctx.accounts.orca_pool.address(),
+            mint_a,
+            mint_b,
+            amount_a: owed_a,
+            amount_b: owed_b,
+            cranker: *ctx.accounts.cranker.address(),
+            slot: clock.slot,
+        })?;
+        Ok(())
+    }
 }
 
 /// Logs an Anchor event via sol_log_data without requiring bounded event_cpi methods.
@@ -1954,6 +2243,7 @@ pub struct CollectFees {
     #[account(mut, seeds = [ROUTE_SEED, route.base_mint.as_ref()], bump = route.bump)]
     pub route: Account<Route>,
     /// CHECK: PDA [CREATOR_SEED, base_mint].
+    #[account(mut)]
     pub creator_authority: UncheckedAccount,
     /// CHECK: route quote mint.
     pub quote_mint: UncheckedAccount,
@@ -2234,6 +2524,64 @@ pub struct SetRoutePaused {
     pub route: Account<Route>,
 }
 
+#[derive(Accounts)]
+pub struct CrankOrcaFeePolicy {
+    #[account(mut)]
+    pub cranker: Signer,
+    pub config: Account<ComposerConfig>,
+    /// CHECK: must equal config.orca_program (executable).
+    pub orca_program: UncheckedAccount,
+    /// CHECK: must equal config.orca_kingmaker_config or config.orca_cold_config.
+    pub orca_config: UncheckedAccount,
+    /// CHECK: writable Orca whirlpool whose fee rates are tuned.
+    #[account(mut)]
+    pub orca_pool: UncheckedAccount,
+    /// CHECK: PDA [ORCA_AUTH_SEED] signing live Orca fee updates.
+    pub orca_authority: UncheckedAccount,
+    #[account(init_if_needed, payer = cranker, seeds = [ORCA_POLICY_SEED, orca_pool.address().as_ref()], bump)]
+    pub fee_policy: Account<OrcaFeePolicy>,
+    pub system_program: Program<System>,
+}
+
+#[derive(Accounts)]
+pub struct CrankOrcaCollectProtocolFees {
+    pub cranker: Signer,
+    pub config: Account<ComposerConfig>,
+    /// CHECK: must equal config.orca_program (executable).
+    pub orca_program: UncheckedAccount,
+    /// CHECK: must equal config.orca_kingmaker_config or config.orca_cold_config.
+    pub orca_config: UncheckedAccount,
+    /// CHECK: writable Orca whirlpool.
+    #[account(mut)]
+    pub orca_pool: UncheckedAccount,
+    /// CHECK: PDA [ORCA_AUTH_SEED] signing Orca protocol fee collection.
+    pub orca_authority: UncheckedAccount,
+    #[account(mut, seeds = [ORCA_POLICY_SEED, orca_pool.address().as_ref()], bump = fee_policy.bump)]
+    pub fee_policy: Account<OrcaFeePolicy>,
+    /// CHECK: pool token mint A.
+    pub token_mint_a: UncheckedAccount,
+    /// CHECK: pool token mint B.
+    pub token_mint_b: UncheckedAccount,
+    /// CHECK: pool token vault A (writable).
+    #[account(mut)]
+    pub token_vault_a: UncheckedAccount,
+    /// CHECK: pool token vault B (writable).
+    #[account(mut)]
+    pub token_vault_b: UncheckedAccount,
+    /// CHECK: program-authority-owned protocol vault A (writable).
+    #[account(mut)]
+    pub token_destination_a: UncheckedAccount,
+    /// CHECK: program-authority-owned protocol vault B (writable).
+    #[account(mut)]
+    pub token_destination_b: UncheckedAccount,
+    /// CHECK: token program for mint A (SPL Token or Token-2022).
+    pub token_program_a: UncheckedAccount,
+    /// CHECK: token program for mint B (SPL Token or Token-2022).
+    pub token_program_b: UncheckedAccount,
+    /// CHECK: memo program (MemoSq4...).
+    pub memo_program: UncheckedAccount,
+}
+
 // =============================================================================
 // Pure unit tests (cargo test)
 // =============================================================================
@@ -2294,6 +2642,28 @@ mod tests {
         // combined cap 50%
         assert!(Route::validate_lp_shares(4501, 500).is_err());
         assert!(Route::validate_lp_shares(3000, 2500).is_err());
+    }
+
+    #[test]
+    fn orca_fee_policy_live_math() {
+        // First update on a quiet 600bp pool: fee ratchets down 100bp; protocol rate ratchets up 5pts.
+        let (ema, vol, fee, proto) = compute_orca_fee_policy(60_000, 1, 64, 100, 100, 1, 0, true).unwrap();
+        assert_eq!(ema, 0);
+        assert_eq!(vol, 0);
+        assert_eq!(fee, 50_000);
+        assert_eq!(proto, 600); // clamped to 1% floor (100) then ratchets +500
+        // 1 tick-spacing per slot velocity (ema=64000) => max vol bps, fee target 60_000, proto target 100.
+        let (_ema2, vol2, fee2, proto2) = compute_orca_fee_policy(3_000, 2_500, 64, 64, 0, 1, 64_000, false).unwrap();
+        assert_eq!(vol2, 10_000);
+        assert_eq!(fee2, 13_000); // ratchet up by max step 10_000 from floor
+        assert_eq!(proto2, 2_000); // ratchet down by max step 500
+        // Bounds always enforced.
+        for cf in [0u16, 500, 60_000, 65_535] {
+            for cp in [0u16, 1, 2_500, 9_999] {
+                let (_e, v, f, p) = compute_orca_fee_policy(cf, cp, 1, 0, 100, 5, 50_000, false).unwrap();
+                assert!(v <= 10_000 && f >= ORCA_MIN_POLICY_FEE_RATE && f <= ORCA_MAX_FEE_RATE && p >= ORCA_MIN_PROTOCOL_FEE_RATE && p <= ORCA_MAX_PROTOCOL_FEE_RATE);
+            }
+        }
     }
 
     #[test]

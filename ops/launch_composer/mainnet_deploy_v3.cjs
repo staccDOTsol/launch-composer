@@ -14,7 +14,7 @@ const {
 } = require('/Users/stacc/.gemini/antigravity/scratch/kash-longtail-stack/ops/pump-sdk-deps/node_modules/@solana/web3.js');
 
 const RPC = process.env.MAINNET_RPC || 'https://api.mainnet-beta.solana.com';
-const conn = new Connection(RPC, 'confirmed');
+const conn = new Connection(RPC, { commitment: 'confirmed', fetch: (url, opts) => fetch(url, { ...opts, headers: { ...(opts && opts.headers ? opts.headers : {}), ...(process.env.RPC_BEARER ? { authorization: 'Bearer ' + process.env.RPC_BEARER } : {}) } }) });
 const LOADER = new PublicKey('BPFLoaderUpgradeab1e11111111111111111111111');
 const PROGRAM_KP_PATH = '/Users/stacc/.gemini/antigravity/scratch/kash-longtail-stack/programs/launch_composer/target/deploy/launch_composer-keypair.json';
 const VAULT_PATH = process.env.HOLOIO_VAULT || `${os.homedir()}/.config/holoio/vault.json`;
@@ -36,7 +36,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function rpcCall(method, params) {
   for (let attempt = 0; attempt < 8; attempt++) {
     try {
-      const r = await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }), signal: AbortSignal.timeout(30000) });
+      const r = await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json', ...(process.env.RPC_BEARER ? { authorization: 'Bearer ' + process.env.RPC_BEARER } : {}) }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }), signal: AbortSignal.timeout(30000) });
       const j = await r.json();
       if (j.error) {
         if (j.error.code === 429 || j.error.code === -32005) { await sleep(500 * (attempt + 1)); continue; }

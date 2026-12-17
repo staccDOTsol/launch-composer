@@ -1,6 +1,6 @@
 [package]
 name = "launch-composer-sdk"
-version = "0.1.1"
+version = "0.1.3"
 edition = "2021"
 license = "Apache-2.0"
 description = "Launch Composer SDK: Anchor v2 instruction encoders, PDA seeds, account layouts, embedded IDL for Solana program GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68"

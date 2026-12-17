@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "launch-composer-sdk"
-version = "0.1.1"
+version = "0.1.3"
 description = "Launch Composer SDK + CLI: Anchor v2 fee splits, Orca graph/LP, locked creator/dev positions, Pump create_v2 custom quotes, commit-reveal/VRF randomness"
 readme = "README.md"
 requires-python = ">=3.9"

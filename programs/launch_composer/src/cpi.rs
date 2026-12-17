@@ -184,6 +184,68 @@ pub fn token_burn(
     )
 }
 
+/// SystemProgram transfer signed by a program PDA.
+pub fn system_transfer(
+    from: &AccountView,
+    to: &AccountView,
+    lamports: u64,
+    pda_seeds: &[&[u8]],
+) -> Result<()> {
+    let mut data = [0u8; 12];
+    data[0..4].copy_from_slice(&2u32.to_le_bytes());
+    data[4..12].copy_from_slice(&lamports.to_le_bytes());
+    invoke_fixed(
+        &SYSTEM_PROGRAM_ID,
+        [from, to],
+        [true, true],
+        &[0],
+        &data,
+        pda_seeds,
+    )
+}
+
+/// SPL Token `SyncNative` (tag 17): updates a native (WSOL) account amount from its lamports.
+pub fn token_sync_native(token_program: &Address, account: &AccountView) -> Result<()> {
+    require!(is_supported_token_program(token_program), ComposerError::InvalidTokenProgram);
+    let data: [u8; 1] = [17];
+    invoke_fixed(token_program, [account], [true], &[], &data, &[])
+}
+
+/// SPL Token CloseAccount (tag 9): [account(w), destination(w), authority(signer)].
+pub fn token_close_account(
+    token_program: &Address,
+    account: &AccountView,
+    destination: &AccountView,
+    authority: &AccountView,
+    pda_seeds: &[&[u8]],
+) -> Result<()> {
+    require!(is_supported_token_program(token_program), ComposerError::InvalidTokenProgram);
+    let data: [u8; 1] = [9];
+    invoke_fixed(token_program, [account, destination, authority], [true, true, false], &[2], &data, pda_seeds)
+}
+
+/// Associated Token Account CreateIdempotent (tag 1):
+/// [payer(s,w), ata(w), owner, mint, system_program, token_program]
+pub fn create_ata_idempotent(
+    payer: &AccountView,
+    ata: &AccountView,
+    owner: &AccountView,
+    mint: &AccountView,
+    system_program: &AccountView,
+    token_program: &AccountView,
+    pda_seeds: &[&[u8]],
+) -> Result<()> {
+    let data: [u8; 1] = [1];
+    invoke_fixed(
+        &ASSOCIATED_TOKEN_PROGRAM_ID,
+        [payer, ata, owner, mint, system_program, token_program],
+        [true, true, false, false, false, false],
+        &[0],
+        &data,
+        pda_seeds,
+    )
+}
+
 /// SPL Token / Token-2022 legacy `Transfer` (tag 3, no decimals arg).
 pub fn token_transfer_legacy(
     token_program: &Address,
@@ -276,7 +338,7 @@ pub fn pump_buy_exact_quote_in_v3(
         &PUMP_PROGRAM_ID,
         accounts,
         [
-            false, false, false, false, false, true, true, true, false, true, true, true, false,
+            false, false, false, false, false, true, true, true, true, true, true, true, false,
             true, false, false, false,
         ],
         &[8],
@@ -477,6 +539,68 @@ pub fn orca_increase_liquidity_v2(
     )
 }
 
+
+/// Orca `set_fee_rate` (3 accounts):
+/// [whirlpools_config, whirlpool(w), fee_authority(s)] + fee_rate u16
+pub fn orca_set_fee_rate(
+    accounts: [&AccountView; 3],
+    fee_rate: u16,
+    pda_seeds: &[&[u8]],
+) -> Result<()> {
+    let mut data = [0u8; 10];
+    data[0..8].copy_from_slice(&[53, 243, 137, 65, 8, 140, 158, 6]);
+    data[8..10].copy_from_slice(&fee_rate.to_le_bytes());
+    invoke_fixed(
+        &ORCA_WHIRLPOOL_PROGRAM_ID,
+        accounts,
+        [false, true, false],
+        &[2],
+        &data,
+        pda_seeds,
+    )
+}
+
+/// Orca `set_protocol_fee_rate` (3 accounts):
+/// [whirlpools_config, whirlpool(w), fee_authority(s)] + protocol_fee_rate u16
+pub fn orca_set_protocol_fee_rate(
+    accounts: [&AccountView; 3],
+    protocol_fee_rate: u16,
+    pda_seeds: &[&[u8]],
+) -> Result<()> {
+    let mut data = [0u8; 10];
+    data[0..8].copy_from_slice(&[95, 7, 4, 50, 154, 79, 156, 131]);
+    data[8..10].copy_from_slice(&protocol_fee_rate.to_le_bytes());
+    invoke_fixed(
+        &ORCA_WHIRLPOOL_PROGRAM_ID,
+        accounts,
+        [false, true, false],
+        &[2],
+        &data,
+        pda_seeds,
+    )
+}
+
+/// Orca `collect_protocol_fees_v2` (12 accounts):
+/// [whirlpools_config, whirlpool(w), collect_protocol_fees_authority(s), token_mint_a,
+///  token_mint_b, token_vault_a(w), token_vault_b(w), token_destination_a(w),
+///  token_destination_b(w), token_program_a, token_program_b, memo_program]
+/// + Option<RemainingAccountsInfo>::None (0x00)
+pub fn orca_collect_protocol_fees_v2(
+    accounts: [&AccountView; 12],
+    pda_seeds: &[&[u8]],
+) -> Result<()> {
+    let data: [u8; 9] = [103, 128, 222, 134, 114, 200, 22, 200, 0];
+    invoke_fixed(
+        &ORCA_WHIRLPOOL_PROGRAM_ID,
+        accounts,
+        [
+            false, true, false, false, false, true, true, true, true, false, false, false,
+        ],
+        &[2],
+        &data,
+        pda_seeds,
+    )
+}
 
 /// Raw Pump `create_v2` CPI with arbitrary variable-length account list (16 or 20 accounts).
 pub fn pump_create_v2_raw(

@@ -21,7 +21,7 @@ const { Connection, PublicKey } = require('/Users/stacc/.gemini/antigravity/scra
 const bs58 = require('/Users/stacc/.gemini/antigravity/scratch/kash-longtail-stack/ops/pump-sdk-deps/node_modules/bs58');
 
 const RPC = process.env.LAUNCH_COMPOSER_RPC || 'https://api.mainnet-beta.solana.com';
-const READ_RPC = process.env.LAUNCH_COMPOSER_READ_RPC || 'https://solana-rpc.publicnode.com';
+const READ_RPC = process.env.LAUNCH_COMPOSER_READ_RPC || 'https://api.mainnet-beta.solana.com';
 const PROGRAM_ID = new PublicKey(process.env.LAUNCH_COMPOSER_PROGRAM || 'GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68');
 const L_WIRE = 'CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump', L_TOROSOL = 'Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt', L_WSOL = 'So11111111111111111111111111111111111111112', L_USDC = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v';
 const DBC_PROGRAM = 'dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN';
@@ -34,7 +34,7 @@ const COMPOSER_CACHE = path.join(STATE_DIR, 'composer_gma_cache.json');
 const COMPOSER_TTL_MS = 15000;
 const GEN_META_DIR = path.join(STATE_DIR, 'generated_metadata');
 const GECKO_TTL_MS = 60000;
-const CONFIG_TTL_MS = 10 * 60 * 1000;
+const CONFIG_TTL_MS = 6 * 60 * 60 * 1000;
 fs.mkdirSync(STATE_DIR, { recursive: true });
 
 function findPda(seeds, programId) {
@@ -50,35 +50,53 @@ function readString(buf, off) {
 function discToBase58(arr) { return bs58.encode(Buffer.from(arr)); }
 async function jsonRpc(rpcUrl, method, params, timeoutMs = 45000) {
   let last;
-  for (let attempt = 0; attempt < 5; attempt++) {
+  for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const r = await fetch(rpcUrl, { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': 'toro-compose-reindex' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }), signal: AbortSignal.timeout(timeoutMs) });
       const j = await r.json();
-      if (j.error) { last = new Error(JSON.stringify(j.error)); if (j.error.code === 413) break; await new Promise((res) => setTimeout(res, 600 * (attempt + 1))); continue; }
+      if (j.error) { last = new Error(JSON.stringify(j.error)); if (j.error.code === 413) break; await new Promise((res) => setTimeout(res, 350 * (attempt + 1))); continue; }
       return j.result;
-    } catch (e) { last = e; await new Promise((res) => setTimeout(res, 600 * (attempt + 1))); }
+    } catch (e) { last = e; await new Promise((res) => setTimeout(res, 350 * (attempt + 1))); }
   }
   throw last;
 }
-async function gma(rpcUrl, pubkeys) {
+async function getMultipleWithFallback(keys, timeoutMs = 9000) {
+  const urls = [...new Set([READ_RPC, RPC, 'https://solana-rpc.publicnode.com'])];
+  for (const u of urls) { try { const r = await jsonRpc(u, 'getMultipleAccounts', [keys, { encoding: 'base64' }], timeoutMs); if (r && Array.isArray(r.value)) return r; } catch (_) {} }
+  return { value: [] };
+}
+async function gma(rpcUrl, pubkeys, chunkSize = 50) {
   const out = [];
-  for (let i = 0; i < pubkeys.length; i += 90) {
-    const chunk = pubkeys.slice(i, i + 90).map((p) => p.toBase58());
-    const r = await jsonRpc(rpcUrl, 'getMultipleAccounts', [chunk, { encoding: 'base64' }], 45000);
+  for (let i = 0; i < pubkeys.length; i += chunkSize) {
+    const chunk = pubkeys.slice(i, i + chunkSize).map((p) => p.toBase58());
+    const r = await jsonRpc(rpcUrl, 'getMultipleAccounts', [chunk, { encoding: 'base64' }], 15000);
     for (const v of r.value || []) out.push(v ? { data: Buffer.from(v.data[0], 'base64'), owner: v.owner } : null);
   }
   return out;
 }
+async function readGma(pubkeys) {
+  const urls = [...new Set([READ_RPC, RPC, 'https://solana-rpc.publicnode.com'])];
+  const out = [];
+  for (let i = 0; i < pubkeys.length; i += 50) {
+    const chunk = pubkeys.slice(i, i + 50).map((p) => (p && p.toBase58 ? p.toBase58() : String(p)));
+    let vals = null;
+    for (const u of urls) {
+      try { const r = await jsonRpc(u, 'getMultipleAccounts', [chunk, { encoding: 'base64' }], 9000); if (r && Array.isArray(r.value)) { vals = r.value; break; } } catch (_) {}
+    }
+    for (const v of (vals || [])) out.push(v ? { data: Buffer.from(v.data[0], 'base64'), owner: v.owner } : null);
+  }
+  return out;
+}
 async function gpa(program, discArray, dataSlice = null) {
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const params = [{ encoding: 'base64', filters: [{ memcmp: { offset: 0, bytes: discToBase58(discArray) } }] }];
       if (dataSlice) params[0].dataSlice = dataSlice;
-      const r = await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': 'toro-compose-reindex' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getProgramAccounts', params: [program, params[0]] }), signal: AbortSignal.timeout(150000) });
+      const r = await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': 'toro-compose-reindex' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getProgramAccounts', params: [program, params[0]] }), signal: AbortSignal.timeout(8000) });
       const j = await r.json();
-      if (j.error) { await new Promise((res) => setTimeout(res, 1200 * (attempt + 1))); continue; }
+      if (j.error) { await new Promise((res) => setTimeout(res, 400 * (attempt + 1))); continue; }
       return j.result || [];
-    } catch (e) { await new Promise((res) => setTimeout(res, 1200 * (attempt + 1))); }
+    } catch (e) { await new Promise((res) => setTimeout(res, 400 * (attempt + 1))); }
   }
   return null;
 }
@@ -122,21 +140,48 @@ const METAPLEX = new PublicKey('metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s');
 function metadataPda(mint) { return PublicKey.findProgramAddressSync([Buffer.from('metadata'), METAPLEX.toBuffer(), new PublicKey(mint).toBuffer()], METAPLEX)[0]; }
 function decodeMetadataNameSymbol(d) {
   if (!d || d.length < 70) return null;
-  try { const name = readString(d, 65)[0]; const sym = readString(d, 65 + 4 + Buffer.byteLength(name || '', 'utf8'))[0]; return { name: (name || '').replace(/\0+/g, '').trim(), symbol: (sym || '').replace(/\0+/g, '').trim() }; } catch { return null; }
+  try {
+    const [name, o1] = readString(d, 65);
+    const [sym, o2] = readString(d, o1);
+    const [uri] = readString(d, o2);
+    return { name: (name || '').replace(/\0+/g, '').trim(), symbol: (sym || '').replace(/\0+/g, '').trim(), uri: (uri || '').replace(/\0+/g, '').trim() };
+  } catch { return null; }
 }
 const VENUES = { 0: 'pump-curve', 1: 'pump-amm', 2: 'orca' };
 
 // ---- deterministic generative metadata (real data in, no invented market numbers) ----
 function genSvg(sym, name, seedStr) {
-  let h = 2166136261; for (const c of String(seedStr)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  let h = 2166136261;
+  for (const c of String(seedStr || sym || 'TOKEN')) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; h ^= h >>> 13;
   const pal = ['#c8ff3d', '#5ce1e6', '#ff5c7a', '#ffd166', '#b49cff', '#3ce08a'];
-  const c1 = pal[h % pal.length], c2 = pal[(h >> 5) % pal.length], c3 = pal[(h >> 9) % pal.length];
-  const s = String(sym || 'TOKEN').slice(0, 10), nm = String(name || '').replace(/[<>&"]/g, '').slice(0, 28);
+  const pick = (n) => pal[((h >>> n) & 0xffff) % pal.length];
+  const c1 = pick(0), c2 = pick(4), c3 = pick(8), c4 = pick(12);
+  const rnd = (n, mod) => ((h >>> n) & 0xffff) % mod;
   let rings = '';
-  for (let i = 0; i < 9; i++) { const cx = 90 + ((h >> (i * 3)) % 620), cy = 70 + ((h >> ((i * 3) + 2)) % 330), r = 28 + ((h >> (i * 4)) % 130); rings += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${i % 3 === 0 ? c1 : i % 3 === 1 ? c2 : c3}" stroke-width="${1 + (i % 3)}" opacity="${0.18 + (i % 4) * 0.07}"/>`; }
-  let bars = ''; for (let i = 0; i < 12; i++) { const bh = 16 + ((h >> (i * 2)) % 90); bars += `<rect x="${40 + i * 26}" y="${430 - bh}" width="14" height="${bh}" rx="3" fill="${i % 2 ? c2 : c1}" opacity=".55"/>`; }
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="470" viewBox="0 0 800 470"><defs><radialGradient id="g" cx="15%" cy="10%"><stop offset="0" stop-color="${c1}" stop-opacity=".85"/><stop offset="1" stop-color="#08090c"/></radialGradient><radialGradient id="g2" cx="92%" cy="105%"><stop offset="0" stop-color="${c2}" stop-opacity=".75"/><stop offset="1" stop-color="#08090c" stop-opacity="0"/></radialGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c3}" stop-opacity=".5"/><stop offset="1" stop-color="${c1}" stop-opacity="0"/></linearGradient></defs><rect width="800" height="470" fill="#07080b"/><rect width="800" height="470" fill="url(#g)" opacity=".55"/><rect width="800" height="470" fill="url(#g2)"/><path d="M0 360 L240 240 L470 300 L800 150 L800 470 L0 470 Z" fill="url(#gl)" opacity=".5"/>${rings}${bars}<text x="42" y="64" fill="#f3f5ef" font-family="monospace" font-size="14" opacity=".7">TORO COMPOSE · GW9GbUmt · MAINNET METADATA</text><text x="40" y="262" fill="#fff" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="126" letter-spacing="-6">$${s}</text><text x="44" y="312" fill="${c1}" font-family="monospace" font-size="24" font-weight="700">${nm}</text><rect x="42" y="368" width="470" height="40" rx="10" fill="#07080b" opacity=".65"/><text x="58" y="394" fill="#fff" font-family="monospace" font-size="14" opacity=".85">WIRE first → toroSOL second → VRF/Nash · locked LP</text></svg>`;
-  return svg;
+  for (let i = 0; i < 7; i++) {
+    const cx = 120 + rnd(i * 3 + 1, 560), cy = 60 + rnd(i * 3 + 2, 290), r = 26 + rnd(i * 4 + 3, 118);
+    rings += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${i % 2 ? c2 : c1}" stroke-width="${1 + (i % 2)}" opacity="${0.10 + (i % 3) * 0.05}"/>`;
+  }
+  let bars = '';
+  for (let i = 0; i < 14; i++) {
+    const bh = 14 + rnd(i * 2 + 5, 86), y = 431 - bh;
+    bars += `<rect x="${42 + i * 26}" y="${y}" width="12" height="${bh}" rx="3" fill="${i % 2 ? c2 : c1}" opacity="${0.22 + (rnd(i + 40, 4)) * 0.06}"/>`;
+  }
+  const hy = 128 + rnd(28, 34);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="470" viewBox="0 0 800 470"><defs>` +
+    `<radialGradient id="g" cx="18%" cy="8%"><stop offset="0" stop-color="${c1}" stop-opacity=".52"/><stop offset="1" stop-color="#07080b"/></radialGradient>` +
+    `<radialGradient id="g2" cx="86%" cy="96%"><stop offset="0" stop-color="${c2}" stop-opacity=".42"/><stop offset="1" stop-color="#07080b" stop-opacity="0"/></radialGradient>` +
+    `<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c3}" stop-opacity=".38"/><stop offset="1" stop-color="${c1}" stop-opacity="0"/></linearGradient>` +
+    `<linearGradient id="horn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="${c4}"/></linearGradient></defs>` +
+    `<rect width="800" height="470" fill="#07080b"/><rect width="800" height="470" fill="url(#g)"/><rect width="800" height="470" fill="url(#g2)"/>` +
+    `<path d="M0 370 L210 265 L430 315 L800 165 L800 470 L0 470 Z" fill="url(#gl)" opacity=".55"/>${rings}` +
+    `<g transform="translate(555 ${hy + 70})" fill="none" stroke="url(#horn)" stroke-linecap="round">` +
+    `<path d="M-118 18 C-156 -58 -90 -118 0 -122 C90 -118 156 -58 118 18" stroke-width="18" opacity=".72"/>` +
+    `<path d="M-84 34 C-112 -20 -58 -74 0 -78 C58 -74 112 -20 84 34" stroke-width="9" opacity=".5"/>` +
+    `<path d="M0 -76 L-46 54 L0 28 L46 54 Z" fill="${c1}" fill-opacity=".16" stroke-width="5"/></g>` +
+    `<path d="M0 0 L0 470" stroke="${c1}" opacity=".04"/><g opacity=".5">${bars}</g>` +
+    `<circle cx="${52 + rnd(60, 80)}" cy="424" r="4" fill="${c1}"/></svg>`;
 }
 function genSvgDataUri(sym, seedStr) { return 'data:image/svg+xml;base64,' + Buffer.from(genSvg(sym, '', seedStr)).toString('base64'); }
 function makeGeneratedMeta({ name, sym, mint, pad, quote, extraAttrs = [], image = null, description = null }) {
@@ -215,6 +260,7 @@ function makeExternalLaunches(gecko) {
 }
 
 const PRICES_CACHE = path.join(STATE_DIR, 'prices_cache.json');
+const POOLS_CACHE = path.join(STATE_DIR, 'pools_cache.json');
 const PRICES_TTL_MS = 60000;
 async function fetchUsdPrices() {
   try { if (fs.existsSync(PRICES_CACHE)) { const c = JSON.parse(fs.readFileSync(PRICES_CACHE, 'utf8')); if (Date.now() - c.ts < PRICES_TTL_MS) return c.data; } } catch (_) {}
@@ -236,12 +282,15 @@ async function fetchUsdPrices() {
 }
 
 async function fetchOnchainConfigs() {
+  let stale = null;
   try {
     if (fs.existsSync(CONFIG_CACHE)) {
       const c = JSON.parse(fs.readFileSync(CONFIG_CACHE, 'utf8'));
       if (Date.now() - c.ts < CONFIG_TTL_MS) return c.data;
+      stale = c.data;
     }
   } catch (_) {}
+  try {
   const out = { fetchedAt: new Date().toISOString(), indexRpc: RPC, source: 'live getMultipleAccounts + live getProgramAccounts', observed: {} };
   const KNOWN_DBC_POOL_CONFIGS = ['6N9JNAoiV7EM8nK6rBdZED6ne1yr8LkcNaAxNPm4RJUj'];
   let dbcPoolAccs;
@@ -293,6 +342,10 @@ async function fetchOnchainConfigs() {
   out.raydiumLaunchlab = { program: RAY_LAUNCHLAB_PROGRAM, platformConfigCount: out.observed.raydiumPlatformConfigs, globalConfigCount: out.observed.raydiumGlobalConfigs, platformConfigs, globalConfigs: [] };
   fs.writeFileSync(CONFIG_CACHE, JSON.stringify({ ts: Date.now(), data: out }));
   return out;
+  } catch (e) {
+    if (stale) return stale;
+    throw e;
+  }
 }
 
 function loadPrev() { try { return JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch { return null; } }
@@ -366,7 +419,7 @@ async function main() {
   for (const e of edges) { if (!edgeByBase.has(e.baseMint)) edgeByBase.set(e.baseMint, []); edgeByBase.get(e.baseMint).push(e); }
   const uniquePools = [...new Set(edges.map((e) => e.orcaPool))];
   let poolAccs = [];
-  try { if (uniquePools.length) poolAccs = await gma(READ_RPC, uniquePools.map((p) => new PublicKey(p))); } catch (_) {}
+  try { if (uniquePools.length) poolAccs = await readGma(uniquePools); } catch (_) {}
   const pools = [];
   const vaultKeys = [];
   for (let i = 0; i < uniquePools.length; i++) {
@@ -376,12 +429,42 @@ async function main() {
   const vaultBal = new Map();
   try {
     if (vaultKeys.length) {
-      const accs = await gma(READ_RPC, vaultKeys.map((k) => new PublicKey(k)));
+      const accs = await readGma(vaultKeys);
       for (let i = 0; i < vaultKeys.length; i++) { const amt = decodeTokenAmount(accs[i] && accs[i].data); if (amt != null) vaultBal.set(vaultKeys[i], amt.toString()); }
     }
   } catch (_) {}
   for (const p of pools) { p.vaultAAmount = vaultBal.get(p.vaultA) || null; p.vaultBAmount = vaultBal.get(p.vaultB) || null; }
+  // 4a-2) live per-pool Orca fee policy accounts (program-decided fee_rate + protocol_fee_rate + collected protocol fees)
+  try {
+    const polKeys = pools.map((p) => findPda(['orca-fee-policy', new PublicKey(p.pool).toBuffer()], PROGRAM_ID));
+    if (polKeys.length) {
+      const polAccs = await readGma(polKeys);
+      for (let i = 0; i < pools.length; i++) {
+        const a = polAccs[i];
+        if (!a || !a.data || a.data.length < 136) continue;
+        const d = a.data;
+        pools[i].feePolicy = {
+          updates: Number(d.readBigUInt64LE(88)), collectedA: d.readBigUInt64LE(96).toString(), collectedB: d.readBigUInt64LE(104).toString(),
+          emaTickVelocity: d.readUInt32LE(120), lastTick: d.readInt32LE(124), volBps: d.readUInt16LE(128),
+          feeRate: d.readUInt16LE(130), protocolFeeRate: d.readUInt16LE(132), lastSlot: Number(d.readBigUInt64LE(72)),
+        };
+      }
+    }
+  } catch (_) {}
 
+  // fallback: keep last known real pools + fee policies when RPC read bursts are rate-limited
+  try {
+    let cachePools = [];
+    try { const pc = JSON.parse(fs.readFileSync(POOLS_CACHE, 'utf8')); if (Array.isArray(pc.pools)) cachePools = pc.pools; } catch (_) {}
+    if (!pools.length && prev && Array.isArray(prev.pools) && prev.pools.length) for (const pp of prev.pools) pools.push({ ...pp });
+    if (!pools.length && cachePools.length) for (const pp of cachePools) pools.push({ ...pp });
+    const merged = [...(prev && Array.isArray(prev.pools) ? prev.pools : []), ...cachePools];
+    if (merged.length) {
+      const pm = new Map(merged.map((x) => [x.pool, x]));
+      for (const p of pools) { const pp = pm.get(p.pool); if (!pp) continue; if (!p.feePolicy && pp.feePolicy) p.feePolicy = pp.feePolicy; if (p.vaultAAmount == null && pp.vaultAAmount != null) p.vaultAAmount = pp.vaultAAmount; if (p.vaultBAmount == null && pp.vaultBAmount != null) p.vaultBAmount = pp.vaultBAmount; }
+    }
+    if (pools.length) { try { fs.writeFileSync(POOLS_CACHE, JSON.stringify({ ts: new Date().toISOString(), pools }, null, 2)); } catch (_) {} }
+  } catch (_) {}
   // 4b) real USD prices (cached) for dollarizing every token value
   let priceFeed = { prices: {}, source: {}, ts: null }; try { priceFeed = await fetchUsdPrices(); } catch (_) {}
   const quoteUsd = (mint) => { const v = priceFeed.prices[mint]; return (v && isFinite(v) && v > 0) ? v : null; };
@@ -389,6 +472,7 @@ async function main() {
   const launches = routes.map((r) => {
     const pump = pumpByMint.get(r.baseMint);
     const meta = metaByMint.get(r.baseMint);
+    const isPump = !!pump || r.venue === 0;
     const baseEdges = edgeByBase.get(r.baseMint) || [];
     const edgeLpAdds = baseEdges.reduce((a, e) => a + Number(e.lpAdds || 0), 0);
     const edgeLpAdded = baseEdges.reduce((a, e) => a + Number(e.totalLpAdded || 0), 0);
@@ -401,10 +485,10 @@ async function main() {
     const name = pump ? pump.name : (meta ? meta.name : null) || `Mint ${r.baseMint.slice(0, 4)}…${r.baseMint.slice(-4)}`;
     return {
       id: r.route, route: r.route, mint: r.baseMint, name, sym: tokenLabel || r.baseMint.slice(0, 4).toUpperCase(),
-      pad: pump ? 'pump.fun' : 'composer',
-      launchpad: pump ? 'pump.fun create_v2' : 'toro compose direct route',
+      pad: isPump ? 'pump.fun' : 'composer',
+      launchpad: isPump ? 'pump.fun create_v2' : 'toro compose direct route',
       venue: VENUES[r.venue] || `venue-${r.venue}`,
-      venueLabel: pump ? 'Pump bonding curve' : 'Orca Kingmaker 600bp (infra)',
+      venueLabel: isPump ? 'Pump bonding curve' : 'Orca Kingmaker 600bp (infra)',
       quote: r.quoteMint, secondaryQuote: r.secondaryQuoteMint, quoteDecimals: qdec, baseDecimals: bdec,
       creator: r.creator, creatorAuthority: r.creatorAuthority, backTo: r.backTo, poolPrimary: r.poolPrimary, poolSecondary: r.poolSecondary,
       launchSlot: r.launchSlot.toString(), lastCrankSlot: r.lastCrankSlot.toString(), lastCollectSlot: r.lastCollectSlot.toString(),
@@ -414,10 +498,10 @@ async function main() {
       split: { buyback: r.buybackBps, backToCreator: r.backToCreatorBps, graphExtend: r.graphExtendBps, lpAdd: r.lpAddBps, bounty: r.bountyBps, treasury: r.treasuryBps },
       creatorLpShareBps: r.creatorLpShareBps, devLpShareBps: r.devLpShareBps,
       blessedPrimary: r.blessedPrimary, blessedSecondary: r.blessedSecondary, paused: r.paused,
-      tx: pump ? pump.tx || null : null, uri: pump ? pump.uri || null : null,
-      metadataSource: pump ? 'pump-launch-receipt+metaplex' : (meta ? 'metaplex-onchain' : 'none'),
+      tx: pump ? pump.tx || null : null, uri: pump ? pump.uri || null : ((isPump && meta && meta.uri) ? meta.uri : null),
+      metadataSource: isPump ? 'pump-onchain-metadata' : (meta ? 'metaplex-onchain' : 'none'),
       edgeCount: baseEdges.length,
-      pools: poolsForBase.map((p) => ({ pool: p.pool, liquidity: p.liquidity, tickCurrentIndex: p.tickCurrentIndex, feeRate: p.feeRate, tickSpacing: p.tickSpacing, tokenMintA: p.tokenMintA, tokenMintB: p.tokenMintB, vaultAAmount: p.vaultAAmount, vaultBAmount: p.vaultBAmount })),
+      pools: poolsForBase.map((p) => ({ pool: p.pool, liquidity: p.liquidity, tickCurrentIndex: p.tickCurrentIndex, feeRate: p.feeRate, tickSpacing: p.tickSpacing, tokenMintA: p.tokenMintA, tokenMintB: p.tokenMintB, vaultAAmount: p.vaultAAmount, vaultBAmount: p.vaultBAmount, feePolicy: p.feePolicy || null })),
     };
   }).sort((a, b) => Number(b.launchSlot) - Number(a.launchSlot));
 
@@ -437,10 +521,15 @@ async function main() {
     const pumpSdk = req('@pump-fun/pump-sdk'); const { PublicKey: PK } = req('@solana/web3.js');
     const vaultKeys = []; const vMap = [];
     for (const l of launches) { const ca = findPda(['creator', new PK(l.mint).toBuffer()], PROGRAM_ID); const vp = pumpSdk.creatorVaultPda ? pumpSdk.creatorVaultPda(ca) : null; if (vp) { vaultKeys.push(vp.toBase58()); vMap.push(l); } }
-    if (vaultKeys.length) {
-      let r = null; try { r = await jsonRpc(READ_RPC, 'getMultipleAccounts', [vaultKeys, { encoding: 'base64' }], 45000); } catch (_) { r = null; }
-      if (!r || !r.value) r = await jsonRpc(RPC, 'getMultipleAccounts', [vaultKeys, { encoding: 'base64' }], 45000);
-      for (let i = 0; i < vMap.length; i++) { const v = r.value && r.value[i]; if (!v || !v.lamports) continue; const l = vMap[i]; l.accruedCreatorSol = v.lamports / 1e9; l.accruedCreatorUsd = l.accruedCreatorSol * solUsdNow; accruedCreatorSol += l.accruedCreatorSol; accruedCreatorUsd += l.accruedCreatorUsd; }
+    for (let off = 0; off < vaultKeys.length; off += 50) {
+      const chunk = vaultKeys.slice(off, off + 50);
+      let r = null; try { r = await jsonRpc(READ_RPC, 'getMultipleAccounts', [chunk, { encoding: 'base64' }], 9000); } catch (_) { r = null; }
+      if (!r || !r.value || !r.value.length) r = await getMultipleWithFallback(chunk, 9000);
+      for (let j = 0; j < chunk.length; j++) { const v = r.value && r.value[j]; if (!v || !v.lamports) continue; const l = vMap[off + j]; l.accruedCreatorSol = v.lamports / 1e9; l.accruedCreatorUsd = l.accruedCreatorSol * solUsdNow; accruedCreatorSol += l.accruedCreatorSol; accruedCreatorUsd += l.accruedCreatorUsd; }
+    }
+    if (prev && Array.isArray(prev.launches)) {
+      const pm = new Map(prev.launches.map((x) => [x.mint, x]));
+      for (const l of launches) { if (l.accruedCreatorSol == null) { const pl = pm.get(l.mint); if (pl && pl.accruedCreatorSol != null) { l.accruedCreatorSol = pl.accruedCreatorSol; l.accruedCreatorUsd = pl.accruedCreatorUsd || 0; accruedCreatorSol += l.accruedCreatorSol; accruedCreatorUsd += l.accruedCreatorUsd; } } }
     }
   } catch (e) { /* keep 0 if RPC unavailable */ }
   // 5a-2) AT-TIME USD from on-chain program events valued with historical minute candles at blockTime
@@ -463,8 +552,8 @@ async function main() {
   for (const l of launches) {
     let svg = null, desc = null, realUri = null, imageUrl = null, preMeta = null;
     // Pre-launch AI metadata ONLY if generated before launch and on-chain URI points at it (no retroactive edits).
-    const metaFile = path.join(META_OUT, l.mint + '.json'); const expectedMetaUrl = `${HOST}/metadata/${l.mint}.json`;
-    if (l.uri === expectedMetaUrl && fs.existsSync(metaFile)) { try { const j = JSON.parse(fs.readFileSync(metaFile, 'utf8')); if (j.ai_generated) preMeta = j; } catch (_) {} }
+    const metaFile = path.join(META_OUT, l.mint + '.json'); const expectedMetaUrl = `${HOST}/metadata/${l.mint}.json`; const blobMetaUrl = `https://live.nash.trading/blob/${l.mint}.json`;
+    if ((l.uri === expectedMetaUrl || l.uri === blobMetaUrl) && fs.existsSync(metaFile)) { try { const j = JSON.parse(fs.readFileSync(metaFile, 'utf8')); if (j.ai_generated) preMeta = j; } catch (_) {} }
     if (preMeta) {
       l.originalName = l.name; l.originalSym = l.sym; l.name = preMeta.name; l.sym = preMeta.symbol; l.description = preMeta.description || ''; l.aiGenerated = true; l.aiCli = (preMeta.ai_cli || 'ai'); l.aiImagePrompt = preMeta.ai_image_prompt || ''; desc = l.description;
     } else {
@@ -477,7 +566,7 @@ async function main() {
     const attrs = [{ trait_type: 'program', value: PROGRAM_ID.toBase58() }, { trait_type: 'route', value: l.route }, { trait_type: 'quote_decimals', value: String(l.quoteDecimals) }, { trait_type: 'creator_lp_share_bps', value: String(l.creatorLpShareBps) }, { trait_type: 'dev_stacc_lp_share_bps', value: String(l.devLpShareBps) }, { trait_type: 'launch_slot', value: String(l.launchSlot) }, ...(realUri ? [{ trait_type: 'onchain_metadata_uri', value: realUri }] : [])];
     if (preMeta) attrs.push({ trait_type: 'ai_generated', value: 'true' }, { trait_type: 'ai_cli', value: preMeta.ai_cli || 'ai' });
     l.generated = makeGeneratedMeta({ name: l.name, sym: l.sym, mint: l.mint, pad: l.pad, quote: l.quote, image: imageUrl, description: desc || `${l.name} (${l.sym}) · ${l.pad} route ${l.route} · quote ${l.quote.slice(0, 4)}… · hosted metadata by toro compose`, extraAttrs: attrs });
-    l.generated.image = imageUrl; l.metadata = l.generated; l.imageUrl = imageUrl; l.metadataUrl = preMeta ? expectedMetaUrl : `${HOST}/metadata/${l.mint}.json`;
+    l.generated.image = imageUrl; l.metadata = l.generated; l.imageUrl = imageUrl; l.metadataUrl = preMeta ? (l.uri || expectedMetaUrl) : `${HOST}/metadata/${l.mint}.json`;
     if (!preMeta) fs.writeFileSync(metaFile, JSON.stringify(l.metadata, null, 2));
   }
   try { const keep = new Set(launches.map((l) => l.mint)); fs.writeFileSync(path.join(META_OUT, 'index.json'), JSON.stringify({ ts: new Date().toISOString(), program: PROGRAM_ID.toBase58(), count: launches.length, items: launches.map((l) => ({ mint: l.mint, name: l.name, symbol: l.sym, metadata: l.metadataUrl, image: l.imageUrl })) }, null, 2)); } catch (_) {}
@@ -527,9 +616,15 @@ async function main() {
   let solCandles = []; try { const oc = JSON.parse(fs.readFileSync(path.join(STATE_DIR, 'ohlcv_cache.json'), 'utf8')); solCandles = (oc.data && oc.data['So11111111111111111111111111111111111111112']) || []; } catch (_) {}
   const solPriceAt = (tsSec) => { if (!solCandles.length) return priceFeed.prices[L_WSOL] || null; let lo = 0, hi = solCandles.length - 1; if (tsSec <= solCandles[0][0]) return solCandles[0][1]; if (tsSec >= solCandles[hi][0]) return solCandles[hi][1]; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (solCandles[m][0] <= tsSec) lo = m; else hi = m - 1; } return solCandles[lo][1]; };
   const trades = (pumpReceipts.trades || []).slice(0, 200);
-  let pumpVolumeUsd = 0; for (const tr of trades) { const q = Number(tr.quoteIn || 0) / 1e9; const ts = Math.floor(Date.parse(tr.ts || 0) / 1000) || Math.floor(Date.now() / 1000); const px = solPriceAt(ts); if (px) pumpVolumeUsd += q * px; }
-  const liveActions = greedy.actions || 0; const byKind = greedy.byKind || {};
-  const liveActivity = { actions: liveActions, byKind, pumpTrades: trades.length, pumpVolumeUsd: Math.round(pumpVolumeUsd * 100) / 100, orcaSwaps: (byKind.orca_buy || 0) + (byKind.orca_sell || 0), claimsCount: byKind.claim_lp_fees || 0, crankFeesCount: byKind.crank_fees || 0, riskFunds: byKind.risk_fund || 0, lockChecks: byKind.lock_monitor || 0, updatedAt: greedy.updatedAt || null };
+  const pumpTotals = pumpReceipts.totals || { trades: trades.length, quoteLamports: trades.reduce((a, t) => a + BigInt(t.quoteIn || 0), 0n).toString() };
+  const pumpTradesTotal = Number(pumpTotals.trades || trades.length);
+  const pumpSolTotal = Number(pumpTotals.quoteLamports || 0) / 1e9;
+  const solUsdLive = priceFeed.prices[L_WSOL] || solCandles[solCandles.length - 1]?.[1] || 0;
+  const pumpVolumeUsd = pumpSolTotal * solUsdLive;
+  const byKind = greedy.byKind || {};
+  // meaningful player actions = real on-chain plays (exclude internal risk_fund + lock_monitor heartbeats)
+  const liveActions = Object.entries(byKind).reduce((a, [k, v]) => a + ((k === 'risk_fund' || k === 'lock_monitor') ? 0 : (Number(v) || 0)), 0);
+  const liveActivity = { actions: liveActions, byKind, pumpTrades: pumpTradesTotal, pumpVolumeUsd: Math.round(pumpVolumeUsd * 100) / 100, orcaSwaps: (byKind.orca_buy || 0) + (byKind.orca_sell || 0), claimsCount: byKind.claim_lp_fees || 0, crankFeesCount: byKind.crank_fees || 0, feePolicyUpdates: byKind.orca_fee_policy || 0, protocolCollects: byKind.orca_protocol_collect || 0, riskFunds: byKind.risk_fund || 0, lockChecks: byKind.lock_monitor || 0, updatedAt: greedy.updatedAt || null };
   const stats = {
     routes: routes.length, edges: edges.length, graphVaults: vaults.length,
     totalLaunches: allLaunches.length, externalLaunches: 0, dexCounts, generatedMetadata: launches.length,

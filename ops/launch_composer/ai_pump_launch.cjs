@@ -16,37 +16,68 @@ const { Keypair, Transaction, ComputeBudgetProgram, SystemProgram, Connection } 
 const { OnlinePumpSdk } = req('@pump-fun/pump-sdk');
 const STATE = path.join(__dirname, 'state'), UI_META = path.join(__dirname, 'ui', 'metadata'), WORKER_META = path.join(__dirname, 'state', 'nash-worker', 'ui', 'metadata');
 fs.mkdirSync(UI_META, { recursive: true }); fs.mkdirSync(WORKER_META, { recursive: true });
+const LANE = Number(process.env.LAUNCH_LANE || 0);
+async function withLock(name, fn, timeoutMs = 240000) {
+  const p = path.join(STATE, name + '.lock'); const start = Date.now(); let ok = false;
+  while (!ok) { try { const fd = fs.openSync(p, 'wx'); try { fs.writeSync(fd, String(process.pid)); } catch (_) {} try { fs.closeSync(fd); } catch (_) {} ok = true; } catch (e) { if (Date.now() - start > timeoutMs) throw new Error('lock timeout ' + name); try { const st = fs.statSync(p); if (Date.now() - st.mtimeMs > timeoutMs) { try { fs.unlinkSync(p); } catch (_) {} } } catch (_) {} await new Promise((r) => setTimeout(r, 200)); } }
+  try { return await fn(); } finally { try { fs.unlinkSync(p); } catch (_) {} }
+}
 const results = []; function rec(id, ok, detail) { results.push({ id, ok, detail }); console.log(`${ok ? 'PASS' : 'FAIL'} ${id} — ${String(detail).slice(0, 400)}`); }
 async function waitSig(sig, ms = 60000) { const end = Date.now() + ms; while (Date.now() < end) { const r = await L.rpcCall('getSignatureStatuses', [[sig], { searchTransactionHistory: true }]).catch(() => ({ value: [null] })); const st = r.value && r.value[0]; if (st) { if (st.err) throw new Error('on-chain ' + JSON.stringify(st.err)); if (st.confirmationStatus === 'confirmed' || st.confirmationStatus === 'finalized') return sig; } await L.sleep(350); } throw new Error('confirm timeout ' + sig); }
 (async () => {
   const N = Number(process.argv[2] || 2);
   const players = JSON.parse(fs.readFileSync(path.join(STATE, 'mainnet_players.json'), 'utf8')).map((s) => Keypair.fromSecretKey(Uint8Array.from(s)));
-  for (const [i, p] of players.entries()) { const bal = (await L.getAccount(p.publicKey))?.lamports || 0; if (bal < 350_000_000) { await L.sendIxs([SystemProgram.transfer({ fromPubkey: L.payer.publicKey, toPubkey: p.publicKey, lamports: 350_000_000 - bal })], [], `topup p${i}`); await L.sleep(400); } }
+  const vaultBal0 = (await L.getAccount(L.payer.publicKey))?.lamports || 0;
+  for (const [i, p] of players.entries()) {
+    const bal = (await L.getAccount(p.publicKey))?.lamports || 0;
+    const per = Math.floor(Math.max(0, vaultBal0 - 120_000_000) / players.length);
+    const top = Math.min(80_000_000 - bal, per);
+    if (bal < 80_000_000 && top > 5_000_000) { try { await L.sendIxs([SystemProgram.transfer({ fromPubkey: L.payer.publicKey, toPubkey: p.publicKey, lamports: top })], [], `topup p${i}`); await L.sleep(300); } catch (e) { console.log('topup skip', i, String(e.message || e).slice(0, 100)); } }
+  }
   const mints = Array.from({ length: N }, () => Keypair.generate());
   const metas = [];
   for (const [i, m] of mints.entries()) {
     const mint = m.publicKey.toBase58();
     try {
-      const recM = SDK.generateTokenMetadata({ mint, outDir: UI_META, publicBase: 'https://nash.trading/metadata', concept: i % 2 === 0 ? 'degen Solana launch on pump.fun via toro compose, quote WSOL, locked creator + stacc LP cascade' : 'degen CT mascot coin launching on pump.fun through toro compose, Kingmaker cascade energy', fresh: true, timeoutMs: 260000 });
+      const perDir = path.join(STATE, 'ai_meta_tmp', mint); fs.mkdirSync(perDir, { recursive: true });
+      const recM = SDK.generateTokenMetadata({ mint, outDir: perDir, publicBase: 'https://live.nash.trading/blob', concept: i % 2 === 0 ? 'degen Solana launch on pump.fun via toro compose, quote WSOL, locked creator + stacc LP cascade' : 'degen CT mascot coin launching on pump.fun through toro compose, Kingmaker cascade energy', fresh: true, timeoutMs: 260000 });
+      fs.copyFileSync(path.join(perDir, mint + '.json'), path.join(UI_META, mint + '.json'));
+      if (recM.imageFile) fs.copyFileSync(path.join(perDir, recM.imageFile), path.join(UI_META, recM.imageFile));
       metas.push({ mint, kp: m, meta: recM });
       rec(`AI-META-${recM.symbol}`, true, `name="${recM.name}" sym=${recM.symbol} desc="${recM.description.slice(0, 70)}…" image=${recM.imageFile} via ${recM.ai_cli} in ${recM.ms}ms`);
       console.log('  META_JSON', JSON.stringify(recM));
     } catch (e) { rec(`AI-META-${mint.slice(0, 8)}`, false, String(e.message || e).slice(0, 600)); }
   }
   if (!metas.length) throw new Error('no AI metadata generated — aborting launch (no hand-written metadata allowed)');
-  // deploy metadata to worker and verify 200 BEFORE launching
-  execFileSync('rsync', ['-a', '--delete', UI_META + '/', WORKER_META + '/']);
-  execFileSync('wrangler', ['deploy'], { cwd: path.join(__dirname, 'state', 'nash-worker'), stdio: 'pipe', timeout: 120000 });
+  // E2E BLOB STORAGE: upload generated image + metadata JSON to Cherry blob store, verify 200 BEFORE launch
+  const BLOB_BASE = 'https://live.nash.trading/blob';
+  const BLOB_UPLOAD_BASE = process.env.BLOB_UPLOAD_BASE || 'https://84-32-248-55.sslip.io/blob';
+  let blobTok = ''; try { blobTok = fs.readFileSync(path.join(STATE, 'blob_token.txt'), 'utf8').trim(); } catch (_) {}
+  async function blobPut(key, body, ct) {
+    const r = await fetch(`${BLOB_UPLOAD_BASE}/${key}`, { method: 'PUT', headers: { 'x-blob-token': blobTok, 'content-type': ct }, body });
+    if (!r.ok) throw new Error(`blob PUT ${key} ${r.status}: ${(await r.text()).slice(0, 160)}`);
+    return r.json();
+  }
   for (const x of metas) {
+    const imgPath = path.join(STATE, 'ai_meta_tmp', x.mint, x.meta.imageFile);
+    const imgBuf = fs.readFileSync(imgPath);
+    const ext = path.extname(x.meta.imageFile).toLowerCase();
+    const imgCt = ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg';
+    await blobPut(x.meta.imageFile, imgBuf, imgCt);
+    const metaRecord = { name: x.meta.name, symbol: x.meta.symbol, description: x.meta.description, image: x.meta.image, external_url: x.meta.external_url, attributes: x.meta.attributes, ai_generated: true, ai_cli: x.meta.ai_cli, ai_image_prompt: x.meta.ai_image_prompt, imageFile: x.meta.imageFile, mint: x.mint, metadataUrl: x.meta.metadataUrl, imageUrl: x.meta.imageUrl, ms: x.meta.ms };
+    await blobPut(x.mint + '.json', Buffer.from(JSON.stringify(metaRecord, null, 2)), 'application/json');
+    // copy into local ui/metadata so reindex recognizes pre-launch AI metadata + image
+    fs.copyFileSync(path.join(STATE, 'ai_meta_tmp', x.mint, x.mint + '.json'), path.join(UI_META, x.mint + '.json'));
+    if (x.meta.imageFile) fs.copyFileSync(imgPath, path.join(UI_META, x.meta.imageFile));
     let r1 = { ok: false, status: 0 }, r2 = { ok: false, status: 0 };
-    for (let att = 0; att < 20; att++) { r1 = await fetch(x.meta.metadataUrl + '?t=' + Date.now()); r2 = await fetch(x.meta.imageUrl + '?t=' + Date.now()); if (r1.ok && r2.ok) break; await L.sleep(1500); }
-    if (!r1.ok || !r2.ok) throw new Error(`hosted metadata not 200 after retries: json=${r1.status} image=${r2.status} for ${x.mint}`);
-    rec(`HOSTED-${x.meta.symbol}`, true, `metadata ${r1.status} ${x.meta.metadataUrl} · image ${r2.status} ${x.meta.imageUrl}`);
+    for (let att = 0; att < 20; att++) { r1 = await fetch(x.meta.metadataUrl + '?t=' + Date.now()); r2 = await fetch(x.meta.imageUrl + '?t=' + Date.now()); if (r1.ok && r2.ok) break; await L.sleep(800); }
+    if (!r1.ok || !r2.ok) throw new Error(`blob metadata not 200 after retries: json=${r1.status} image=${r2.status} for ${x.mint}`);
+    rec(`HOSTED-${x.meta.symbol}`, true, `blob metadata ${r1.status} ${x.meta.metadataUrl} · image ${r2.status} ${x.meta.imageUrl}`);
   }
   const conn = new Connection(process.env.UAT_RPC, 'confirmed'); const online = new OnlinePumpSdk(conn);
   const launches = [];
   for (const [i, x] of metas.entries()) {
-    const player = players[i % 4]; const uri = x.meta.metadataUrl;
+    const player = players[(LANE + i) % 4]; const uri = x.meta.metadataUrl;
     try {
       const b = await P.buildLaunchPumpV2Ix({ player: player.publicKey, mint: x.kp.publicKey, name: x.meta.name, symbol: x.meta.symbol, uri, quoteMint: WSOL, quoteTokenProgram: P.TOKEN });
       const tx = new Transaction().add(ComputeBudgetProgram.setComputeUnitLimit({ units: 650_000 }), b.ix);
@@ -65,9 +96,12 @@ async function waitSig(sig, ms = 60000) { const end = Date.now() + ms; while (Da
       launches.push(la);
       rec(la.id, true, `mint=${la.mint.slice(0, 8)} creator=${la.creator.slice(0, 8)} tx=${sig.slice(0, 12)} name="${x.meta.name}" uri=${uri}`);
       // real pre-bond buy/sell by another player + check bonded state
-      const trader = players[(i + 2) % players.length];
+      const trader = players[(LANE + i + 2) % players.length];
       try {
-        const trade = await pumpBuySell({ user: trader, mint: x.mint, quoteMint: WSOL, quoteAtoms: 1_200_000n, slippage: 25 });
+        for (let wa = 0; wa < 12; wa++) { const ma = await L.getAccount(x.kp.publicKey).catch(() => null); if (ma) break; await L.sleep(1200); }
+        let trade = null, lastTE = null;
+        for (let ta = 0; ta < 3 && !trade; ta++) { try { trade = await pumpBuySell({ user: trader, mint: x.mint, quoteMint: WSOL, quoteAtoms: 1_200_000n, slippage: 25 }); } catch (e) { lastTE = e; await L.sleep(1200); } }
+        if (!trade) throw lastTE || new Error('trade failed after retries');
         const st = await online.fetchBuyState(x.kp.publicKey, trader.publicKey, P.TOKEN, WSOL).catch(() => null);
         const bonded = !!(st && st.bondingCurve && (st.bondingCurve.complete || st.bondingCurve.isComplete));
         la.trade = { actor: trader.publicKey.toBase58(), buySig: trade.buySig, sellSig: trade.sellSig, tokensBought: trade.tokensBought, quoteOut: trade.expectedQuoteOut, bonded };
@@ -75,15 +109,18 @@ async function waitSig(sig, ms = 60000) { const end = Date.now() + ms; while (Da
       } catch (e) { rec(`AI-TRADE-${x.meta.symbol}`, false, String(e.message || e).slice(0, 500)); }
     } catch (e) { rec(`AI-PUMP-${x.meta.symbol}`, false, String(e.message || e).slice(0, 900)); }
   }
-  // append to mainnet_pump_launches.json for reindex (AI metadata already at hosted URI)
+  // append to mainnet_pump_launches.json for reindex (serialized across lanes)
   try {
-    const pj = JSON.parse(fs.readFileSync(path.join(STATE, 'mainnet_pump_launches.json'), 'utf8'));
-    const byMint = new Map((pj.launches || []).map((x) => [x.mint, x]));
-    for (const la of launches) byMint.set(la.mint, { ...(byMint.get(la.mint) || {}), mint: la.mint, name: la.name, symbol: la.symbol, quoteMint: la.quoteMint, creator: la.creator, route: la.route, uri: la.uri, tx: la.tx, batch: 'ai-forward' });
-    pj.launches = [...byMint.values()]; pj.updatedAt = new Date().toISOString(); fs.writeFileSync(path.join(STATE, 'mainnet_pump_launches.json'), JSON.stringify(pj, null, 2));
+    await withLock('pump_launches', async () => {
+      const pj = JSON.parse(fs.readFileSync(path.join(STATE, 'mainnet_pump_launches.json'), 'utf8'));
+      const byMint = new Map((pj.launches || []).map((x) => [x.mint, x]));
+      for (const la of launches) byMint.set(la.mint, { ...(byMint.get(la.mint) || {}), mint: la.mint, name: la.name, symbol: la.symbol, quoteMint: la.quoteMint, creator: la.creator, route: la.route, uri: la.uri, tx: la.tx, batch: 'ai-forward' });
+      pj.launches = [...byMint.values()]; pj.updatedAt = new Date().toISOString();
+      const tmp = path.join(STATE, 'mainnet_pump_launches.json.tmp.' + process.pid); fs.writeFileSync(tmp, JSON.stringify(pj, null, 2)); fs.renameSync(tmp, path.join(STATE, 'mainnet_pump_launches.json'));
+    });
   } catch (_) {}
   const passed = results.filter((r) => r.ok).length, failed = results.length - passed;
-  fs.writeFileSync(path.join(STATE, 'ai_pump_launch_receipts.json'), JSON.stringify({ ts: new Date().toISOString(), passed, failed, results, launches, metas: metas.map((x) => ({ mint: x.mint, ...x.meta })) }, null, 2));
+  { const recObj = { ts: new Date().toISOString(), passed, failed, results, launches, metas: metas.map((x) => ({ mint: x.mint, ...x.meta })) }; const tmp = path.join(STATE, 'ai_pump_launch_receipts.json.tmp.' + process.pid); fs.writeFileSync(tmp, JSON.stringify(recObj, null, 2)); fs.renameSync(tmp, path.join(STATE, 'ai_pump_launch_receipts.json')); const rd = path.join(STATE, 'receipts'); fs.mkdirSync(rd, { recursive: true }); fs.writeFileSync(path.join(rd, (launches[0] ? launches[0].symbol : 'R') + '_' + Date.now() + '.json'), JSON.stringify(recObj, null, 2)); }
   console.log(`\n=== AI-FIRST PUMP LAUNCH: ${passed} passed, ${failed} failed ===`);
   process.exit(failed ? 1 : 0);
 })().catch((e) => { console.error('FATAL', e.message || e); process.exit(1); });

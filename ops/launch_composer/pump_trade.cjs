@@ -8,12 +8,13 @@ const { createRequire } = require('module');
 const DEPS = '/Users/stacc/.gemini/antigravity/scratch/kash-longtail-stack/ops/pump-sdk-deps/package.json';
 const req = createRequire(DEPS);
 const { Connection, Keypair, PublicKey, Transaction, ComputeBudgetProgram, SystemProgram } = req('@solana/web3.js');
-const { createAssociatedTokenAccountIdempotentInstruction, createSyncNativeInstruction, getAssociatedTokenAddressSync, TOKEN_PROGRAM_ID, TOKEN_2022_PROGRAM_ID } = req('@solana/spl-token');
+const { createAssociatedTokenAccountIdempotentInstruction, createSyncNativeInstruction, createCloseAccountInstruction, getAssociatedTokenAddressSync, TOKEN_PROGRAM_ID, TOKEN_2022_PROGRAM_ID } = req('@solana/spl-token');
 const BN = req('bn.js');
 const pump = req('@pump-fun/pump-sdk');
 const { OnlinePumpSdk, PUMP_SDK, getBuyTokenAmountFromSolAmount, getSellSolAmountFromTokenAmount } = pump;
 
 const RPC = process.env.UAT_RPC || 'https://solana-rpc.publicnode.com';
+const TRADE_RPC = process.env.PUMP_TRADE_RPC || RPC;
 const WSOL = new PublicKey('So11111111111111111111111111111111111111112');
 const STATE = path.join(__dirname, 'state');
 const RECEIPTS = path.join(STATE, 'pump_trade_receipts.json');
@@ -24,7 +25,7 @@ async function waitSig(conn, sig, ms = 45000) {
     const r = await conn.getSignatureStatuses([sig], { searchTransactionHistory: true }).catch(() => ({ value: [null] }));
     const st = r.value && r.value[0];
     if (st) { if (st.err) throw new Error('on-chain err ' + JSON.stringify(st.err) + ' sig=' + sig); if (st.confirmationStatus === 'confirmed' || st.confirmationStatus === 'finalized') return sig; }
-    await new Promise((r) => setTimeout(r, 400));
+    await new Promise((r) => setTimeout(r, 180));
   }
   throw new Error('confirm timeout ' + sig);
 }
@@ -45,11 +46,18 @@ async function sendTx(conn, payer, ixs, label) {
   return sig;
 }
 function loadReceipts() { try { return JSON.parse(fs.readFileSync(RECEIPTS, 'utf8')); } catch { return { ts: null, trades: [] }; } }
-function saveReceipt(r) { const all = loadReceipts(); all.ts = new Date().toISOString(); all.trades = [r, ...(all.trades || [])].slice(0, 200); fs.writeFileSync(RECEIPTS, JSON.stringify(all, null, 2)); }
+function saveReceipt(r) {
+  const all = loadReceipts(); const prev = all.totals || {};
+  const prevTrades = Number(prev.trades ?? (all.trades || []).length);
+  const prevQuote = BigInt(prev.quoteLamports ?? (all.trades || []).reduce((a, t) => a + BigInt(t.quoteIn || 0), 0n));
+  all.totals = { trades: prevTrades + 1, quoteLamports: (prevQuote + BigInt(r.quoteIn || 0)).toString() };
+  all.ts = new Date().toISOString(); all.trades = [r, ...(all.trades || [])].slice(0, 200);
+  fs.writeFileSync(RECEIPTS, JSON.stringify(all, null, 2));
+}
 
 /** Real Pump buy then sell on a curve. quoteMint WSOL wraps SOL, USDC spends existing USDC ATA. */
 async function pumpBuySell({ user, mint, quoteMint = WSOL, quoteAtoms = 3_000_000n, slippage = 15, sellFractionBps = 10000 }) {
-  const conn = new Connection(RPC, 'confirmed');
+  const conn = new Connection(TRADE_RPC, 'confirmed');
   const online = new OnlinePumpSdk(conn);
   const mintPk = new PublicKey(mint);
   const quotePk = new PublicKey(quoteMint);
@@ -77,6 +85,7 @@ async function pumpBuySell({ user, mint, quoteMint = WSOL, quoteAtoms = 3_000_00
   const sellState = await online.fetchSellState(mintPk, user.publicKey, baseProg, quotePk);
   const outQuote = getSellSolAmountFromTokenAmount({ global, feeConfig, mintSupply: sellState.bondingCurve.tokenTotalSupply, bondingCurve: sellState.bondingCurve, amount: new BN(sellAmt.toString()), quoteTransferFee: sellState.quoteTransferFee });
   const sellIxs = await PUMP_SDK.sellV2Instructions({ global, bondingCurveAccountInfo: sellState.bondingCurveAccountInfo, bondingCurve: sellState.bondingCurve, mint: mintPk, user: user.publicKey, amount: new BN(sellAmt.toString()), quoteAmount: outQuote, slippage, tokenProgram: baseProg, quoteTokenProgram: quoteProg });
+  if (isWsol) sellIxs.push(createCloseAccountInstruction(quoteAta, user.publicKey, user.publicKey, [], quoteProg));
   const sellSig = await sendTx(conn, user, sellIxs, 'sell');
   const rec = { ts: new Date().toISOString(), player: user.publicKey.toBase58(), mint: mintPk.toBase58(), quoteMint: quotePk.toBase58(), quoteIn: quoteAtoms.toString(), tokensBought: tokensOut.toString(), baseBalanceBeforeSell: baseBal.toString(), tokensSold: sellAmt.toString(), expectedQuoteOut: outQuote.toString(), buySig, sellSig };
   saveReceipt(rec);
