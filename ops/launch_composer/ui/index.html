@@ -484,7 +484,7 @@ function renderConfigs(){
     <div style="overflow:auto"><div class="small muted" style="font-weight:800;margin-bottom:4px">METEORA DBC · PROTOCOL CONFIGS (live)</div><table><thead><tr><th>config</th><th>quote mint</th><th>fee claimer</th></tr></thead><tbody>${pools}</tbody></table>
     <div class="small muted" style="font-weight:800;margin:10px 0 4px">METEORA DBC · PERMISSIONLESS PARTNER CONFIGS (live slice of ${dbc.partnerConfigCount})</div>
     <table><thead><tr><th>partner</th><th>fee claimer</th><th>site</th></tr></thead><tbody>${partners}</tbody></table></div>
-    <div style="overflow:auto"><div class="small muted" style="font-weight:800;margin-bottom:4px">RAYDIUM LAUNCHLAB · PLATFORM CONFIGS (live popular sample)</div><table><thead><tr><th>platform</th><th>fee</th><th>fee wallet</th><th>site</th></tr></thead><tbody>${platforms}</tbody></table>
+    <div style="overflow:auto"><div class="small muted" style="font-weight:800;margin-bottom:4px">RAYDIUM LAUNCHLAB · PLATFORM CONFIGS (live indexed)</div><table><thead><tr><th>platform</th><th>fee</th><th>fee wallet</th><th>site</th></tr></thead><tbody>${platforms}</tbody></table>
     <div class="launchpadNote" style="margin-top:10px">Source: real mainnet accounts queried by <span class="mono">reindex.cjs</span> (Meteora DBC <span class="mono">dbcij3…</span> PoolConfig + 882 PartnerMetadata accounts; Raydium LaunchLab <span class="mono">LanMV9…</span> platform configs). Includes permissionless partner/platform configs; refresh every 10 min via launchd.</div></div>
   </div>`;
 }
