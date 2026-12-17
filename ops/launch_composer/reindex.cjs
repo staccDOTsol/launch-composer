@@ -400,10 +400,8 @@ async function main() {
     l.metadata = l.generated;
     if (!l.imageUrl && l.generated && l.generated.image) l.imageUrl = l.generated.image;
   }
-  // 5c) real mainnet launches across all launchpads via GeckoTerminal (real metadata + reserves + volume)
-  let gecko = { pools: [], tokens: {}, dexes: {} };
-  try { gecko = await fetchGeckoPools(); } catch (_) {}
-  const externalLaunches = makeExternalLaunches(gecko);
+  // 5c) UI is composer-only (program GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68): no external launch listings.
+  const externalLaunches = [];
   // real cross-pool spreads when the SAME base token trades in 2+ real pools (priceUsd difference, no synthetic numbers)
   const realCrossSpreads = [];
   const byBase = new Map();
@@ -437,11 +435,11 @@ async function main() {
   const totalBuybacks = launches.reduce((a, l) => a + Number(l.buybacks || 0), 0);
   const dbc = onchainConfigs && onchainConfigs.meteoraDbc ? onchainConfigs.meteoraDbc : { poolConfigCount: 0, partnerConfigCount: 0, poolConfigs: [], partnerMetadata: [] };
   const ray = onchainConfigs && onchainConfigs.raydiumLaunchlab ? onchainConfigs.raydiumLaunchlab : { platformConfigCount: 0, globalConfigCount: 0, platformConfigs: [], globalConfigs: [] };
-  const allLaunches = [...launches, ...externalLaunches];
+  const allLaunches = [...launches]; // composer routes only
   const dexCounts = {}; for (const l of allLaunches) { dexCounts[l.pad] = (dexCounts[l.pad] || 0) + 1; }
   const stats = {
     routes: routes.length, edges: edges.length, graphVaults: vaults.length,
-    totalLaunches: allLaunches.length, externalLaunches: externalLaunches.length, dexCounts,
+    totalLaunches: allLaunches.length, externalLaunches: 0, dexCounts, generatedMetadata: launches.length,
     crossPoolSpreads: realCrossSpreads.length,
     pumpLaunches: launches.filter((l) => l.pad === 'pump.fun').length,
     lpAdds: totalLpAdds, buybacks: totalBuybacks, feesUi: totalFeesUi, burnedUi: totalBurnedUi,

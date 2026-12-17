@@ -133,6 +133,9 @@ async function runE2E({ log = console.log } = {}) {
   const r0 = L.RouteSchema.read((await L.getAccount(ROUTE)).data);
   const mintBefore = (await L.getAccount(BASE)).data.readBigUInt64LE(36);
   const gvAta = await L.ensureAta(Q, gvAuth, QPROG), gv0 = L.tokenBalance(await L.getAccount(gvAta));
+  // keep the creator agent capitalized for 24/7 grid runs from the player treasury
+  const crBal = L.tokenBalance(await L.getAccount(accts.creator.qAta));
+  if (crBal < 300_000n) { await L.sendIxs([createTransferCheckedInstruction(vaultQ, Q, accts.creator.qAta, L.payer.publicKey, 1_000_000n, 6, [], QPROG)], [], 'fund creator CENTRAL'); await waitAcc(accts.creator.qAta, (a) => L.tokenBalance(a) >= 300_000n); }
   const sigFee = await sendPlayer(creator, [createTransferCheckedInstruction(accts.creator.qAta, Q, feeVault, creator.publicKey, 250_000n, 6, [], QPROG)], 'creator fee transfer');
   const fvGot = await waitAcc(feeVault, (a) => L.tokenBalance(a) > 0n); const actual = L.tokenBalance(fvGot);
   rec('creator_agent', 'fund_route_fee_vault', { sig: sigFee, gross: '250000', feeVaultReceived: actual.toString() });

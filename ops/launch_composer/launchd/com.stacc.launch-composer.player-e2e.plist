@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.stacc.launch-composer.player-e2e</string>
+  <key>ProgramArguments</key><array>
+    <string>/Users/stacc/.nvm/versions/node/v24.11.1/bin/node</string>
+    <string>/Users/stacc/.gemini/antigravity/scratch/kash-longtail-stack/ops/launch_composer/player_daemon.cjs</string>
+  </array>
+  <key>WorkingDirectory</key><string>/Users/stacc/.gemini/antigravity/scratch/kash-longtail-stack/ops/launch_composer</string>
+  <key>EnvironmentVariables</key><dict>
+    <key>UAT_RPC</key><string>https://solana-rpc.publicnode.com</string>
+    <key>UAT_PAYER</key><string>/Users/stacc/.config/holoio/vault.json</string>
+    <key>NODE_PATH</key><string>/Users/stacc/.gemini/antigravity/scratch/kash-longtail-stack/ops/pump-sdk-deps/node_modules</string>
+    <key>PLAYER_GRID_INTERVAL_MS</key><string>180000</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>/Users/stacc/.gemini/antigravity/scratch/kash-longtail-stack/ops/launch_composer/state/launchd.player-e2e.out.log</string>
+  <key>StandardErrorPath</key><string>/Users/stacc/.gemini/antigravity/scratch/kash-longtail-stack/ops/launch_composer/state/launchd.player-e2e.err.log</string>
+</dict></plist>

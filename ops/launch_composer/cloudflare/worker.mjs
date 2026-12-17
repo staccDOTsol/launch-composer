@@ -2,6 +2,10 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/favicon.ico' || url.pathname === '/favicon.svg') {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#c8ff3d"/><path d="M13 15h38v9H38v26H26V24H13z" fill="#070809"/><circle cx="49" cy="49" r="4" fill="#070809"/></svg>`;
+      return new Response(svg, { headers: { 'content-type': 'image/svg+xml', 'cache-control': 'public, max-age=86400' } });
+    }
     const jsonHeaders = (extra = {}) => ({ 'content-type': 'application/json', 'access-control-allow-origin': '*', ...extra });
     if (url.pathname.startsWith('/api/atlas/')) {
       try {

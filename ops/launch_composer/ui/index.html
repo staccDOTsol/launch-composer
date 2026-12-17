@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiNjOGZmM2QiLz4KICA8cGF0aCBkPSJNMTMgMTVoMzh2OUgzOHYyNkgyNlYyNEgxM3oiIGZpbGw9IiMwNzA4MDkiLz4KICA8Y2lyY2xlIGN4PSI0OSIgY3k9IjQ5IiByPSI0IiBmaWxsPSIjMDcwODA5Ii8+Cjwvc3ZnPgo="/>
 <link rel="apple-touch-icon" href="/favicon.svg"/>
 <title>toro compose · live mainnet launches</title>
 <style>
@@ -144,7 +144,7 @@ tr:hover td{background:rgba(255,255,255,.018)}
       <button data-tab="explore" class="on">Explore</button>
       <button data-tab="create">Create</button>
       <button data-tab="arb">Arb Reindex</button>
-      <button data-tab="swap">Router</button>
+      <button data-tab="swap">Swap</button>
       <button data-tab="nash">Nash Tables</button>
       <button data-tab="brag">Brag</button>
     </div>
@@ -160,7 +160,7 @@ tr:hover td{background:rgba(255,255,255,.018)}
   <!-- EXPLORE -->
   <section id="tab-explore">
     <div class="row between" style="margin-bottom:10px">
-      <div><h2>Live mainnet launches <span class="pill live pulse" id="livePulse"><span class="dot"></span> <span id="liveSlot">streaming</span></span></h2><div class="muted small" id="liveSub">real on-chain + live DEX pools · generated metadata for every launch</div></div>
+      <div><h2>Program launches · GW9GbUmt…pD68 <span class="pill live pulse" id="livePulse"><span class="dot"></span> <span id="liveSlot">streaming</span></span></h2><div class="muted small" id="liveSub">program GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68 launches only · generated metadata for every launch</div></div>
       <div class="row">
         <input class="input" id="search" placeholder="search name / symbol / mint…" style="width:220px"/>
         <select id="sort" style="width:160px">
@@ -412,18 +412,15 @@ let state={tab:'explore',pad:'all',quote:'all',search:'',sort:'new',onlyComposer
 
 function renderStats(){
   const st=liveData.stats||{};
-  const totalLiq=launches.filter(l=>l.isExt).reduce((a,l)=>a+Number(l.liqUsd||0),0);
-  const totalVol=launches.filter(l=>l.isExt).reduce((a,l)=>a+Number(l.vol24Usd||0),0);
   $('stats').innerHTML=[
-    ['live launches','lime',fmt(launches.length,0),`${st.composerLaunches??liveData.composerLaunches?.length??0} composer · ${st.externalLaunches??liveData.externalLaunches?.length??0} live pools`],
-    ['live liquidity','cyan',fmtUsd(totalLiq),'GeckoTerminal mainnet pools'],
-    ['24h volume','pink',fmtUsd(totalVol),'live DEX volume'],
-    ['composer fees','lime',fmt(st.feesUi||0,4),'routed on mainnet routes'],
-    ['graph edges','purple',fmt(st.edges||0,0),`${st.crossPoolSpreads||0} real cross-pool spreads`],
-    ['configs indexed','gold',fmt((st.dbcPartners||0)+(st.rayPlatformsDecoded||0),0),`DBC ${st.dbcPartners||0} · LaunchLab ${st.rayPlatformsDecoded||0} decoded`],
+    ['composer launches','lime',fmt(launches.length,0),'live routes · program GW9G…pD68'],
+    ['fees routed','cyan',fmt(st.feesUi||0,4),'six-bucket split on mainnet'],
+    ['tokens burned','pink',fmt(st.burnedUi||0,2),'crank_fees buyback → burn'],
+    ['graph edges','purple',fmt(st.edges||0,0),'Orca Kingmaker pools created'],
+    ['lp adds','gold',fmt(st.lpAdds||0,0),'graph + creator + stacc splits'],
+    ['buybacks','lime',fmt(st.buybacks||0,0),`${fmt(st.pumpLaunches||0,0)} pump create_v2 · ${launches.length} generated metadata`],
   ].map(([k,cl,v,d])=>`<div class="stat ${cl}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join('');
-  const c=window.TORO_ONCHAIN_CONFIGS||{};
-  $('ticker').innerHTML=`<span class="pulse">🟢 <b id="slotTicker">${liveData.slot||'…'}</b> mainnet slot</span><span>⚡ <b>${liveData.stats?.routes||0}</b> composer routes</span><span>🏊 <b>${launches.filter(l=>l.isExt).length}</b> live pools</span><span>🕸 <b>${liveData.stats?.edges||0}</b> graph edges</span><span>🧬 <b>${c.meteoraDbc?.partnerConfigCount||0}</b> DBC partners</span><span>🏦 <b>${c.raydiumLaunchlab?.platformConfigCount||0}</b> LaunchLab platforms</span><span>🎨 <b>${launches.length}</b> generated metadata</span><span>🏷 <b>${fmtUsd(ATLAS_STATE?.toros?.priceUsd)}</b> toroSOL</span>`;
+  $('ticker').innerHTML=`<span class="pulse">🟢 <b id="slotTicker">${liveData.slot||'…'}</b> mainnet slot</span><span>⚡ <b>${st.routes||launches.length}</b> GW9GbUmt routes</span><span>🏦 <b>${st.pumpLaunches||0}</b> pump create_v2</span><span>🕸 <b>${st.edges||0}</b> graph edges</span><span>🧩 <b>${st.lpAdds||0}</b> lp adds</span><span>🔥 <b>${st.buybacks||0}</b> buybacks</span><span>♻️ <b>${fmt(st.feesUi||0,3)}</b> quote fees routed</span><span>🎨 <b>${launches.length}</b> generated metadata</span>`;
 }
 function renderRails(){
   const counts={};launches.forEach(l=>counts[l.pad]=(counts[l.pad]||0)+1);
@@ -520,12 +517,7 @@ function renderNash(){
   const c=$('nashCount'); if(c)c.textContent=`${NASH_MODELS.length} matrices · ${count} with pure Nash equilibria`;
 }
 function renderAll(){renderStats();renderRails();renderCards();renderConfigs();renderCreate();renderArb();renderNash();}
-document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)go(b.dataset.tab)});
-function go(tab){state.tab=tab;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));['explore','create','arb','nash','brag'].forEach(t=>$('tab-'+t).classList.toggle('hide',t!==tab)); if(tab==='nash')renderNash();window.scrollTo({top:0,behavior:'smooth'})}
-$('search').addEventListener('input',e=>{state.search=e.target.value;renderCards()});
-$('sort').addEventListener('change',e=>{state.sort=e.target.value;renderCards()});
-$('onlyArb').addEventListener('change',e=>{state.onlyArb=e.target.checked;renderCards()});
-$('onlyLocked').addEventListener('change',e=>{state.onlyLocked=e.target.checked;renderCards()});
+
 
 // ---------- CREATE ----------
 const PATHS=[
@@ -592,14 +584,11 @@ function buildLaunch(){const sp=readSplits();const quotes=[];if(sp.sum!==10000)q
   toast(quotes.length?'fix split first':'atomic launch built ✓');
 }
 
-// ---------- ARB (real cross-pool spreads + real GraphEdges only) ----------
+// ---------- ARB (only composer on-chain GraphEdges) ----------
 function renderArb(){
-  const spreads=liveData.realCrossSpreads||[];
-  const rows=spreads.map(x=>`<tr><td><b>$${x.sym}</b><div class="muted small">${x.buyDex} → ${x.sellDex}</div></td><td class="mono">${fmtUsd(x.buyPriceUsd)} → ${fmtUsd(x.sellPriceUsd)}</td><td><span class="heat hot">+${x.spreadBps} bps</span></td><td class="mono">${fmtUsd(x.liqUsdBuy)} / ${fmtUsd(x.liqUsdSell)}</td><td><a class="btn sm" target="_blank" rel="noreferrer" href="https://solscan.io/token/${x.baseMint}">token ↗</a></td></tr>`).join('');
-  const edges=(liveData.edges||[]).map(e=>`<tr><td class="mono">${e.edge.slice(0,10)}…</td><td class="mono">${e.baseMint.slice(0,8)}… / ${e.quoteMint.slice(0,8)}…</td><td class="mono">${e.orcaPool.slice(0,10)}…</td><td class="mono">${e.lpAdds}</td><td class="mono">${e.totalLpAdded}</td><td class="mono">${e.poolLiquidity?String(e.poolLiquidity).slice(0,10)+'…':'—'}</td><td class="mono">${e.sameBaseQuotePools}</td><td><a class="btn sm" target="_blank" rel="noreferrer" href="https://solscan.io/account/${e.orcaPool}">pool ↗</a></td></tr>`).join('');
-  const t=$('arbTable'); if(t)t.innerHTML=`<thead><tr><th>token</th><th>real prices</th><th>spread</th><th>pool liq buy / sell</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="5" class="muted small">no live cross-pool spread above 30 bps right now</td></tr>'}</tbody>`;
-  let et=$('edgeTable'); if(!et){et=document.createElement('div');et.id='edgeTable';et.style='overflow:auto;margin-top:10px';t.parentElement.appendChild(et);}
-  et.innerHTML=`<div class="row between" style="margin-bottom:6px"><h3>On-chain GraphEdges (live)</h3><span class="pill">${(liveData.edges||[]).length} edges</span></div><table><thead><tr><th>edge</th><th>base / quote</th><th>orca pool</th><th>lpAdds</th><th>totalLpAdded</th><th>pool liquidity</th><th>same-pair pools</th><th></th></tr></thead><tbody>${edges||'<tr><td colspan="8" class="muted small">no edges</td></tr>'}</tbody></table>`;
+  const edges=(liveData.edges||[]).map(e=>`<tr><td class="mono">${e.edge.slice(0,10)}…</td><td class="mono">${e.baseMint.slice(0,8)}… / ${e.quoteMint.slice(0,8)}…</td><td class="mono">${e.orcaPool.slice(0,10)}…</td><td class="mono">${e.lpAdds}</td><td class="mono">${e.totalLpAdded}</td><td class="mono">${e.poolLiquidity?String(e.poolLiquidity).slice(0,10)+'…':'—'}</td><td class="mono">${e.poolTick!=null?e.poolTick:'—'}</td><td><a class="btn sm" target="_blank" rel="noreferrer" href="https://solscan.io/account/${e.orcaPool}">pool ↗</a></td></tr>`).join('');
+  const t=$('arbTable'); if(t)t.innerHTML=`<thead><tr><th>edge</th><th>base / quote</th><th>orca pool</th><th>lpAdds</th><th>totalLpAdded</th><th>pool liquidity</th><th>tick</th><th></th></tr></thead><tbody>${edges||'<tr><td colspan="8" class="muted small">no GraphEdges yet</td></tr>'}</tbody>`;
+  const et=$('edgeTable'); if(et&&et.remove)et.remove();
   $('reindexState').textContent=`reindexed ${liveData.ts?new Date(liveData.ts).toLocaleTimeString():'—'} · slot ${liveData.slot||'—'}`;
 }
 function reindexArb(){loadLiveData();renderAll();toast('reloaded live mainnet state')}
