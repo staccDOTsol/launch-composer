@@ -478,7 +478,7 @@ function renderCards(){
         <div class="bar" title="split">${[l.split.buyback,l.split.backToCreator,l.split.graphExtend,l.split.lpAdd,l.split.bounty,l.split.treasury].map((x,i)=>`<i style="width:${Math.max(2,x/100)}%;background:${['var(--pink)','var(--lime)','var(--cyan)','var(--purple)','var(--gold)','#6d7785'][i]}"></i>`).join('')}</div>
         <div class="metrics"><div class="metric"><div class="mk">Creator LP</div><div class="mv">${l.creatorLpShareBps/100}%</div></div><div class="metric"><div class="mk">Stacc LP</div><div class="mv">${l.devLpShareBps/100}%</div></div><div class="metric"><div class="mk">LP adds</div><div class="mv">${l.lpAdds||'0'}</div></div></div>
         <div class="cardFoot"><span>${l.pad==='pump.fun'?'pump.fun':'Kingmaker'}${l.tx?' · tx '+l.tx.slice(0,6)+'…':''}</span><span>${l.mint.slice(0,6)}…${l.mint.slice(-4)}</span></div>
-        <div class="cardActions"><button class="btn sm cyan" onclick="openChartById('${l.id}')">📈 chart</button><button class="btn sm" onclick="copyText('${l.mint}')">copy CA</button><a class="btn sm" target="_blank" rel="noreferrer" href="https://solscan.io/token/${l.mint}">solscan ↗</a></div>
+        <div class="cardActions"><a class="btn sm" href="#/coin/${l.mint}" onclick="event.stopPropagation()">open ↗</a><button class="btn sm cyan" onclick="openChartById('${l.id}')">📈 chart</button><button class="btn sm" onclick="copyText('${l.mint}')">copy CA</button><a class="btn sm" target="_blank" rel="noreferrer" href="https://solscan.io/token/${l.mint}">solscan ↗</a></div>
       </div>
     </article>`;
   }).join('')||'<div class="panel muted">no live launches matched.</div>';
