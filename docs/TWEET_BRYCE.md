@@ -1,9 +1,3 @@
-# Bryce crowd longform — revised final tweet text (quote policy corrected)
-
-> Above the fold: **CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump (CENTRAL)** is the **first quote for every launch exploding into Orca pools**, toroSOL is second, then the quote is **randomized by Nash + VRF**. Pump is "if it can quote, do quote" — a player/daemon strategy only; the program and users are not restricted at all. Everything below is live on Solana mainnet with receipts in the repo.
-
-**TWEET TEXT STARTS HERE**
-
 CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump is the central quote asset of toro compose — the FIRST quote for every launch exploding into Orca pools. Quote policy: CENTRAL first → toroSOL second → then the quote is randomized by Nash + VRF. Pump is "if it can quote, do quote" — that rule is only for our player/daemons; the program and users are not restricted at all (any quote mint works).
 
 We didn't build another launchpad. We built the mechanism-design layer that turns launch fees into locked Orca liquidity, burns, and a permissionless crank economy. Live on Solana mainnet.
@@ -30,12 +24,12 @@ Ethos:
 Provenance:
 • Anchor v2 (anchor-lang 2.0.0-rc.4) + Pinocchio, built and deployed as SBPFv3. Mainnet rejects v0/1/2; local Solana CLI refuses v3 — so we wrote our own JS loader deployer with ExtendProgram and slot-gated upgrades.
 • 21 instructions, discriminators 0–20.
-• Orca configs: Kingmaker 600 bps 7f194XfjynGkn3ayWmfzBqBssBFyUep31WE6GtXfFVC and Cold 100 bps 2JFwRaPCGHEaMKBqHWzAx4bZS8ZRQ9GohUzG3fKYB52Z; on-chain authorities verified.
+• Orca configs: Kingmaker 600 bps 7f194XfjynGkn3ayWmfzBqBssBFyUep31We6GtXfFVC and Cold 100 bps 2JFwRaPCGHEaMKBqHWzAx4bZS8ZRQ9GohUzG3fKYB52Z; on-chain authorities verified.
 • Quote order: CENTRAL CafN…pump first, toroSOL Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt second, then VRF/Nash-randomized from eligible quotes. Explicit mints always win — program/users unrestricted.
 
 2/ HIT RATE ON SPEC ITEMS — details, issues overcome, receipts
 
-Spec hit rate: 13 shipped, 1 partial (npm token), 1 external capability handled (Pump QuoteControl).
+Spec hit rate: 13 shipped, 1 partial (npm staged publish processing), 1 external capability handled (Pump QuoteControl).
 
 ✅ Anchor v2 program live on mainnet, SBPFv3, 215,904 B — ProgramData 9c1CZGsnPHkBEAS1eChsPg9xejQzKY9NBnuUtvNp4xSz. Issue: mainnet rejected SBPF v0/1/2 and CLI 3.1.14 refused v3 → custom SBPFv3 deployer with 10,240-byte ExtendProgram and one-slot wait.
 
@@ -69,11 +63,11 @@ Spec hit rate: 13 shipped, 1 partial (npm token), 1 external capability handled 
   • crank_fees sig fdnDQuGqAq…: feeVaultReceived 1,188,000 → split + real buyback swap + burn; cumulative route totals fees 5,643,000 / buyback 1,692,900 / burned 1,367,059 / buybacks 3, fee vault zero, GraphVault toroSOL ATA 29,773,027.
   Issues overcome: Token-2022 toroSOL accounts need 182 bytes for the TransferFeeAmount extension (165 fails); dynamic tick arrays are the new cheap sparse version (148 bytes empty / 260 bytes with one initialized tick, not the old dense arrays) and a swap only has 3 tick arrays in the sequence — pushing price past the initialized liquidity band at tick 2816 ran out of initialized dynamic arrays → TickArraySequenceInvalidIndex 6038. Fixed with fresh pool reads, adaptive in-range swaps, and polling past stale RPC reads.
 
-🟡 SDK/CLI: crates.io launch-composer-sdk and PyPI launch-composer-sdk 0.1.0 live; v0.1.1 adds the quote policy (CENTRAL → toroSOL → VRF/Nash random; Pump plan "if it can quote, do quote" for daemons) across JS/Rust/Python SDKs + CLI (`quote` command). npm @staccdot/launch-composer-sdk 0.1.1 tarball ready; registry now demands a granular access token with bypass-2FA (old token returns 403 after 2FA removal) — needs a new token from the npm account, no code change.
+🟡 SDK/CLI: crates.io launch-composer-sdk 0.1.1 and PyPI launch-composer-sdk 0.1.1 live, adding the quote policy (CENTRAL → toroSOL → VRF/Nash random; Pump plan "if it can quote, do quote" for daemons) across JS/Rust/Python SDKs + CLI quote command. npm launch-composer-sdk 0.1.1 was accepted by npm staged publishing (temporary 0.0.0-stage placeholder is live while the 0.1.1 tarball finishes processing).
 
 ✅ Pump "if it can quote, do quote" (daemon/player strategy): our launch daemons try the requested quote on Pump create_v2 and let Pump QuoteControl decide. Reality check from probes: QuoteControl accepts WSOL/USDC and rejects CENTRAL/toroSOL with 6063 — recorded as a capability fact, not a blocker. The daemon falls back per plan; the program and users are not restricted: launch_route_quote puts CENTRAL first on Orca, toroSOL second, and arbitrary quote mints always work.
 
-No spin — still cooking: more mainnet Pump launches + real buys and sells, armed crank_arb on a live same-base two-pool pair, daemon buyer/sniper/copytrader live execution adapters (dry-run cells exist), npm granular token.
+No spin — still cooking: more mainnet Pump launches + real buys and sells, armed crank_arb on a live same-base two-pool pair, daemon buyer/sniper/copytrader live execution adapters (dry-run cells exist), npm 0.1.1 processing.
 
 3/ ECLIPSED EXPECTATION RATE — what beat the imagination
 
@@ -97,5 +91,3 @@ Repo: https://github.com/staccDOTsol/launch-composer
 UI: https://nash-trading.jarettrsdunn.workers.dev
 Program: GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68
 Central quote (first for Orca): CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump
-
-**TWEET TEXT ENDS HERE**

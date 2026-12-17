@@ -17,7 +17,7 @@
 - **Pump — "if it can quote, do quote":** this is a **player/daemon launch strategy only**. Our daemons try the requested quote on Pump `create_v2` and let Pump QuoteControl decide (probes show WSOL/USDC accepted, CENTRAL/toroSOL rejected with `UnsupportedQuoteMint 6063`), then fall back per plan. **The program and users are not restricted at all** — `launch_route_quote` and `launch_pump_v2` accept any quote mint.
 - Encoded in JS/Rust/Python SDKs (`select_orca_quote`, `select_quote`, `pump_quote_plan`, CLI `quote`), the UI create form (CENTRAL → toroSOL → 🎲 random by Nash+VRF with editable seed), and every creator cell of the 100-mode daemon matrix.
 
-Read the full longform thesis and receipts in [docs/TWEET_BRYCE.md](docs/TWEET_BRYCE.md).
+Read the full plaintext longform thesis and receipts in [docs/BRYCE_TWEET.txt](docs/BRYCE_TWEET.txt) (identical copy at `docs/TWEET_BRYCE.md`).
 
 ## What is in this repo
 
@@ -30,7 +30,7 @@ Read the full longform thesis and receipts in [docs/TWEET_BRYCE.md](docs/TWEET_B
 | `ops/launch_composer/arb_crank.cjs` | Launchd daemon: GraphEdge discovery, Orca pool parsing, two-leg spread scan |
 | `ops/launch_composer/daemon_matrix/` | **N×N daemon matrix**: 10 creator channels × 10 in-eco actor strategies = **100 modes**, each with Nash/mechanism annotation + quote-policy plan (CENTRAL → toroSOL → VRF/Nash random; Pump "if it can quote, do quote" for daemons only); discovers local AI CLIs (Claude Code, Codex, Grok, Goose, aichat, Ollama) |
 | `ops/launch_composer/ui/` | `nash.trading` frontend: Explore, Create (all launchpad paths + inputs), Arb Reindex, **Nash Tables** (12 factual equilibrium matrices computed live), Clout Brag |
-| `ops/launch_composer/sdk-js/` | `@staccdot/launch-composer-sdk`: all 21 instruction builders, PDA helpers, account decoders, embedded IDL, CLI (`npx launch-composer idl|addresses|instructions|pda|decode|encode|nash`) |
+| `ops/launch_composer/sdk-js/` | npm `launch-composer-sdk`: all 21 instruction builders, PDA helpers, account decoders, embedded IDL, CLI (`npx launch-composer idl|addresses|instructions|pda|decode|encode|nash`) |
 | `ops/launch_composer/sdk-rs/` | Rust crate `launch-composer-sdk` — zero dependencies, encoders for all 21 instructions, split/share validators, embedded IDL |
 | `ops/launch_composer/sdk-py/` | Python package `launch-composer-sdk` + CLI `launch-composer-py` — zero dependencies, encoders, decoders, IDL |
 | `ops/launch_composer/idl/launch_composer.json` | Anchor IDL (21 instructions, 5 accounts, 27 errors, constants) |
@@ -56,7 +56,7 @@ Highlights:
 - **Mainnet Pump `create_v2` (6/6):** SENDIT WSOL `Dm4v2thX…` tx `4TxjryvMRC…`; METCAT USDC `9v6eA18q…` tx `2WxHthkCCF…`; KMWIF WSOL `DhCSXKNQ…` tx `2VvsnzEr9i…`; CHADQ USDC `FdyMRkMW…` tx `2pCW3aqACG…`. Metadata gist: https://gist.github.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1. CENTRAL/toroSOL probes hit Pump QuoteControl `UnsupportedQuoteMint (6063)` — protocol fact; these quotes are first-class on composer Orca routes via `launch_route_quote`.
 - **toroSOL full cycle on mainnet — 11/11 verified:** acquired via direct Orca swap on SOL/toroSOL pool `3m5V1UfeYiFUiMRQxvdZQv6kktUcSCHzbMa4HsVSt2Up` (tx `ULbgBhVoRpduxWv3…`, +74,827,886 atoms); GraphVault ATA `4PybrYT5qpM2e7U4h8UX7A6X4VvPVz5HTakyp8kkdEq9`. Real toroSOL-quoted Orca Kingmaker pool `3mkDuoLA…` (tickSpacing 64, cheap sparse dynamic tick arrays), 3 real positions, split LP adds 1500/700, then split into **locked** creator/dev positions (lock txs `39RuEpMT2g…`, `3fcrBXWR5r…`; token state=2 + LockConfig). Real swaps `3aBBYNDaTM…`, `2pYxaKKAJa…`; `collect_lp_fees` paid creator +24,188 / dev 331n +11,287 / GraphVault +162,474 (first pass) and +8,767 / +4,091 / +45,590 (second pass). `crank_fees` tx `fdnDQuGqAq…`: feeVaultReceived 1,188,000 → buyback swap + burn. On-chain read-back (`state/mainnet_toros_complete_report.json`): route fees 5,643,000 / buyback 1,692,900 / burned 1,367,059 / buybacks 3, fee vault zero, GraphVault toroSOL ATA 29,773,027. Issues fixed: 182-byte Token-2022 toroSOL accounts, dynamic tick-array sequence (6038) resolved with fresh pool reads + adaptive in-range swaps + polling past stale RPC reads.
 - **Config index (live):** 10,474 LaunchLab platform configs / 695 globals observed, 882 Meteora DBC PartnerMetadata + 1 PoolConfig decoded, 5 LaunchLab platforms live-decoded, persisted to `state/onchain_configs_cache.json` and `ui/configs.js`.
-- **SDKs/CLI:** crates.io `launch-composer-sdk` · PyPI `launch-composer-sdk` · npm `@staccdot/launch-composer-sdk` (v0.1.1 adds `quote` policy + `pumpQuotePlan` across JS/Rust/Python). npm registry now requires a granular access token with bypass-2FA; tarball is built and ready.
+- **SDKs/CLI:** crates.io `launch-composer-sdk` 0.1.1 · PyPI `launch-composer-sdk` 0.1.1 · npm `launch-composer-sdk` 0.1.1 accepted via npm staged publishing (temporary `0.0.0-stage` placeholder live while npm finishes processing the tarball). v0.1.1 adds the `quote` policy + `pumpQuotePlan` across JS/Rust/Python SDKs and CLIs.
 
 ## Quickstart
 

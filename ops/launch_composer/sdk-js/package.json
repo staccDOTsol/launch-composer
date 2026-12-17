@@ -1,12 +1,33 @@
 {
-  "name": "@staccdot/launch-composer-sdk",
+  "name": "launch-composer-sdk",
   "version": "0.1.1",
   "description": "Launch Composer SDK + CLI: Anchor v2 fee-splitting, Orca graph/LP, locked creator/dev positions, Pump create_v2 custom quotes, commit-reveal/VRF randomness",
   "license": "Apache-2.0",
   "main": "./index.cjs",
   "types": "./index.d.ts",
-  "bin": { "launch-composer": "./bin/launch-composer.cjs" },
-  "files": ["index.cjs", "index.d.ts", "launch_composer.json", "bin", "README.md"],
-  "dependencies": { "@solana/web3.js": "^1.98.0" },
-  "keywords": ["solana","anchor","orca","pump","launchpad","defi","launch-composer"]
+  "bin": {
+    "launch-composer": "bin/launch-composer.cjs"
+  },
+  "files": [
+    "index.cjs",
+    "index.d.ts",
+    "launch_composer.json",
+    "bin",
+    "README.md"
+  ],
+  "dependencies": {
+    "@solana/web3.js": "^1.98.0"
+  },
+  "keywords": [
+    "solana",
+    "anchor",
+    "orca",
+    "pump",
+    "launchpad",
+    "defi",
+    "launch-composer"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }
