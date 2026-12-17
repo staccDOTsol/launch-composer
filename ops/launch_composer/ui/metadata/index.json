@@ -1,8 +1,15 @@
 {
-  "ts": "2026-12-17T17:57:40.995Z",
+  "ts": "2026-12-17T18:03:59.465Z",
   "program": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68",
-  "count": 30,
+  "count": 31,
   "items": [
+    {
+      "mint": "2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS",
+      "name": "CASCABULL",
+      "symbol": "CBULL",
+      "metadata": "https://nash.trading/metadata/2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS.json",
+      "image": "https://nash.trading/metadata/2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS.jpg"
+    },
     {
       "mint": "EYtto4DSk6nPeWJ5X2RBVXcgpbK5JwyFjdLE6zrCsLwG",
       "name": "Stacc Flow",

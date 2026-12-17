@@ -2,7 +2,11 @@ name = "nash-trading"
 main = "worker.mjs"
 compatibility_date = "2026-12-17"
 workers_dev = true
-assets = { directory = "./ui", binding = "ASSETS", run_worker_first = ["/api/*", "/favicon.ico", "/favicon.svg", "/metadata/*"] }
+assets = { directory = "./ui", binding = "ASSETS", run_worker_first = ["/api/*", "/favicon.ico", "/favicon.svg", "/metadata/*", "/live_data.js", "/configs.js"] }
 routes = [
   { pattern = "nash.trading", custom_domain = true }
 ]
+
+[[kv_namespaces]]
+binding = "LAUNCH_DATA"
+id = "b04cc936c9fd49d995c135f10ffeddad"

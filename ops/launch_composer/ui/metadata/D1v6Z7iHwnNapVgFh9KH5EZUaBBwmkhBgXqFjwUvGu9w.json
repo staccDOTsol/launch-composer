@@ -1,0 +1,37 @@
+{
+  "name": "Cascade Toro",
+  "symbol": "TORO",
+  "description": "Creator locked, LP dumped in a neon waterfall. The bull doesn't blink — it cascades.",
+  "image": "https://nash.trading/metadata/D1v6Z7iHwnNapVgFh9KH5EZUaBBwmkhBgXqFjwUvGu9w.jpg",
+  "external_url": "https://solscan.io/token/D1v6Z7iHwnNapVgFh9KH5EZUaBBwmkhBgXqFjwUvGu9w",
+  "attributes": [
+    {
+      "trait_type": "program",
+      "value": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68"
+    },
+    {
+      "trait_type": "ai_generated",
+      "value": "true"
+    },
+    {
+      "trait_type": "ai_cli",
+      "value": "agent"
+    },
+    {
+      "trait_type": "ai_prompt",
+      "value": "Square crypto-twitter profile picture of one iconic neon bull mascot, head and shoulders facing forward, glossy 3D sticker render on a pure black void. Polished obsidian face, blazing electric-cyan ey"
+    },
+    {
+      "trait_type": "generated_at",
+      "value": "2026-12-17T17:59:48.766Z"
+    }
+  ],
+  "ai_generated": true,
+  "ai_cli": "agent",
+  "ai_image_prompt": "Square crypto-twitter profile picture of one iconic neon bull mascot, head and shoulders facing forward, glossy 3D sticker render on a pure black void. Polished obsidian face, blazing electric-cyan eyes, thick curved horns pouring a glowing magenta-and-gold liquid waterfall down both sides like cascading liquidity, small chrome padlock glowing hot white on the forehead. Rim-lit cyan and magenta, high contrast, crisp edges, bold silhouette, clean unmarked illustration with no lettering.",
+  "imageFile": "D1v6Z7iHwnNapVgFh9KH5EZUaBBwmkhBgXqFjwUvGu9w.jpg",
+  "mint": "D1v6Z7iHwnNapVgFh9KH5EZUaBBwmkhBgXqFjwUvGu9w",
+  "metadataUrl": "https://nash.trading/metadata/D1v6Z7iHwnNapVgFh9KH5EZUaBBwmkhBgXqFjwUvGu9w.json",
+  "imageUrl": "https://nash.trading/metadata/D1v6Z7iHwnNapVgFh9KH5EZUaBBwmkhBgXqFjwUvGu9w.jpg",
+  "ms": 57711
+}

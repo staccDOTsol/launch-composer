@@ -38,8 +38,9 @@ async function waitSig(sig, ms = 60000) { const end = Date.now() + ms; while (Da
   execFileSync('rsync', ['-a', '--delete', UI_META + '/', WORKER_META + '/']);
   execFileSync('wrangler', ['deploy'], { cwd: path.join(__dirname, 'state', 'nash-worker'), stdio: 'pipe', timeout: 120000 });
   for (const x of metas) {
-    const r1 = await fetch(x.meta.metadataUrl); const r2 = await fetch(x.meta.imageUrl);
-    if (!r1.ok || !r2.ok) throw new Error(`hosted metadata not 200: json=${r1.status} image=${r2.status} for ${x.mint}`);
+    let r1 = { ok: false, status: 0 }, r2 = { ok: false, status: 0 };
+    for (let att = 0; att < 20; att++) { r1 = await fetch(x.meta.metadataUrl + '?t=' + Date.now()); r2 = await fetch(x.meta.imageUrl + '?t=' + Date.now()); if (r1.ok && r2.ok) break; await L.sleep(1500); }
+    if (!r1.ok || !r2.ok) throw new Error(`hosted metadata not 200 after retries: json=${r1.status} image=${r2.status} for ${x.mint}`);
     rec(`HOSTED-${x.meta.symbol}`, true, `metadata ${r1.status} ${x.meta.metadataUrl} · image ${r2.status} ${x.meta.imageUrl}`);
   }
   const conn = new Connection(process.env.UAT_RPC, 'confirmed'); const online = new OnlinePumpSdk(conn);
@@ -49,9 +50,17 @@ async function waitSig(sig, ms = 60000) { const end = Date.now() + ms; while (Da
     try {
       const b = await P.buildLaunchPumpV2Ix({ player: player.publicKey, mint: x.kp.publicKey, name: x.meta.name, symbol: x.meta.symbol, uri, quoteMint: WSOL, quoteTokenProgram: P.TOKEN });
       const tx = new Transaction().add(ComputeBudgetProgram.setComputeUnitLimit({ units: 650_000 }), b.ix);
-      tx.feePayer = player.publicKey; tx.recentBlockhash = (await L.rpcCall('getLatestBlockhash', [{ commitment: 'confirmed' }])).value.blockhash; tx.sign(player, x.kp);
-      const sim = await conn.simulateTransaction(tx); if (sim.value.err) throw new Error('sim ' + JSON.stringify(sim.value.err) + ' ' + (sim.value.logs || []).slice(-6).join(' | ').slice(0, 600));
-      const sig = await conn.sendRawTransaction(tx.serialize(), { skipPreflight: true, maxRetries: 3 }); await waitSig(sig);
+      tx.feePayer = player.publicKey;
+      let sim = null, sendSig = null;
+      for (let att = 0; att < 8; att++) {
+        tx.recentBlockhash = (await L.rpcCall('getLatestBlockhash', [{ commitment: 'confirmed' }])).value.blockhash; tx.sign(player, x.kp);
+        try { sim = await conn.simulateTransaction(tx); } catch (e) { sim = { value: { err: String(e.message || e), logs: [] } }; }
+        if (!sim.value.err) { sendSig = await conn.sendRawTransaction(tx.serialize(), { skipPreflight: true, maxRetries: 3 }); break; }
+        const sErr = JSON.stringify(sim.value.err || ''); if (sErr.includes('BlockhashNotFound') || sErr.includes('Blockhash not found')) { await L.sleep(1400); continue; }
+        throw new Error('sim ' + sErr + ' ' + (sim.value.logs || []).slice(-6).join(' | ').slice(0, 600));
+      }
+      if (!sendSig) throw new Error('sim failed after retries: ' + JSON.stringify(sim && sim.value && sim.value.err));
+      const sig = sendSig; await waitSig(sig);
       const la = { id: `AI-PUMP-${x.meta.symbol}`, name: x.meta.name, symbol: x.meta.symbol, mint: x.mint, quoteMint: WSOL.toBase58(), creator: player.publicKey.toBase58(), route: L.routePda(x.kp.publicKey)[0].toBase58(), uri, file: null, tx: sig, ts: new Date().toISOString(), ai_cli: x.meta.ai_cli, ai_image: x.meta.imageUrl, description: x.meta.description };
       launches.push(la);
       rec(la.id, true, `mint=${la.mint.slice(0, 8)} creator=${la.creator.slice(0, 8)} tx=${sig.slice(0, 12)} name="${x.meta.name}" uri=${uri}`);

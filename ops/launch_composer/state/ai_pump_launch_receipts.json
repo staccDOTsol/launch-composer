@@ -1,0 +1,92 @@
+{
+  "ts": "2026-12-17T18:02:31.545Z",
+  "passed": 4,
+  "failed": 0,
+  "results": [
+    {
+      "id": "AI-META-CBULL",
+      "ok": true,
+      "detail": "name=\"CASCABULL\" sym=CBULL desc=\"Creator locked. The bull stair-steps the LP in WSOL until the chart is…\" image=2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS.jpg via agent in 55278ms"
+    },
+    {
+      "id": "HOSTED-CBULL",
+      "ok": true,
+      "detail": "metadata 200 https://nash.trading/metadata/2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS.json · image 200 https://nash.trading/metadata/2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS.jpg"
+    },
+    {
+      "id": "AI-PUMP-CBULL",
+      "ok": true,
+      "detail": "mint=2D5qnaeY creator=66ZGhK2b tx=9SQqij7dsxhN name=\"CASCABULL\" uri=https://nash.trading/metadata/2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS.json"
+    },
+    {
+      "id": "AI-TRADE-CBULL",
+      "ok": true,
+      "detail": "actor=EHJxwcHd buy=4cw5mUM4qP sell=2jQ7bgNHw9 bonded=false"
+    }
+  ],
+  "launches": [
+    {
+      "id": "AI-PUMP-CBULL",
+      "name": "CASCABULL",
+      "symbol": "CBULL",
+      "mint": "2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS",
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "creator": "66ZGhK2bhGPrMW5QJz41FqBQ3SYSSwYKYtMxfxBoAeXx",
+      "route": "7JxTYKL5cDKGwu1E1KwTzQKRCXfs3BTa2wvLAAxhnVCt",
+      "uri": "https://nash.trading/metadata/2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS.json",
+      "file": null,
+      "tx": "9SQqij7dsxhNfLpenGXKNga3WLrQhJYPZsT8uEdsF4oY6EzUfnYdMm2wUgQGgNNwuaqBL14JeVjx7vr58ePQPvG",
+      "ts": "2026-12-17T18:02:24.983Z",
+      "ai_cli": "agent",
+      "ai_image": "https://nash.trading/metadata/2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS.jpg",
+      "description": "Creator locked. The bull stair-steps the LP in WSOL until the chart is one neon cascade.",
+      "trade": {
+        "actor": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi",
+        "buySig": "4cw5mUM4qPwUWvqtDJ88ymC8Fqk2TneJuRUXUAe1F6jpjRPam8VUKxwfLai4vnqEf2nyecYtktos9Yjb2BhBL4uu",
+        "sellSig": "2jQ7bgNHw95SfJyugLPyMFugnoybFkuBPoxUyRNagoXqP49SdKCtjcWz3sWzmndwv7i1RwFd8dasXBvGGvpAkW7k",
+        "tokensBought": "41843041573",
+        "quoteOut": "1170367",
+        "bonded": false
+      }
+    }
+  ],
+  "metas": [
+    {
+      "mint": "2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS",
+      "name": "CASCABULL",
+      "symbol": "CBULL",
+      "description": "Creator locked. The bull stair-steps the LP in WSOL until the chart is one neon cascade.",
+      "image": "https://nash.trading/metadata/2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS.jpg",
+      "external_url": "https://solscan.io/token/2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS",
+      "attributes": [
+        {
+          "trait_type": "program",
+          "value": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68"
+        },
+        {
+          "trait_type": "ai_generated",
+          "value": "true"
+        },
+        {
+          "trait_type": "ai_cli",
+          "value": "agent"
+        },
+        {
+          "trait_type": "ai_prompt",
+          "value": "A square crypto profile picture of one iconic chrome bull mascot, head and shoulders filling the frame, glossy 3D sticker render. Acid-green and hot-magenta neon horns pour liquid gold down a cascadin"
+        },
+        {
+          "trait_type": "generated_at",
+          "value": "2026-12-17T18:01:51.038Z"
+        }
+      ],
+      "ai_generated": true,
+      "ai_cli": "agent",
+      "ai_image_prompt": "A square crypto profile picture of one iconic chrome bull mascot, head and shoulders filling the frame, glossy 3D sticker render. Acid-green and hot-magenta neon horns pour liquid gold down a cascading staircase of glowing liquidity pools behind the bull. High-contrast dark void background, crisp rim light, saturated neon palette, centered composition, clean bold edges, pure pictorial icon with no lettering.",
+      "imageFile": "2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS.jpg",
+      "metadataUrl": "https://nash.trading/metadata/2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS.json",
+      "imageUrl": "https://nash.trading/metadata/2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS.jpg",
+      "ms": 55278
+    }
+  ]
+}

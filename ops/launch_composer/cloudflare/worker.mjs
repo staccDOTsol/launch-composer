@@ -7,6 +7,14 @@ export default {
       return new Response(svg, { headers: { 'content-type': 'image/svg+xml', 'cache-control': 'public, max-age=86400' } });
     }
     const jsonHeaders = (extra = {}) => ({ 'content-type': 'application/json', 'access-control-allow-origin': '*', ...extra });
+    if (url.pathname === '/live_data.js' && env.LAUNCH_DATA) {
+      const live = await env.LAUNCH_DATA.get('live_data');
+      if (live) return new Response(live, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*' } });
+    }
+    if (url.pathname === '/configs.js' && env.LAUNCH_DATA) {
+      const cfg = await env.LAUNCH_DATA.get('configs');
+      if (cfg) return new Response(cfg, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*' } });
+    }
     if (url.pathname.startsWith('/metadata/')) {
       const r = await env.ASSETS.fetch(request); const h = new Headers(r.headers); h.set('cache-control', 'public, max-age=86400'); h.set('access-control-allow-origin', '*');
       return new Response(r.body, { status: r.status, headers: h });

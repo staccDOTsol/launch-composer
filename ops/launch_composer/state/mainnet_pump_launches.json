@@ -130,7 +130,18 @@
       "tx": "3sG7uionqDmR2S1UTRjNLtLGUfC6bixDNEwPpc3o3S5Afd8nm23QsE6pCx5iSrMwRy5RMPnq6aSMAEpgaJu5hbVo",
       "file": "STCF.json",
       "batch": 2
+    },
+    {
+      "mint": "2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS",
+      "name": "CASCABULL",
+      "symbol": "CBULL",
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "creator": "66ZGhK2bhGPrMW5QJz41FqBQ3SYSSwYKYtMxfxBoAeXx",
+      "route": "7JxTYKL5cDKGwu1E1KwTzQKRCXfs3BTa2wvLAAxhnVCt",
+      "uri": "https://nash.trading/metadata/2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS.json",
+      "tx": "9SQqij7dsxhNfLpenGXKNga3WLrQhJYPZsT8uEdsF4oY6EzUfnYdMm2wUgQGgNNwuaqBL14JeVjx7vr58ePQPvG",
+      "batch": "ai-forward"
     }
   ],
-  "updatedAt": "2026-12-17T17:38:01.024Z"
+  "updatedAt": "2026-12-17T18:02:31.544Z"
 }

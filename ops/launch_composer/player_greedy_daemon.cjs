@@ -27,7 +27,9 @@ const STATS = { startedAt: new Date().toISOString(), actions: 0, byKind: {}, las
 function bump(kind, detail) { STATS.actions++; STATS.byKind[kind] = (STATS.byKind[kind] || 0) + 1; STATS.last[kind] = { ts: new Date().toISOString(), ...detail }; STATS.updatedAt = new Date().toISOString(); try { fs.writeFileSync(STATUS, JSON.stringify(STATS, null, 2)); } catch (_) {} }
 const players = JSON.parse(fs.readFileSync(path.join(STATE, 'mainnet_players.json'), 'utf8')).map((s) => Keypair.fromSecretKey(Uint8Array.from(s)));
 const creator = players[0], buyer = players[1], seller = players[2], sniper = players[3], cranker = players[4];
-const accts = {};
+const accts = {}; const BAGS_PATH = path.join(STATE, 'player_bags.json'); let BAGS = {}; try { BAGS = JSON.parse(fs.readFileSync(BAGS_PATH, 'utf8')); } catch (_) {}
+function saveBags() { try { fs.writeFileSync(BAGS_PATH, JSON.stringify(BAGS)); } catch (_) {} }
+const MAX_BAG_MS = Number(process.env.MAX_BAG_HOLD_MS || 20 * 60 * 1000);
 async function waitAcc(pk, pred = null, ms = 25000) { const end = Date.now() + ms; let a = null; while (Date.now() < end) { a = await L.getAccount(pk).catch(() => null); if (a && (!pred || pred(a))) return a; await sleep(400); } return a; }
 async function sendPlayer(player, ixs, label) {
   const tx = new Transaction().add(ComputeBudgetProgram.setComputeUnitLimit({ units: 900_000 }), ...ixs);
@@ -84,40 +86,44 @@ function makeSwapIx(wp, player, baseAta, quoteAta, amount, buy) {
   ix.keys[11] = L.mk(O.deriveTickArrayPda(POOL, s), false, true); ix.keys[12] = L.mk(O.deriveTickArrayPda(POOL, s + dir * SPAN), false, true); ix.keys[13] = L.mk(O.deriveTickArrayPda(POOL, s + 2 * dir * SPAN), false, true);
   return ix;
 }
+async function orcaTry(player, baseAta, quoteAta, desired, buy, name) {
+  let amt = desired;
+  for (let attempt = 0; attempt < 7 && amt > 50_000n; attempt++) {
+    try {
+      const wp = O.parseWhirlpool((await waitAcc(POOL, (x) => x && x.owner.equals(L.ORCA), 8000)).data); wp.key = POOL;
+      const sig = await sendPlayer(player, [makeSwapIx(wp, player, baseAta, quoteAta, amt, buy)], `orca ${name} ${buy ? 'buy' : 'sell'}`);
+      return { sig, amt, tick: wp.tickCurrentIndex, attempt };
+    } catch (e) { amt = amt / 2n; }
+  }
+  return null;
+}
 async function orcaLoop() {
   let n = 0;
   while (true) {
     try {
       const wp = O.parseWhirlpool((await waitAcc(POOL, (x) => x && x.owner.equals(L.ORCA), 8000)).data); wp.key = POOL;
       const tick = wp.tickCurrentIndex;
-      // mechanism-aware direction: stay inside the active LP band [-2816, 2816] so swaps never run out of liquidity/arrays
-      let doSell = tick > 1400 ? true : tick < -1400 ? false : (n % 2 === 0);
-      const names = doSell ? ['buyer', 'seller', 'sniper', 'creator'] : ['buyer', 'seller', 'sniper', 'creator'];
-      // choose the player with the most base (sell) or most WIRE (buy)
-      const cands = names.map((nm) => accts[nm]);
-      const bals = await Promise.all(cands.map(async (a) => ({ a, base: L.tokenBalance(await L.getAccount(a.bAta)), quote: L.tokenBalance(await L.getAccount(a.qAta)) })));
-      const baseIsA = wp.tokenMintA.equals(BASE); const baseVaultB = L.tokenBalance(await L.getAccount(baseIsA ? wp.tokenVaultA : wp.tokenVaultB)); const quoteVaultB = L.tokenBalance(await L.getAccount(baseIsA ? wp.tokenVaultB : wp.tokenVaultA));
-      if (doSell) {
-        bals.sort((x, y) => (y.base > x.base ? 1 : -1)); const best = bals[0];
-        if (best.base < 150_000n) { doSell = false; } else {
-          // size off real pool depth: keep sell <= 6% of pool base reserves, <= 85% of player's bag
-          const byPool = baseVaultB / 16n; const amt = (best.base * 85n) / 100n < byPool ? (best.base * 85n) / 100n : byPool;
-          if (amt < 100_000n) { await sleep(120); continue; }
-          const a = best.a;
-          const sig = await sendPlayer(a.player, [makeSwapIx(wp, a.player, a.bAta, a.qAta, amt, false)], 'orca sell');
-          log(`orca_sell ${a.player.publicKey.toBase58().slice(0, 6)} tick=${tick} baseIn=${amt} sig=${sig.slice(0, 10)}`); bump('orca_sell', { actor: a.player.publicKey.toBase58(), tick, sig, baseIn: amt.toString() }); n++; await sleep(120); continue;
-        }
+      const bals = await Promise.all(Object.entries(accts).filter(([nm]) => nm !== 'cranker').map(async ([nm, a]) => ({ nm, a, base: L.tokenBalance(await L.getAccount(a.bAta)), quote: L.tokenBalance(await L.getAccount(a.qAta)) })));
+      // GREEDY +EV SELL: sell whenever any player holds base; HARD BAG AGE RULE: never hold > MAX_BAG_MS (20 min), force-sell regardless of tick
+      const sellerCand = bals.filter((x) => x.base > 100_000n).sort((x, y) => (y.base > x.base ? 1 : -1))[0];
+      const aged = sellerCand ? (Date.now() - (BAGS[sellerCand.nm] || Date.now())) > MAX_BAG_MS : false;
+      const oldest = sellerCand ? Math.max(...bals.filter((x) => x.base > 100_000n).map((x) => Date.now() - (BAGS[x.nm] || Date.now()))) : 0;
+      const forceSell = bals.some((x) => x.base > 100_000n && (Date.now() - (BAGS[x.nm] || Date.now())) > MAX_BAG_MS);
+      if (sellerCand && (forceSell || (tick > -2300 && (n % 3 !== 2)))) {
+        // sell in % tranches (25% per clip) until final empty; force-age sells whole remaining bag
+        let wantsell = forceSell ? sellerCand.base : (sellerCand.base * 25n) / 100n;
+        if (!forceSell && sellerCand.base <= 250_000n) wantsell = sellerCand.base; // final empty clip
+        const r = await orcaTry(sellerCand.a.player, sellerCand.a.bAta, sellerCand.a.qAta, wantsell, false, sellerCand.nm);
+        if (r) { const left = sellerCand.base - r.amt; if (left <= 100_000n) { delete BAGS[sellerCand.nm]; } saveBags(); log(`orca_sell ${sellerCand.nm} ${forceSell ? 'FORCED_AGE ' + Math.round(oldest / 60000) + 'm ' : ''}tick=${r.tick} tranche=${r.amt}/${sellerCand.base} left=${left} (try#${r.attempt}) sig=${r.sig.slice(0, 10)}`); bump('orca_sell', { actor: sellerCand.nm, tick: r.tick, sig: r.sig, baseIn: r.amt.toString(), left: left.toString(), attempt: r.attempt, forcedAge: forceSell, heldMs: oldest }); n++; await sleep(120); continue; }
       }
-      bals.sort((x, y) => (y.quote > x.quote ? 1 : -1)); const best = bals[0];
-      const available = best.quote;
-      if (available < 100_000n) { await sleep(150); continue; }
-      // size off real pool depth: buy 25% of wallet bag or <= 5% of pool quote reserves (no price-band blowout)
-      const byPool = quoteVaultB / 20n; const amt = (available * 25n) / 100n < byPool ? (available * 25n) / 100n : byPool;
-      if (amt < 100_000n) { await sleep(120); continue; }
-      const sig = await sendPlayer(best.a.player, [makeSwapIx(wp, best.a.player, best.a.bAta, best.a.qAta, amt, true)], 'orca buy');
-      log(`orca_buy ${best.a.player.publicKey.toBase58().slice(0, 6)} tick=${tick} quoteIn=${amt} sig=${sig.slice(0, 10)}`); bump('orca_buy', { actor: best.a.player.publicKey.toBase58(), tick, sig, quoteIn: amt.toString() }); n++;
+      const buyerCand = bals.sort((x, y) => (y.quote > x.quote ? 1 : -1))[0];
+      if (buyerCand && buyerCand.quote > 100_000n && tick < 2300) {
+        const desired = (buyerCand.quote * 35n) / 100n;
+        const r = await orcaTry(buyerCand.a.player, buyerCand.a.bAta, buyerCand.a.qAta, desired, true, buyerCand.nm);
+        if (r) { BAGS[buyerCand.nm] = Date.now(); saveBags(); log(`orca_buy ${buyerCand.nm} tick=${r.tick} quoteIn=${r.amt} (try#${r.attempt}) sig=${r.sig.slice(0, 10)}`); bump('orca_buy', { actor: buyerCand.nm, tick: r.tick, sig: r.sig, quoteIn: r.amt.toString(), attempt: r.attempt }); n++; }
+      }
     } catch (e) { log(`orcaLoop err ${String(e.message || e).slice(0, 180)}`); }
-    await sleep(150);
+    await sleep(120);
   }
 }
 // ---------- greedy claims loop ----------
@@ -158,6 +164,7 @@ async function feeLoop(ctx) {
       }
       ticks++;
       const wp = O.parseWhirlpool((await waitAcc(POOL, (x) => x && x.owner.equals(L.ORCA), 8000)).data); wp.key = POOL;
+      if (wp.tickCurrentIndex > 2200) { await sleep(250); continue; } // buyback swap pushes tick up; wait for greedy sells to pull it back
       const r0 = L.RouteSchema.read((await L.getAccount(ROUTE)).data);
       const s = O.startTickIndex(wp.tickCurrentIndex, TS); const arrays = [s, s + SPAN, s + 2 * SPAN].map((x) => O.deriveTickArrayPda(POOL, x));
       const ownerA = wp.tokenMintA.equals(Q) ? feeVault : baseBuy, ownerB = wp.tokenMintA.equals(Q) ? baseBuy : feeVault;

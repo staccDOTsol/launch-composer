@@ -1,0 +1,37 @@
+{
+  "name": "Cascade King",
+  "symbol": "CKING",
+  "description": "Crowned degen bull that opens the Kingmaker cascade. Neon horns, dark chart, one shot to send it.",
+  "image": "https://nash.trading/metadata/HitEJnGpNirjGVYa26NLeXZyuwqwRQ21SKA8qfB4SqK2.jpg",
+  "external_url": "https://solscan.io/token/HitEJnGpNirjGVYa26NLeXZyuwqwRQ21SKA8qfB4SqK2",
+  "attributes": [
+    {
+      "trait_type": "program",
+      "value": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68"
+    },
+    {
+      "trait_type": "ai_generated",
+      "value": "true"
+    },
+    {
+      "trait_type": "ai_cli",
+      "value": "agent"
+    },
+    {
+      "trait_type": "ai_prompt",
+      "value": "Square crypto-twitter pfp of a glossy obsidian bull king facing forward, molten-gold horns, jagged neon gold and magenta crown, cascading gold coins and cyan lightning on a black void, high-contrast 3"
+    },
+    {
+      "trait_type": "generated_at",
+      "value": "2026-12-17T17:58:04.173Z"
+    }
+  ],
+  "ai_generated": true,
+  "ai_cli": "agent",
+  "ai_image_prompt": "Square crypto-twitter pfp of a glossy obsidian bull king facing forward, molten-gold horns, jagged neon gold and magenta crown, cascading gold coins and cyan lightning on a black void, high-contrast 3D sticker render, no lettering.",
+  "imageFile": "HitEJnGpNirjGVYa26NLeXZyuwqwRQ21SKA8qfB4SqK2.jpg",
+  "mint": "HitEJnGpNirjGVYa26NLeXZyuwqwRQ21SKA8qfB4SqK2",
+  "metadataUrl": "https://nash.trading/metadata/HitEJnGpNirjGVYa26NLeXZyuwqwRQ21SKA8qfB4SqK2.json",
+  "imageUrl": "https://nash.trading/metadata/HitEJnGpNirjGVYa26NLeXZyuwqwRQ21SKA8qfB4SqK2.jpg",
+  "ms": 68939
+}

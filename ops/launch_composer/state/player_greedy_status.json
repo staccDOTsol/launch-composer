@@ -1,53 +1,30 @@
 {
-  "startedAt": "2026-12-17T17:57:10.257Z",
-  "actions": 15,
+  "startedAt": "2026-12-17T18:00:59.363Z",
+  "actions": 36,
   "byKind": {
-    "lock_monitor": 2,
-    "risk_fund": 2,
-    "orca_buy": 1,
-    "claim_lp_fees": 5,
-    "pump_buy_sell": 3,
-    "crank_fees": 2
+    "lock_monitor": 9,
+    "pump_buy_sell": 15,
+    "risk_fund": 12
   },
   "last": {
     "lock_monitor": {
-      "ts": "2026-12-17T17:57:32.567Z",
+      "ts": "2026-12-17T18:03:47.456Z",
       "creator": 2,
       "dev": 2
     },
-    "risk_fund": {
-      "ts": "2026-12-17T17:57:32.494Z",
-      "vaultSol": 8.69336345,
-      "vaultWire": 1284763996563
-    },
-    "orca_buy": {
-      "ts": "2026-12-17T17:57:13.961Z",
-      "actor": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR",
-      "tick": 1948,
-      "sig": "5zBigGmmvHKzCVhAucr79xKS5kDwZj5gSF7mNMTWfHbB9316RNw1CVmiZjkwTieE47d2o2Drhcvx2hArLJ32Q927",
-      "quoteIn": "3907370"
-    },
-    "claim_lp_fees": {
-      "ts": "2026-12-17T17:57:38.889Z",
-      "kind": 2,
-      "sig": "4Q81sHPmihV1XuyB5mjr1QLxSddmJSszYNicfs9G3FBonKt78tJ3aZbMjUgH7agMpjrSbEbQLJUNvWMrqCCAwkiQ",
-      "quoteDelta": "6202"
-    },
     "pump_buy_sell": {
-      "ts": "2026-12-17T17:57:35.051Z",
+      "ts": "2026-12-17T18:03:50.998Z",
       "mint": "CGaoe865M3mnmFtVHJQ8gWnr8Uyhn899EVsCW8S1QEWf",
       "symbol": "DIPR",
-      "buySig": "4zNYs4LvwiSiUbYD7JN9Me6A62wgDFouRUqVJSqkutSNDYQmsNnba54HfUQuR2EgvA9YiGnjRfW9KTULjt4RVXLA",
-      "sellSig": "2nQhNgRhCwUCb2fKGDR7Z4XG3KJhVQbXPpwrnSxNjp584W293rKrWA1ZAk8dfmjq8y1Sa6swMoQijYpcfwLwYB5V",
-      "quoteAtoms": "45700251"
+      "buySig": "4NWhUsq9WGA4mXLCSAV5nN8qkiTaFDbfHAxs27DNzFptR83ThPFKNEAcnmShtaSwYoAWaBx4chButwjGJKhNQpsk",
+      "sellSig": "eBKx9D6PDXTkMmneyv3ca4birLJs3PS2qLCf8MMdG682H3JKAejGkExqR6uRzki5oezTUK3eBo9jaitKyzWhd29",
+      "quoteAtoms": "73765692"
     },
-    "crank_fees": {
-      "ts": "2026-12-17T17:57:28.390Z",
-      "sig": "n8uxMjvVS9aQg9L3RVcSnXzT6BFR5sHP5VcYQu4uxUXZEuvs5FgRri1twJ3vpj6KnRW53RQbAaoWyKnjBfE38xz",
-      "feesRaw": 4922993,
-      "dFees": "4922993",
-      "dBurned": "1060617"
+    "risk_fund": {
+      "ts": "2026-12-17T18:03:52.346Z",
+      "vaultSol": 5.768031792,
+      "vaultWire": 1284764223276
     }
   },
-  "updatedAt": "2026-12-17T17:57:38.889Z"
+  "updatedAt": "2026-12-17T18:03:52.346Z"
 }

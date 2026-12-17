@@ -1,0 +1,37 @@
+{
+  "name": "CASCABULL",
+  "symbol": "CBULL",
+  "description": "Creator locked. The bull stair-steps the LP in WSOL until the chart is one neon cascade.",
+  "image": "https://nash.trading/metadata/2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS.jpg",
+  "external_url": "https://solscan.io/token/2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS",
+  "attributes": [
+    {
+      "trait_type": "program",
+      "value": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68"
+    },
+    {
+      "trait_type": "ai_generated",
+      "value": "true"
+    },
+    {
+      "trait_type": "ai_cli",
+      "value": "agent"
+    },
+    {
+      "trait_type": "ai_prompt",
+      "value": "A square crypto profile picture of one iconic chrome bull mascot, head and shoulders filling the frame, glossy 3D sticker render. Acid-green and hot-magenta neon horns pour liquid gold down a cascadin"
+    },
+    {
+      "trait_type": "generated_at",
+      "value": "2026-12-17T18:01:51.038Z"
+    }
+  ],
+  "ai_generated": true,
+  "ai_cli": "agent",
+  "ai_image_prompt": "A square crypto profile picture of one iconic chrome bull mascot, head and shoulders filling the frame, glossy 3D sticker render. Acid-green and hot-magenta neon horns pour liquid gold down a cascading staircase of glowing liquidity pools behind the bull. High-contrast dark void background, crisp rim light, saturated neon palette, centered composition, clean bold edges, pure pictorial icon with no lettering.",
+  "imageFile": "2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS.jpg",
+  "mint": "2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS",
+  "metadataUrl": "https://nash.trading/metadata/2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS.json",
+  "imageUrl": "https://nash.trading/metadata/2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS.jpg",
+  "ms": 55278
+}
