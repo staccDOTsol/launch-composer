@@ -1,0 +1,2978 @@
+{
+  "ts": "2026-12-17T17:12:50.882Z",
+  "N_creators": 10,
+  "N_actors": 10,
+  "total_modes": 100,
+  "creator_channels": [
+    {
+      "id": "claude_code",
+      "label": "Claude Code (local CLI)",
+      "kind": "local_ai_cli",
+      "bin": "claude",
+      "versionArgs": [
+        "--version"
+      ]
+    },
+    {
+      "id": "codex_cli",
+      "label": "Codex CLI (local)",
+      "kind": "local_ai_cli",
+      "bin": "codex",
+      "versionArgs": [
+        "--version"
+      ]
+    },
+    {
+      "id": "grok_cli",
+      "label": "Grok CLI (local)",
+      "kind": "local_ai_cli",
+      "bin": "grok",
+      "versionArgs": [
+        "--version"
+      ]
+    },
+    {
+      "id": "goose_cli",
+      "label": "Goose CLI (local)",
+      "kind": "local_ai_cli",
+      "bin": "goose",
+      "versionArgs": [
+        "--version"
+      ]
+    },
+    {
+      "id": "ollama_local",
+      "label": "Ollama local model",
+      "kind": "local_ai_cli",
+      "bin": "ollama",
+      "versionArgs": [
+        "list"
+      ]
+    },
+    {
+      "id": "aichat_cli",
+      "label": "aichat CLI",
+      "kind": "local_ai_cli",
+      "bin": "aichat",
+      "versionArgs": [
+        "--help"
+      ]
+    },
+    {
+      "id": "xai_grok_trends",
+      "label": "xAI / Grok trend search",
+      "kind": "trend_search",
+      "adapter": "xai_grok"
+    },
+    {
+      "id": "x_trends",
+      "label": "X / Twitter trends adapter",
+      "kind": "trend_search",
+      "adapter": "x_trends"
+    },
+    {
+      "id": "onchain_momentum",
+      "label": "On-chain momentum scanner",
+      "kind": "onchain_signal",
+      "adapter": "reindex"
+    },
+    {
+      "id": "copycat_config",
+      "label": "Copycat popular config launcher",
+      "kind": "copy_config",
+      "adapter": "copy_configs"
+    }
+  ],
+  "actor_strategies": [
+    {
+      "id": "creator_agent",
+      "label": "Creator agent",
+      "actor": "creator"
+    },
+    {
+      "id": "buyer_in_eco",
+      "label": "Buyer (within eco)",
+      "actor": "buyer"
+    },
+    {
+      "id": "tryhard_sniper",
+      "label": "Try-hard sniper trainee",
+      "actor": "sniper"
+    },
+    {
+      "id": "copytrader_in_eco",
+      "label": "Copytrader (within eco)",
+      "actor": "copytrader"
+    },
+    {
+      "id": "lp_cranker",
+      "label": "LP cranker",
+      "actor": "crank_lp"
+    },
+    {
+      "id": "fee_cranker",
+      "label": "Fee cranker",
+      "actor": "crank_fees"
+    },
+    {
+      "id": "arb_cranker",
+      "label": "Arb cranker",
+      "actor": "crank_arb"
+    },
+    {
+      "id": "graph_extender",
+      "label": "Graph extender",
+      "actor": "crank_graph"
+    },
+    {
+      "id": "lock_manager",
+      "label": "Lock manager",
+      "actor": "lock"
+    },
+    {
+      "id": "risk_harvester",
+      "label": "Risk sentinel + treasury harvester",
+      "actor": "harvest"
+    }
+  ],
+  "clis": {
+    "claude_code": {
+      "bin": "claude",
+      "path": "/Users/stacc/.local/bin/claude",
+      "working": true,
+      "version": "2.1.346 (Claude Code)"
+    },
+    "codex_cli": {
+      "bin": "codex",
+      "path": "/Users/stacc/.local/bin/codex",
+      "working": true,
+      "version": "codex-cli 0.177.4"
+    },
+    "grok_cli": {
+      "bin": "grok",
+      "path": "/Users/stacc/.grok/bin/grok",
+      "working": true,
+      "version": "grok 2.0.21 (87734434fd21, public 1.0.112) [unified]"
+    },
+    "goose_cli": {
+      "bin": "goose",
+      "path": "/opt/homebrew/bin/goose",
+      "working": true,
+      "version": "1.32.0"
+    },
+    "ollama_local": {
+      "bin": "ollama",
+      "path": "/opt/homebrew/bin/ollama",
+      "working": false,
+      "version": "Command failed: /opt/homebrew/bin/ollama list\nError: could not connect to ollama server, run 'ollama serve' to start it\n"
+    },
+    "aichat_cli": {
+      "bin": "aichat",
+      "path": "/Users/stacc/.local/bin/aichat",
+      "working": true,
+      "version": "Usage:"
+    }
+  },
+  "cells": [
+    {
+      "id": "claude_code__creator_agent",
+      "creator_channel": "claude_code",
+      "creator_label": "Claude Code (local CLI)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "creator_agent",
+      "actor_label": "Creator agent",
+      "actor_kind": "creator",
+      "cadence_s": 30,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 50000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
+        "actor": "Principal chooses split + lock; equilibrium (Fair split, Build) under 5% dev floor and locked creator/dev positions."
+      },
+      "dispatch": {
+        "skill": "launch_pump_v2_or_route_quote",
+        "status": "needs_local_cli",
+        "note": "invokes claude",
+        "creator_channel": "claude_code"
+      }
+    },
+    {
+      "id": "claude_code__buyer_in_eco",
+      "creator_channel": "claude_code",
+      "creator_label": "Claude Code (local CLI)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "buyer_in_eco",
+      "actor_label": "Buyer (within eco)",
+      "actor_kind": "buyer",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
+        "actor": "Buy only if locked LP + buyback split > exit risk; NE (Lock, Buy) when commitment is on-chain."
+      },
+      "dispatch": {
+        "skill": "pump_buy",
+        "status": "adapter_pending",
+        "note": "requires Pump SDK buyV2Instructions + WSOL wrap",
+        "creator_channel": "claude_code"
+      }
+    },
+    {
+      "id": "claude_code__tryhard_sniper",
+      "creator_channel": "claude_code",
+      "creator_label": "Claude Code (local CLI)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "tryhard_sniper",
+      "actor_label": "Try-hard sniper trainee",
+      "actor_kind": "sniper",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
+        "actor": "Snipe vs Pass: sniper EV falls when creator/dev positions are locked; mixed NE p = cringeCost / (snipeGain + cringeCost)."
+      },
+      "dispatch": {
+        "skill": "sniper_sim",
+        "status": "adapter_pending",
+        "note": "simulate early buy/sell, train on failed snipes",
+        "creator_channel": "claude_code"
+      }
+    },
+    {
+      "id": "claude_code__copytrader_in_eco",
+      "creator_channel": "claude_code",
+      "creator_label": "Claude Code (local CLI)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "copytrader_in_eco",
+      "actor_label": "Copytrader (within eco)",
+      "actor_kind": "copytrader",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
+        "actor": "Copy leader if transparent route + fee split > discovery cost; NE (Copy, Disclose)."
+      },
+      "dispatch": {
+        "skill": "copy_trade",
+        "status": "adapter_pending",
+        "note": "watch eco leaders, mirror routes",
+        "creator_channel": "claude_code"
+      }
+    },
+    {
+      "id": "claude_code__lp_cranker",
+      "creator_channel": "claude_code",
+      "creator_label": "Claude Code (local CLI)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "lp_cranker",
+      "actor_label": "LP cranker",
+      "actor_kind": "crank_lp",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
+        "actor": "Volunteer dilemma: crank if graph tip > gas; dominant when tip/gas > 1."
+      },
+      "dispatch": {
+        "skill": "crank_lp_add_split",
+        "status": "adapter_ready",
+        "note": "uses launch_composer SDK; needs locked positions",
+        "creator_channel": "claude_code"
+      }
+    },
+    {
+      "id": "claude_code__fee_cranker",
+      "creator_channel": "claude_code",
+      "creator_label": "Claude Code (local CLI)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "fee_cranker",
+      "actor_label": "Fee cranker",
+      "actor_kind": "crank_fees",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
+        "actor": "Crank if fee bucket * bounty > gas; NE (Crank, Crank) when fees above threshold."
+      },
+      "dispatch": {
+        "skill": "crank_fees",
+        "status": "adapter_ready",
+        "note": "fee-vault threshold + min_tokens_out",
+        "creator_channel": "claude_code"
+      }
+    },
+    {
+      "id": "claude_code__arb_cranker",
+      "creator_channel": "claude_code",
+      "creator_label": "Claude Code (local CLI)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "arb_cranker",
+      "actor_label": "Arb cranker",
+      "actor_kind": "crank_arb",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
+        "actor": "Arb if spread > 2x600bp + gas; 5% profit share is neutral above break-even."
+      },
+      "dispatch": {
+        "skill": "crank_arb",
+        "status": "adapter_ready",
+        "note": "pair discovery from arb_edges.json; requires same-base two-pool pair",
+        "creator_channel": "claude_code"
+      }
+    },
+    {
+      "id": "claude_code__graph_extender",
+      "creator_channel": "claude_code",
+      "creator_label": "Claude Code (local CLI)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "graph_extender",
+      "actor_label": "Graph extender",
+      "actor_kind": "crank_graph",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
+        "actor": "Extend graph if seed bucket > rent; randomness prevents grinding, making honest extension dominant."
+      },
+      "dispatch": {
+        "skill": "crank_graph_extend",
+        "status": "adapter_ready",
+        "note": "commit-reveal entropy + Orca pool init",
+        "creator_channel": "claude_code"
+      }
+    },
+    {
+      "id": "claude_code__lock_manager",
+      "creator_channel": "claude_code",
+      "creator_label": "Claude Code (local CLI)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "lock_manager",
+      "actor_label": "Lock manager",
+      "actor_kind": "lock",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
+        "actor": "Commitment game: locking is costly signal; (Lock, Buy) dominates (Unlock, Avoid) when buyer observes lock."
+      },
+      "dispatch": {
+        "skill": "lock_lp_position",
+        "status": "adapter_ready",
+        "note": "Orca lock_position, LockType::Permanent",
+        "creator_channel": "claude_code"
+      }
+    },
+    {
+      "id": "claude_code__risk_harvester",
+      "creator_channel": "claude_code",
+      "creator_label": "Claude Code (local CLI)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "risk_harvester",
+      "actor_label": "Risk sentinel + treasury harvester",
+      "actor_kind": "harvest",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
+        "actor": "Harvest only above gas + slippage; pause authority bounded -> (Pause, Trust) needs verifiable rules."
+      },
+      "dispatch": {
+        "skill": "collect_lp_fees+collect_fees",
+        "status": "adapter_ready",
+        "note": "harvest when fees > gas",
+        "creator_channel": "claude_code"
+      }
+    },
+    {
+      "id": "codex_cli__creator_agent",
+      "creator_channel": "codex_cli",
+      "creator_label": "Codex CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "creator_agent",
+      "actor_label": "Creator agent",
+      "actor_kind": "creator",
+      "cadence_s": 30,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 50000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Best-response creator: clones winning split profiles; mixed equilibrium over symbol/art style until clout saturates.",
+        "actor": "Principal chooses split + lock; equilibrium (Fair split, Build) under 5% dev floor and locked creator/dev positions."
+      },
+      "dispatch": {
+        "skill": "launch_pump_v2_or_route_quote",
+        "status": "needs_local_cli",
+        "note": "invokes codex",
+        "creator_channel": "codex_cli"
+      }
+    },
+    {
+      "id": "codex_cli__buyer_in_eco",
+      "creator_channel": "codex_cli",
+      "creator_label": "Codex CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "buyer_in_eco",
+      "actor_label": "Buyer (within eco)",
+      "actor_kind": "buyer",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Best-response creator: clones winning split profiles; mixed equilibrium over symbol/art style until clout saturates.",
+        "actor": "Buy only if locked LP + buyback split > exit risk; NE (Lock, Buy) when commitment is on-chain."
+      },
+      "dispatch": {
+        "skill": "pump_buy",
+        "status": "adapter_pending",
+        "note": "requires Pump SDK buyV2Instructions + WSOL wrap",
+        "creator_channel": "codex_cli"
+      }
+    },
+    {
+      "id": "codex_cli__tryhard_sniper",
+      "creator_channel": "codex_cli",
+      "creator_label": "Codex CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "tryhard_sniper",
+      "actor_label": "Try-hard sniper trainee",
+      "actor_kind": "sniper",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Best-response creator: clones winning split profiles; mixed equilibrium over symbol/art style until clout saturates.",
+        "actor": "Snipe vs Pass: sniper EV falls when creator/dev positions are locked; mixed NE p = cringeCost / (snipeGain + cringeCost)."
+      },
+      "dispatch": {
+        "skill": "sniper_sim",
+        "status": "adapter_pending",
+        "note": "simulate early buy/sell, train on failed snipes",
+        "creator_channel": "codex_cli"
+      }
+    },
+    {
+      "id": "codex_cli__copytrader_in_eco",
+      "creator_channel": "codex_cli",
+      "creator_label": "Codex CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "copytrader_in_eco",
+      "actor_label": "Copytrader (within eco)",
+      "actor_kind": "copytrader",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Best-response creator: clones winning split profiles; mixed equilibrium over symbol/art style until clout saturates.",
+        "actor": "Copy leader if transparent route + fee split > discovery cost; NE (Copy, Disclose)."
+      },
+      "dispatch": {
+        "skill": "copy_trade",
+        "status": "adapter_pending",
+        "note": "watch eco leaders, mirror routes",
+        "creator_channel": "codex_cli"
+      }
+    },
+    {
+      "id": "codex_cli__lp_cranker",
+      "creator_channel": "codex_cli",
+      "creator_label": "Codex CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "lp_cranker",
+      "actor_label": "LP cranker",
+      "actor_kind": "crank_lp",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Best-response creator: clones winning split profiles; mixed equilibrium over symbol/art style until clout saturates.",
+        "actor": "Volunteer dilemma: crank if graph tip > gas; dominant when tip/gas > 1."
+      },
+      "dispatch": {
+        "skill": "crank_lp_add_split",
+        "status": "adapter_ready",
+        "note": "uses launch_composer SDK; needs locked positions",
+        "creator_channel": "codex_cli"
+      }
+    },
+    {
+      "id": "codex_cli__fee_cranker",
+      "creator_channel": "codex_cli",
+      "creator_label": "Codex CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "fee_cranker",
+      "actor_label": "Fee cranker",
+      "actor_kind": "crank_fees",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Best-response creator: clones winning split profiles; mixed equilibrium over symbol/art style until clout saturates.",
+        "actor": "Crank if fee bucket * bounty > gas; NE (Crank, Crank) when fees above threshold."
+      },
+      "dispatch": {
+        "skill": "crank_fees",
+        "status": "adapter_ready",
+        "note": "fee-vault threshold + min_tokens_out",
+        "creator_channel": "codex_cli"
+      }
+    },
+    {
+      "id": "codex_cli__arb_cranker",
+      "creator_channel": "codex_cli",
+      "creator_label": "Codex CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "arb_cranker",
+      "actor_label": "Arb cranker",
+      "actor_kind": "crank_arb",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Best-response creator: clones winning split profiles; mixed equilibrium over symbol/art style until clout saturates.",
+        "actor": "Arb if spread > 2x600bp + gas; 5% profit share is neutral above break-even."
+      },
+      "dispatch": {
+        "skill": "crank_arb",
+        "status": "adapter_ready",
+        "note": "pair discovery from arb_edges.json; requires same-base two-pool pair",
+        "creator_channel": "codex_cli"
+      }
+    },
+    {
+      "id": "codex_cli__graph_extender",
+      "creator_channel": "codex_cli",
+      "creator_label": "Codex CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "graph_extender",
+      "actor_label": "Graph extender",
+      "actor_kind": "crank_graph",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Best-response creator: clones winning split profiles; mixed equilibrium over symbol/art style until clout saturates.",
+        "actor": "Extend graph if seed bucket > rent; randomness prevents grinding, making honest extension dominant."
+      },
+      "dispatch": {
+        "skill": "crank_graph_extend",
+        "status": "adapter_ready",
+        "note": "commit-reveal entropy + Orca pool init",
+        "creator_channel": "codex_cli"
+      }
+    },
+    {
+      "id": "codex_cli__lock_manager",
+      "creator_channel": "codex_cli",
+      "creator_label": "Codex CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "lock_manager",
+      "actor_label": "Lock manager",
+      "actor_kind": "lock",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Best-response creator: clones winning split profiles; mixed equilibrium over symbol/art style until clout saturates.",
+        "actor": "Commitment game: locking is costly signal; (Lock, Buy) dominates (Unlock, Avoid) when buyer observes lock."
+      },
+      "dispatch": {
+        "skill": "lock_lp_position",
+        "status": "adapter_ready",
+        "note": "Orca lock_position, LockType::Permanent",
+        "creator_channel": "codex_cli"
+      }
+    },
+    {
+      "id": "codex_cli__risk_harvester",
+      "creator_channel": "codex_cli",
+      "creator_label": "Codex CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "risk_harvester",
+      "actor_label": "Risk sentinel + treasury harvester",
+      "actor_kind": "harvest",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Best-response creator: clones winning split profiles; mixed equilibrium over symbol/art style until clout saturates.",
+        "actor": "Harvest only above gas + slippage; pause authority bounded -> (Pause, Trust) needs verifiable rules."
+      },
+      "dispatch": {
+        "skill": "collect_lp_fees+collect_fees",
+        "status": "adapter_ready",
+        "note": "harvest when fees > gas",
+        "creator_channel": "codex_cli"
+      }
+    },
+    {
+      "id": "grok_cli__creator_agent",
+      "creator_channel": "grok_cli",
+      "creator_label": "Grok CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "creator_agent",
+      "actor_label": "Creator agent",
+      "actor_kind": "creator",
+      "cadence_s": 30,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 50000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Trend-following principal: launches when narrative velocity > fee + gas; NE shifts to trend launches when copycats enter.",
+        "actor": "Principal chooses split + lock; equilibrium (Fair split, Build) under 5% dev floor and locked creator/dev positions."
+      },
+      "dispatch": {
+        "skill": "launch_pump_v2_or_route_quote",
+        "status": "needs_local_cli",
+        "note": "invokes grok",
+        "creator_channel": "grok_cli"
+      }
+    },
+    {
+      "id": "grok_cli__buyer_in_eco",
+      "creator_channel": "grok_cli",
+      "creator_label": "Grok CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "buyer_in_eco",
+      "actor_label": "Buyer (within eco)",
+      "actor_kind": "buyer",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Trend-following principal: launches when narrative velocity > fee + gas; NE shifts to trend launches when copycats enter.",
+        "actor": "Buy only if locked LP + buyback split > exit risk; NE (Lock, Buy) when commitment is on-chain."
+      },
+      "dispatch": {
+        "skill": "pump_buy",
+        "status": "adapter_pending",
+        "note": "requires Pump SDK buyV2Instructions + WSOL wrap",
+        "creator_channel": "grok_cli"
+      }
+    },
+    {
+      "id": "grok_cli__tryhard_sniper",
+      "creator_channel": "grok_cli",
+      "creator_label": "Grok CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "tryhard_sniper",
+      "actor_label": "Try-hard sniper trainee",
+      "actor_kind": "sniper",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Trend-following principal: launches when narrative velocity > fee + gas; NE shifts to trend launches when copycats enter.",
+        "actor": "Snipe vs Pass: sniper EV falls when creator/dev positions are locked; mixed NE p = cringeCost / (snipeGain + cringeCost)."
+      },
+      "dispatch": {
+        "skill": "sniper_sim",
+        "status": "adapter_pending",
+        "note": "simulate early buy/sell, train on failed snipes",
+        "creator_channel": "grok_cli"
+      }
+    },
+    {
+      "id": "grok_cli__copytrader_in_eco",
+      "creator_channel": "grok_cli",
+      "creator_label": "Grok CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "copytrader_in_eco",
+      "actor_label": "Copytrader (within eco)",
+      "actor_kind": "copytrader",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Trend-following principal: launches when narrative velocity > fee + gas; NE shifts to trend launches when copycats enter.",
+        "actor": "Copy leader if transparent route + fee split > discovery cost; NE (Copy, Disclose)."
+      },
+      "dispatch": {
+        "skill": "copy_trade",
+        "status": "adapter_pending",
+        "note": "watch eco leaders, mirror routes",
+        "creator_channel": "grok_cli"
+      }
+    },
+    {
+      "id": "grok_cli__lp_cranker",
+      "creator_channel": "grok_cli",
+      "creator_label": "Grok CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "lp_cranker",
+      "actor_label": "LP cranker",
+      "actor_kind": "crank_lp",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Trend-following principal: launches when narrative velocity > fee + gas; NE shifts to trend launches when copycats enter.",
+        "actor": "Volunteer dilemma: crank if graph tip > gas; dominant when tip/gas > 1."
+      },
+      "dispatch": {
+        "skill": "crank_lp_add_split",
+        "status": "adapter_ready",
+        "note": "uses launch_composer SDK; needs locked positions",
+        "creator_channel": "grok_cli"
+      }
+    },
+    {
+      "id": "grok_cli__fee_cranker",
+      "creator_channel": "grok_cli",
+      "creator_label": "Grok CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "fee_cranker",
+      "actor_label": "Fee cranker",
+      "actor_kind": "crank_fees",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Trend-following principal: launches when narrative velocity > fee + gas; NE shifts to trend launches when copycats enter.",
+        "actor": "Crank if fee bucket * bounty > gas; NE (Crank, Crank) when fees above threshold."
+      },
+      "dispatch": {
+        "skill": "crank_fees",
+        "status": "adapter_ready",
+        "note": "fee-vault threshold + min_tokens_out",
+        "creator_channel": "grok_cli"
+      }
+    },
+    {
+      "id": "grok_cli__arb_cranker",
+      "creator_channel": "grok_cli",
+      "creator_label": "Grok CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "arb_cranker",
+      "actor_label": "Arb cranker",
+      "actor_kind": "crank_arb",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Trend-following principal: launches when narrative velocity > fee + gas; NE shifts to trend launches when copycats enter.",
+        "actor": "Arb if spread > 2x600bp + gas; 5% profit share is neutral above break-even."
+      },
+      "dispatch": {
+        "skill": "crank_arb",
+        "status": "adapter_ready",
+        "note": "pair discovery from arb_edges.json; requires same-base two-pool pair",
+        "creator_channel": "grok_cli"
+      }
+    },
+    {
+      "id": "grok_cli__graph_extender",
+      "creator_channel": "grok_cli",
+      "creator_label": "Grok CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "graph_extender",
+      "actor_label": "Graph extender",
+      "actor_kind": "crank_graph",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Trend-following principal: launches when narrative velocity > fee + gas; NE shifts to trend launches when copycats enter.",
+        "actor": "Extend graph if seed bucket > rent; randomness prevents grinding, making honest extension dominant."
+      },
+      "dispatch": {
+        "skill": "crank_graph_extend",
+        "status": "adapter_ready",
+        "note": "commit-reveal entropy + Orca pool init",
+        "creator_channel": "grok_cli"
+      }
+    },
+    {
+      "id": "grok_cli__lock_manager",
+      "creator_channel": "grok_cli",
+      "creator_label": "Grok CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "lock_manager",
+      "actor_label": "Lock manager",
+      "actor_kind": "lock",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Trend-following principal: launches when narrative velocity > fee + gas; NE shifts to trend launches when copycats enter.",
+        "actor": "Commitment game: locking is costly signal; (Lock, Buy) dominates (Unlock, Avoid) when buyer observes lock."
+      },
+      "dispatch": {
+        "skill": "lock_lp_position",
+        "status": "adapter_ready",
+        "note": "Orca lock_position, LockType::Permanent",
+        "creator_channel": "grok_cli"
+      }
+    },
+    {
+      "id": "grok_cli__risk_harvester",
+      "creator_channel": "grok_cli",
+      "creator_label": "Grok CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "risk_harvester",
+      "actor_label": "Risk sentinel + treasury harvester",
+      "actor_kind": "harvest",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Trend-following principal: launches when narrative velocity > fee + gas; NE shifts to trend launches when copycats enter.",
+        "actor": "Harvest only above gas + slippage; pause authority bounded -> (Pause, Trust) needs verifiable rules."
+      },
+      "dispatch": {
+        "skill": "collect_lp_fees+collect_fees",
+        "status": "adapter_ready",
+        "note": "harvest when fees > gas",
+        "creator_channel": "grok_cli"
+      }
+    },
+    {
+      "id": "goose_cli__creator_agent",
+      "creator_channel": "goose_cli",
+      "creator_label": "Goose CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "creator_agent",
+      "actor_label": "Creator agent",
+      "actor_kind": "creator",
+      "cadence_s": 30,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 50000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Autonomous agent creator: commit-reveal metadata prevents front-running; dominant strategy is ship with locked LP.",
+        "actor": "Principal chooses split + lock; equilibrium (Fair split, Build) under 5% dev floor and locked creator/dev positions."
+      },
+      "dispatch": {
+        "skill": "launch_pump_v2_or_route_quote",
+        "status": "needs_local_cli",
+        "note": "invokes goose",
+        "creator_channel": "goose_cli"
+      }
+    },
+    {
+      "id": "goose_cli__buyer_in_eco",
+      "creator_channel": "goose_cli",
+      "creator_label": "Goose CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "buyer_in_eco",
+      "actor_label": "Buyer (within eco)",
+      "actor_kind": "buyer",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Autonomous agent creator: commit-reveal metadata prevents front-running; dominant strategy is ship with locked LP.",
+        "actor": "Buy only if locked LP + buyback split > exit risk; NE (Lock, Buy) when commitment is on-chain."
+      },
+      "dispatch": {
+        "skill": "pump_buy",
+        "status": "adapter_pending",
+        "note": "requires Pump SDK buyV2Instructions + WSOL wrap",
+        "creator_channel": "goose_cli"
+      }
+    },
+    {
+      "id": "goose_cli__tryhard_sniper",
+      "creator_channel": "goose_cli",
+      "creator_label": "Goose CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "tryhard_sniper",
+      "actor_label": "Try-hard sniper trainee",
+      "actor_kind": "sniper",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Autonomous agent creator: commit-reveal metadata prevents front-running; dominant strategy is ship with locked LP.",
+        "actor": "Snipe vs Pass: sniper EV falls when creator/dev positions are locked; mixed NE p = cringeCost / (snipeGain + cringeCost)."
+      },
+      "dispatch": {
+        "skill": "sniper_sim",
+        "status": "adapter_pending",
+        "note": "simulate early buy/sell, train on failed snipes",
+        "creator_channel": "goose_cli"
+      }
+    },
+    {
+      "id": "goose_cli__copytrader_in_eco",
+      "creator_channel": "goose_cli",
+      "creator_label": "Goose CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "copytrader_in_eco",
+      "actor_label": "Copytrader (within eco)",
+      "actor_kind": "copytrader",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Autonomous agent creator: commit-reveal metadata prevents front-running; dominant strategy is ship with locked LP.",
+        "actor": "Copy leader if transparent route + fee split > discovery cost; NE (Copy, Disclose)."
+      },
+      "dispatch": {
+        "skill": "copy_trade",
+        "status": "adapter_pending",
+        "note": "watch eco leaders, mirror routes",
+        "creator_channel": "goose_cli"
+      }
+    },
+    {
+      "id": "goose_cli__lp_cranker",
+      "creator_channel": "goose_cli",
+      "creator_label": "Goose CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "lp_cranker",
+      "actor_label": "LP cranker",
+      "actor_kind": "crank_lp",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Autonomous agent creator: commit-reveal metadata prevents front-running; dominant strategy is ship with locked LP.",
+        "actor": "Volunteer dilemma: crank if graph tip > gas; dominant when tip/gas > 1."
+      },
+      "dispatch": {
+        "skill": "crank_lp_add_split",
+        "status": "adapter_ready",
+        "note": "uses launch_composer SDK; needs locked positions",
+        "creator_channel": "goose_cli"
+      }
+    },
+    {
+      "id": "goose_cli__fee_cranker",
+      "creator_channel": "goose_cli",
+      "creator_label": "Goose CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "fee_cranker",
+      "actor_label": "Fee cranker",
+      "actor_kind": "crank_fees",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Autonomous agent creator: commit-reveal metadata prevents front-running; dominant strategy is ship with locked LP.",
+        "actor": "Crank if fee bucket * bounty > gas; NE (Crank, Crank) when fees above threshold."
+      },
+      "dispatch": {
+        "skill": "crank_fees",
+        "status": "adapter_ready",
+        "note": "fee-vault threshold + min_tokens_out",
+        "creator_channel": "goose_cli"
+      }
+    },
+    {
+      "id": "goose_cli__arb_cranker",
+      "creator_channel": "goose_cli",
+      "creator_label": "Goose CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "arb_cranker",
+      "actor_label": "Arb cranker",
+      "actor_kind": "crank_arb",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Autonomous agent creator: commit-reveal metadata prevents front-running; dominant strategy is ship with locked LP.",
+        "actor": "Arb if spread > 2x600bp + gas; 5% profit share is neutral above break-even."
+      },
+      "dispatch": {
+        "skill": "crank_arb",
+        "status": "adapter_ready",
+        "note": "pair discovery from arb_edges.json; requires same-base two-pool pair",
+        "creator_channel": "goose_cli"
+      }
+    },
+    {
+      "id": "goose_cli__graph_extender",
+      "creator_channel": "goose_cli",
+      "creator_label": "Goose CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "graph_extender",
+      "actor_label": "Graph extender",
+      "actor_kind": "crank_graph",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Autonomous agent creator: commit-reveal metadata prevents front-running; dominant strategy is ship with locked LP.",
+        "actor": "Extend graph if seed bucket > rent; randomness prevents grinding, making honest extension dominant."
+      },
+      "dispatch": {
+        "skill": "crank_graph_extend",
+        "status": "adapter_ready",
+        "note": "commit-reveal entropy + Orca pool init",
+        "creator_channel": "goose_cli"
+      }
+    },
+    {
+      "id": "goose_cli__lock_manager",
+      "creator_channel": "goose_cli",
+      "creator_label": "Goose CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "lock_manager",
+      "actor_label": "Lock manager",
+      "actor_kind": "lock",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Autonomous agent creator: commit-reveal metadata prevents front-running; dominant strategy is ship with locked LP.",
+        "actor": "Commitment game: locking is costly signal; (Lock, Buy) dominates (Unlock, Avoid) when buyer observes lock."
+      },
+      "dispatch": {
+        "skill": "lock_lp_position",
+        "status": "adapter_ready",
+        "note": "Orca lock_position, LockType::Permanent",
+        "creator_channel": "goose_cli"
+      }
+    },
+    {
+      "id": "goose_cli__risk_harvester",
+      "creator_channel": "goose_cli",
+      "creator_label": "Goose CLI (local)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "risk_harvester",
+      "actor_label": "Risk sentinel + treasury harvester",
+      "actor_kind": "harvest",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Autonomous agent creator: commit-reveal metadata prevents front-running; dominant strategy is ship with locked LP.",
+        "actor": "Harvest only above gas + slippage; pause authority bounded -> (Pause, Trust) needs verifiable rules."
+      },
+      "dispatch": {
+        "skill": "collect_lp_fees+collect_fees",
+        "status": "adapter_ready",
+        "note": "harvest when fees > gas",
+        "creator_channel": "goose_cli"
+      }
+    },
+    {
+      "id": "ollama_local__creator_agent",
+      "creator_channel": "ollama_local",
+      "creator_label": "Ollama local model",
+      "creator_kind": "local_ai_cli",
+      "creator_available": false,
+      "actor": "creator_agent",
+      "actor_label": "Creator agent",
+      "actor_kind": "creator",
+      "cadence_s": 30,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 50000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Sovereign local-model creator: zero API cost -> creation threshold drops; equilibrium shifts from selective to high-throughput launches.",
+        "actor": "Principal chooses split + lock; equilibrium (Fair split, Build) under 5% dev floor and locked creator/dev positions."
+      },
+      "dispatch": {
+        "skill": "launch_pump_v2_or_route_quote",
+        "status": "needs_local_cli",
+        "note": "invokes ollama",
+        "creator_channel": "ollama_local"
+      }
+    },
+    {
+      "id": "ollama_local__buyer_in_eco",
+      "creator_channel": "ollama_local",
+      "creator_label": "Ollama local model",
+      "creator_kind": "local_ai_cli",
+      "creator_available": false,
+      "actor": "buyer_in_eco",
+      "actor_label": "Buyer (within eco)",
+      "actor_kind": "buyer",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Sovereign local-model creator: zero API cost -> creation threshold drops; equilibrium shifts from selective to high-throughput launches.",
+        "actor": "Buy only if locked LP + buyback split > exit risk; NE (Lock, Buy) when commitment is on-chain."
+      },
+      "dispatch": {
+        "skill": "pump_buy",
+        "status": "adapter_pending",
+        "note": "requires Pump SDK buyV2Instructions + WSOL wrap",
+        "creator_channel": "ollama_local"
+      }
+    },
+    {
+      "id": "ollama_local__tryhard_sniper",
+      "creator_channel": "ollama_local",
+      "creator_label": "Ollama local model",
+      "creator_kind": "local_ai_cli",
+      "creator_available": false,
+      "actor": "tryhard_sniper",
+      "actor_label": "Try-hard sniper trainee",
+      "actor_kind": "sniper",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Sovereign local-model creator: zero API cost -> creation threshold drops; equilibrium shifts from selective to high-throughput launches.",
+        "actor": "Snipe vs Pass: sniper EV falls when creator/dev positions are locked; mixed NE p = cringeCost / (snipeGain + cringeCost)."
+      },
+      "dispatch": {
+        "skill": "sniper_sim",
+        "status": "adapter_pending",
+        "note": "simulate early buy/sell, train on failed snipes",
+        "creator_channel": "ollama_local"
+      }
+    },
+    {
+      "id": "ollama_local__copytrader_in_eco",
+      "creator_channel": "ollama_local",
+      "creator_label": "Ollama local model",
+      "creator_kind": "local_ai_cli",
+      "creator_available": false,
+      "actor": "copytrader_in_eco",
+      "actor_label": "Copytrader (within eco)",
+      "actor_kind": "copytrader",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Sovereign local-model creator: zero API cost -> creation threshold drops; equilibrium shifts from selective to high-throughput launches.",
+        "actor": "Copy leader if transparent route + fee split > discovery cost; NE (Copy, Disclose)."
+      },
+      "dispatch": {
+        "skill": "copy_trade",
+        "status": "adapter_pending",
+        "note": "watch eco leaders, mirror routes",
+        "creator_channel": "ollama_local"
+      }
+    },
+    {
+      "id": "ollama_local__lp_cranker",
+      "creator_channel": "ollama_local",
+      "creator_label": "Ollama local model",
+      "creator_kind": "local_ai_cli",
+      "creator_available": false,
+      "actor": "lp_cranker",
+      "actor_label": "LP cranker",
+      "actor_kind": "crank_lp",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Sovereign local-model creator: zero API cost -> creation threshold drops; equilibrium shifts from selective to high-throughput launches.",
+        "actor": "Volunteer dilemma: crank if graph tip > gas; dominant when tip/gas > 1."
+      },
+      "dispatch": {
+        "skill": "crank_lp_add_split",
+        "status": "adapter_ready",
+        "note": "uses launch_composer SDK; needs locked positions",
+        "creator_channel": "ollama_local"
+      }
+    },
+    {
+      "id": "ollama_local__fee_cranker",
+      "creator_channel": "ollama_local",
+      "creator_label": "Ollama local model",
+      "creator_kind": "local_ai_cli",
+      "creator_available": false,
+      "actor": "fee_cranker",
+      "actor_label": "Fee cranker",
+      "actor_kind": "crank_fees",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Sovereign local-model creator: zero API cost -> creation threshold drops; equilibrium shifts from selective to high-throughput launches.",
+        "actor": "Crank if fee bucket * bounty > gas; NE (Crank, Crank) when fees above threshold."
+      },
+      "dispatch": {
+        "skill": "crank_fees",
+        "status": "adapter_ready",
+        "note": "fee-vault threshold + min_tokens_out",
+        "creator_channel": "ollama_local"
+      }
+    },
+    {
+      "id": "ollama_local__arb_cranker",
+      "creator_channel": "ollama_local",
+      "creator_label": "Ollama local model",
+      "creator_kind": "local_ai_cli",
+      "creator_available": false,
+      "actor": "arb_cranker",
+      "actor_label": "Arb cranker",
+      "actor_kind": "crank_arb",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Sovereign local-model creator: zero API cost -> creation threshold drops; equilibrium shifts from selective to high-throughput launches.",
+        "actor": "Arb if spread > 2x600bp + gas; 5% profit share is neutral above break-even."
+      },
+      "dispatch": {
+        "skill": "crank_arb",
+        "status": "adapter_ready",
+        "note": "pair discovery from arb_edges.json; requires same-base two-pool pair",
+        "creator_channel": "ollama_local"
+      }
+    },
+    {
+      "id": "ollama_local__graph_extender",
+      "creator_channel": "ollama_local",
+      "creator_label": "Ollama local model",
+      "creator_kind": "local_ai_cli",
+      "creator_available": false,
+      "actor": "graph_extender",
+      "actor_label": "Graph extender",
+      "actor_kind": "crank_graph",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Sovereign local-model creator: zero API cost -> creation threshold drops; equilibrium shifts from selective to high-throughput launches.",
+        "actor": "Extend graph if seed bucket > rent; randomness prevents grinding, making honest extension dominant."
+      },
+      "dispatch": {
+        "skill": "crank_graph_extend",
+        "status": "adapter_ready",
+        "note": "commit-reveal entropy + Orca pool init",
+        "creator_channel": "ollama_local"
+      }
+    },
+    {
+      "id": "ollama_local__lock_manager",
+      "creator_channel": "ollama_local",
+      "creator_label": "Ollama local model",
+      "creator_kind": "local_ai_cli",
+      "creator_available": false,
+      "actor": "lock_manager",
+      "actor_label": "Lock manager",
+      "actor_kind": "lock",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Sovereign local-model creator: zero API cost -> creation threshold drops; equilibrium shifts from selective to high-throughput launches.",
+        "actor": "Commitment game: locking is costly signal; (Lock, Buy) dominates (Unlock, Avoid) when buyer observes lock."
+      },
+      "dispatch": {
+        "skill": "lock_lp_position",
+        "status": "adapter_ready",
+        "note": "Orca lock_position, LockType::Permanent",
+        "creator_channel": "ollama_local"
+      }
+    },
+    {
+      "id": "ollama_local__risk_harvester",
+      "creator_channel": "ollama_local",
+      "creator_label": "Ollama local model",
+      "creator_kind": "local_ai_cli",
+      "creator_available": false,
+      "actor": "risk_harvester",
+      "actor_label": "Risk sentinel + treasury harvester",
+      "actor_kind": "harvest",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Sovereign local-model creator: zero API cost -> creation threshold drops; equilibrium shifts from selective to high-throughput launches.",
+        "actor": "Harvest only above gas + slippage; pause authority bounded -> (Pause, Trust) needs verifiable rules."
+      },
+      "dispatch": {
+        "skill": "collect_lp_fees+collect_fees",
+        "status": "adapter_ready",
+        "note": "harvest when fees > gas",
+        "creator_channel": "ollama_local"
+      }
+    },
+    {
+      "id": "aichat_cli__creator_agent",
+      "creator_channel": "aichat_cli",
+      "creator_label": "aichat CLI",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "creator_agent",
+      "actor_label": "Creator agent",
+      "actor_kind": "creator",
+      "cadence_s": 30,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 50000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Low-friction shell creator: best response to low gas is spawn; mixed NE with human curators.",
+        "actor": "Principal chooses split + lock; equilibrium (Fair split, Build) under 5% dev floor and locked creator/dev positions."
+      },
+      "dispatch": {
+        "skill": "launch_pump_v2_or_route_quote",
+        "status": "needs_local_cli",
+        "note": "invokes aichat",
+        "creator_channel": "aichat_cli"
+      }
+    },
+    {
+      "id": "aichat_cli__buyer_in_eco",
+      "creator_channel": "aichat_cli",
+      "creator_label": "aichat CLI",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "buyer_in_eco",
+      "actor_label": "Buyer (within eco)",
+      "actor_kind": "buyer",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Low-friction shell creator: best response to low gas is spawn; mixed NE with human curators.",
+        "actor": "Buy only if locked LP + buyback split > exit risk; NE (Lock, Buy) when commitment is on-chain."
+      },
+      "dispatch": {
+        "skill": "pump_buy",
+        "status": "adapter_pending",
+        "note": "requires Pump SDK buyV2Instructions + WSOL wrap",
+        "creator_channel": "aichat_cli"
+      }
+    },
+    {
+      "id": "aichat_cli__tryhard_sniper",
+      "creator_channel": "aichat_cli",
+      "creator_label": "aichat CLI",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "tryhard_sniper",
+      "actor_label": "Try-hard sniper trainee",
+      "actor_kind": "sniper",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Low-friction shell creator: best response to low gas is spawn; mixed NE with human curators.",
+        "actor": "Snipe vs Pass: sniper EV falls when creator/dev positions are locked; mixed NE p = cringeCost / (snipeGain + cringeCost)."
+      },
+      "dispatch": {
+        "skill": "sniper_sim",
+        "status": "adapter_pending",
+        "note": "simulate early buy/sell, train on failed snipes",
+        "creator_channel": "aichat_cli"
+      }
+    },
+    {
+      "id": "aichat_cli__copytrader_in_eco",
+      "creator_channel": "aichat_cli",
+      "creator_label": "aichat CLI",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "copytrader_in_eco",
+      "actor_label": "Copytrader (within eco)",
+      "actor_kind": "copytrader",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Low-friction shell creator: best response to low gas is spawn; mixed NE with human curators.",
+        "actor": "Copy leader if transparent route + fee split > discovery cost; NE (Copy, Disclose)."
+      },
+      "dispatch": {
+        "skill": "copy_trade",
+        "status": "adapter_pending",
+        "note": "watch eco leaders, mirror routes",
+        "creator_channel": "aichat_cli"
+      }
+    },
+    {
+      "id": "aichat_cli__lp_cranker",
+      "creator_channel": "aichat_cli",
+      "creator_label": "aichat CLI",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "lp_cranker",
+      "actor_label": "LP cranker",
+      "actor_kind": "crank_lp",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Low-friction shell creator: best response to low gas is spawn; mixed NE with human curators.",
+        "actor": "Volunteer dilemma: crank if graph tip > gas; dominant when tip/gas > 1."
+      },
+      "dispatch": {
+        "skill": "crank_lp_add_split",
+        "status": "adapter_ready",
+        "note": "uses launch_composer SDK; needs locked positions",
+        "creator_channel": "aichat_cli"
+      }
+    },
+    {
+      "id": "aichat_cli__fee_cranker",
+      "creator_channel": "aichat_cli",
+      "creator_label": "aichat CLI",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "fee_cranker",
+      "actor_label": "Fee cranker",
+      "actor_kind": "crank_fees",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Low-friction shell creator: best response to low gas is spawn; mixed NE with human curators.",
+        "actor": "Crank if fee bucket * bounty > gas; NE (Crank, Crank) when fees above threshold."
+      },
+      "dispatch": {
+        "skill": "crank_fees",
+        "status": "adapter_ready",
+        "note": "fee-vault threshold + min_tokens_out",
+        "creator_channel": "aichat_cli"
+      }
+    },
+    {
+      "id": "aichat_cli__arb_cranker",
+      "creator_channel": "aichat_cli",
+      "creator_label": "aichat CLI",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "arb_cranker",
+      "actor_label": "Arb cranker",
+      "actor_kind": "crank_arb",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Low-friction shell creator: best response to low gas is spawn; mixed NE with human curators.",
+        "actor": "Arb if spread > 2x600bp + gas; 5% profit share is neutral above break-even."
+      },
+      "dispatch": {
+        "skill": "crank_arb",
+        "status": "adapter_ready",
+        "note": "pair discovery from arb_edges.json; requires same-base two-pool pair",
+        "creator_channel": "aichat_cli"
+      }
+    },
+    {
+      "id": "aichat_cli__graph_extender",
+      "creator_channel": "aichat_cli",
+      "creator_label": "aichat CLI",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "graph_extender",
+      "actor_label": "Graph extender",
+      "actor_kind": "crank_graph",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Low-friction shell creator: best response to low gas is spawn; mixed NE with human curators.",
+        "actor": "Extend graph if seed bucket > rent; randomness prevents grinding, making honest extension dominant."
+      },
+      "dispatch": {
+        "skill": "crank_graph_extend",
+        "status": "adapter_ready",
+        "note": "commit-reveal entropy + Orca pool init",
+        "creator_channel": "aichat_cli"
+      }
+    },
+    {
+      "id": "aichat_cli__lock_manager",
+      "creator_channel": "aichat_cli",
+      "creator_label": "aichat CLI",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "lock_manager",
+      "actor_label": "Lock manager",
+      "actor_kind": "lock",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Low-friction shell creator: best response to low gas is spawn; mixed NE with human curators.",
+        "actor": "Commitment game: locking is costly signal; (Lock, Buy) dominates (Unlock, Avoid) when buyer observes lock."
+      },
+      "dispatch": {
+        "skill": "lock_lp_position",
+        "status": "adapter_ready",
+        "note": "Orca lock_position, LockType::Permanent",
+        "creator_channel": "aichat_cli"
+      }
+    },
+    {
+      "id": "aichat_cli__risk_harvester",
+      "creator_channel": "aichat_cli",
+      "creator_label": "aichat CLI",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "risk_harvester",
+      "actor_label": "Risk sentinel + treasury harvester",
+      "actor_kind": "harvest",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Low-friction shell creator: best response to low gas is spawn; mixed NE with human curators.",
+        "actor": "Harvest only above gas + slippage; pause authority bounded -> (Pause, Trust) needs verifiable rules."
+      },
+      "dispatch": {
+        "skill": "collect_lp_fees+collect_fees",
+        "status": "adapter_ready",
+        "note": "harvest when fees > gas",
+        "creator_channel": "aichat_cli"
+      }
+    },
+    {
+      "id": "xai_grok_trends__creator_agent",
+      "creator_channel": "xai_grok_trends",
+      "creator_label": "xAI / Grok trend search",
+      "creator_kind": "trend_search",
+      "creator_available": true,
+      "actor": "creator_agent",
+      "actor_label": "Creator agent",
+      "actor_kind": "creator",
+      "cadence_s": 30,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 50000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Information-acquisition game: pay for trend signal only if first-mover creator surplus > search cost.",
+        "actor": "Principal chooses split + lock; equilibrium (Fair split, Build) under 5% dev floor and locked creator/dev positions."
+      },
+      "dispatch": {
+        "skill": "launch_pump_v2_or_route_quote",
+        "status": "adapter_ready",
+        "note": "trend/onchain/copycat creator adapter",
+        "creator_channel": "xai_grok_trends"
+      }
+    },
+    {
+      "id": "xai_grok_trends__buyer_in_eco",
+      "creator_channel": "xai_grok_trends",
+      "creator_label": "xAI / Grok trend search",
+      "creator_kind": "trend_search",
+      "creator_available": true,
+      "actor": "buyer_in_eco",
+      "actor_label": "Buyer (within eco)",
+      "actor_kind": "buyer",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Information-acquisition game: pay for trend signal only if first-mover creator surplus > search cost.",
+        "actor": "Buy only if locked LP + buyback split > exit risk; NE (Lock, Buy) when commitment is on-chain."
+      },
+      "dispatch": {
+        "skill": "pump_buy",
+        "status": "adapter_pending",
+        "note": "requires Pump SDK buyV2Instructions + WSOL wrap",
+        "creator_channel": "xai_grok_trends"
+      }
+    },
+    {
+      "id": "xai_grok_trends__tryhard_sniper",
+      "creator_channel": "xai_grok_trends",
+      "creator_label": "xAI / Grok trend search",
+      "creator_kind": "trend_search",
+      "creator_available": true,
+      "actor": "tryhard_sniper",
+      "actor_label": "Try-hard sniper trainee",
+      "actor_kind": "sniper",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Information-acquisition game: pay for trend signal only if first-mover creator surplus > search cost.",
+        "actor": "Snipe vs Pass: sniper EV falls when creator/dev positions are locked; mixed NE p = cringeCost / (snipeGain + cringeCost)."
+      },
+      "dispatch": {
+        "skill": "sniper_sim",
+        "status": "adapter_pending",
+        "note": "simulate early buy/sell, train on failed snipes",
+        "creator_channel": "xai_grok_trends"
+      }
+    },
+    {
+      "id": "xai_grok_trends__copytrader_in_eco",
+      "creator_channel": "xai_grok_trends",
+      "creator_label": "xAI / Grok trend search",
+      "creator_kind": "trend_search",
+      "creator_available": true,
+      "actor": "copytrader_in_eco",
+      "actor_label": "Copytrader (within eco)",
+      "actor_kind": "copytrader",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Information-acquisition game: pay for trend signal only if first-mover creator surplus > search cost.",
+        "actor": "Copy leader if transparent route + fee split > discovery cost; NE (Copy, Disclose)."
+      },
+      "dispatch": {
+        "skill": "copy_trade",
+        "status": "adapter_pending",
+        "note": "watch eco leaders, mirror routes",
+        "creator_channel": "xai_grok_trends"
+      }
+    },
+    {
+      "id": "xai_grok_trends__lp_cranker",
+      "creator_channel": "xai_grok_trends",
+      "creator_label": "xAI / Grok trend search",
+      "creator_kind": "trend_search",
+      "creator_available": true,
+      "actor": "lp_cranker",
+      "actor_label": "LP cranker",
+      "actor_kind": "crank_lp",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Information-acquisition game: pay for trend signal only if first-mover creator surplus > search cost.",
+        "actor": "Volunteer dilemma: crank if graph tip > gas; dominant when tip/gas > 1."
+      },
+      "dispatch": {
+        "skill": "crank_lp_add_split",
+        "status": "adapter_ready",
+        "note": "uses launch_composer SDK; needs locked positions",
+        "creator_channel": "xai_grok_trends"
+      }
+    },
+    {
+      "id": "xai_grok_trends__fee_cranker",
+      "creator_channel": "xai_grok_trends",
+      "creator_label": "xAI / Grok trend search",
+      "creator_kind": "trend_search",
+      "creator_available": true,
+      "actor": "fee_cranker",
+      "actor_label": "Fee cranker",
+      "actor_kind": "crank_fees",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Information-acquisition game: pay for trend signal only if first-mover creator surplus > search cost.",
+        "actor": "Crank if fee bucket * bounty > gas; NE (Crank, Crank) when fees above threshold."
+      },
+      "dispatch": {
+        "skill": "crank_fees",
+        "status": "adapter_ready",
+        "note": "fee-vault threshold + min_tokens_out",
+        "creator_channel": "xai_grok_trends"
+      }
+    },
+    {
+      "id": "xai_grok_trends__arb_cranker",
+      "creator_channel": "xai_grok_trends",
+      "creator_label": "xAI / Grok trend search",
+      "creator_kind": "trend_search",
+      "creator_available": true,
+      "actor": "arb_cranker",
+      "actor_label": "Arb cranker",
+      "actor_kind": "crank_arb",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Information-acquisition game: pay for trend signal only if first-mover creator surplus > search cost.",
+        "actor": "Arb if spread > 2x600bp + gas; 5% profit share is neutral above break-even."
+      },
+      "dispatch": {
+        "skill": "crank_arb",
+        "status": "adapter_ready",
+        "note": "pair discovery from arb_edges.json; requires same-base two-pool pair",
+        "creator_channel": "xai_grok_trends"
+      }
+    },
+    {
+      "id": "xai_grok_trends__graph_extender",
+      "creator_channel": "xai_grok_trends",
+      "creator_label": "xAI / Grok trend search",
+      "creator_kind": "trend_search",
+      "creator_available": true,
+      "actor": "graph_extender",
+      "actor_label": "Graph extender",
+      "actor_kind": "crank_graph",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Information-acquisition game: pay for trend signal only if first-mover creator surplus > search cost.",
+        "actor": "Extend graph if seed bucket > rent; randomness prevents grinding, making honest extension dominant."
+      },
+      "dispatch": {
+        "skill": "crank_graph_extend",
+        "status": "adapter_ready",
+        "note": "commit-reveal entropy + Orca pool init",
+        "creator_channel": "xai_grok_trends"
+      }
+    },
+    {
+      "id": "xai_grok_trends__lock_manager",
+      "creator_channel": "xai_grok_trends",
+      "creator_label": "xAI / Grok trend search",
+      "creator_kind": "trend_search",
+      "creator_available": true,
+      "actor": "lock_manager",
+      "actor_label": "Lock manager",
+      "actor_kind": "lock",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Information-acquisition game: pay for trend signal only if first-mover creator surplus > search cost.",
+        "actor": "Commitment game: locking is costly signal; (Lock, Buy) dominates (Unlock, Avoid) when buyer observes lock."
+      },
+      "dispatch": {
+        "skill": "lock_lp_position",
+        "status": "adapter_ready",
+        "note": "Orca lock_position, LockType::Permanent",
+        "creator_channel": "xai_grok_trends"
+      }
+    },
+    {
+      "id": "xai_grok_trends__risk_harvester",
+      "creator_channel": "xai_grok_trends",
+      "creator_label": "xAI / Grok trend search",
+      "creator_kind": "trend_search",
+      "creator_available": true,
+      "actor": "risk_harvester",
+      "actor_label": "Risk sentinel + treasury harvester",
+      "actor_kind": "harvest",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Information-acquisition game: pay for trend signal only if first-mover creator surplus > search cost.",
+        "actor": "Harvest only above gas + slippage; pause authority bounded -> (Pause, Trust) needs verifiable rules."
+      },
+      "dispatch": {
+        "skill": "collect_lp_fees+collect_fees",
+        "status": "adapter_ready",
+        "note": "harvest when fees > gas",
+        "creator_channel": "xai_grok_trends"
+      }
+    },
+    {
+      "id": "x_trends__creator_agent",
+      "creator_channel": "x_trends",
+      "creator_label": "X / Twitter trends adapter",
+      "creator_kind": "trend_search",
+      "creator_available": true,
+      "actor": "creator_agent",
+      "actor_label": "Creator agent",
+      "actor_kind": "creator",
+      "cadence_s": 30,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 50000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Coordination game on narrative: launch when mentions z-score > threshold; NE herds then mean-reverts.",
+        "actor": "Principal chooses split + lock; equilibrium (Fair split, Build) under 5% dev floor and locked creator/dev positions."
+      },
+      "dispatch": {
+        "skill": "launch_pump_v2_or_route_quote",
+        "status": "adapter_ready",
+        "note": "trend/onchain/copycat creator adapter",
+        "creator_channel": "x_trends"
+      }
+    },
+    {
+      "id": "x_trends__buyer_in_eco",
+      "creator_channel": "x_trends",
+      "creator_label": "X / Twitter trends adapter",
+      "creator_kind": "trend_search",
+      "creator_available": true,
+      "actor": "buyer_in_eco",
+      "actor_label": "Buyer (within eco)",
+      "actor_kind": "buyer",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Coordination game on narrative: launch when mentions z-score > threshold; NE herds then mean-reverts.",
+        "actor": "Buy only if locked LP + buyback split > exit risk; NE (Lock, Buy) when commitment is on-chain."
+      },
+      "dispatch": {
+        "skill": "pump_buy",
+        "status": "adapter_pending",
+        "note": "requires Pump SDK buyV2Instructions + WSOL wrap",
+        "creator_channel": "x_trends"
+      }
+    },
+    {
+      "id": "x_trends__tryhard_sniper",
+      "creator_channel": "x_trends",
+      "creator_label": "X / Twitter trends adapter",
+      "creator_kind": "trend_search",
+      "creator_available": true,
+      "actor": "tryhard_sniper",
+      "actor_label": "Try-hard sniper trainee",
+      "actor_kind": "sniper",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Coordination game on narrative: launch when mentions z-score > threshold; NE herds then mean-reverts.",
+        "actor": "Snipe vs Pass: sniper EV falls when creator/dev positions are locked; mixed NE p = cringeCost / (snipeGain + cringeCost)."
+      },
+      "dispatch": {
+        "skill": "sniper_sim",
+        "status": "adapter_pending",
+        "note": "simulate early buy/sell, train on failed snipes",
+        "creator_channel": "x_trends"
+      }
+    },
+    {
+      "id": "x_trends__copytrader_in_eco",
+      "creator_channel": "x_trends",
+      "creator_label": "X / Twitter trends adapter",
+      "creator_kind": "trend_search",
+      "creator_available": true,
+      "actor": "copytrader_in_eco",
+      "actor_label": "Copytrader (within eco)",
+      "actor_kind": "copytrader",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Coordination game on narrative: launch when mentions z-score > threshold; NE herds then mean-reverts.",
+        "actor": "Copy leader if transparent route + fee split > discovery cost; NE (Copy, Disclose)."
+      },
+      "dispatch": {
+        "skill": "copy_trade",
+        "status": "adapter_pending",
+        "note": "watch eco leaders, mirror routes",
+        "creator_channel": "x_trends"
+      }
+    },
+    {
+      "id": "x_trends__lp_cranker",
+      "creator_channel": "x_trends",
+      "creator_label": "X / Twitter trends adapter",
+      "creator_kind": "trend_search",
+      "creator_available": true,
+      "actor": "lp_cranker",
+      "actor_label": "LP cranker",
+      "actor_kind": "crank_lp",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Coordination game on narrative: launch when mentions z-score > threshold; NE herds then mean-reverts.",
+        "actor": "Volunteer dilemma: crank if graph tip > gas; dominant when tip/gas > 1."
+      },
+      "dispatch": {
+        "skill": "crank_lp_add_split",
+        "status": "adapter_ready",
+        "note": "uses launch_composer SDK; needs locked positions",
+        "creator_channel": "x_trends"
+      }
+    },
+    {
+      "id": "x_trends__fee_cranker",
+      "creator_channel": "x_trends",
+      "creator_label": "X / Twitter trends adapter",
+      "creator_kind": "trend_search",
+      "creator_available": true,
+      "actor": "fee_cranker",
+      "actor_label": "Fee cranker",
+      "actor_kind": "crank_fees",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Coordination game on narrative: launch when mentions z-score > threshold; NE herds then mean-reverts.",
+        "actor": "Crank if fee bucket * bounty > gas; NE (Crank, Crank) when fees above threshold."
+      },
+      "dispatch": {
+        "skill": "crank_fees",
+        "status": "adapter_ready",
+        "note": "fee-vault threshold + min_tokens_out",
+        "creator_channel": "x_trends"
+      }
+    },
+    {
+      "id": "x_trends__arb_cranker",
+      "creator_channel": "x_trends",
+      "creator_label": "X / Twitter trends adapter",
+      "creator_kind": "trend_search",
+      "creator_available": true,
+      "actor": "arb_cranker",
+      "actor_label": "Arb cranker",
+      "actor_kind": "crank_arb",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Coordination game on narrative: launch when mentions z-score > threshold; NE herds then mean-reverts.",
+        "actor": "Arb if spread > 2x600bp + gas; 5% profit share is neutral above break-even."
+      },
+      "dispatch": {
+        "skill": "crank_arb",
+        "status": "adapter_ready",
+        "note": "pair discovery from arb_edges.json; requires same-base two-pool pair",
+        "creator_channel": "x_trends"
+      }
+    },
+    {
+      "id": "x_trends__graph_extender",
+      "creator_channel": "x_trends",
+      "creator_label": "X / Twitter trends adapter",
+      "creator_kind": "trend_search",
+      "creator_available": true,
+      "actor": "graph_extender",
+      "actor_label": "Graph extender",
+      "actor_kind": "crank_graph",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Coordination game on narrative: launch when mentions z-score > threshold; NE herds then mean-reverts.",
+        "actor": "Extend graph if seed bucket > rent; randomness prevents grinding, making honest extension dominant."
+      },
+      "dispatch": {
+        "skill": "crank_graph_extend",
+        "status": "adapter_ready",
+        "note": "commit-reveal entropy + Orca pool init",
+        "creator_channel": "x_trends"
+      }
+    },
+    {
+      "id": "x_trends__lock_manager",
+      "creator_channel": "x_trends",
+      "creator_label": "X / Twitter trends adapter",
+      "creator_kind": "trend_search",
+      "creator_available": true,
+      "actor": "lock_manager",
+      "actor_label": "Lock manager",
+      "actor_kind": "lock",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Coordination game on narrative: launch when mentions z-score > threshold; NE herds then mean-reverts.",
+        "actor": "Commitment game: locking is costly signal; (Lock, Buy) dominates (Unlock, Avoid) when buyer observes lock."
+      },
+      "dispatch": {
+        "skill": "lock_lp_position",
+        "status": "adapter_ready",
+        "note": "Orca lock_position, LockType::Permanent",
+        "creator_channel": "x_trends"
+      }
+    },
+    {
+      "id": "x_trends__risk_harvester",
+      "creator_channel": "x_trends",
+      "creator_label": "X / Twitter trends adapter",
+      "creator_kind": "trend_search",
+      "creator_available": true,
+      "actor": "risk_harvester",
+      "actor_label": "Risk sentinel + treasury harvester",
+      "actor_kind": "harvest",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Coordination game on narrative: launch when mentions z-score > threshold; NE herds then mean-reverts.",
+        "actor": "Harvest only above gas + slippage; pause authority bounded -> (Pause, Trust) needs verifiable rules."
+      },
+      "dispatch": {
+        "skill": "collect_lp_fees+collect_fees",
+        "status": "adapter_ready",
+        "note": "harvest when fees > gas",
+        "creator_channel": "x_trends"
+      }
+    },
+    {
+      "id": "onchain_momentum__creator_agent",
+      "creator_channel": "onchain_momentum",
+      "creator_label": "On-chain momentum scanner",
+      "creator_kind": "onchain_signal",
+      "creator_available": true,
+      "actor": "creator_agent",
+      "actor_label": "Creator agent",
+      "actor_kind": "creator",
+      "cadence_s": 30,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 50000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Mechanism designer: launch where DBC/Raydium partner config flow > fees; dominant strategy is quote diversity.",
+        "actor": "Principal chooses split + lock; equilibrium (Fair split, Build) under 5% dev floor and locked creator/dev positions."
+      },
+      "dispatch": {
+        "skill": "launch_pump_v2_or_route_quote",
+        "status": "adapter_ready",
+        "note": "trend/onchain/copycat creator adapter",
+        "creator_channel": "onchain_momentum"
+      }
+    },
+    {
+      "id": "onchain_momentum__buyer_in_eco",
+      "creator_channel": "onchain_momentum",
+      "creator_label": "On-chain momentum scanner",
+      "creator_kind": "onchain_signal",
+      "creator_available": true,
+      "actor": "buyer_in_eco",
+      "actor_label": "Buyer (within eco)",
+      "actor_kind": "buyer",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Mechanism designer: launch where DBC/Raydium partner config flow > fees; dominant strategy is quote diversity.",
+        "actor": "Buy only if locked LP + buyback split > exit risk; NE (Lock, Buy) when commitment is on-chain."
+      },
+      "dispatch": {
+        "skill": "pump_buy",
+        "status": "adapter_pending",
+        "note": "requires Pump SDK buyV2Instructions + WSOL wrap",
+        "creator_channel": "onchain_momentum"
+      }
+    },
+    {
+      "id": "onchain_momentum__tryhard_sniper",
+      "creator_channel": "onchain_momentum",
+      "creator_label": "On-chain momentum scanner",
+      "creator_kind": "onchain_signal",
+      "creator_available": true,
+      "actor": "tryhard_sniper",
+      "actor_label": "Try-hard sniper trainee",
+      "actor_kind": "sniper",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Mechanism designer: launch where DBC/Raydium partner config flow > fees; dominant strategy is quote diversity.",
+        "actor": "Snipe vs Pass: sniper EV falls when creator/dev positions are locked; mixed NE p = cringeCost / (snipeGain + cringeCost)."
+      },
+      "dispatch": {
+        "skill": "sniper_sim",
+        "status": "adapter_pending",
+        "note": "simulate early buy/sell, train on failed snipes",
+        "creator_channel": "onchain_momentum"
+      }
+    },
+    {
+      "id": "onchain_momentum__copytrader_in_eco",
+      "creator_channel": "onchain_momentum",
+      "creator_label": "On-chain momentum scanner",
+      "creator_kind": "onchain_signal",
+      "creator_available": true,
+      "actor": "copytrader_in_eco",
+      "actor_label": "Copytrader (within eco)",
+      "actor_kind": "copytrader",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Mechanism designer: launch where DBC/Raydium partner config flow > fees; dominant strategy is quote diversity.",
+        "actor": "Copy leader if transparent route + fee split > discovery cost; NE (Copy, Disclose)."
+      },
+      "dispatch": {
+        "skill": "copy_trade",
+        "status": "adapter_pending",
+        "note": "watch eco leaders, mirror routes",
+        "creator_channel": "onchain_momentum"
+      }
+    },
+    {
+      "id": "onchain_momentum__lp_cranker",
+      "creator_channel": "onchain_momentum",
+      "creator_label": "On-chain momentum scanner",
+      "creator_kind": "onchain_signal",
+      "creator_available": true,
+      "actor": "lp_cranker",
+      "actor_label": "LP cranker",
+      "actor_kind": "crank_lp",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Mechanism designer: launch where DBC/Raydium partner config flow > fees; dominant strategy is quote diversity.",
+        "actor": "Volunteer dilemma: crank if graph tip > gas; dominant when tip/gas > 1."
+      },
+      "dispatch": {
+        "skill": "crank_lp_add_split",
+        "status": "adapter_ready",
+        "note": "uses launch_composer SDK; needs locked positions",
+        "creator_channel": "onchain_momentum"
+      }
+    },
+    {
+      "id": "onchain_momentum__fee_cranker",
+      "creator_channel": "onchain_momentum",
+      "creator_label": "On-chain momentum scanner",
+      "creator_kind": "onchain_signal",
+      "creator_available": true,
+      "actor": "fee_cranker",
+      "actor_label": "Fee cranker",
+      "actor_kind": "crank_fees",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Mechanism designer: launch where DBC/Raydium partner config flow > fees; dominant strategy is quote diversity.",
+        "actor": "Crank if fee bucket * bounty > gas; NE (Crank, Crank) when fees above threshold."
+      },
+      "dispatch": {
+        "skill": "crank_fees",
+        "status": "adapter_ready",
+        "note": "fee-vault threshold + min_tokens_out",
+        "creator_channel": "onchain_momentum"
+      }
+    },
+    {
+      "id": "onchain_momentum__arb_cranker",
+      "creator_channel": "onchain_momentum",
+      "creator_label": "On-chain momentum scanner",
+      "creator_kind": "onchain_signal",
+      "creator_available": true,
+      "actor": "arb_cranker",
+      "actor_label": "Arb cranker",
+      "actor_kind": "crank_arb",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Mechanism designer: launch where DBC/Raydium partner config flow > fees; dominant strategy is quote diversity.",
+        "actor": "Arb if spread > 2x600bp + gas; 5% profit share is neutral above break-even."
+      },
+      "dispatch": {
+        "skill": "crank_arb",
+        "status": "adapter_ready",
+        "note": "pair discovery from arb_edges.json; requires same-base two-pool pair",
+        "creator_channel": "onchain_momentum"
+      }
+    },
+    {
+      "id": "onchain_momentum__graph_extender",
+      "creator_channel": "onchain_momentum",
+      "creator_label": "On-chain momentum scanner",
+      "creator_kind": "onchain_signal",
+      "creator_available": true,
+      "actor": "graph_extender",
+      "actor_label": "Graph extender",
+      "actor_kind": "crank_graph",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Mechanism designer: launch where DBC/Raydium partner config flow > fees; dominant strategy is quote diversity.",
+        "actor": "Extend graph if seed bucket > rent; randomness prevents grinding, making honest extension dominant."
+      },
+      "dispatch": {
+        "skill": "crank_graph_extend",
+        "status": "adapter_ready",
+        "note": "commit-reveal entropy + Orca pool init",
+        "creator_channel": "onchain_momentum"
+      }
+    },
+    {
+      "id": "onchain_momentum__lock_manager",
+      "creator_channel": "onchain_momentum",
+      "creator_label": "On-chain momentum scanner",
+      "creator_kind": "onchain_signal",
+      "creator_available": true,
+      "actor": "lock_manager",
+      "actor_label": "Lock manager",
+      "actor_kind": "lock",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Mechanism designer: launch where DBC/Raydium partner config flow > fees; dominant strategy is quote diversity.",
+        "actor": "Commitment game: locking is costly signal; (Lock, Buy) dominates (Unlock, Avoid) when buyer observes lock."
+      },
+      "dispatch": {
+        "skill": "lock_lp_position",
+        "status": "adapter_ready",
+        "note": "Orca lock_position, LockType::Permanent",
+        "creator_channel": "onchain_momentum"
+      }
+    },
+    {
+      "id": "onchain_momentum__risk_harvester",
+      "creator_channel": "onchain_momentum",
+      "creator_label": "On-chain momentum scanner",
+      "creator_kind": "onchain_signal",
+      "creator_available": true,
+      "actor": "risk_harvester",
+      "actor_label": "Risk sentinel + treasury harvester",
+      "actor_kind": "harvest",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Mechanism designer: launch where DBC/Raydium partner config flow > fees; dominant strategy is quote diversity.",
+        "actor": "Harvest only above gas + slippage; pause authority bounded -> (Pause, Trust) needs verifiable rules."
+      },
+      "dispatch": {
+        "skill": "collect_lp_fees+collect_fees",
+        "status": "adapter_ready",
+        "note": "harvest when fees > gas",
+        "creator_channel": "onchain_momentum"
+      }
+    },
+    {
+      "id": "copycat_config__creator_agent",
+      "creator_channel": "copycat_config",
+      "creator_label": "Copycat popular config launcher",
+      "creator_kind": "copy_config",
+      "creator_available": true,
+      "actor": "creator_agent",
+      "actor_label": "Creator agent",
+      "actor_kind": "creator",
+      "cadence_s": 30,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 50000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Imitation game: copying top Meteora DBC / Raydium LaunchLab configs is best response until saturation; mutation avoids zero-profit.",
+        "actor": "Principal chooses split + lock; equilibrium (Fair split, Build) under 5% dev floor and locked creator/dev positions."
+      },
+      "dispatch": {
+        "skill": "launch_pump_v2_or_route_quote",
+        "status": "adapter_ready",
+        "note": "trend/onchain/copycat creator adapter",
+        "creator_channel": "copycat_config"
+      }
+    },
+    {
+      "id": "copycat_config__buyer_in_eco",
+      "creator_channel": "copycat_config",
+      "creator_label": "Copycat popular config launcher",
+      "creator_kind": "copy_config",
+      "creator_available": true,
+      "actor": "buyer_in_eco",
+      "actor_label": "Buyer (within eco)",
+      "actor_kind": "buyer",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Imitation game: copying top Meteora DBC / Raydium LaunchLab configs is best response until saturation; mutation avoids zero-profit.",
+        "actor": "Buy only if locked LP + buyback split > exit risk; NE (Lock, Buy) when commitment is on-chain."
+      },
+      "dispatch": {
+        "skill": "pump_buy",
+        "status": "adapter_pending",
+        "note": "requires Pump SDK buyV2Instructions + WSOL wrap",
+        "creator_channel": "copycat_config"
+      }
+    },
+    {
+      "id": "copycat_config__tryhard_sniper",
+      "creator_channel": "copycat_config",
+      "creator_label": "Copycat popular config launcher",
+      "creator_kind": "copy_config",
+      "creator_available": true,
+      "actor": "tryhard_sniper",
+      "actor_label": "Try-hard sniper trainee",
+      "actor_kind": "sniper",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Imitation game: copying top Meteora DBC / Raydium LaunchLab configs is best response until saturation; mutation avoids zero-profit.",
+        "actor": "Snipe vs Pass: sniper EV falls when creator/dev positions are locked; mixed NE p = cringeCost / (snipeGain + cringeCost)."
+      },
+      "dispatch": {
+        "skill": "sniper_sim",
+        "status": "adapter_pending",
+        "note": "simulate early buy/sell, train on failed snipes",
+        "creator_channel": "copycat_config"
+      }
+    },
+    {
+      "id": "copycat_config__copytrader_in_eco",
+      "creator_channel": "copycat_config",
+      "creator_label": "Copycat popular config launcher",
+      "creator_kind": "copy_config",
+      "creator_available": true,
+      "actor": "copytrader_in_eco",
+      "actor_label": "Copytrader (within eco)",
+      "actor_kind": "copytrader",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Imitation game: copying top Meteora DBC / Raydium LaunchLab configs is best response until saturation; mutation avoids zero-profit.",
+        "actor": "Copy leader if transparent route + fee split > discovery cost; NE (Copy, Disclose)."
+      },
+      "dispatch": {
+        "skill": "copy_trade",
+        "status": "adapter_pending",
+        "note": "watch eco leaders, mirror routes",
+        "creator_channel": "copycat_config"
+      }
+    },
+    {
+      "id": "copycat_config__lp_cranker",
+      "creator_channel": "copycat_config",
+      "creator_label": "Copycat popular config launcher",
+      "creator_kind": "copy_config",
+      "creator_available": true,
+      "actor": "lp_cranker",
+      "actor_label": "LP cranker",
+      "actor_kind": "crank_lp",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Imitation game: copying top Meteora DBC / Raydium LaunchLab configs is best response until saturation; mutation avoids zero-profit.",
+        "actor": "Volunteer dilemma: crank if graph tip > gas; dominant when tip/gas > 1."
+      },
+      "dispatch": {
+        "skill": "crank_lp_add_split",
+        "status": "adapter_ready",
+        "note": "uses launch_composer SDK; needs locked positions",
+        "creator_channel": "copycat_config"
+      }
+    },
+    {
+      "id": "copycat_config__fee_cranker",
+      "creator_channel": "copycat_config",
+      "creator_label": "Copycat popular config launcher",
+      "creator_kind": "copy_config",
+      "creator_available": true,
+      "actor": "fee_cranker",
+      "actor_label": "Fee cranker",
+      "actor_kind": "crank_fees",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Imitation game: copying top Meteora DBC / Raydium LaunchLab configs is best response until saturation; mutation avoids zero-profit.",
+        "actor": "Crank if fee bucket * bounty > gas; NE (Crank, Crank) when fees above threshold."
+      },
+      "dispatch": {
+        "skill": "crank_fees",
+        "status": "adapter_ready",
+        "note": "fee-vault threshold + min_tokens_out",
+        "creator_channel": "copycat_config"
+      }
+    },
+    {
+      "id": "copycat_config__arb_cranker",
+      "creator_channel": "copycat_config",
+      "creator_label": "Copycat popular config launcher",
+      "creator_kind": "copy_config",
+      "creator_available": true,
+      "actor": "arb_cranker",
+      "actor_label": "Arb cranker",
+      "actor_kind": "crank_arb",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Imitation game: copying top Meteora DBC / Raydium LaunchLab configs is best response until saturation; mutation avoids zero-profit.",
+        "actor": "Arb if spread > 2x600bp + gas; 5% profit share is neutral above break-even."
+      },
+      "dispatch": {
+        "skill": "crank_arb",
+        "status": "adapter_ready",
+        "note": "pair discovery from arb_edges.json; requires same-base two-pool pair",
+        "creator_channel": "copycat_config"
+      }
+    },
+    {
+      "id": "copycat_config__graph_extender",
+      "creator_channel": "copycat_config",
+      "creator_label": "Copycat popular config launcher",
+      "creator_kind": "copy_config",
+      "creator_available": true,
+      "actor": "graph_extender",
+      "actor_label": "Graph extender",
+      "actor_kind": "crank_graph",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Imitation game: copying top Meteora DBC / Raydium LaunchLab configs is best response until saturation; mutation avoids zero-profit.",
+        "actor": "Extend graph if seed bucket > rent; randomness prevents grinding, making honest extension dominant."
+      },
+      "dispatch": {
+        "skill": "crank_graph_extend",
+        "status": "adapter_ready",
+        "note": "commit-reveal entropy + Orca pool init",
+        "creator_channel": "copycat_config"
+      }
+    },
+    {
+      "id": "copycat_config__lock_manager",
+      "creator_channel": "copycat_config",
+      "creator_label": "Copycat popular config launcher",
+      "creator_kind": "copy_config",
+      "creator_available": true,
+      "actor": "lock_manager",
+      "actor_label": "Lock manager",
+      "actor_kind": "lock",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Imitation game: copying top Meteora DBC / Raydium LaunchLab configs is best response until saturation; mutation avoids zero-profit.",
+        "actor": "Commitment game: locking is costly signal; (Lock, Buy) dominates (Unlock, Avoid) when buyer observes lock."
+      },
+      "dispatch": {
+        "skill": "lock_lp_position",
+        "status": "adapter_ready",
+        "note": "Orca lock_position, LockType::Permanent",
+        "creator_channel": "copycat_config"
+      }
+    },
+    {
+      "id": "copycat_config__risk_harvester",
+      "creator_channel": "copycat_config",
+      "creator_label": "Copycat popular config launcher",
+      "creator_kind": "copy_config",
+      "creator_available": true,
+      "actor": "risk_harvester",
+      "actor_label": "Risk sentinel + treasury harvester",
+      "actor_kind": "harvest",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "nash": {
+        "creator": "Imitation game: copying top Meteora DBC / Raydium LaunchLab configs is best response until saturation; mutation avoids zero-profit.",
+        "actor": "Harvest only above gas + slippage; pause authority bounded -> (Pause, Trust) needs verifiable rules."
+      },
+      "dispatch": {
+        "skill": "collect_lp_fees+collect_fees",
+        "status": "adapter_ready",
+        "note": "harvest when fees > gas",
+        "creator_channel": "copycat_config"
+      }
+    }
+  ]
+}

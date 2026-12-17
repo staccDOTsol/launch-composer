@@ -1,0 +1,22 @@
+{
+  "name": "Kingmaker Wif",
+  "symbol": "KMWIF",
+  "description": "Mainnet UAT launch KMWIF with generated metadata and locked creator/dev LP",
+  "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNDcwIj48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjQ3MCIgZmlsbD0iIzA4MDkwYyIvPjxjaXJjbGUgY3g9IjY0MCIgY3k9IjkwIiByPSIxNTAiIGZpbGw9IiM0OGU2ZmYiIG9wYWNpdHk9Ii4yNSIvPjx0ZXh0IHg9IjQ2IiB5PSIxMjAiIGZpbGw9IiNmZmYiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjAiPnRvcm8gY29tcG9zZSDCtyBtYWlubmV0IFVBVCBhc3NldDwvdGV4dD48dGV4dCB4PSI0NiIgeT0iMjMwIiBmaWxsPSIjZmZmIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSI5MiI+JEtNV0lGPC90ZXh0Pjx0ZXh0IHg9IjQ4IiB5PSIyOTAiIGZpbGw9IiM0OGU2ZmYiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMzAiPktpbmdtYWtlciBXaWY8L3RleHQ+PHRleHQgeD0iNDgiIHk9IjM1MCIgZmlsbD0iI2I4ZmYzZCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIyMiI+cXVvdGUgQ2FmTkpEQ0XigKYgwrcgY3JlYXRvciszMzFuIGxvY2tlZCBMUDwvdGV4dD48L3N2Zz4=",
+  "external_url": "https://torosol.fun/explore",
+  "attributes": [
+    {
+      "trait_type": "launchpad",
+      "value": "pump.fun create_v2 / orca kingmaker"
+    },
+    {
+      "trait_type": "quote",
+      "value": "CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump"
+    },
+    {
+      "trait_type": "dev_331n_lp_share_bps",
+      "value": 500
+    }
+  ],
+  "generated_at": "2026-12-17T16:37:10.485Z"
+}

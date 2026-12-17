@@ -1,0 +1,60 @@
+{
+  "ts": "2026-12-17T17:14:38.981Z",
+  "rpc": "https://api.mainnet-beta.solana.com",
+  "armed": false,
+  "edges": [
+    {
+      "edge": "5AtKrTeyr3vX3KCs3ZXzgBDiJuoMnBzhmSCBHqjZq6i5",
+      "baseMint": "EQTeAnawDv8NbYNHnm3KDYs3qU36Xux8GwBimS7WL2AJ",
+      "quoteMint": "Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt",
+      "pool": "3mkDuoLAHDGbdUz7kewB2CxD3mgovAWz8G2pJzKVdeyS",
+      "tick": 803,
+      "ts": 64,
+      "liquidity": "35020868",
+      "priceRaw": 1.0836568878186927,
+      "quoteReserve": 10385287,
+      "seedBps": 970,
+      "lpAdds": 2
+    },
+    {
+      "edge": "6oGweFKzarhEx3pfamp7dZbdmaMra7ybvtX6qLFJQzwr",
+      "baseMint": "4NwYP7vqniMFqPYWYW7sygySMHRVWHvpBLx4nmCrCGG5",
+      "quoteMint": "CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump",
+      "pool": "J76dJQ19ybdXNpUJjavyR8PAkPej1m8NCduw83omchgx",
+      "tick": 1071,
+      "ts": 64,
+      "liquidity": "111002097",
+      "priceRaw": 1.113117852823316,
+      "quoteReserve": 72971697,
+      "seedBps": 970,
+      "lpAdds": 2
+    },
+    {
+      "edge": "6y7bqipKbZKkiw1Bg1Sxo9JFfi4g1Es6iCVtErDrjVtz",
+      "baseMint": "EUDF6hadrHg4J1vDUGoEzC7H5iNfkvpi1aFSonGrK7qH",
+      "quoteMint": "Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt",
+      "pool": "873WuVaFveMp29FD1aNZvTokUoQc7Z6m959yieuYnJDw",
+      "tick": 0,
+      "ts": 64,
+      "liquidity": "0",
+      "priceRaw": 1,
+      "quoteReserve": 4753485,
+      "seedBps": 970,
+      "lpAdds": 0
+    },
+    {
+      "edge": "HM3g1mpkgait1At3Gqw2yZyMKFm7sJuxVkBtnLnbhaaV",
+      "baseMint": "5bcdjo5D7WNZEkimghopetLNtRDy1gMQS9jH7P6w9HY2",
+      "quoteMint": "CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump",
+      "pool": "88K7q7FqBRQDy7h1KfkETFyZSWswzJSbbJ39oEe2B8nK",
+      "tick": 1071,
+      "ts": 64,
+      "liquidity": "111002097",
+      "priceRaw": 1.113117852823316,
+      "quoteReserve": 49878037,
+      "seedBps": 970,
+      "lpAdds": 2
+    }
+  ],
+  "pairs": []
+}

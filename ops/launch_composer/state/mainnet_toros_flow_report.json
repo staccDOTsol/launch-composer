@@ -1,0 +1,86 @@
+{
+  "ts": "2026-12-17T17:09:00.655Z",
+  "passed": 8,
+  "failed": 3,
+  "results": [
+    {
+      "id": "T-01 fund toroSOL GraphVault from vault (5% T22 fee)",
+      "ok": true,
+      "detail": "already funded gvAta=44458425 (T-01 prior run)"
+    },
+    {
+      "id": "T-02 launch_route_quote(TOROSOL 9dp) + set_lp_shares 1500/700",
+      "ok": true,
+      "detail": "mint=EQTeAnaw route=AXR1SJjU quote=Gmd2K22W dec=9"
+    },
+    {
+      "id": "T-03 commit + reveal 3 entropy requests",
+      "ok": true,
+      "detail": "3 REVEALED"
+    },
+    {
+      "id": "T-04 crank_graph_extend REAL Orca Kingmaker pool quoted in toroSOL + edge",
+      "ok": true,
+      "detail": "pool=3mkDuoLA mintA=EQTeA poolQuoteVault=0 (seed=4312467) edge=5AtKrTey"
+    },
+    {
+      "id": "T-05 open 3 real Orca toroSOL-quoted positions (graph/creator/dev PDA)",
+      "ok": true,
+      "detail": "graph=5UREiHoB creator=HJzqk2PU dev=5j4XvPAS"
+    },
+    {
+      "id": "T-06 create LUT",
+      "ok": true,
+      "detail": "lut=24AnjMo3 n=37"
+    },
+    {
+      "id": "T-07 crank_lp_add_split (toroSOL quote, 5% T22 fee accounted) shares 1500/700/7800",
+      "ok": true,
+      "detail": "sig=3aSpE8EPiu shares=6240000/1200000/560000 gvSpent=8400000 liqs=18210857/3502086/1634305"
+    },
+    {
+      "id": "T-08 lock creator + dev 331n positions (real Orca LockConfig, frozen)",
+      "ok": false,
+      "detail": "Cannot read properties of undefined (reading 'toString')"
+    },
+    {
+      "id": "T-09 second crank_lp_add_split into LOCKED positions (toroSOL quote)",
+      "ok": true,
+      "detail": "sig=5R73kGDU8e creatorLocked+=1751042 devLocked+=817151"
+    },
+    {
+      "id": "T-10 real Orca swap generates toroSOL fees; collect_lp_fees pays creator, 331n, GraphVault",
+      "ok": false,
+      "detail": "kind 2 toro delta 0"
+    },
+    {
+      "id": "T-11 crank_fees ven=ORCA toroSOL quote: real buyback swap + base burn + splits",
+      "ok": false,
+      "detail": "fee vault not zero"
+    }
+  ],
+  "launch": {
+    "baseMint": "EQTeAnawDv8NbYNHnm3KDYs3qU36Xux8GwBimS7WL2AJ",
+    "route": "AXR1SJjUNXrjrpijQLbgCPTCErodBr9NKkDa7yDXrdHt",
+    "pool": "3mkDuoLAHDGbdUz7kewB2CxD3mgovAWz8G2pJzKVdeyS",
+    "edge": "5AtKrTeyr3vX3KCs3ZXzgBDiJuoMnBzhmSCBHqjZq6i5",
+    "creator": "66ZGhK2bhGPrMW5QJz41FqBQ3SYSSwYKYtMxfxBoAeXx",
+    "positions": {
+      "graph": {
+        "position": "5UREiHoBxy6okwnRmrTa8XUYpA5BZ8gtDErbR7WDRymB",
+        "token": "4R6116gYsdA4TANtaQx4FdkNpjz7DVEJcRxc1zqy3RuP",
+        "lockConfig": "DmVdGjJEqNqoPmZKWu6MX5fosHySnZErzLpjwyXTV3vp"
+      },
+      "creator": {
+        "position": "HJzqk2PUfB4nsp2WNKqpgevtpjbizTyeRn5PXwgBUJnc",
+        "token": "9aVeyMU2jeVJiz9XSD2DtCAd3wc9yML6471LAAiBmYEJ",
+        "lockConfig": "8vzLxj9TuoUMZHZ4rDpamMsKtPa7jYgvtEAHJ4P1cWG8"
+      },
+      "dev": {
+        "position": "5j4XvPASt1HpdUFaa9pCSgHbLXe99mSEothmE8b9iD3k",
+        "token": "68jnbtHrWu6xG87vPf5aL1dZJwuK1xMgHpQmvZGQAujL",
+        "lockConfig": "7zbaBks29vGWiwg9NYDStk3LLj63JDnTWcBbAaR7EBUW"
+      }
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "ts": "2026-12-17T16:36:51.653Z",
+  "phase": 2,
+  "passed": 23,
+  "failed": 0,
+  "results": [
+    {
+      "id": "B00",
+      "name": "launch route for real Orca primary/secondary pools",
+      "ok": true,
+      "detail": "base=2RmLQEVs"
+    },
+    {
+      "id": "B01",
+      "name": "bless_orca_pool primary: REAL Orca initialize_pool_v2 under Kingmaker ts=64 central quote",
+      "ok": true,
+      "detail": "pool=Hc6RUdyF feeRate=60000 (600bps) vaultA=9JVCxpj3"
+    },
+    {
+      "id": "B02",
+      "name": "adversarial: duplicate primary bless rejected before CPI",
+      "ok": true,
+      "detail": "custom=6005"
+    },
+    {
+      "id": "B03",
+      "name": "bless_orca_pool secondary: REAL Orca pool under Kingmaker with toroSOL quote",
+      "ok": true,
+      "detail": "pool=HKoixwUP"
+    },
+    {
+      "id": "B04",
+      "name": "adversarial: duplicate secondary bless rejected",
+      "ok": true,
+      "detail": "custom=6005"
+    },
+    {
+      "id": "B05",
+      "name": "adversarial: secondary before primary rejected (NotBlessed)",
+      "ok": true,
+      "detail": "custom=6010"
+    },
+    {
+      "id": "B06",
+      "name": "adversarial: bless_orca_pool random orca_config rejected InvalidProgram",
+      "ok": true,
+      "detail": "custom=6025"
+    },
+    {
+      "id": "B07",
+      "name": "adversarial: bless_orca_pool tick_spacing=0 rejected",
+      "ok": true,
+      "detail": "custom=6003"
+    },
+    {
+      "id": "B08",
+      "name": "adversarial: bless_orca_pool slot_kind=2 rejected",
+      "ok": true,
+      "detail": "custom=6005"
+    },
+    {
+      "id": "B09",
+      "name": "adversarial: Kingmaker ts=32 (missing fee tier) reaches REAL Orca CPI and fails safely",
+      "ok": true,
+      "detail": "orca invoked and rejected: Program GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68 failed: custom program error: 0xbc4"
+    },
+    {
+      "id": "GE00",
+      "name": "committed+revealed 5 entropy requests across slots",
+      "ok": true,
+      "detail": "idx0,idx1,idx2,idx3"
+    },
+    {
+      "id": "GE01",
+      "name": "crank_graph_extend real Orca pool (r0&3=0 -> ts=512)",
+      "ok": true,
+      "detail": "pool=Mu1fWyAP ts=512 seedBps=971 seed=9710000 tip=485500"
+    },
+    {
+      "id": "GE02",
+      "name": "crank_graph_extend real Orca pool (r0&3=1 -> ts=256)",
+      "ok": true,
+      "detail": "pool=BBuqVQ7w ts=256 seedBps=972 seed=8728997 tip=436449"
+    },
+    {
+      "id": "GE03",
+      "name": "crank_graph_extend real Orca pool (r0&3=2 -> ts=128)",
+      "ok": true,
+      "detail": "pool=9gJR6CUX ts=128 seedBps=969 seed=7813924 tip=390696"
+    },
+    {
+      "id": "GE04",
+      "name": "crank_graph_extend real Orca pool (r0&3=3 -> ts=64)",
+      "ok": true,
+      "detail": "pool=DwZhUoFN ts=64 seedBps=970 seed=7026140 tip=351307"
+    },
+    {
+      "id": "GE10",
+      "name": "adversarial: replay consumed randomness rejected RandomnessUsed",
+      "ok": true,
+      "detail": "custom=6014"
+    },
+    {
+      "id": "GE11",
+      "name": "adversarial: unnamed Orca config rejected InvalidProgram before CPI",
+      "ok": true,
+      "detail": "custom=6025"
+    },
+    {
+      "id": "GE12",
+      "name": "adversarial: min_seed_bps < 100 rejected",
+      "ok": true,
+      "detail": "custom=6003"
+    },
+    {
+      "id": "GE13",
+      "name": "adversarial: max_seed_bps > 3000 rejected",
+      "ok": true,
+      "detail": "custom=6003"
+    },
+    {
+      "id": "GE14",
+      "name": "adversarial: commit-reveal committed but NOT revealed in same tx rejected RandomnessNotReady",
+      "ok": true,
+      "detail": "custom=6013"
+    },
+    {
+      "id": "GE15",
+      "name": "adversarial: Switchboard committed but NOT fulfilled rejected VrfNotFulfilled",
+      "ok": true,
+      "detail": "custom=6016"
+    },
+    {
+      "id": "GE16",
+      "name": "adversarial: insufficient graph vault balance rejected InsufficientGraphVault",
+      "ok": true,
+      "detail": "custom=6026"
+    },
+    {
+      "id": "GE17",
+      "name": "adversarial: paused composer blocks crank_graph_extend",
+      "ok": true,
+      "detail": "custom=6009"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "ts": "2026-12-17T16:37:32.583Z",
+  "rpc": "https://solana-rpc.publicnode.com",
+  "programId": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68",
+  "passed": 11,
+  "failed": 0,
+  "results": [
+    {
+      "id": "M01 fund 5 separate players",
+      "ok": true,
+      "detail": "creatorA=66ZGhK2b creatorB=2nTkmLr9 buyer=EHJxwcHd seller=CGcisAfi cranker=9PG3e2uK"
+    },
+    {
+      "id": "M02 init_config mainnet (vault authority/treasury)",
+      "ok": true,
+      "detail": "cfg=Fi7cn7mi authority=iyS2ASZV"
+    },
+    {
+      "id": "M10 launch_route+set_lp_shares [creatorA SENDIT quote=CENTRAL CafN]",
+      "ok": true,
+      "detail": "mint=A7X3K4Kg route=5UmWUYiT lp=1500/700 metadata=SENDIT.json"
+    },
+    {
+      "id": "M11 launch_route+set_lp_shares [creatorB METCAT quote=CENTRAL CafN]",
+      "ok": true,
+      "detail": "mint=BjsxsPv5 route=A1uNyrS7 lp=1000/500 metadata=METCAT.json"
+    },
+    {
+      "id": "M12 launch_route+set_lp_shares [buyer KMWIF quote=CENTRAL CafN]",
+      "ok": true,
+      "detail": "mint=6kcLRRrC route=BpKy3YR4 lp=2000/800 metadata=KMWIF.json"
+    },
+    {
+      "id": "M13 launch_route+set_lp_shares [seller CHADQ quote=toroSOL Gmd2]",
+      "ok": true,
+      "detail": "mint=4rjGgiQm route=8kzah2gT lp=1200/500 metadata=CHADQ.json"
+    },
+    {
+      "id": "M14 launch_route+set_lp_shares [cranker GNOME quote=CENTRAL CafN]",
+      "ok": true,
+      "detail": "mint=GvoLkmDt route=22AorZ1c lp=2500/1000 metadata=GNOME.json"
+    },
+    {
+      "id": "M20 bless_orca_pool primary REAL Orca mainnet (Kingmaker 600bp ts=64)",
+      "ok": true,
+      "detail": "pool=4KD2XHuV feeRate=60000 (600bps)"
+    },
+    {
+      "id": "M21 bless_orca_pool secondary REAL Orca mainnet (toroSOL quote)",
+      "ok": true,
+      "detail": "pool=ASGRN9rB quote=toroSOL"
+    },
+    {
+      "id": "M22 init_graph_vault central + toroSOL on mainnet",
+      "ok": true,
+      "detail": "gvCentral=7fhGc569 gvToroSOL=DEDDj4ht"
+    },
+    {
+      "id": "M23 commit-reveal randomness mainnet (later-slot reveal)",
+      "ok": true,
+      "detail": "request=HM8bvRz7 created=482675182 revealed=482675191 state=REVEALED"
+    }
+  ],
+  "launches": [
+    {
+      "sym": "SENDIT",
+      "mint": "A7X3K4KgByXagN4oN1WMhJkjqpuiUm9whRWM1TGKzdA2",
+      "route": "5UmWUYiTQV4ENdNcwhvnpBim21VkEJGBDdhy78hg6eci",
+      "creator": "66ZGhK2bhGPrMW5QJz41FqBQ3SYSSwYKYtMxfxBoAeXx"
+    },
+    {
+      "sym": "METCAT",
+      "mint": "BjsxsPv5JDRpBH9JEcjPb5Jfg6zn6jg7CMtwACY8Wzna",
+      "route": "A1uNyrS7PrMK8uWmxy4vHwPfiCT9EhSr8mBDagaBxmCr",
+      "creator": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR"
+    },
+    {
+      "sym": "KMWIF",
+      "mint": "6kcLRRrCwgTbQhyQZ4kuHuzaTYZuw9Qf6AjhcdzueCtn",
+      "route": "BpKy3YR42mGRzi4xdNb2AjahT2sqGALmxWbNhCNepsCy",
+      "creator": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+    },
+    {
+      "sym": "CHADQ",
+      "mint": "4rjGgiQmJ8n9hxNerrWwSRveAFJYyrPKf1UyjryAVv2h",
+      "route": "8kzah2gTyJg6xzkrtj2PYrSC2pC4JHxojMEEQTa6nY7X",
+      "creator": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq"
+    },
+    {
+      "sym": "GNOME",
+      "mint": "GvoLkmDtHidsFmRDUsxpW566cenNQfvyjd6dY1qb2w5",
+      "route": "22AorZ1c2Y576HwPvuYcvXLxwUe2b245mqbu7j7bvCKV",
+      "creator": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+    }
+  ],
+  "pools": {
+    "primary": "4KD2XHuVfiv44kSeawBpVo4ryTnsMcd8eGn36qV1fUXU",
+    "secondary": "ASGRN9rB89gYNGX4AkCZfu8viQQ8kdcjPvxUTW1Fmaq9"
+  }
+}

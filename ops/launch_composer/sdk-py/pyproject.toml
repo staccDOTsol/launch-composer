@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "launch-composer-sdk"
+version = "0.1.0"
+description = "Launch Composer SDK + CLI: Anchor v2 fee splits, Orca graph/LP, locked creator/dev positions, Pump create_v2 custom quotes, commit-reveal/VRF randomness"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "staccDOTsol" }]
+keywords = ["solana", "anchor", "orca", "pump", "launchpad", "defi"]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: Apache Software License"]
+
+[project.scripts]
+launch-composer-py = "launch_composer_sdk.cli:main"
+
+[tool.setuptools]
+packages = ["launch_composer_sdk"]
+
+[tool.setuptools.package-data]
+launch_composer_sdk = ["launch_composer.json"]

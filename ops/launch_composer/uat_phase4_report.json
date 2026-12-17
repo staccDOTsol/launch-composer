@@ -1,0 +1,128 @@
+{
+  "ts": "2026-12-17T16:36:01.255Z",
+  "phase": 4,
+  "passed": 20,
+  "failed": 0,
+  "results": [
+    {
+      "id": "P401",
+      "name": "launch_route defaults creator_lp_share_bps=1000 + dev_lp_share_bps=500 (5% floor)",
+      "ok": true,
+      "detail": "creator=1000bps dev=500bps"
+    },
+    {
+      "id": "P402",
+      "name": "adversarial: set_lp_shares non-creator rejected",
+      "ok": true,
+      "detail": "custom=6004"
+    },
+    {
+      "id": "P403",
+      "name": "adversarial: set_lp_shares dev share 499bps rejected (hard floor 500)",
+      "ok": true,
+      "detail": "custom=6003"
+    },
+    {
+      "id": "P404",
+      "name": "adversarial: set_lp_shares combined 5001bps rejected",
+      "ok": true,
+      "detail": "custom=6003"
+    },
+    {
+      "id": "P405",
+      "name": "set_lp_shares creator sets 1500 creator / 700 dev (7% > 5% floor)",
+      "ok": true,
+      "detail": "creator=1500 dev=700"
+    },
+    {
+      "id": "P406",
+      "name": "crank_graph_extend creates real Orca pool + edge for split LP",
+      "ok": true,
+      "detail": "pool=DChTphbm ts=64 tick=0"
+    },
+    {
+      "id": "P407",
+      "name": "open 3 real Orca positions owned by GraphVault, creator_authority PDA, dev_authority PDA",
+      "ok": true,
+      "detail": "graph=75bznQyT creator=Gu4rL3mQ dev=GJH9a2Ft"
+    },
+    {
+      "id": "P407b",
+      "name": "create v0 Address Lookup Table for 45-account split instruction",
+      "ok": true,
+      "detail": "lut=R41DB7JS addresses=37"
+    },
+    {
+      "id": "P408",
+      "name": "crank_lp_add_split: REAL Orca 3-position increase_liquidity_v2, exact 1500/700/7800 shares + tip",
+      "ok": true,
+      "detail": "graph=7800000 creator=1500000 dev=700000 tip=500000 liqs=27332852/5256315/2452945"
+    },
+    {
+      "id": "P409",
+      "name": "lock_lp_position kind=1: REAL Orca lock_position freezes creator position token account + creates LockConfig",
+      "ok": true,
+      "detail": "lockConfig=2R3LuZXB state=frozen(2)"
+    },
+    {
+      "id": "P410",
+      "name": "lock_lp_position kind=2: REAL Orca lock_position freezes dev 331n position",
+      "ok": true,
+      "detail": "lockConfig=FUzydiPw state=frozen(2) owner=devPDA(FBNWS1wC)"
+    },
+    {
+      "id": "P411",
+      "name": "adversarial: lock_lp_position kind=0 rejected InvalidBps",
+      "ok": true,
+      "detail": "custom=6003"
+    },
+    {
+      "id": "P412",
+      "name": "adversarial: lock_lp_position kind=1 with dev PDA authority rejected Unauthorized",
+      "ok": true,
+      "detail": "custom=6004"
+    },
+    {
+      "id": "P413",
+      "name": "crank_lp_add_split into ALREADY-LOCKED frozen creator/dev positions succeeds (real Orca increase_liquidity_v2)",
+      "ok": true,
+      "detail": "creatorLockedLiquidity += 3153788, devLockedLiquidity += 1471766"
+    },
+    {
+      "id": "P419",
+      "name": "real Orca swap on graph pool accrues fees to 3 separate positions; collect_lp_fees claims to creator, 331n dev, and GraphVault",
+      "ok": true,
+      "detail": "kind1(FJCJbX)=+44995 kind2(331nEB)=+20997 kind0(7fhGc5)=+233976"
+    },
+    {
+      "id": "P414",
+      "name": "adversarial: crank_lp_add_split replay consumed randomness rejected RandomnessUsed",
+      "ok": true,
+      "detail": "custom=6014"
+    },
+    {
+      "id": "P415",
+      "name": "adversarial: crank_lp_add_split wrong block authority rejected InvalidAccount",
+      "ok": true,
+      "detail": "custom=6005"
+    },
+    {
+      "id": "P416",
+      "name": "adversarial: crank_lp_add_split fewer than 45 remaining accounts rejected MissingAccounts",
+      "ok": true,
+      "detail": "custom=6021"
+    },
+    {
+      "id": "P417",
+      "name": "adversarial: crank_lp_add_split wrong orca_program rejected InvalidProgram",
+      "ok": true,
+      "detail": "custom=6025"
+    },
+    {
+      "id": "P418",
+      "name": "adversarial: crank_lp_add_split wrong quote_mint rejected InvalidQuoteMint",
+      "ok": true,
+      "detail": "custom=6007"
+    }
+  ]
+}

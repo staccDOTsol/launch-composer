@@ -1,0 +1,11 @@
+[package]
+name = "launch-composer-sdk"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Launch Composer SDK: Anchor v2 instruction encoders, PDA seeds, account layouts, embedded IDL for Solana program GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68"
+repository = "https://github.com/staccDOTsol/launch-composer"
+keywords = ["solana", "anchor", "orca", "pump", "launchpad"]
+categories = ["cryptography::cryptocurrencies"]
+include = ["src/**/*", "launch_composer.json", "README.md"]
+[dependencies]

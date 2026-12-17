@@ -1,0 +1,88 @@
+{
+  "ts": "2026-12-17T16:42:08.910Z",
+  "programId": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68",
+  "passed": 7,
+  "failed": 4,
+  "results": [
+    {
+      "id": "P5-01 fund GraphVault with REAL central CafN token from vault (Jupiter-bought)",
+      "ok": true,
+      "detail": "gvAta=FNdzpREV +300,000,000 atoms sig=3aJdRuV4i4"
+    },
+    {
+      "id": "P5-02 launch_route by creator player + set_lp_shares 1500/700",
+      "ok": true,
+      "detail": "mint=4NwYP7vq route=57wBBy7b shares=1500/700"
+    },
+    {
+      "id": "P5-03 commit + later-slot reveal 3 real mainnet entropy requests",
+      "ok": true,
+      "detail": "3 entropy requests REVEALED"
+    },
+    {
+      "id": "P5-04 crank_graph_extend REAL Orca Kingmaker pool + edge on mainnet",
+      "ok": true,
+      "detail": "pool=J76dJQ19 ts=64 seed=52193660 edge=6oGweFKz"
+    },
+    {
+      "id": "P5-05 open 3 REAL Orca mainnet positions (graph PDA, creator PDA, dev 331n PDA) + funds",
+      "ok": true,
+      "detail": "graph=7QYum9JY creator=9BdLSD2t dev=31jwKCEx"
+    },
+    {
+      "id": "P5-06 create mainnet v0 Address Lookup Table for 45-account split tx",
+      "ok": true,
+      "detail": "lut=6FyaQTVU addresses=37"
+    },
+    {
+      "id": "P5-07 crank_lp_add_split on mainnet: REAL Orca 3 positions, shares 1500/700/7800 + tip",
+      "ok": false,
+      "detail": "position liq deltas mismatch"
+    },
+    {
+      "id": "P5-08 lock_lp_position REAL Orca lock_position mainnet (creator + dev 331n frozen)",
+      "ok": true,
+      "detail": "creatorLock=EmaPQNyc state=frozen(2) devLock=EUmoCtGh state=frozen(2)"
+    },
+    {
+      "id": "P5-09 second crank_lp_add_split into frozen locked positions on mainnet",
+      "ok": false,
+      "detail": "locked liq delta mismatch"
+    },
+    {
+      "id": "P5-10 real Orca swap on mainnet pool generates fees; collect_lp_fees claims to creator, 331n, GraphVault",
+      "ok": false,
+      "detail": "kind 0 delta 0"
+    },
+    {
+      "id": "P5-11 crank_fees mainnet venue=ORCA: REAL swap buyback + REAL SPL burn + splits",
+      "ok": false,
+      "detail": "split mismatch back=0 bounty=250000 treas=-4750000"
+    }
+  ],
+  "launch": {
+    "baseMint": "4NwYP7vqniMFqPYWYW7sygySMHRVWHvpBLx4nmCrCGG5",
+    "route": "57wBBy7beVzfVsgmBM5DYeqPgLFxa4fFdjmpfyK78ipp",
+    "pool": "J76dJQ19ybdXNpUJjavyR8PAkPej1m8NCduw83omchgx",
+    "edge": "6oGweFKzarhEx3pfamp7dZbdmaMra7ybvtX6qLFJQzwr",
+    "creator": "66ZGhK2bhGPrMW5QJz41FqBQ3SYSSwYKYtMxfxBoAeXx",
+    "cranker": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh",
+    "positions": {
+      "graph": {
+        "position": "7QYum9JYxjSQucduaenoVEA7R29TErGNEz5tFm1MbiPN",
+        "token": "BmQag5csCqp5t1MxSVrattSd5Gdz3tn2P3ePfAzN3DZp",
+        "lockConfig": "2CCkSF3bi6RyG88iRSXbanjUPVRf8ixe3adMFSK2f4X7"
+      },
+      "creator": {
+        "position": "9BdLSD2t3wDHYFMnro6sxZGwCNvPxFRPtHUw4RXMAkZd",
+        "token": "625bgXaP7n2se3Upjx7MhCckJ73hiGTNQYy2pDqJ635i",
+        "lockConfig": "EmaPQNycEte3aViRJzEPCgDqzxFrtJBEEn6v1whJ8iKo"
+      },
+      "dev": {
+        "position": "31jwKCExd9bC2r3kEy8JzxV3vkR51CAbUg2SqFhytc6W",
+        "token": "Fw683e5wR799BReZ96uitAv83yocBH3M3mM1GRtEoos",
+        "lockConfig": "EUmoCtGhGU3q6SER93az4QzoBn5Z9QgD6XHcpUSrtS19"
+      }
+    }
+  }
+}

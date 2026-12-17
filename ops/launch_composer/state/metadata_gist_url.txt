@@ -1,0 +1,3 @@
+- Creating gist with multiple files
+✓ Created public gist CHADQ.json
+https://gist.github.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1

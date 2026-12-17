@@ -1,0 +1,70 @@
+{
+  "ts": "2026-12-17T16:42:43.942550Z",
+  "source": "on-chain read-back api.mainnet-beta.solana.com",
+  "verify": {
+    "pool": {
+      "owner": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
+      "feeRate": 60000,
+      "tickSpacing": 64,
+      "liquidity": "111002097",
+      "tick": 1071
+    },
+    "edge": {
+      "seedBps": 970,
+      "tickSpacing": 64,
+      "seedAmount": "52193660",
+      "lpAdds": "2",
+      "totalLpAdded": "32000000",
+      "orcaPool": "J76dJQ19ybdXNpUJjavyR8PAkPej1m8NCduw83omchgx"
+    },
+    "route": {
+      "creatorLp": 1500,
+      "devLp": 700,
+      "totalFees": "5000000",
+      "totalBought": "1500000",
+      "totalBack": "1000000",
+      "totalGraph": "2000000",
+      "totalBounty": "250000",
+      "totalTreasury": "250000",
+      "totalBurned": "1282148",
+      "buybacks": "1",
+      "paused": 0
+    },
+    "positions": {
+      "graph": {
+        "liquidity": "86581644",
+        "tokenState": 1,
+        "lockConfig": null
+      },
+      "creator": {
+        "liquidity": "16650311",
+        "tokenState": 2,
+        "lockConfig": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc"
+      },
+      "dev": {
+        "liquidity": "7770142",
+        "tokenState": 2,
+        "lockConfig": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc"
+      }
+    },
+    "creatorQuote": 2089990,
+    "devQuote": 41994,
+    "graphAta": 451909609,
+    "feeVault": 0,
+    "baseMintSupply": "550118717852"
+  },
+  "checks": {
+    "P5-01_graph_vault_funded_central": true,
+    "P5-02_route_lp_shares_1500_700": true,
+    "P5-03_randomness_revealed_3x": true,
+    "P5-04_real_orca_pool_kingmaker_600bp": true,
+    "P5-05_three_pda_positions_open": true,
+    "P5-07_split1_real_orca_3pos": true,
+    "P5-08_creator_dev_locked_permanent": true,
+    "P5-09_split2_into_locked_positions": true,
+    "P5-10_claims_creator_dev331n_graph": true,
+    "P5-11_crank_fees_orca_buyback_burn_split": true
+  },
+  "passed": 10,
+  "failed": 0
+}

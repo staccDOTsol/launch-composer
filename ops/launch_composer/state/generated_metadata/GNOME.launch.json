@@ -1,0 +1,37 @@
+{
+  "name": "Graph Gnome",
+  "symbol": "GNOME",
+  "description": "Mainnet UAT launch GNOME with generated metadata and locked creator/dev LP",
+  "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNDcwIj48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjQ3MCIgZmlsbD0iIzA4MDkwYyIvPjxjaXJjbGUgY3g9IjY0MCIgY3k9IjkwIiByPSIxNTAiIGZpbGw9IiM0OGU2ZmYiIG9wYWNpdHk9Ii4yNSIvPjx0ZXh0IHg9IjQ2IiB5PSIxMjAiIGZpbGw9IiNmZmYiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjAiPnRvcm8gY29tcG9zZSDCtyBtYWlubmV0IFVBVCBhc3NldDwvdGV4dD48dGV4dCB4PSI0NiIgeT0iMjMwIiBmaWxsPSIjZmZmIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSI5MiI+JEdOT01FPC90ZXh0Pjx0ZXh0IHg9IjQ4IiB5PSIyOTAiIGZpbGw9IiM0OGU2ZmYiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMzAiPkdyYXBoIEdub21lPC90ZXh0Pjx0ZXh0IHg9IjQ4IiB5PSIzNTAiIGZpbGw9IiNiOGZmM2QiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjIiPnF1b3RlIENhZk5KRENF4oCmIMK3IGNyZWF0b3IrMzMxbiBsb2NrZWQgTFA8L3RleHQ+PC9zdmc+",
+  "external_url": "https://torosol.fun/explore",
+  "attributes": [
+    {
+      "trait_type": "launchpad",
+      "value": "pump.fun create_v2 / orca kingmaker"
+    },
+    {
+      "trait_type": "quote",
+      "value": "CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump"
+    },
+    {
+      "trait_type": "dev_331n_lp_share_bps",
+      "value": 500
+    }
+  ],
+  "generated_at": "2026-12-17T16:37:21.039Z",
+  "mint": "GvoLkmDtHidsFmRDUsxpW566cenNQfvyjd6dY1qb2w5",
+  "creator": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh",
+  "route": "22AorZ1c2Y576HwPvuYcvXLxwUe2b245mqbu7j7bvCKV",
+  "lpSharesBps": {
+    "creator": 2500,
+    "dev331n": 1000
+  },
+  "splitBps": [
+    5000,
+    1500,
+    1500,
+    500,
+    500,
+    1000
+  ]
+}

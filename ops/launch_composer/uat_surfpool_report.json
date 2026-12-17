@@ -1,0 +1,375 @@
+{
+  "ts": "2026-12-17T16:36:29.648Z",
+  "rpc": "http://127.0.0.1:8899",
+  "programId": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68",
+  "passed": 61,
+  "failed": 0,
+  "results": [
+    {
+      "id": "F01",
+      "name": "mainnet-forked programs & canonical mints present/expected owners",
+      "ok": true,
+      "detail": "central=410B toroSOL=508B orcaCfg=108B composerData=422300 lamports"
+    },
+    {
+      "id": "C01",
+      "name": "init_config (or existing config) canonical constants + defaults",
+      "ok": true,
+      "detail": "authority=iyS2ASZV treasury=iyS2ASZV minCrank=1"
+    },
+    {
+      "id": "C02",
+      "name": "adversarial: duplicate init_config rejected",
+      "ok": true,
+      "detail": "custom=0 (err)"
+    },
+    {
+      "id": "C03",
+      "name": "set_config authority updates treasury/tips/arb/slippage",
+      "ok": true,
+      "detail": "treasury=8JrQf3y6"
+    },
+    {
+      "id": "C04",
+      "name": "adversarial: non-authority set_config rejected",
+      "ok": true,
+      "detail": "custom=6004 (err)"
+    },
+    {
+      "id": "C05",
+      "name": "adversarial: set_config tip > 2000bps rejected",
+      "ok": true,
+      "detail": "custom=6003 (err)"
+    },
+    {
+      "id": "C06",
+      "name": "adversarial: set_config arb fee > 2000bps rejected",
+      "ok": true,
+      "detail": "custom=6003 (err)"
+    },
+    {
+      "id": "C07",
+      "name": "adversarial: set_config slippage > 5000bps rejected",
+      "ok": true,
+      "detail": "custom=6003 (err)"
+    },
+    {
+      "id": "C08",
+      "name": "adversarial: set_config paused > 1 rejected",
+      "ok": true,
+      "detail": "custom=6003 (err)"
+    },
+    {
+      "id": "G01",
+      "name": "init_graph_vault central + toroSOL PDAs",
+      "ok": true,
+      "detail": "centralGv=7fhGc569 toroGv=DEDDj4ht"
+    },
+    {
+      "id": "G02",
+      "name": "adversarial: init_graph_vault with non-canonical quote rejected",
+      "ok": true,
+      "detail": "custom=6007 (err)"
+    },
+    {
+      "id": "G03",
+      "name": "adversarial: duplicate init_graph_vault rejected",
+      "ok": true,
+      "detail": "custom=0 (err)"
+    },
+    {
+      "id": "R01",
+      "name": "launch_route creates per-launch route with custom split + back_to",
+      "ok": true,
+      "detail": "route.bump=255 creatorAuth=34gJDJa3"
+    },
+    {
+      "id": "R02",
+      "name": "adversarial: launch_route duplicate base mint rejected",
+      "ok": true,
+      "detail": "custom=0 (err)"
+    },
+    {
+      "id": "R03",
+      "name": "adversarial: launch_route venue=3 rejected",
+      "ok": true,
+      "detail": "custom=6006 (err)"
+    },
+    {
+      "id": "R04",
+      "name": "adversarial: launch_route base=central rejected",
+      "ok": true,
+      "detail": "custom=6007 (err)"
+    },
+    {
+      "id": "R05",
+      "name": "adversarial: launch_route base=toroSOL rejected",
+      "ok": true,
+      "detail": "custom=6007 (err)"
+    },
+    {
+      "id": "R06",
+      "name": "adversarial: launch_route split sum 9999 rejected",
+      "ok": true,
+      "detail": "custom=6000 (err)"
+    },
+    {
+      "id": "R07",
+      "name": "adversarial: launch_route bounty 2001bps rejected",
+      "ok": true,
+      "detail": "custom=6001 (err)"
+    },
+    {
+      "id": "R08",
+      "name": "adversarial: launch_route graph buckets 6001bps rejected",
+      "ok": true,
+      "detail": "custom=6002 (err)"
+    },
+    {
+      "id": "R09",
+      "name": "configure_split creator-only happy path",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "R10",
+      "name": "adversarial: non-creator configure_split rejected",
+      "ok": true,
+      "detail": "custom=6004 (err)"
+    },
+    {
+      "id": "R11",
+      "name": "adversarial: configure_split bad sum rejected",
+      "ok": true,
+      "detail": "custom=6000 (err)"
+    },
+    {
+      "id": "R12",
+      "name": "adversarial: configure_split bounty 2001 rejected",
+      "ok": true,
+      "detail": "custom=6001 (err)"
+    },
+    {
+      "id": "R13",
+      "name": "adversarial: configure_split graph buckets 6001 rejected",
+      "ok": true,
+      "detail": "custom=6002 (err)"
+    },
+    {
+      "id": "R14",
+      "name": "adversarial: non-creator set_route_paused rejected",
+      "ok": true,
+      "detail": "custom=6004 (err)"
+    },
+    {
+      "id": "R15",
+      "name": "adversarial: set_route_paused paused=2 rejected",
+      "ok": true,
+      "detail": "custom=6003 (err)"
+    },
+    {
+      "id": "K01",
+      "name": "commit_randomness mode=commit-reveal",
+      "ok": true,
+      "detail": "created_slot=482674574"
+    },
+    {
+      "id": "K02",
+      "name": "adversarial: same-slot commit+reveal in one tx rejected",
+      "ok": true,
+      "detail": "custom=6019 (err)"
+    },
+    {
+      "id": "K03",
+      "name": "adversarial: reveal with wrong seed rejected",
+      "ok": true,
+      "detail": "custom=6015 (err)"
+    },
+    {
+      "id": "K04",
+      "name": "adversarial: reveal wrong request_id rejected",
+      "ok": true,
+      "detail": "custom=6005 (err)"
+    },
+    {
+      "id": "K05",
+      "name": "reveal_randomness later slot happy path",
+      "ok": true,
+      "detail": "revealed_slot=482674578"
+    },
+    {
+      "id": "K06",
+      "name": "adversarial: double reveal rejected",
+      "ok": true,
+      "detail": "custom=6013 (err)"
+    },
+    {
+      "id": "K07",
+      "name": "adversarial: commit_reveal with mode=2 rejected",
+      "ok": true,
+      "detail": "custom=6003 (err)"
+    },
+    {
+      "id": "S01",
+      "name": "adversarial: switchboard commit without bound vrf_account rejected",
+      "ok": true,
+      "detail": "custom=6005 (err)"
+    },
+    {
+      "id": "S02",
+      "name": "commit_randomness mode=switchboard binds exact vrf_account",
+      "ok": true,
+      "detail": "created_slot=482674580 vrf_account=2HqJBaAF"
+    },
+    {
+      "id": "S03",
+      "name": "adversarial: fulfill_vrf on commit-reveal request rejected",
+      "ok": true,
+      "detail": "custom=6017 (err)"
+    },
+    {
+      "id": "S04",
+      "name": "real 408-byte Switchboard account simulates clean (paused slot)",
+      "ok": true,
+      "detail": "slot=482674583 owner=SBond"
+    },
+    {
+      "id": "S05",
+      "name": "valid 408B Switchboard account validates (paused clock slot)",
+      "ok": true,
+      "detail": "slot=482674583"
+    },
+    {
+      "id": "S06",
+      "name": "adversarial: 407-byte truncated Switchboard account rejected",
+      "ok": true,
+      "detail": "code=6016"
+    },
+    {
+      "id": "S07",
+      "name": "adversarial: Switchboard authority != requester rejected",
+      "ok": true,
+      "detail": "code=6004"
+    },
+    {
+      "id": "S08",
+      "name": "adversarial: Switchboard seed_slot == reveal_slot rejected",
+      "ok": true,
+      "detail": "code=6019"
+    },
+    {
+      "id": "S09",
+      "name": "adversarial: Switchboard stale reveal_slot rejected",
+      "ok": true,
+      "detail": "code=6016"
+    },
+    {
+      "id": "S10",
+      "name": "adversarial: Switchboard bad discriminator rejected",
+      "ok": true,
+      "detail": "code=6016"
+    },
+    {
+      "id": "S11",
+      "name": "adversarial: Switchboard account with wrong owner rejected",
+      "ok": true,
+      "detail": "code=6025"
+    },
+    {
+      "id": "S12",
+      "name": "adversarial: unbound valid Switchboard account rejected",
+      "ok": true,
+      "detail": "code=6005"
+    },
+    {
+      "id": "S13",
+      "name": "fulfill_vrf stores parsed 32-byte Switchboard value (permissionless relayer)",
+      "ok": true,
+      "detail": "fulfilled_slot=482674583 value=0x33..33"
+    },
+    {
+      "id": "S14",
+      "name": "adversarial: double fulfill_vrf rejected",
+      "ok": true,
+      "detail": "code=6013"
+    },
+    {
+      "id": "CF01",
+      "name": "crank_fees splits real Token-2022 fee vault across 5 buckets (buyback=0)",
+      "ok": true,
+      "detail": "back=400k bounty=50k treasury=50k graph=500k feeVault=0"
+    },
+    {
+      "id": "CF02",
+      "name": "adversarial: crank_fees with toroSOL graph vault for central route rejected",
+      "ok": true,
+      "detail": "custom=6005 (err)"
+    },
+    {
+      "id": "CF03",
+      "name": "adversarial: crank_fees creator_back_ata wrong owner rejected",
+      "ok": true,
+      "detail": "custom=6024 (err)"
+    },
+    {
+      "id": "CF04",
+      "name": "adversarial: crank_fees fee vault wrong owner rejected",
+      "ok": true,
+      "detail": "custom=6024 (err)"
+    },
+    {
+      "id": "CF05",
+      "name": "adversarial: crank_fees unsupported quote token program rejected",
+      "ok": true,
+      "detail": "custom=6023 (err)"
+    },
+    {
+      "id": "CF06",
+      "name": "adversarial: crank_fees graph_vault_ata wrong owner rejected",
+      "ok": true,
+      "detail": "custom=6024 (err)"
+    },
+    {
+      "id": "CF07",
+      "name": "adversarial: crank_fees base_buyback_vault wrong mint rejected",
+      "ok": true,
+      "detail": "custom=6024 (err)"
+    },
+    {
+      "id": "CF08",
+      "name": "adversarial: crank_fees below min_crank_amount rejected",
+      "ok": true,
+      "detail": "custom=6012 (err)"
+    },
+    {
+      "id": "CF09",
+      "name": "set_route_paused(1) by creator pauses cranks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "CF10",
+      "name": "adversarial: crank_fees while route paused rejected",
+      "ok": true,
+      "detail": "custom=6008 (err)"
+    },
+    {
+      "id": "CF11",
+      "name": "set_config paused=1 pauses composer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "CF12",
+      "name": "adversarial: crank_fees while composer paused rejected",
+      "ok": true,
+      "detail": "custom=6009 (err)"
+    },
+    {
+      "id": "CF13",
+      "name": "adversarial: non-authority set_config pause/resume rejected",
+      "ok": true,
+      "detail": "custom=6004 (err)"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "ts": "2026-12-17T16:34:55.024Z",
+  "phase": 3,
+  "passed": 22,
+  "failed": 0,
+  "results": [
+    {
+      "id": "L01",
+      "name": "crank_graph_extend creates real Orca pool + edge for LP add",
+      "ok": true,
+      "detail": "pool=2tUbE7zP ts=64 tick=0"
+    },
+    {
+      "id": "L02",
+      "name": "open REAL Orca position owned by GraphVault PDA + fund base/quote accounts",
+      "ok": true,
+      "detail": "position=J8PegVz8 range=[-2816,2816] gvQuoteAcct=HDtE3E3N"
+    },
+    {
+      "id": "L03",
+      "name": "crank_lp_add: REAL Orca increase_liquidity_v2 from GraphVault + 5% cranker tip",
+      "ok": true,
+      "detail": "liquidity=17609548 quoteSpent<=5000000 tip=250000 poolLiq=17609548"
+    },
+    {
+      "id": "LA01",
+      "name": "adversarial: crank_lp_add replay consumed randomness rejected",
+      "ok": true,
+      "detail": "custom=6014"
+    },
+    {
+      "id": "LA02",
+      "name": "adversarial: crank_lp_add wrong whirlpool vs edge.orca_pool rejected",
+      "ok": true,
+      "detail": "custom=6014 (consumed-check precedes rem validation)"
+    },
+    {
+      "id": "LA03",
+      "name": "adversarial: crank_lp_add insufficient graph vault rejected with unused entropy",
+      "ok": true,
+      "detail": "custom=6026"
+    },
+    {
+      "id": "LA04",
+      "name": "adversarial: crank_lp_add wrong orca_program rejected",
+      "ok": true,
+      "detail": "custom=6025"
+    },
+    {
+      "id": "LA05",
+      "name": "adversarial: crank_lp_add wrong quote_mint vs graph vault rejected",
+      "ok": true,
+      "detail": "custom=6007"
+    },
+    {
+      "id": "A01",
+      "name": "create REAL Orca pool A (ts=64, price 1.0x) + pool B (ts=128, price 1.5x) with payer liquidity",
+      "ok": true,
+      "detail": "poolA=D8evkpLE liq=1760955103303 tick=0 | poolB=VAXr8hyF liq=714937835706 tick=4054"
+    },
+    {
+      "id": "A02",
+      "name": "fund cranker quote/mid token accounts",
+      "ok": true,
+      "detail": "cranker=GgHayBG2 quote=50M mid=0"
+    },
+    {
+      "id": "A03",
+      "name": "crank_arb profitable: REAL Orca swap_v2 B->A on poolA then A->B on poolB; 5% fee to GraphVault",
+      "ok": true,
+      "detail": "amountIn=10000000 grossProfit=3252595 fee=162629 crankerNet=3089966 orcaSwaps=2"
+    },
+    {
+      "id": "A04",
+      "name": "adversarial: crank_arb min_profit too high executes both REAL swaps then rejects SlippageExceeded (atomic rollback)",
+      "ok": true,
+      "detail": "custom=6020 after 2 real Orca swap successes"
+    },
+    {
+      "id": "A05",
+      "name": "adversarial: crank_arb wrong graph vault (toroSOL) rejected",
+      "ok": true,
+      "detail": "custom=6005"
+    },
+    {
+      "id": "A06",
+      "name": "adversarial: crank_arb mid ATA with quote mint rejected",
+      "ok": true,
+      "detail": "custom=6005"
+    },
+    {
+      "id": "A07",
+      "name": "adversarial: crank_arb leg1 direction/mint mismatch rejected",
+      "ok": true,
+      "detail": "custom=6005"
+    },
+    {
+      "id": "A08",
+      "name": "adversarial: crank_arb leg flag=2 rejected",
+      "ok": true,
+      "detail": "custom=6003"
+    },
+    {
+      "id": "A09",
+      "name": "adversarial: crank_arb wrong orca program rejected",
+      "ok": true,
+      "detail": "custom=6025"
+    },
+    {
+      "id": "A10",
+      "name": "adversarial: crank_arb unsupported quote token program rejected",
+      "ok": true,
+      "detail": "custom=6023"
+    },
+    {
+      "id": "C01",
+      "name": "prepare buyback token accounts (route fee vault, back_to, treasury, base buyback)",
+      "ok": true,
+      "detail": "feeVault=2KpgLZ2U baseBuyback=8bMWRiBF treasury=iyS2ASZV"
+    },
+    {
+      "id": "C02",
+      "name": "crank_fees venue=ORCA: real swap_v2 quote->base buyback + real SPL burn",
+      "ok": true,
+      "detail": "buyback=1600000 burnedBase=1503982 supplyΔ=-1503982 poolQuoteVaultΔ=+1600000 orcaSwaps=1"
+    },
+    {
+      "id": "C03",
+      "name": "adversarial: crank_fees Orca min_tokens_out huge rejects inside REAL Orca swap (atomic rollback)",
+      "ok": true,
+      "detail": "orca slippage failure: Program GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68 failed: custom program error: 0x1794"
+    },
+    {
+      "id": "C04",
+      "name": "adversarial: crank_fees Orca wrong user-vault index rejected InvalidAccount",
+      "ok": true,
+      "detail": "custom=6005"
+    }
+  ]
+}

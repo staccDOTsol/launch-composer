@@ -1,0 +1,37 @@
+{
+  "name": "Toro Sendit",
+  "symbol": "SENDIT",
+  "description": "Mainnet UAT launch SENDIT with generated metadata and locked creator/dev LP",
+  "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNDcwIj48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjQ3MCIgZmlsbD0iIzA4MDkwYyIvPjxjaXJjbGUgY3g9IjY0MCIgY3k9IjkwIiByPSIxNTAiIGZpbGw9IiNmZjRmZDgiIG9wYWNpdHk9Ii4yNSIvPjx0ZXh0IHg9IjQ2IiB5PSIxMjAiIGZpbGw9IiNmZmYiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjAiPnRvcm8gY29tcG9zZSDCtyBtYWlubmV0IFVBVCBhc3NldDwvdGV4dD48dGV4dCB4PSI0NiIgeT0iMjMwIiBmaWxsPSIjZmZmIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSI5MiI+JFNFTkRJVDwvdGV4dD48dGV4dCB4PSI0OCIgeT0iMjkwIiBmaWxsPSIjZmY0ZmQ4IiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjMwIj5Ub3JvIFNlbmRpdDwvdGV4dD48dGV4dCB4PSI0OCIgeT0iMzUwIiBmaWxsPSIjYjhmZjNkIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjIyIj5xdW90ZSBDYWZOSkRDReKApiDCtyBjcmVhdG9yKzMzMW4gbG9ja2VkIExQPC90ZXh0Pjwvc3ZnPg==",
+  "external_url": "https://torosol.fun/explore",
+  "attributes": [
+    {
+      "trait_type": "launchpad",
+      "value": "pump.fun create_v2 / orca kingmaker"
+    },
+    {
+      "trait_type": "quote",
+      "value": "CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump"
+    },
+    {
+      "trait_type": "dev_331n_lp_share_bps",
+      "value": 500
+    }
+  ],
+  "generated_at": "2026-12-17T16:37:00.022Z",
+  "mint": "A7X3K4KgByXagN4oN1WMhJkjqpuiUm9whRWM1TGKzdA2",
+  "creator": "66ZGhK2bhGPrMW5QJz41FqBQ3SYSSwYKYtMxfxBoAeXx",
+  "route": "5UmWUYiTQV4ENdNcwhvnpBim21VkEJGBDdhy78hg6eci",
+  "lpSharesBps": {
+    "creator": 1500,
+    "dev331n": 700
+  },
+  "splitBps": [
+    5000,
+    2000,
+    1000,
+    500,
+    500,
+    1000
+  ]
+}

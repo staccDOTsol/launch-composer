@@ -1,0 +1,87 @@
+{
+  "ts": "2026-12-17T16:49:26.801Z",
+  "passed": 6,
+  "failed": 0,
+  "results": [
+    {
+      "id": "PUMP-SENDIT-WSOL",
+      "ok": true,
+      "detail": "mint=Dm4v2thX route=CRda6sfH creator=66ZGhK2b sig=4TxjryvMRC uri=SENDIT.json"
+    },
+    {
+      "id": "PUMP-METCAT-USDC",
+      "ok": true,
+      "detail": "mint=9v6eA18q route=B3H3ZaFD creator=2nTkmLr9 sig=2WxHthkCCF uri=METCAT.json"
+    },
+    {
+      "id": "PUMP-KMWIF-WSOL",
+      "ok": true,
+      "detail": "mint=DhCSXKNQ route=ELNnE7ny creator=EHJxwcHd sig=2VvsnzEr9i uri=KMWIF.json"
+    },
+    {
+      "id": "PUMP-CHADQ-USDC",
+      "ok": true,
+      "detail": "mint=FdyMRkMW route=9wx57SJd creator=CGcisAfi sig=2pCW3aqACG uri=CHADQ.json"
+    },
+    {
+      "id": "PUMP-PROBE-CENTRAL",
+      "ok": true,
+      "detail": "Pump rejected quote on-chain: UnsupportedQuoteMint (6063) — Pump QuoteControl currently allows SOL/USDC/pump coins only"
+    },
+    {
+      "id": "PUMP-PROBE-ToroSOL",
+      "ok": true,
+      "detail": "Pump rejected quote on-chain: UnsupportedQuoteMint (6063) — Pump QuoteControl currently allows SOL/USDC/pump coins only"
+    }
+  ],
+  "launches": [
+    {
+      "symbol": "SENDIT",
+      "name": "Toro Sendit",
+      "quote": "WSOL",
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "mint": "Dm4v2thXTmVjKZdexsTgmDcXtyXz4NBSzn8HAiLnV9s3",
+      "route": "CRda6sfHodrcQgAhcBuoaiU77MVF4B355hF1mP8Bk4YS",
+      "creator": "66ZGhK2bhGPrMW5QJz41FqBQ3SYSSwYKYtMxfxBoAeXx",
+      "uri": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/SENDIT.json",
+      "sig": "4TxjryvMRCyQt8JUV2EJCBtFfW3GRTNRaawVb9ssqeafkKeEh9jEL4Ej9asq8BBDbvZhaJGtYCS24nJjfxoVszTM",
+      "bondingCurve": "HwJm1ffqHLh9oj5yNfHdzUkXShCoa2NHD3utF8m96Vsv"
+    },
+    {
+      "symbol": "METCAT",
+      "name": "Meteora Cat",
+      "quote": "USDC",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "mint": "9v6eA18qvwyL7vNEVFnRZS6oShFH5qk3rgfASwnnVDi",
+      "route": "B3H3ZaFDW7ki3dTQUnXXrEg5ee9RQUVHRvj9TmYfFwwW",
+      "creator": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR",
+      "uri": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/METCAT.json",
+      "sig": "2WxHthkCCFnyskU7UFBs9Ntw4UNdLvnqoUju3QGcYggbT88auhvQ7D4Zce7wnyzbfjGZd2bAGKUG4LsQoniLpDE5",
+      "bondingCurve": "6prrcwjC39JwrN3ZjbERGX6GcFA2n9ECnE2Tk8nWAZN"
+    },
+    {
+      "symbol": "KMWIF",
+      "name": "Kingmaker Wif",
+      "quote": "WSOL",
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "mint": "DhCSXKNQg4H9wxZ4rp4Ajt5XF4aUzsmXFNkWWDRdvwBm",
+      "route": "ELNnE7nySQib2qhaVusoTzW3iZfEKCzZyehZz4szBeYB",
+      "creator": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi",
+      "uri": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/KMWIF.json",
+      "sig": "2VvsnzEr9iftYK2JqHcvZtjzvn2Ydx11NXVPbMQibDTPtTSuPZ6vSsN5XZBGrxunNa5a7jZth95StYXBKo8pbrcP",
+      "bondingCurve": "G9JCq8d1UpyJEab2XM3cHqgpQqf1kbCLmBc3grQbkh1s"
+    },
+    {
+      "symbol": "CHADQ",
+      "name": "PumpSwap Chad",
+      "quote": "USDC",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "mint": "FdyMRkMW9UJLmQfrVJBf3xdymfVJwe9YN14Dkogu47vQ",
+      "route": "9wx57SJdyoFZPcmnvVe3rPCXDF3jm77nagxWnW7qVFjg",
+      "creator": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq",
+      "uri": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/CHADQ.json",
+      "sig": "2pCW3aqACGBZoPSXRMHPr7FxNxiKTPwMHQpqrJeBySp92i22ED8kJTJixBEvPgwYWznqXT4DpBLkSush4sqomWN",
+      "bondingCurve": "DAqmaYtgX9NWuqLaCKBZVu3ZuzbRtaoxgjo4Z3LhWJ2B"
+    }
+  ]
+}

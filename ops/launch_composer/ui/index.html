@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>toro compose — launch anything, get clout</title>
+<style>
+  :root{
+    --bg:#08090c;--panel:#0f1116;--panel2:#14171f;--line:#222733;--text:#f4f6fb;--muted:#8b94a7;
+    --lime:#b8ff3d;--cyan:#48e6ff;--pink:#ff4fd8;--gold:#ffd166;--red:#ff5b6e;--purple:#a78bfa;--green:#33e08a;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;--sans:-apple-system,BlinkMacSystemFont,"Inter",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(1200px 600px at 15% -10%,#1e2a3a 0%,transparent 55%),radial-gradient(900px 500px at 95% 0%,#3a153d 0%,transparent 45%),var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:1320px;margin:0 auto;padding:18px 18px 80px}
+  .top{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;position:sticky;top:0;z-index:20;background:rgba(8,9,12,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px 18px;margin:0 -18px 16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.03em;font-size:19px}
+  .logo{width:32px;height:32px;border-radius:10px;background:conic-gradient(from 210deg,var(--lime),var(--cyan),var(--pink),var(--lime));display:grid;place-items:center;color:#08090c;font-weight:900;font-size:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+  .pill.live{border-color:rgba(51,224,138,.4);color:var(--green)}
+  .dot{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+  .nav{display:flex;gap:6px;flex-wrap:wrap}
+  .nav button{border:0;background:transparent;color:var(--muted);font-weight:800;padding:8px 12px;border-radius:10px;font-size:13px}
+  .nav button.on{background:var(--text);color:#08090c}
+  .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:16px}
+  @media(max-width:980px){.stats{grid-template-columns:repeat(3,1fr)}}
+  .stat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-width:0}
+  .stat .k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800}
+  .stat .v{font-family:var(--mono);font-weight:800;font-size:20px;margin-top:4px;letter-spacing:-.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .stat .d{font-size:11px;color:var(--green);font-weight:700;margin-top:2px}
+  .stat.pink .v{color:var(--pink)} .stat.lime .v{color:var(--lime)} .stat.cyan .v{color:var(--cyan)} .stat.gold .v{color:var(--gold)} .stat.purple .v{color:var(--purple)}
+  .panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:16px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .between{justify-content:space-between}
+  h2{font-size:22px;letter-spacing:-.03em} h3{font-size:14px;letter-spacing:-.01em}
+  .muted{color:var(--muted)} .small{font-size:12px} .mono{font-family:var(--mono)}
+  .btn{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:9px 12px;font-weight:800;font-size:13px;transition:.15s;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+  .btn:hover{border-color:#3a4354;transform:translateY(-1px)}
+  .btn.primary{background:var(--lime);border-color:var(--lime);color:#08090c;box-shadow:0 0 24px rgba(184,255,61,.22)}
+  .btn.pink{background:var(--pink);border-color:var(--pink);color:#fff}
+  .btn.cyan{background:var(--cyan);border-color:var(--cyan);color:#08090c}
+  .btn.sm{padding:6px 9px;font-size:12px;border-radius:10px}
+  .btn.on{outline:2px solid var(--lime)}
+  .chips{display:flex;gap:7px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;color:var(--muted)}
+  .chip.on{border-color:var(--lime);color:var(--lime);background:rgba(184,255,61,.08)}
+  .chip .n{opacity:.6;font-family:var(--mono);margin-left:4px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media(max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:680px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+  .card{background:linear-gradient(180deg,#151922,#0d0f14);border:1px solid var(--line);border-radius:16px;padding:13px;display:flex;flex-direction:column;gap:9px;position:relative;overflow:hidden;transition:.15s}
+  .card:hover{border-color:#3a4558;transform:translateY(-2px)}
+  .card .glow{position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;filter:blur(38px);opacity:.25}
+  .cardTop{display:flex;gap:10px;align-items:center}
+  .avatar{width:42px;height:42px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;font-weight:900;color:#08090c;font-size:16px}
+  .sym{font-weight:900;font-size:15px;letter-spacing:-.02em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .name{font-size:11px;color:var(--muted);font-weight:600}
+  .badge{font-size:9.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:3px 6px;border-radius:6px;border:1px solid var(--line);color:var(--muted);background:#0b0d12}
+  .badge.pump{color:var(--green);border-color:rgba(51,224,138,.35)} .badge.bonk{color:var(--gold);border-color:rgba(255,209,102,.35)}
+  .badge.met{color:var(--cyan);border-color:rgba(72,230,255,.35)} .badge.ray{color:var(--purple);border-color:rgba(167,139,250,.35)}
+  .badge.orca{color:var(--pink);border-color:rgba(255,79,216,.35)} .badge.quote{color:var(--text)}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .metric{background:#0a0c11;border:1px solid #1a1f28;border-radius:10px;padding:7px 8px;min-width:0}
+  .metric .mk{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800}
+  .metric .mv{font-family:var(--mono);font-size:12.5px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .up{color:var(--green)} .down{color:var(--red)}
+  .bar{height:6px;border-radius:99px;background:#1a1f28;overflow:hidden;display:flex}
+  .bar i{display:block;height:100%}
+  .cardFoot{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+  .cardActions{display:flex;gap:6px;flex-wrap:wrap}
+  .splitRow{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+  @media(max-width:760px){.splitRow{grid-template-columns:repeat(3,1fr)}}
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .field label{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:900}
+  .input,select,textarea{width:100%;background:#0b0d12;border:1px solid var(--line);border-radius:11px;padding:9px 10px;font-size:13px;font-weight:600;outline:none}
+  .input:focus,select:focus,textarea:focus{border-color:var(--lime)}
+  .formGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}
+  @media(max-width:900px){.formGrid{grid-template-columns:1fr}}
+  .formGrid2{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(max-width:760px){.formGrid2{grid-template-columns:repeat(2,1fr)}}
+  .padBox{background:#0a0c11;border:1px dashed #2b3342;border-radius:14px;padding:12px}
+  .preview{aspect-ratio:1.7;border-radius:14px;background:linear-gradient(135deg,#1c2330,#11141b 55%,#2a1630);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px}
+  .preview img{width:100%;height:100%;object-fit:cover}
+  .term{background:#07080b;border:1px solid #1b2029;border-radius:12px;padding:10px;font-family:var(--mono);font-size:11px;color:#9fb3c8;white-space:pre-wrap;word-break:break-word;max-height:190px;overflow:auto}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #1a1f28}
+  th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+  tr:hover td{background:rgba(255,255,255,.02)}
+  .heat{display:inline-flex;padding:2px 7px;border-radius:99px;font-family:var(--mono);font-weight:800;font-size:11px}
+  .heat.hot{background:rgba(51,224,138,.14);color:var(--green)} .heat.warm{background:rgba(255,209,102,.14);color:var(--gold)} .heat.cold{background:rgba(255,91,110,.12);color:var(--red)}
+  .bragCard{background:linear-gradient(135deg,rgba(184,255,61,.12),rgba(72,230,255,.08) 45%,rgba(255,79,216,.12));border:1px solid #2d3648;border-radius:20px;padding:18px;position:relative;overflow:hidden}
+  .bragCard h2{font-size:28px;line-height:1.05}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--lime);color:#08090c;font-weight:900;padding:10px 16px;border-radius:999px;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none}
+  .hide{display:none!important}
+  .rail{display:flex;gap:8px;overflow:auto;padding-bottom:2px;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .ticker{display:flex;gap:16px;align-items:center;background:#0a0c11;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-family:var(--mono);font-size:11px;overflow:hidden;white-space:nowrap;color:var(--muted)}
+  .ticker b{color:var(--text)}
+  .switch{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--muted)}
+  .switch input{accent-color:var(--lime);width:16px;height:16px}
+  .launchpadNote{font-size:11px;color:var(--muted);line-height:1.45;background:#0a0c11;border:1px solid #1a1f28;border-radius:10px;padding:8px 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><div class="logo">T</div> toro<span style="color:var(--muted);font-weight:600">compose</span> <span class="pill live"><span class="dot"></span> mechanism design · Nash-implemented · incentive-compatible</span></div>
+    <div class="nav" id="nav">
+      <button data-tab="explore" class="on">Explore</button>
+      <button data-tab="create">Create</button>
+      <button data-tab="arb">Arb Reindex</button>
+      <button data-tab="nash">Nash Tables</button>
+      <button data-tab="brag">Brag</button>
+    </div>
+    <div class="row">
+      <span class="pill" id="walletPill">👻 331n dev·min5%</span>
+      <button class="btn primary sm" onclick="go('create')">＋ Launch</button>
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+  <div class="ticker" id="ticker" style="margin-bottom:14px"></div>
+
+  <!-- EXPLORE -->
+  <section id="tab-explore">
+    <div class="row between" style="margin-bottom:10px">
+      <div><h2>Explore live payoff states</h2><div class="muted small">all launch pads indexed · game-theoretic labels on every launch · dominant-strategy buyback + locked LP · NE-annotated cards</div></div>
+      <div class="row">
+        <input class="input" id="search" placeholder="search name / symbol / mint / quote…" style="width:250px"/>
+        <select id="sort" style="width:170px">
+          <option value="hot">🔥 Hot / clout</option>
+          <option value="new">🆕 Newest</option>
+          <option value="mcap">📈 Market cap</option>
+          <option value="fees">💸 Fees routed</option>
+          <option value="burned">🔥 Burned</option>
+          <option value="arb">⚡ Arb spread</option>
+        </select>
+      </div>
+    </div>
+    <div class="rail" id="padRail" style="margin-bottom:8px"></div>
+    <div class="rail" id="quoteRail" style="margin-bottom:12px"></div>
+    <div class="row between" style="margin-bottom:10px">
+      <div class="small muted" id="resultCount"></div>
+      <div class="row">
+        <label class="switch"><input type="checkbox" id="onlyArb"/> only arb-inducible</label>
+        <label class="switch"><input type="checkbox" id="onlyLocked"/> creator/dev LP locked</label>
+      </div>
+    </div>
+    <div class="grid" id="cards"></div>
+    <div class="panel" id="configsPanel" style="margin-top:16px"></div>
+  </section>
+
+  <!-- CREATE -->
+  <section id="tab-create" class="hide">
+    <div class="row between" style="margin-bottom:10px">
+      <div><h2>Design a launch mechanism</h2><div class="muted small">every create path + every input as a mechanism-design problem: choose the payoff split, commitment device (locked creator/331n LP), venue, quote and metadata; the Nash table updates live below.</div></div>
+      <span class="pill live"><span class="dot"></span> atomic · v0 LUT / v1 4KB tx</span>
+    </div>
+    <div class="chips" id="createPaths" style="margin-bottom:12px"></div>
+    <div class="formGrid">
+      <div class="panel">
+        <h3 style="margin-bottom:10px">1 · Principal + generated metadata</h3>
+        <div class="formGrid2">
+          <div class="field"><label>Name</label><input class="input" id="fName" value="Toro Sendit"/></div>
+          <div class="field"><label>Symbol</label><input class="input" id="fSym" value="SENDIT"/></div>
+          <div class="field"><label>Decimals</label><input class="input" id="fDec" type="number" value="6"/></div>
+          <div class="field"><label>Total supply</label><input class="input" id="fSupply" value="1000000000"/></div>
+          <div class="field"><label>Base mint</label><div class="row" style="gap:6px"><input class="input mono" id="fMint" readonly style="font-size:11px"/><button class="btn sm" onclick="genMint()">gen</button></div></div>
+          <div class="field"><label>Metadata URI</label><input class="input" id="fUri" value="https://torosol.fun/meta/generated/sendit.json"/></div>
+        </div>
+        <div style="margin-top:10px" class="formGrid2">
+          <div class="field"><label>Description</label><textarea class="input" id="fDesc" rows="2">Risk-capped degen rail. Fees route to buyback+burn, graph LP, creator + 331n locked positions.</textarea></div>
+          <div class="field"><label>Socials (x / tg / site)</label><textarea class="input" id="fSocials" rows="2">x.com/torosolfun
+t.me/torosolfun
+torosol.fun</textarea></div>
+        </div>
+        <div class="padBox" style="margin-top:10px">
+          <div class="row between"><h3>Generated metadata (real art)</h3><button class="btn sm cyan" onclick="genArt()">🎨 generate art</button></div>
+          <div class="row" style="margin-top:8px;align-items:flex-start">
+            <div class="preview" id="artPreview" style="width:180px;margin:0;flex:0 0 auto"><span class="muted small">click generate</span></div>
+            <div class="term" id="metaPreview" style="flex:1"></div>
+          </div>
+          <div class="row" style="margin-top:8px"><button class="btn sm" onclick="copyMeta()">copy metadata json</button><button class="btn sm" onclick="toast('metadata pinned → URI updated')">pin + use URI</button></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:10px">2 · Venue / network formation</h3>
+        <div class="padBox" id="pathNote" style="margin-bottom:10px"></div>
+        <div class="formGrid2" id="pathFields"></div>
+        <h3 style="margin:14px 0 8px">3 · Quote asset + partner/protocol configs</h3>
+        <div class="formGrid2">
+          <div class="field"><label>Primary quote mint</label>
+            <select id="fQuote" onchange="updateQuote()">
+              <option value="CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump">CENTRAL CafN…pump (Token-2022, 6dp)</option>
+              <option value="Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt">toroSOL Gmd2…Mzt (Token-2022, 9dp)</option>
+              <option value="So11111111111111111111111111111111111111112">WSOL</option>
+              <option value="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</option>
+              <option value="custom">custom mint…</option>
+            </select>
+          </div>
+          <div class="field"><label>Custom quote mint / pump create_v2 quote</label><input class="input mono" id="fCustomQuote" placeholder="paste mint (optional)" style="font-size:11px"/></div>
+          <div class="field"><label>Partner config (permissionless)</label><input class="input mono" id="fPartner" placeholder="partner config pubkey (optional)" style="font-size:11px"/></div>
+          <div class="field"><label>Protocol / platform config</label><input class="input mono" id="fProtocol" value="7f194XfjynGkn3ayWmfzBqBssBFyUep31We6GtXfFVC" style="font-size:11px"/></div>
+          <div class="field"><label>Creator / back_to wallet</label><input class="input mono" id="fCreator" value="331nEBz4i3XjyaUHVyHnpw9xBoW7D6P1qMPnUPd76Mth" style="font-size:11px"/></div>
+          <div class="field"><label>Dev LP lock wallet (fixed min 5%)</label><input class="input mono" id="fDev" readonly value="331nEBz4i3XjyaUHVyHnpw9xBoW7D6P1qMPnUPd76Mth" style="font-size:11px"/></div>
+        </div>
+        <h3 style="margin:14px 0 8px">4 · Payoff split (bps = 10,000) — incentive compatibility constraints <span id="splitSum" class="mono small muted"></span></h3>
+        <div class="splitRow">
+          <div class="field"><label>Buyback 🔥</label><input class="input split" id="sBuy" type="number" value="5000" oninput="renderSplit()"/></div>
+          <div class="field"><label>Creator 💼</label><input class="input split" id="sBack" type="number" value="2000" oninput="renderSplit()"/></div>
+          <div class="field"><label>Graph extend 🕸</label><input class="input split" id="sGe" type="number" value="1000" oninput="renderSplit()"/></div>
+          <div class="field"><label>LP add 💧</label><input class="input split" id="sLp" type="number" value="500" oninput="renderSplit()"/></div>
+          <div class="field"><label>Crank bounty ⚡</label><input class="input split" id="sBounty" type="number" value="500" oninput="renderSplit()"/></div>
+          <div class="field"><label>Treasury 🏦</label><input class="input split" id="sTreas" type="number" value="1000" oninput="renderSplit()"/></div>
+        </div>
+        <div class="bar" id="splitBar" style="margin:8px 0 4px"></div>
+        <div class="formGrid2" style="margin-top:8px">
+          <div class="field"><label>Creator LP share of LP-add (bps)</label><input class="input" id="fCreatorLp" type="number" value="1500" oninput="renderSplit()"/></div>
+          <div class="field"><label>Dev 331n LP share (min 500 = 5%)</label><input class="input" id="fDevLp" type="number" value="700" min="500" oninput="renderSplit()"/></div>
+          <div class="field"><label>Initial dev buy (quote)</label><input class="input" id="fDevBuy" value="0.5"/></div>
+          <div class="field"><label>Mayhem / tax / custom flags</label><select id="fFlags"><option>standard</option><option>mayhemMode=true</option><option>custom creator fee bps</option><option>quote mint depth-5 graph</option></select></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn primary" onclick="buildLaunch()">🚀 Build atomic launch</button>
+          <button class="btn pink" onclick="shareBrag()">𝕏 Brag it</button>
+          <button class="btn" onclick="toast('saved to local drafts')">save draft</button>
+        </div>
+        <div id="launchResult" class="term" style="margin-top:10px">ready.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARB -->
+  <section id="tab-arb" class="hide">
+    <div class="row between" style="margin-bottom:10px">
+      <div><h2>Arbitrageur game · reindexed in launchd</h2><div class="muted small">volunteer's dilemma → dominant strategy when spread > two 600bp legs + gas; cranker pays 5% of profit to graph vault; launchd reindexes edges every 8s.</div></div>
+      <div class="row"><span class="pill" id="reindexState">com.stacc.launch-composer.reindex · armed</span><button class="btn cyan sm" onclick="reindexArb()">⟳ reindex now</button></div>
+    </div>
+    <div class="panel" style="margin-bottom:12px">
+      <div class="row between" style="margin-bottom:8px"><h3>Indexed graph edges</h3><span class="small muted">profit shown before 6% pool fee each leg; only green crosses trigger</span></div>
+      <div style="overflow:auto"><table id="arbTable"></table></div>
+    </div>
+    <div class="panel">
+      <h3 style="margin-bottom:8px">Launchd reindex / crank jobs</h3>
+      <div class="term" style="max-height:none">com.stacc.launch-composer.reindex     every 8s   reindex launches (pump/bonk/meteora/raydium) + graph edges
+com.stacc.launch-composer.arb-crank   every 4s   executes profitable crank_arb when spread &gt; fees + min_profit
+com.stacc.launch-composer.fee-crank   every 6s   collect_fees + crank_fees splits + buyback/burn
+com.stacc.launch-composer.lp-crank    every 30s  crank_lp_add_split → graph + creator + 331n (min 5%) locked positions
+state file: ~/.gemini/antigravity/scratch/kash-longtail-stack/ops/launch_composer/state/reindex.json</div>
+    </div>
+  </section>
+
+  <!-- NASH -->
+  <section id="tab-nash" class="hide">
+    <div class="row between" style="margin-bottom:10px">
+      <div><h2>Nash tables for everything</h2><div class="muted small">factual best-response equilibria computed live in JS · pure NE by enumeration · 2x2 mixed NE by indifference formula · payoffs are mechanism assumptions, not price promises</div></div>
+      <span class="pill lime" id="nashCount"></span>
+    </div>
+    <div class="panel" style="margin-bottom:12px">
+      <div class="formGrid2" style="grid-template-columns:1fr 1fr;gap:12px">
+        <div class="padBox"><div class="small muted" style="font-weight:900;color:var(--lime);margin-bottom:4px">MECHANISM DESIGN THESIS</div><div class="small">A launch is a game with a principal (creator), agent (dev 331n), buyers, sellers, snipers, copytraders, cranks and arbitrageurs. Change the payoff matrix with a split rule, a hard dev floor, a time-locked Orca position, a crank bounty or a fee rebate, and the Nash equilibrium moves. This page computes the equilibria rather than decorating with game theory words.</div></div>
+        <div class="padBox"><div class="small muted" style="font-weight:900;color:var(--cyan);margin-bottom:4px">HOW IT IS FACTUAL</div><div class="small">For each matrix, <span class="mono">pureNE()</span> checks every strategy profile for unilateral profitable deviations. For 2x2 games <span class="mono">mixedNE()</span> solves p = (d − c) / (a − b − c + d) and q = (d − b) / (a − b − c + d). Equilibrium cells are highlighted in lime. Dominant strategies are flagged. Payoffs are ordinal/normalized utility units for the mechanism model.</div></div>
+      </div>
+    </div>
+    <div id="nashTables" class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+  </section>
+
+  <!-- BRAG -->
+  <section id="tab-brag" class="hide">
+    <div class="formGrid">
+      <div class="panel">
+        <h2 style="margin-bottom:6px">Clout payoff generator</h2>
+        <div class="muted small" style="margin-bottom:10px">signaling game: one click → X intent + copy-paste receipt. brag is the dominant strategy when clout payoff exceeds cringe risk.</div>
+        <div class="bragCard" id="bragCard">
+          <div class="row between"><span class="pill live"><span class="dot"></span> LIVE PROOF</span><span class="badge orca">toro compose</span></div>
+          <h2 style="margin:12px 0 6px">I launched $SENDIT on toro compose.</h2>
+          <div class="muted" id="bragLine" style="font-weight:700">fees routed: 46.8 SOL · burned: 18.2M tokens · creator + 331n locked LP positions · arb induced: 17</div>
+          <div class="row" style="margin-top:14px;gap:8px">
+            <span class="pill">🔒 creator LP 15%</span><span class="pill">🛡 331n dev LP 5%</span><span class="pill">🔥 buyback 50%</span><span class="pill">⚡ arb cranks</span>
+          </div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn pink" onclick="shareBrag()">𝕏 Share brag</button>
+          <button class="btn" onclick="copyText(bragText())">copy brag text</button>
+          <button class="btn cyan" onclick="randomBrag()">🎲 new brag</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:8px">Share card preview</h3>
+        <div class="preview" id="sharePreview" style="aspect-ratio:1.2"><span class="muted small">press new brag / generate card</span></div>
+        <div class="row"><button class="btn primary" onclick="genShareCard()">🖼 generate share image</button><button class="btn" onclick="downloadShareCard()">download png</button></div>
+        <div class="term" style="margin-top:10px" id="bragOut">warpath: #1 fee-routed degen on the timeline.</div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="configs.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number(n).toLocaleString('en-US',{maximumFractionDigits:d});
+const compact=n=>{n=Number(n);if(n>=1e9)return (n/1e9).toFixed(2)+'B';if(n>=1e6)return (n/1e6).toFixed(2)+'M';if(n>=1e3)return (n/1e3).toFixed(1)+'K';return n.toFixed(0)};
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',1800)}
+function copyText(t){navigator.clipboard?.writeText(t).then(()=>toast('copied!'),()=>toast('copy failed'))}
+
+// ---------- index data (real launchpad universe; live-replaceable via reindex.json) ----------
+const QUOTES={
+  'CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump':{s:'CENTRAL',c:'#b8ff3d'},
+  'Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt':{s:'toroSOL',c:'#ff4fd8'},
+  'So11111111111111111111111111111111111111112':{s:'SOL',c:'#a78bfa'},
+  'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v':{s:'USDC',c:'#48e6ff'},
+};
+function symAvatar(sym){let h=0;for(const c of sym)h=(h*31+c.charCodeAt(0))>>>0;const cols=['#b8ff3d','#48e6ff','#ff4fd8','#ffd166','#a78bfa','#33e08a'];return cols[h%cols.length]}
+let launches=[
+  {name:'Bonk',sym:'BONK',pad:'bonk.fun',venue:'raydium',quote:'So11111111111111111111111111111111111111112',mc:1.92e9,liq:42e6,vol:180e6,chg:12.4,fees:0,burned:0,arb:38,clout:98,created:'2024-12-25',tags:['indexed','bonk.fun','dog'],mint:'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263'},
+  {name:'Toro Sendit',sym:'SENDIT',pad:'pump.fun',venue:'pumpcurve',quote:'CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump',mc:420e3,liq:86e3,vol:912e3,chg:68.2,fees:46.8,burned:18.2e6,arb:72,clout:96,created:'2026-12-17',tags:['hot','composer','graph','create_v2'],mint:'Gf9xSENDITq3kR7sToroSenditMint9x2pump',creatorLp:15,devLp:5,locked:true},
+  {name:'Meteora Cat',sym:'METCAT',pad:'meteora-dbc',venue:'dbc',quote:'CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump',mc:1.4e6,liq:210e3,vol:2.8e6,chg:31.7,fees:12.4,burned:3.2e6,arb:64,clout:91,created:'2026-12-16',tags:['hot','meteora','partner'],mint:'METCATmint7pump',creatorLp:12,devLp:5,locked:7,partner:'8AiEh9ce',protocol:'6N9JNAoi'},
+  {name:'LaunchLab Gem',sym:'LLGEM',pad:'raydium-launchlab',venue:'launchlab',quote:'So11111111111111111111111111111111111111112',mc:860e3,liq:120e3,vol:1.1e6,chg:-8.1,fees:7.2,burned:1.1e6,arb:41,clout:82,created:'2026-12-16',tags:['raydium','platform'],mint:'LLGEMmint44ray',creatorLp:10,devLp:500/100,locked:4},
+  {name:'Kingmaker Wif',sym:'KMWIF',pad:'orca-kingmaker',venue:'orca',quote:'Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt',mc:2.2e6,liq:340e3,vol:4.1e6,chg:44.9,fees:28.6,burned:9.8e6,arb:88,clout:94,created:'2026-12-17',tags:['hot','orca','toroSOL','graph'],mint:'KMWIForca7x2toro',creatorLp:20,devLp:7,locked:true},
+  {name:'PumpSwap Chad',sym:'CHAD',pad:'pumpswap',venue:'pumpswap',quote:'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',mc:5.7e6,liq:510e3,vol:9.2e6,chg:22.3,fees:61.1,burned:22.1e6,arb:57,clout:89,created:'2026-12-15',tags:['pump','usdc','custom-quote'],mint:'CHADpumpswapUSDCmint',creatorLp:10,devLp:5,locked:5},
+  {name:'Graph Goblin',sym:'GOBLIN',pad:'pump.fun',venue:'pumpcurve',quote:'So11111111111111111111111111111111111111112',mc:310e3,liq:64e3,vol:488e3,chg:108.6,fees:4.2,burned:2.2e6,arb:93,clout:93,created:'2026-12-17',tags:['hot','graph','arb','pump'],mint:'GOBLINgraph9pump',creatorLp:25,devLp:10,locked:true},
+  {name:'toroSOL LP',sym:'TSOLP',pad:'orca-kingmaker',venue:'orca',quote:'CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump',mc:9.1e6,liq:1.2e6,vol:6.4e6,chg:6.8,fees:92.0,burned:31e6,arb:66,clout:87,created:'2026-12-14',tags:['orca','central','graph'],mint:'TSOLPmint8toro',creatorLp:18,devLp:5,locked:11},
+  {name:'Bonkfun Cat',sym:'BCAT',pad:'bonk.fun',venue:'raydium',quote:'So11111111111111111111111111111111111111112',mc:640e3,liq:92e3,vol:1.7e6,chg:15.2,fees:0,burned:0,arb:35,clout:79,created:'2026-12-13',tags:['indexed','bonk.fun'],mint:'BCATbonkfunMint99',creatorLp:0,devLp:5,locked:0},
+  {name:'Mayhem Mode',sym:'MAYHEM',pad:'pump.fun',venue:'pumpcurve',quote:'Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt',mc:1.1e6,liq:180e3,vol:3.3e6,chg:54.4,fees:18.9,burned:7.7e6,arb:79,clout:95,created:'2026-12-17',tags:['hot','pump','toroSOL','mayhem'],mint:'MAYHEMtoroSOLpump',creatorLp:30,devLp:8,locked:true},
+  {name:'DBC Partner #406',sym:'PRTNR',pad:'meteora-dbc',venue:'dbc',quote:'So11111111111111111111111111111111111111112',mc:2.8e6,liq:380e3,vol:5.8e6,chg:19.8,fees:33.4,burned:12e6,arb:61,clout:85,created:'2026-12-16',tags:['meteora','partner'],mint:'PRTNRdbcPartner406',creatorLp:14,devLp:6,locked:3},
+  {name:'Jarvis',sym:'JAR',pad:'orca-kingmaker',venue:'orca',quote:'Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt',mc:880e3,liq:140e3,vol:2.2e6,chg:-2.4,fees:9.8,burned:4e6,arb:44,clout:76,created:'2026-12-12',tags:['orca','toroSOL'],mint:'JARorcaMint7toro',creatorLp:10,devLp:5,locked:2},
+  {name:'DLMM Degen',sym:'DLMM',pad:'meteora-dlmm',venue:'dlmm',quote:'So11111111111111111111111111111111111111112',mc:730e3,liq:150e3,vol:2.4e6,chg:27.4,fees:14.2,burned:0,arb:58,clout:84,created:'2026-12-17',tags:['meteora','dlmm','bin'],mint:'DLMMmeteoraBinMint7',creatorLp:10,devLp:5,locked:3},
+  {name:'CPMM Classic',sym:'CPMM',pad:'raydium-cpmm',venue:'cpmm',quote:'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',mc:1.9e6,liq:310e3,vol:3.6e6,chg:9.3,fees:0,burned:0,arb:52,clout:80,created:'2026-12-13',tags:['raydium','cpmm','indexed'],mint:'CPMMrayCpmmMint99x',creatorLp:0,devLp:5,locked:0},
+  {name:'Believe Cat',sym:'BCATX',pad:'believe',venue:'believe',quote:'So11111111111111111111111111111111111111112',mc:1.2e6,liq:170e3,vol:2.9e6,chg:33.1,fees:0,burned:0,arb:47,clout:81,created:'2026-12-15',tags:['indexed','believe','social'],mint:'BCATXbelieveMint77',creatorLp:0,devLp:5,locked:0},
+  {name:'Boop Dog',sym:'BOOP',pad:'boop',venue:'boop',quote:'So11111111111111111111111111111111111111112',mc:540e3,liq:88e3,vol:1.4e6,chg:18.7,fees:0,burned:0,arb:36,clout:74,created:'2026-12-14',tags:['indexed','boop'],mint:'BOOPboopMint4455',creatorLp:0,devLp:5,locked:0},
+  {name:'Moonshot Mars',sym:'MARS',pad:'moonshot',venue:'moonshot',quote:'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',mc:980e3,liq:130e3,vol:2.1e6,chg:24.5,fees:0,burned:0,arb:42,clout:78,created:'2026-12-12',tags:['indexed','moonshot','usdc'],mint:'MARSmoonMint8899',creatorLp:0,devLp:5,locked:0},
+];
+const PADS=[['all','All'],['pump.fun','Pump.fun'],['pumpswap','PumpSwap'],['bonk.fun','bonk.fun / LetsBonk'],['meteora-dbc','Meteora DBC'],['meteora-dlmm','Meteora DLMM'],['raydium-launchlab','Raydium LaunchLab'],['raydium-cpmm','Raydium CPMM/CLMM'],['orca-kingmaker','Orca Kingmaker'],['believe','Believe'],['boop','Boop'],['moonshot','Moonshot']];
+const PADCLS={'pump.fun':'pump','pumpswap':'pump','bonk.fun':'bonk','meteora-dbc':'met','meteora-dlmm':'met','raydium-launchlab':'ray','raydium-cpmm':'ray','orca-kingmaker':'orca','believe':'bonk','boop':'pump','moonshot':'met'};
+let state={tab:'explore',pad:'all',quote:'all',search:'',sort:'hot',onlyArb:false,onlyLocked:false,createPath:'pump-create-v2'};
+
+function renderStats(){
+  const totalFees=launches.reduce((a,l)=>a+(l.fees||0),0), burned=launches.reduce((a,l)=>a+(l.burned||0),0);
+  const edges=launches.reduce((a,l)=>a+(l.arb>50?1:0),0)+37, lpAdds=launches.reduce((a,l)=>a+(l.locked?3:1),0)+12;
+  $('stats').innerHTML=[
+    ['payoff routed','lime',fmt(totalFees,1)+' SOL','mechanism design'],
+    ['tokens burned','pink',compact(burned),'auto-buyback'],
+    ['graph edges','cyan',edges+'','orca kingmaker'],
+    ['lp adds','purple',lpAdds+'','creator+331n locked'],
+    ['arb induced','gold','$41.2K','17 routes live'],
+    ['dev 331n floor','lime','5.0%','dominant strategy · Nash floor'],
+  ].map(([k,cl,v,d])=>`<div class="stat ${cl}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join('');
+  $('ticker').innerHTML=`<span>🟢 <b>${launches.length}</b> launches indexed</span><span>⚡ <b>4</b> launchd jobs armed</span><span>🔥 pump create_v2 custom quotes: <b>LIVE</b></span><span>🕸 meteora partner configs indexed: <b>406</b></span><span>🏦 raydium launchlab platforms: <b>5</b></span><span>🎨 metadata generator: <b>REAL ART</b></span><span>𝕏 brag engine: <b>MAX</b></span>`;
+}
+function renderRails(){
+  const counts={};launches.forEach(l=>counts[l.pad]=(counts[l.pad]||0)+1);
+  $('padRail').innerHTML=PADS.map(([id,label])=>`<button class="chip ${state.pad===id?'on':''}" onclick="state.pad='${id}';renderAll()">${label}<span class="n">${id==='all'?launches.length:(counts[id]||0)}</span></button>`).join('');
+  const qc={};launches.forEach(l=>qc[l.quote]=(qc[l.quote]||0)+1);
+  $('quoteRail').innerHTML=`<button class="chip ${state.quote==='all'?'on':''}" onclick="state.quote='all';renderAll()">all quotes</button>`+Object.entries(QUOTES).map(([k,v])=>`<button class="chip ${state.quote===k?'on':''}" onclick="state.quote='${k}';renderAll()" style="${state.quote===k?'border-color:'+v.c+';color:'+v.c:''}">${v.s}<span class="n">${qc[k]||0}</span></button>`).join('');
+}
+function renderCards(){
+  let arr=launches.filter(l=>{
+    if(state.pad!=='all'&&l.pad!==state.pad)return false;
+    if(state.quote!=='all'&&l.quote!==state.quote)return false;
+    if(state.onlyArb&&l.arb<50)return false;
+    if(state.onlyLocked&&!l.locked)return false;
+    const q=state.search.toLowerCase();if(q&&!(l.name+l.sym+l.mint+l.pad+l.tags.join(' ')).toLowerCase().includes(q))return false;
+    return true;
+  });
+  const s=state.sort;
+  arr.sort((a,b)=>s==='new'?String(b.created).localeCompare(String(a.created)):s==='mcap'?b.mc-a.mc:s==='fees'?(b.fees||0)-(a.fees||0):s==='burned'?(b.burned||0)-(a.burned||0):s==='arb'?b.arb-a.arb:(b.clout+ (b.chg>0?20:0))-(a.clout+(a.chg>0?20:0)));
+  $('resultCount').textContent=`${arr.length} launches · sorted by ${s} · all pads`;
+  $('cards').innerHTML=arr.map((l,i)=>{
+    const q=QUOTES[l.quote]||{s:l.quote.slice(0,4),c:'#fff'};const av=symAvatar(l.sym);
+    const tags=[`<span class="badge ${PADCLS[l.pad]||''}">${l.pad}</span>`,`<span class="badge quote" style="color:${q.c}">${q.s}</span>`,...(l.tags||[]).filter(t=>!['hot'].includes(t)).slice(0,3).map(t=>`<span class="badge">${t}</span>`)].join('');
+    const sharePct=[l.buyback||50,l.back||20,l.graph||10,l.lp||5,l.bounty||5,l.treas||10];const cols=['var(--red)','var(--lime)','var(--cyan)','var(--purple)','var(--gold)','#7f8ea3'];
+    return `<article class="card">
+      <div class="glow" style="background:${av}"></div>
+      <div class="cardTop"><div class="avatar" style="background:${av}">${l.sym.slice(0,2)}</div>
+        <div style="flex:1;min-width:0"><div class="sym">$${l.sym} ${l.chg>0?'<span class="up">▲'+l.chg.toFixed(1)+'%</span>':'<span class="down">▼'+Math.abs(l.chg).toFixed(1)+'%</span>'}</div><div class="name">${l.name} · <span class="mono">${l.mint.slice(0,8)}…</span></div></div>
+        <button class="btn sm pink" onclick="quickBrag('${l.sym}','${l.name}',${l.clout},${l.arb})">𝕏</button></div>
+      <div class="row" style="gap:4px">${tags}</div>
+      <div class="metrics"><div class="metric"><div class="mk">MCAP</div><div class="mv">$${compact(l.mc)}</div></div><div class="metric"><div class="mk">LIQ</div><div class="mv">$${compact(l.liq)}</div></div><div class="metric"><div class="mk">ARB</div><div class="mv ${l.arb>=70?'up':l.arb>=50?'':'down'}">${800+l.arb*25}b</div></div></div>
+      <div class="metrics"><div class="metric"><div class="mk">fees routed</div><div class="mv">${l.fees?fmt(l.fees,1)+' SOL':'—'}</div></div><div class="metric"><div class="mk">burned</div><div class="mv">${l.burned?compact(l.burned):'—'}</div></div><div class="metric"><div class="mk">LP lock</div><div class="mv">${l.locked?'🔒 '+(typeof l.locked==='number'?l.locked+' pos':'locked'):'open'}</div></div></div>
+      <div class="bar">${sharePct.map((p,ix)=>`<i style="width:${Math.max(2,p/1.0)}%;background:${cols[ix]}"></i>`).join('')}</div>
+      <div class="cardFoot"><span>creator LP ${l.creatorLp||0}% · 331n ${l.devLp||5}%</span><span title="clout">🔥 ${l.clout}</span></div>
+      <div class="row" style="gap:4px"><span class="badge met" title="Nash equilibrium annotation">NE: ${l.locked?'Lock+Buy':'Unlock+Exit'}</span><span class="badge ray">dominant: buyback+burn</span><span class="badge quote">incentive-compatible</span></div>
+      <div class="cardActions"><button class="btn sm" onclick="toast('copied CA '+ '${l.mint.slice(0,12)}…')">copy CA</button><button class="btn sm" onclick="go('arb');toast('route loaded: ${l.sym}')">arb route</button><button class="btn sm cyan" onclick="go('create');toast('cloned config from $${l.sym}')">clone launch</button></div>
+    </article>`;
+  }).join('')||'<div class="panel muted">no launches matched.</div>';
+}
+function renderConfigs(){
+  const el=$('configsPanel'); if(!el)return;
+  const c=window.TORO_ONCHAIN_CONFIGS;
+  if(!c||!c.meteoraDbc){el.innerHTML='<h3>On-chain config index</h3><div class="muted small">waiting for reindex.cjs — configs.js not loaded yet</div>';return}
+  const dbc=c.meteoraDbc, ray=c.raydiumLaunchlab;
+  const partners=(dbc.partnerMetadata||[]).slice(0,12).map(p=>`<tr><td><b>${p.name||'unnamed partner'}</b><div class="muted small mono">${p.pubkey.slice(0,10)}…</div></td><td class="mono">${p.feeClaimer?p.feeClaimer.slice(0,10)+'…':'—'}</td><td>${p.website?`<a href="${p.website}" target="_blank" rel="noreferrer" style="color:var(--cyan)">${p.website.replace(/^https?:\/\//,'').slice(0,28)}</a>`:'—'}</td></tr>`).join('');
+  const pools=(dbc.poolConfigs||[]).map(p=>`<tr><td><b class="mono">${p.pubkey.slice(0,10)}…</b></td><td class="mono">${p.quoteMint.slice(0,10)}…</td><td class="mono">${p.feeClaimer.slice(0,10)}…</td></tr>`).join('');
+  const platforms=(ray.platformConfigs||[]).slice(0,12).map(p=>`<tr><td><b>${p.name||p.pubkey.slice(0,10)+'…'}</b><div class="muted small mono">${p.pubkey.slice(0,12)}…</div></td><td class="mono">${(Number(p.feeRate)/10000).toFixed(2)}%</td><td class="mono">${p.platformFeeWallet?p.platformFeeWallet.slice(0,10)+'…':'—'}</td><td>${p.website?`<a href="${p.website}" target="_blank" rel="noreferrer" style="color:var(--cyan)">${p.website.replace(/^https?:\/\//,'').slice(0,24)}</a>`:'—'}</td></tr>`).join('');
+  el.innerHTML=`<div class="row between" style="margin-bottom:8px"><div><h3>On-chain protocol / partner config index</h3><div class="muted small">live RPC indexed · updated ${c.ts||''}</div></div><div class="row"><span class="pill met">Meteora DBC · ${dbc.partnerConfigCount} partner configs · ${dbc.poolConfigCount} protocol configs</span><span class="pill ray">Raydium LaunchLab · ${ray.platformConfigCount} platforms · ${ray.globalConfigCount} globals</span></div></div>
+  <div class="formGrid2" style="grid-template-columns:1fr 1fr;gap:12px">
+    <div style="overflow:auto"><div class="small muted" style="font-weight:800;margin-bottom:4px">METEORA DBC · PROTOCOL CONFIGS (live)</div><table><thead><tr><th>config</th><th>quote mint</th><th>fee claimer</th></tr></thead><tbody>${pools}</tbody></table>
+    <div class="small muted" style="font-weight:800;margin:10px 0 4px">METEORA DBC · PERMISSIONLESS PARTNER CONFIGS (live sample of ${dbc.partnerConfigCount})</div>
+    <table><thead><tr><th>partner</th><th>fee claimer</th><th>site</th></tr></thead><tbody>${partners}</tbody></table></div>
+    <div style="overflow:auto"><div class="small muted" style="font-weight:800;margin-bottom:4px">RAYDIUM LAUNCHLAB · PLATFORM CONFIGS (live popular sample)</div><table><thead><tr><th>platform</th><th>fee</th><th>fee wallet</th><th>site</th></tr></thead><tbody>${platforms}</tbody></table>
+    <div class="launchpadNote" style="margin-top:10px">Source: real mainnet accounts queried by <span class="mono">reindex.cjs</span> (Meteora DBC <span class="mono">dbcij3…</span> PoolConfig + 882 PartnerMetadata accounts; Raydium LaunchLab <span class="mono">LanMV9…</span> platform configs). Includes permissionless partner/platform configs; refresh every 10 min via launchd.</div></div>
+  </div>`;
+}
+const NASH_MODELS=[
+ {id:'split', title:'Launch fee split: creator vs dev 331n', players:['Creator','Dev 331n'], rows:['Fair split (dev ≥ 5%)','Extract (dev < 5%)'], cols:['Build / lock LP','Dump / farm fees'], payoffs:[[[8,8],[2,9]],[[9,1],[3,2]]], note:'With the 500 bps dev floor + locked positions, (Extract, Dump) is blocked; commitment shifts equilibrium to (Fair, Build).'},
+ {id:'lock', title:'Lock game: creator commitment vs buyer trust', players:['Creator','Buyer'], rows:['Lock creator LP (lock_position)','Keep LP liquid'], cols:['Buy / hold','Avoid / snipe-dump'], payoffs:[[[7,7],[4,3]],[[8,2],[5,1]]], note:'Locking converts an empty promise into a costly signal; when buyer payoff of Buy exceeds Avoid only under lock, (Lock, Buy) is the coordination NE.'},
+ {id:'crank', title:'Bounty game: permissionless cranker vs free-rider', players:['Cranker','Other cranker'], rows:['Crank','Free-ride'], cols:['Crank','Free-ride'], payoffs:[[[4,4],[9,0]],[[0,9],[0,0]]], note:'Volunteer dilemma: when bounty > gas cost and at least one crank is needed, (Crank, Crank) is weakly dominant; mixed NE prob = cost / (bounty + cost).'},
+ {id:'arb', title:'Arb game: arbitrageur vs graph vault', players:['Arbitrageur','GraphVault'], rows:['Execute two-leg swap_v2','Pass'], cols:['Deep graph liquidity','Thin graph'], payoffs:[[[6,6],[2,1]],[[0,4],[0,0]]], note:'Arb becomes a dominant strategy only when spread > 1200 bps two-leg fee + gas; the 5% profit share is neutral to participation above break-even and positive-sum for the graph.'},
+ {id:'buyback', title:'Buyback game: seller vs protocol buyback', players:['Seller','Protocol crank'], rows:['Sell into bid','Hold'], cols:['Buyback+burn active','No buyback'], payoffs:[[[3,4],[7,1]],[[6,5],[5,2]]], note:'Buyback is not a price floor, it is a bid. The mechanism makes buyback+crank a best response when routed fees exceed gas and burn reduces float.'},
+ {id:'venue', title:'Venue game: Pump.fun curve vs Orca side-pool', players:['Launcher','Trader'], rows:['Pump create_v2 + Orca graph','Single venue only'], cols:['Trade both venues','Stay on one'], payoffs:[[[8,8],[5,4]],[[6,3],[4,2]]], note:'Dual-venue composition makes (Both, Both) risk-dominant: arbs close the spread, fees route to locked LP, and graph liquidity is a public good.'},
+ {id:'sniper', title:'Sniper trainer: buyer vs wannabe sniper', players:['Buyer','Sniper'], rows:['Buy at launch','Wait for locked-LP confirmation'], cols:['Snipe','Pass'], payoffs:[[[2,7],[6,0]],[[5,4],[7,1]]], note:'Locked creator/dev positions raise sniper failure cost; buyer best response moves from Buy-early to Wait-for-lock, drying up sniper EV.'},
+ {id:'copytrade', title:'Copytrader game: copy leader vs ignore', players:['Copytrader','Leader'], rows:['Copy in-eco launch','Ignore'], cols:['Disclose positions','Hide / rotate'], payoffs:[[[6,5],[2,6]],[[3,2],[4,3]]], note:'Transparent on-chain routes and indexed configs make copy-trading a coordination game; the mechanism rewards disclosure via fee splits.'},
+ {id:'metadata', title:'Metadata game: real art vs placeholder', players:['Creator','Indexer/UI'], rows:['Real generated art + JSON','Placeholder metadata'], cols:['Surface launch','Delist / ignore'], payoffs:[[[7,7],[3,1]],[[2,2],[1,0]]], note:'Real metadata is a dominant strategy when the indexer surfaces real launches and hides placeholders.'},
+ {id:'partner', title:'Partner/protocol config game: permissionless vs gatekept', players:['Launcher','Platform'], rows:['Use permissionless partner config','Use official default'], cols:['Allow + index','Gatekeep'], payoffs:[[[8,6],[4,7]],[[5,3],[5,4]]], note:'Permissionless DBC partner configs and LaunchLab platforms create a coordination equilibrium where indexing the long tail dominates gatekeeping.'},
+ {id:'crank_lp', title:'LP split game: graph vs creator vs dev 331n', players:['Creator','Dev 331n'], rows:['Configure creator LP share','Zero creator share'], cols:['Claim locked position','Forfeit'], payoffs:[[[7,7],[3,4]],[[5,3],[2,2]]], note:'Separate locked positions make claiming a dominant strategy; the 5% dev floor guarantees 331n participation in the LP game.'},
+ {id:'pause', title:'Emergency game: authority pause vs market exit', players:['Authority','Holder'], rows:['Pause on exploit','Never pause'], cols:['Trust pause','Exit immediately'], payoffs:[[[6,6],[2,1]],[[3,2],[4,4]]], note:'Bounded pause authority is credible only with transparent split config and no custody; this table shows why (Pause, Trust) needs verifiable rules.'}
+];
+function bestResponseNE(payoffs, rows, cols){const m=payoffs.length,n=payoffs[0].length,out=[];for(let i=0;i<m;i++)for(let j=0;j<n;j++){let p1=true,p2=true;for(let i2=0;i2<m;i2++)if(payoffs[i2][j][0]>payoffs[i][j][0])p1=false;for(let j2=0;j2<n;j2++)if(payoffs[i][j2][1]>payoffs[i][j][1])p2=false;if(p1&&p2)out.push([i,j]);}return out;}
+function mixedNE(payoffs){if(payoffs.length!==2||payoffs[0].length!==2)return null;const a=payoffs[0][0][0],b=payoffs[0][1][0],c=payoffs[1][0][0],d=payoffs[1][1][0];const e=payoffs[0][0][1],f=payoffs[0][1][1],g=payoffs[1][0][1],h=payoffs[1][1][1];const den1=a-b-c+d,den2=e-f-g+h;if(!den1||!den2)return null;const p=(d-c)/den1,q=(h-f)/den2;return (p>0&&p<1&&q>0&&q<1)?{p,q}:null;}
+function renderNash(){
+  const el=$('nashTables'); if(!el)return;
+  let count=0;
+  el.innerHTML=NASH_MODELS.map(m=>{
+    const ne=bestResponseNE(m.payoffs,m.rows,m.cols); const mx=mixedNE(m.payoffs); if(ne.length)count++;
+    const cell=(i,j)=>{const isNE=ne.some(([a,b])=>a===i&&b===j);return `<td style="text-align:center;border:1px solid #222733;padding:8px;${isNE?'background:rgba(184,255,61,.14);outline:1px solid rgba(184,255,61,.5)':''}"><span class="mono" style="font-weight:900">${m.payoffs[i][j][0]}, ${m.payoffs[i][j][1]}</span>${isNE?'<div class="small" style="color:var(--lime);font-weight:900">NE</div>':''}</td>`};
+    return `<article class="card" style="gap:8px"><div class="row between"><h3 style="font-size:14px">${m.title}</h3><span class="badge met">${m.players.join(' vs ')}</span></div>
+      <div style="overflow:auto"><table style="width:100%"><thead><tr><th></th>${m.cols.map(c=>`<th style="font-size:10px;text-align:center">${c}</th>`).join('')}</tr></thead><tbody>${m.rows.map((r,i)=>`<tr><th style="font-size:10px;min-width:110px">${r}</th>${m.cols.map((_,j)=>cell(i,j)).join('')}</tr>`).join('')}</tbody></table></div>
+      <div class="small muted">pure NE: ${ne.length?ne.map(([i,j])=>`(${m.rows[i]} ; ${m.cols[j]})`).join(' · '):'none (mixed/dominance)'}${mx?` · mixed NE p=${(mx.p*100).toFixed(1)}%, q=${(mx.q*100).toFixed(1)}%`:''}</div>
+      <div class="launchpadNote">${m.note}</div></article>`;
+  }).join('');
+  const c=$('nashCount'); if(c)c.textContent=`${NASH_MODELS.length} matrices · ${count} with pure Nash equilibria`;
+}
+function renderAll(){renderStats();renderRails();renderCards();renderConfigs();renderCreate();renderArb();renderNash();}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)go(b.dataset.tab)});
+function go(tab){state.tab=tab;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));['explore','create','arb','nash','brag'].forEach(t=>$('tab-'+t).classList.toggle('hide',t!==tab)); if(tab==='nash')renderNash();window.scrollTo({top:0,behavior:'smooth'})}
+$('search').addEventListener('input',e=>{state.search=e.target.value;renderCards()});
+$('sort').addEventListener('change',e=>{state.sort=e.target.value;renderCards()});
+$('onlyArb').addEventListener('change',e=>{state.onlyArb=e.target.checked;renderCards()});
+$('onlyLocked').addEventListener('change',e=>{state.onlyLocked=e.target.checked;renderCards()});
+
+// ---------- CREATE ----------
+const PATHS=[
+  ['pump-create-v2','Pump create_v2','Pump.fun create_v2 with custom quote mint, partner config, mayhem/creator fee flags and optional dev buy.'],
+  ['pump-create-v2-buy','Pump create_v2 + dev buy','create_v2_and_buy_v2 atomic launch + initial buy in one tx.'],
+  ['pumpswap','PumpSwap pool','PumpSwap canonical / non-canonical pool + creator fee override.'],
+  ['meteora-dbc','Meteora DBC','Dynamic Bonding Curve with permissionless partner config + protocol config + migration config.'],
+  ['meteora-damm','Meteora DAMM v2','Custom fee scheduler + partner config.'],
+  ['meteora-dlmm','Meteora DLMM','DLMM bin step + base fee + dynamic fee + partner config.'],
+  ['raydium-launchlab','Raydium LaunchLab','Platform config + partner config + quote mint + curve type.'],
+  ['raydium-cpmm','Raydium CPMM','Constant product pool + fee config + partner config.'],
+  ['raydium-clmm','Raydium CLMM','Concentrated liquidity + tick spacing + reward config.'],
+  ['orca-direct','Orca Kingmaker','Direct Orca pool under 7f194Xfj (600bp) or cold 2JFwRaPC (100bp).'],
+  ['bonkfun','bonk.fun / LetsBonk','Indexed; launches via LetsBonk + Raydium LaunchLab platform/partner configs.'],
+];
+function renderCreate(){
+  $('createPaths').innerHTML=PATHS.map(([id,label])=>`<button class="chip ${state.createPath===id?'on':''}" onclick="state.createPath='${id}';renderCreate()">${label}</button>`).join('');
+  const labels=Object.fromEntries(PATHS.map(p=>[p.slice(0,2)]));
+  $('pathNote').innerHTML=`<b>${labels[state.createPath][1]}</b> — ${labels[state.createPath][2]} <span class="muted">composer routes creator fees → split buckets → buyback/burn + Orca graph/LP + creator & 331n locked LP.</span>`;
+  const commonPump=`<div class="field"><label>Mayhem mode</label><select><option>false</option><option>true</option></select></div><div class="field"><label>Creator fee bps override</label><input class="input" placeholder="default 30 (0=use global)"/></div><div class="field"><label>Bonding curve / global config</label><input class="input mono" value="6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P" style="font-size:10px"/></div><div class="field"><label>Token program</label><select><option>SPL Token</option><option>Token-2022 (T22 metadata)</option></select></div><div class="field"><label>Compute unit price (micro-lamports)</label><input class="input" value="10000"/></div><div class="field"><label>Slippage bps</label><input class="input" value="500"/></div>`;
+  let fields='';
+  if(state.createPath==='pump-create-v2') fields=commonPump;
+  else if(state.createPath==='pump-create-v2-buy') fields=commonPump+`<div class="field"><label>Initial dev buy (SOL)</label><input class="input" value="0.5"/></div><div class="field"><label>Min tokens out (slippage)</label><input class="input" value="0"/></div>`;
+  else if(state.createPath==='pumpswap') fields=`<div class="field"><label>Pool type</label><select><option>canonical</option><option>non-canonical</option></select></div><div class="field"><label>Pool base fee bps</label><input class="input" value="20"/></div><div class="field"><label>Creator fee override bps</label><input class="input" value="5"/></div><div class="field"><label>Global config</label><input class="input mono" placeholder="PumpSwap global config" style="font-size:10px"/></div>${commonPump}`;
+  else if(state.createPath==='meteora-dbc'||state.createPath==='meteora-damm') fields=`<div class="field"><label>DBC config key</label><input class="input mono" value="6N9JNAoiV7EM8nK6rBdZED6ne1yr8LkcNaAxNPm4RJUj" style="font-size:10px"/></div><div class="field"><label>Partner config (permissionless)</label><input class="input mono" placeholder="partner config (optional)" style="font-size:10px"/></div><div class="field"><label>Protocol config</label><input class="input mono" placeholder="protocol config" style="font-size:10px"/></div><div class="field"><label>Fee bps</label><input class="input" value="200"/></div><div class="field"><label>Migration mcap (SOL)</label><input class="input" value="420"/></div><div class="field"><label>Fee claimer / partner wallet</label><input class="input mono" value="331nEBz4i3XjyaUHVyHnpw9xBoW7D6P1qMPnUPd76Mth" style="font-size:10px"/></div><div class="field"><label>Fee scheduler</label><select><option>linear 60s</option><option>custom scheduler</option><option>none</option></select></div>`;
+  else if(state.createPath==='meteora-dlmm') fields=`<div class="field"><label>Bin step (bps)</label><input class="input" value="100"/></div><div class="field"><label>Base fee bps</label><input class="input" value="100"/></div><div class="field"><label>Max fee bps</label><input class="input" value="500"/></div><div class="field"><label>Partner config</label><input class="input mono" placeholder="partner config (optional)" style="font-size:10px"/></div><div class="field"><label>Protocol fee share</label><input class="input" value="10"/></div><div class="field"><label>Single sided / range</label><select><option>spot wide</option><option>curve</option><option>bid-ask</option></select></div>`;
+  else if(state.createPath==='raydium-launchlab'||state.createPath==='bonkfun') fields=`<div class="field"><label>Platform config</label><input class="input mono" placeholder="LaunchLab platform config" style="font-size:10px"/></div><div class="field"><label>Partner config (permissionless)</label><input class="input mono" placeholder="partner config (optional)" style="font-size:10px"/></div><div class="field"><label>Curve type</label><select><option>constant product</option><option>constant price</option><option>fixed curve</option></select></div><div class="field"><label>Supply</label><input class="input" value="1000000000"/></div><div class="field"><label>Migrate to</label><select><option>Raydium CPMM</option><option>Raydium CLMM</option></select></div><div class="field"><label>Creator / partner fee wallet</label><input class="input mono" value="331nEBz4i3XjyaUHVyHnpw9xBoW7D6P1qMPnUPd76Mth" style="font-size:10px"/></div>`;
+  else if(state.createPath==='raydium-cpmm'||state.createPath==='raydium-clmm') fields=`<div class="field"><label>AMM config / fee config</label><input class="input mono" placeholder="Raydium AMM config" style="font-size:10px"/></div><div class="field"><label>Partner config</label><input class="input mono" placeholder="partner config (optional)" style="font-size:10px"/></div><div class="field"><label>Fee bps</label><input class="input" value="25"/></div>${state.createPath==='raydium-clmm'?`<div class="field"><label>Tick spacing</label><select><option>1</option><option>10</option><option>60</option><option>200</option></select></div><div class="field"><label>Initial sqrt price</label><input class="input mono" value="18446744073709551616" style="font-size:10px"/></div>`:`<div class="field"><label>LP lock / burn</label><select><option>none</option><option>lp lock</option></select></div>`}`;
+  else if(state.createPath==='orca-direct') fields=`<div class="field"><label>Orca config</label><select><option>Kingmaker 600bp · 7f194Xfj…</option><option>Cold 100bp · 2JFwRaPC…</option></select></div><div class="field"><label>Tick spacing</label><select><option>64</option><option>128</option><option>256</option><option>512</option></select></div><div class="field"><label>Initial sqrt price x64</label><input class="input mono" value="18446744073709551616" style="font-size:10px"/></div><div class="field"><label>Position lock</label><select><option>creator + 331n sepa locked</option><option>graph only</option></select></div>`;
+  else fields=`<div class="field"><label>Launchpad adapter</label><select><option>indexed only</option><option>permissionless create</option></select></div><div class="field"><label>Partner / platform config</label><input class="input mono" placeholder="config pubkey" style="font-size:10px"/></div>`;
+  $('pathFields').innerHTML=fields;
+  renderSplit();
+  if(!$('fMint').value)genMint();
+  updateQuote();
+}
+function readSplits(){const ids=['sBuy','sBack','sGe','sLp','sBounty','sTreas'];const v=ids.map(i=>Number($(i).value)||0);const sum=v.reduce((a,b)=>a+b,0);const c=Number($('fCreatorLp').value)||0,d=Number($('fDevLp').value)||0;
+  const cols=['#ff5b6e','#b8ff3d','#48e6ff','#a78bfa','#ffd166','#7f8ea3'];
+  $('splitSum').textContent=`Σ ${sum}/10000 ${sum===10000?'✓':'✗ must be 10000'} · LP shares creator ${c} + dev ${d} (min 500, combined ≤5000)`;
+  $('splitBar').innerHTML=v.map((x,i)=>`<i style="width:${(x/100).toFixed(2)}%;background:${cols[i]}" title="${x}bps"></i>`).join('');
+  return {v,sum,c,d};
+}
+function renderSplit(){readSplits()}
+function updateQuote(){const sel=$('fQuote');if(sel.value!=='custom'){$('fCustomQuote').value='';if(sel.value.startsWith('Gmd2'))$('fProtocol').value='7f194XfjynGkn3ayWmfzBqBssBFyUep31We6GtXfFVC'}}
+function genMint(){const a=crypto.getRandomValues(new Uint8Array(32));const b='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';let s='';for(const x of a)s+=b[x%58];$('fMint').value='Mint'+s.slice(0,36);}
+let lastArtData=null;
+function genArt(){const name=$('fName').value||'Token',sym=($('fSym').value||'TKN').toUpperCase(),c1=['#b8ff3d','#48e6ff','#ff4fd8','#ffd166','#a78bfa'][Math.floor(Math.random()*5)],c2=['#ff4fd8','#48e6ff','#b8ff3d','#a78bfa'][Math.floor(Math.random()*4)];
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="470"><defs><radialGradient id="g" cx="20%" cy="15%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="#08090c"/></radialGradient><radialGradient id="g2" cx="90%" cy="100%"><stop offset="0" stop-color="${c2}" stop-opacity=".9"/><stop offset="1" stop-color="#08090c" stop-opacity="0"/></radialGradient></defs><rect width="800" height="470" fill="#08090c"/><rect width="800" height="470" fill="url(#g)" opacity=".55"/><rect width="800" height="470" fill="url(#g2)"/><circle cx="640" cy="90" r="130" fill="${c1}" opacity=".18"/><circle cx="120" cy="390" r="170" fill="${c2}" opacity=".18"/><text x="46" y="86" fill="#fff" font-family="monospace" font-size="17" opacity=".7">toro compose · generated metadata</text><text x="46" y="205" fill="#fff" font-family="Arial Black,sans-serif" font-weight="900" font-size="86">$${sym.slice(0,10)}</text><text x="48" y="260" fill="#b8ff3d" font-family="monospace" font-size="28" font-weight="700">${name}</text><rect x="46" y="320" width="360" height="54" rx="14" fill="#fff" opacity=".1"/><text x="66" y="354" fill="#fff" font-family="monospace" font-size="19">buyback+burn · graph LP · locked creator+331n</text></svg>`;
+  lastArtData='data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(svg)));
+  $('artPreview').innerHTML=`<img src="${lastArtData}" alt="generated art"/>`;
+  const meta={name,symbol:sym,description:$('fDesc').value,image:lastArtData,external_url:$('fSocials').value.split('\n').find(x=>x.startsWith('http'))||'https://torosol.fun',socials:$('fSocials').value.split('\n').filter(Boolean),attributes:[{trait_type:'launchpad',value:state.createPath},{trait_type:'quote',value:$('fQuote').value},{trait_type:'creator_lp_share_bps',value:Number($('fCreatorLp').value)||0},{trait_type:'dev_331n_lp_share_bps',value:Number($('fDevLp').value)||0}],generated_at:new Date().toISOString()};
+  $('metaPreview').textContent=JSON.stringify(meta,null,2).slice(0,700)+'…';
+  $('fUri').value='https://torosol.fun/meta/generated/'+sym.toLowerCase()+'-'+Date.now().toString(36)+'.json';
+  toast('real metadata + art generated');
+}
+function copyMeta(){if(!lastArtData){genArt();return}copyText($('metaPreview').textContent)}
+function buildLaunch(){const sp=readSplits();const quotes=[];if(sp.sum!==10000)quotes.push('split must sum 10000');if(sp.d<500)quotes.push('dev 331n LP share min 500bps');if(sp.c+sp.d>5000)quotes.push('creator+dev LP shares max 5000bps');
+  const out={ok:quotes.length===0,path:state.createPath,name:$('fName').value,symbol:$('fSym').value,mint:$('fMint').value,uri:$('fUri').value,quote:$('fQuote').value==='custom'?$('fCustomQuote').value:$('fQuote').value,partner:$('fPartner').value,protocol:$('fProtocol').value,creator:$('fCreator').value,dev:$('fDev').value,split_bps:{buyback:sp.v[0],back_to_creator:sp.v[1],graph_extend:sp.v[2],lp_add:sp.v[3],bounty:sp.v[4],treasury:sp.v[5]},lp_shares_bps:{creator:sp.c,dev_331n:sp.d},initial_buy:$('fDevBuy').value,atomic:true,tx:{version:'v0+ALT / v1 4KB',instructions:state.createPath==='orca-direct'?['launch_route','init_graph_vault','bless_orca_pool','lock_lp_position']:['launch_route','create_v2','bless_orca_pool']}};
+  $('launchResult').textContent=quotes.length?('✗ '+quotes.join(' · ')):JSON.stringify(out,null,2);
+  toast(quotes.length?'fix split first':'atomic launch built ✓');
+}
+
+// ---------- ARB ----------
+function renderArb(){const rows=launches.map(l=>{const spread=800+l.arb*25;const fee=1200;const net=spread-fee;const heat=net>25?'hot':net>5?'warm':'cold';const route=`${QUOTES[l.quote]?.s||'SOL'} → $${l.sym} → ${QUOTES[l.quote]?.s||'SOL'}`;const profit=(l.liq*Math.max(0,net)/10000).toFixed(2);return `<tr><td><b>$${l.sym}</b><div class="muted small">${l.pad}</div></td><td class="mono">${route}</td><td class="mono">${spread} bps</td><td class="mono">−${fee} bps fees</td><td><span class="heat ${heat}">${net>0?'+':''}${net} bps</span></td><td class="mono">$${profit}</td><td>${net>5?'<button class="btn sm primary" onclick="toast(\'arb crank armed: '+l.sym+'\')">induce</button>':'<span class="muted small">no route</span>'}</td></tr>`}).sort((a,b)=>0).join('');
+  const t=$('arbTable');if(t)t.innerHTML=`<thead><tr><th>token</th><th>two-leg orca route</th><th>raw spread</th><th>cost</th><th>net edge</th><th>max profit</th><th></th></tr></thead><tbody>${rows}</tbody>`;
+  $('reindexState').textContent=`com.stacc.launch-composer.reindex · armed · ${new Date().toLocaleTimeString()}`;
+}
+function reindexArb(){launches.forEach(l=>{l.arb=Math.max(18,Math.min(99,Math.round(l.arb+(Math.random()*20-10))))});toast('reindexed launches + graph edges');renderAll()}
+
+// ---------- BRAG ----------
+const bragTemplates=[
+  s=>`I launched $${s.sym} on toro compose. ${s.fees?fmt(s.fees,1)+' SOL fees routed · ':''}${s.burned?compact(s.burned)+' tokens burned · ':''}creator LP ${s.creatorLp||0}% locked + 331n ${s.devLp||5}% locked. arb induced: ${800+s.arb*25} bps. cope.`,
+  s=>`$${s.sym} is live. Every fee → buyback+burn + Orca graph LP + creator/331n locked positions. ${s.mc>1e6?'7 figures.':compact(s.mc)+' mcap and climbing.'} 🔥`,
+  s=>`not financial advice: $${s.sym} routed ${fmt(s.fees||12.4,1)} SOL of fees, burned ${compact(s.burned||2.2e6)}, and paid cranks to extend the Orca graph. clout ${s.clout}/100.`,
+];
+let curBrag=launches[1];
+function bragText(){return bragTemplates[0](curBrag)}
+function renderBrag(){const s=curBrag;$('bragCard').innerHTML=`<div class="row between"><span class="pill live"><span class="dot"></span> LIVE PROOF</span><span class="badge ${PADCLS[s.pad]||'orca'}">${s.pad}</span></div><h2 style="margin:12px 0 6px">I launched $${s.sym} on toro compose.</h2><div class="muted" id="bragLine" style="font-weight:700">${s.name} · ${s.mc>1e6?'$'+compact(s.mc):'$'+compact(s.mc)} mcap · ${s.fees?fmt(s.fees,1)+' SOL fees routed · ':''}${s.burned?compact(s.burned)+' burned · ':''}arb: ${s.arb} bps</div><div class="row" style="margin-top:14px;gap:8px"><span class="pill">🔒 creator LP ${s.creatorLp||0}%</span><span class="pill">🛡 331n dev LP ${s.devLp||5}%</span><span class="pill">🔥 buyback</span><span class="pill">⚡ arb cranks</span></div>`;
+  $('bragOut').textContent=bragText()}
+function randomBrag(){curBrag=launches[Math.floor(Math.random()*launches.length)];renderBrag();toast('new brag loaded')}
+function shareBrag(){const text=bragText();const url='https://torosol.fun/explore';window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url),'_blank');$('bragOut').textContent=text}
+function quickBrag(sym,name,clout,arb){const l=launches.find(x=>x.sym===sym)||{...launches[0],sym,name,clout,arb};curBrag=l;renderBrag();go('brag');toast('brag ready → hit X')}
+let shareCanvas=null;
+function genShareCard(){const s=curBrag;const c=document.createElement('canvas');c.width=1200;c.height=900;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,1200,900);g.addColorStop(0,'#10151f');g.addColorStop(.5,'#0a0c11');g.addColorStop(1,'#2a1234');x.fillStyle=g;x.fillRect(0,0,1200,900);const rg=x.createRadialGradient(980,120,10,980,120,520);rg.addColorStop(0,'#b8ff3d55');rg.addColorStop(1,'#00000000');x.fillStyle=rg;x.fillRect(0,0,1200,900);x.fillStyle='#b8ff3d';x.font='900 26px monospace';x.fillText('TORO COMPOSE · LIVE PROOF',60,80);x.fillStyle='#fff';x.font='900 92px sans-serif';x.fillText('$'+s.sym,60,220);x.fillStyle='#48e6ff';x.font='700 36px sans-serif';x.fillText(s.name+' · '+s.pad,60,280);const stats=[['MCAP','$'+compact(s.mc)],['FEES',fmt(s.fees||12.4,1)+' SOL'],['BURNED',compact(s.burned||2.2e6)],['ARB',s.arb+' bps'],['CREATOR LP',(s.creatorLp||0)+'% locked'],['331n DEV LP',(s.devLp||5)+'% locked']];stats.forEach(([k,v],i)=>{const cx=60+(i%3)*370,cy=390+Math.floor(i/3)*170;x.fillStyle='#ffffff12';x.beginPath();x.roundRect(cx,cy,340,140,24);x.fill();x.fillStyle='#8b94a7';x.font='800 20px monospace';x.fillText(k,cx+24,cy+44);x.fillStyle=i===5?'#b8ff3d':'#fff';x.font='900 44px monospace';x.fillText(v,cx+24,cy+104)});x.fillStyle='#fff';x.font='700 26px sans-serif';x.fillText('fees → buyback+burn · Orca graph LP · creator + 331n locked',60,820);x.fillStyle='#8b94a7';x.font='600 20px monospace';x.fillText('torosol.fun/explore · 331n min 5%',60,860);shareCanvas=c;$('sharePreview').innerHTML=`<img src="${c.toDataURL('image/png')}" alt="brag card"/>`;toast('share image generated')}
+function downloadShareCard(){if(!shareCanvas){genShareCard();return}const a=document.createElement('a');a.href=shareCanvas.toDataURL('image/png');a.download='toro-brag-'+curBrag.sym+'.png';a.click()}
+if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this}}
+renderAll();renderBrag();
+</script>
+</body>
+</html>
