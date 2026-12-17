@@ -357,12 +357,18 @@ async function main() {
   let routesRaw = null, vaultsRaw = null, edgesRaw = null, configAcc = null;
   let gmaCache = null; try { if (fs.existsSync(COMPOSER_CACHE)) gmaCache = JSON.parse(fs.readFileSync(COMPOSER_CACHE, 'utf8')); } catch (_) {}
   const gmaFresh = gmaCache && (Date.now() - gmaCache.ts < COMPOSER_TTL_MS);
+  const reviveGma = (arr) => (arr || []).map((a) => ({ pubkey: new PublicKey(a.pubkey), account: { data: Buffer.from(a.data, 'base64') } }));
+  const unionGma = (liveArr, cacheArr) => {
+    const map = new Map();
+    for (const a of (liveArr || [])) map.set(a.pubkey.toBase58(), a);
+    for (const a of reviveGma(cacheArr)) if (!map.has(a.pubkey.toBase58())) map.set(a.pubkey.toBase58(), a);
+    return [...map.values()];
+  };
   try {
     const configPda = findPda(['composer-config'], PROGRAM_ID);
     if (gmaFresh) {
       configAcc = await conn.getAccountInfo(configPda, 'confirmed').catch(() => null);
-      const revive = (arr) => arr.map((a) => ({ pubkey: new PublicKey(a.pubkey), account: { data: Buffer.from(a.data, 'base64') } }));
-      routesRaw = revive(gmaCache.routes); vaultsRaw = revive(gmaCache.vaults); edgesRaw = revive(gmaCache.edges);
+      routesRaw = reviveGma(gmaCache.routes); vaultsRaw = reviveGma(gmaCache.vaults); edgesRaw = reviveGma(gmaCache.edges);
     } else {
       [configAcc, routesRaw, vaultsRaw, edgesRaw] = await Promise.all([
         conn.getAccountInfo(configPda, 'confirmed').catch(() => null),
@@ -370,6 +376,11 @@ async function main() {
         conn.getProgramAccounts(PROGRAM_ID, { filters: [{ dataSize: 128 }] }).catch(() => null),
         conn.getProgramAccounts(PROGRAM_ID, { filters: [{ dataSize: 192 }] }).catch(() => null),
       ]);
+      if (gmaCache) {
+        routesRaw = unionGma(routesRaw, gmaCache.routes);
+        vaultsRaw = unionGma(vaultsRaw, gmaCache.vaults);
+        edgesRaw = unionGma(edgesRaw, gmaCache.edges);
+      }
       if (routesRaw) {
         try { fs.writeFileSync(COMPOSER_CACHE + '.tmp', JSON.stringify({ ts: Date.now(), routes: routesRaw.map((a) => ({ pubkey: a.pubkey.toBase58(), data: Buffer.from(a.account.data).toString('base64') })), vaults: (vaultsRaw || []).map((a) => ({ pubkey: a.pubkey.toBase58(), data: Buffer.from(a.account.data).toString('base64') })), edges: (edgesRaw || []).map((a) => ({ pubkey: a.pubkey.toBase58(), data: Buffer.from(a.account.data).toString('base64') })) })); fs.renameSync(COMPOSER_CACHE + '.tmp', COMPOSER_CACHE); } catch (_) {}
       }
@@ -379,9 +390,9 @@ async function main() {
   try {
     const c = gmaCache || { routes: [], vaults: [], edges: [] };
     const revive = (arr) => arr.map((a) => ({ pubkey: new PublicKey(a.pubkey), account: { data: Buffer.from(a.data, 'base64') } }));
-    if (!routesRaw && c.routes.length) routesRaw = revive(c.routes);
-    if (!vaultsRaw && c.vaults.length) vaultsRaw = revive(c.vaults);
-    if (!edgesRaw && c.edges.length) edgesRaw = revive(c.edges);
+    if ((!routesRaw || !routesRaw.length) && c.routes.length) routesRaw = revive(c.routes);
+    if ((!vaultsRaw || !vaultsRaw.length) && c.vaults.length) vaultsRaw = revive(c.vaults);
+    if ((!edgesRaw || !edgesRaw.length) && c.edges.length) edgesRaw = revive(c.edges);
   } catch (_) {}
   const prev = loadPrev();
   if (!routesRaw && prev && prev.composer && Array.isArray(prev.routes)) routesRaw = prev.routes.map((r) => ({ pubkey: new PublicKey(r.route), account: { data: Buffer.from(r.raw || '', 'base64') } }));
