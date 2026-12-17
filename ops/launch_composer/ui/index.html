@@ -5,115 +5,139 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>toro compose — launch anything, get clout</title>
 <style>
-  :root{
-    --bg:#08090c;--panel:#0f1116;--panel2:#14171f;--line:#222733;--text:#f4f6fb;--muted:#8b94a7;
-    --lime:#b8ff3d;--cyan:#48e6ff;--pink:#ff4fd8;--gold:#ffd166;--red:#ff5b6e;--purple:#a78bfa;--green:#33e08a;
-    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;--sans:-apple-system,BlinkMacSystemFont,"Inter",sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:radial-gradient(1200px 600px at 15% -10%,#1e2a3a 0%,transparent 55%),radial-gradient(900px 500px at 95% 0%,#3a153d 0%,transparent 45%),var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh}
-  a{color:inherit;text-decoration:none}
-  button,input,select,textarea{font:inherit;color:inherit}
-  button{cursor:pointer}
-  .wrap{max-width:1320px;margin:0 auto;padding:18px 18px 80px}
-  .top{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;position:sticky;top:0;z-index:20;background:rgba(8,9,12,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px 18px;margin:0 -18px 16px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.03em;font-size:19px}
-  .logo{width:32px;height:32px;border-radius:10px;background:conic-gradient(from 210deg,var(--lime),var(--cyan),var(--pink),var(--lime));display:grid;place-items:center;color:#08090c;font-weight:900;font-size:14px}
-  .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;white-space:nowrap}
-  .pill.live{border-color:rgba(51,224,138,.4);color:var(--green)}
-  .dot{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
-  .nav{display:flex;gap:6px;flex-wrap:wrap}
-  .nav button{border:0;background:transparent;color:var(--muted);font-weight:800;padding:8px 12px;border-radius:10px;font-size:13px}
-  .nav button.on{background:var(--text);color:#08090c}
-  .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:16px}
-  @media(max-width:980px){.stats{grid-template-columns:repeat(3,1fr)}}
-  .stat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-width:0}
-  .stat .k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800}
-  .stat .v{font-family:var(--mono);font-weight:800;font-size:20px;margin-top:4px;letter-spacing:-.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .stat .d{font-size:11px;color:var(--green);font-weight:700;margin-top:2px}
-  .stat.pink .v{color:var(--pink)} .stat.lime .v{color:var(--lime)} .stat.cyan .v{color:var(--cyan)} .stat.gold .v{color:var(--gold)} .stat.purple .v{color:var(--purple)}
-  .panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:16px}
-  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-  .between{justify-content:space-between}
-  h2{font-size:22px;letter-spacing:-.03em} h3{font-size:14px;letter-spacing:-.01em}
-  .muted{color:var(--muted)} .small{font-size:12px} .mono{font-family:var(--mono)}
-  .btn{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:9px 12px;font-weight:800;font-size:13px;transition:.15s;display:inline-flex;align-items:center;gap:6px;justify-content:center}
-  .btn:hover{border-color:#3a4354;transform:translateY(-1px)}
-  .btn.primary{background:var(--lime);border-color:var(--lime);color:#08090c;box-shadow:0 0 24px rgba(184,255,61,.22)}
-  .btn.pink{background:var(--pink);border-color:var(--pink);color:#fff}
-  .btn.cyan{background:var(--cyan);border-color:var(--cyan);color:#08090c}
-  .btn.sm{padding:6px 9px;font-size:12px;border-radius:10px}
-  .btn.on{outline:2px solid var(--lime)}
-  .chips{display:flex;gap:7px;flex-wrap:wrap}
-  .chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;color:var(--muted)}
-  .chip.on{border-color:var(--lime);color:var(--lime);background:rgba(184,255,61,.08)}
-  .chip .n{opacity:.6;font-family:var(--mono);margin-left:4px}
-  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  @media(max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:680px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
-  .card{background:linear-gradient(180deg,#151922,#0d0f14);border:1px solid var(--line);border-radius:16px;padding:13px;display:flex;flex-direction:column;gap:9px;position:relative;overflow:hidden;transition:.15s}
-  .card:hover{border-color:#3a4558;transform:translateY(-2px)}
-  .card .glow{position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;filter:blur(38px);opacity:.25}
-  .cardTop{display:flex;gap:10px;align-items:center}
-  .avatar{width:42px;height:42px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;font-weight:900;color:#08090c;font-size:16px}
-  .sym{font-weight:900;font-size:15px;letter-spacing:-.02em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .name{font-size:11px;color:var(--muted);font-weight:600}
-  .badge{font-size:9.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:3px 6px;border-radius:6px;border:1px solid var(--line);color:var(--muted);background:#0b0d12}
-  .badge.pump{color:var(--green);border-color:rgba(51,224,138,.35)} .badge.bonk{color:var(--gold);border-color:rgba(255,209,102,.35)}
-  .badge.met{color:var(--cyan);border-color:rgba(72,230,255,.35)} .badge.ray{color:var(--purple);border-color:rgba(167,139,250,.35)}
-  .badge.orca{color:var(--pink);border-color:rgba(255,79,216,.35)} .badge.quote{color:var(--text)}
-  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-  .metric{background:#0a0c11;border:1px solid #1a1f28;border-radius:10px;padding:7px 8px;min-width:0}
-  .metric .mk{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800}
-  .metric .mv{font-family:var(--mono);font-size:12.5px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .up{color:var(--green)} .down{color:var(--red)}
-  .bar{height:6px;border-radius:99px;background:#1a1f28;overflow:hidden;display:flex}
-  .bar i{display:block;height:100%}
-  .cardFoot{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
-  .cardActions{display:flex;gap:6px;flex-wrap:wrap}
-  .splitRow{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-  @media(max-width:760px){.splitRow{grid-template-columns:repeat(3,1fr)}}
-  .field{display:flex;flex-direction:column;gap:5px;min-width:0}
-  .field label{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:900}
-  .input,select,textarea{width:100%;background:#0b0d12;border:1px solid var(--line);border-radius:11px;padding:9px 10px;font-size:13px;font-weight:600;outline:none}
-  .input:focus,select:focus,textarea:focus{border-color:var(--lime)}
-  .formGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}
-  @media(max-width:900px){.formGrid{grid-template-columns:1fr}}
-  .formGrid2{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  @media(max-width:760px){.formGrid2{grid-template-columns:repeat(2,1fr)}}
-  .padBox{background:#0a0c11;border:1px dashed #2b3342;border-radius:14px;padding:12px}
-  .preview{aspect-ratio:1.7;border-radius:14px;background:linear-gradient(135deg,#1c2330,#11141b 55%,#2a1630);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px}
-  .preview img{width:100%;height:100%;object-fit:cover}
-  .term{background:#07080b;border:1px solid #1b2029;border-radius:12px;padding:10px;font-family:var(--mono);font-size:11px;color:#9fb3c8;white-space:pre-wrap;word-break:break-word;max-height:190px;overflow:auto}
-  table{width:100%;border-collapse:collapse;font-size:12px}
-  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #1a1f28}
-  th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}
-  tr:hover td{background:rgba(255,255,255,.02)}
-  .heat{display:inline-flex;padding:2px 7px;border-radius:99px;font-family:var(--mono);font-weight:800;font-size:11px}
-  .heat.hot{background:rgba(51,224,138,.14);color:var(--green)} .heat.warm{background:rgba(255,209,102,.14);color:var(--gold)} .heat.cold{background:rgba(255,91,110,.12);color:var(--red)}
-  .bragCard{background:linear-gradient(135deg,rgba(184,255,61,.12),rgba(72,230,255,.08) 45%,rgba(255,79,216,.12));border:1px solid #2d3648;border-radius:20px;padding:18px;position:relative;overflow:hidden}
-  .bragCard h2{font-size:28px;line-height:1.05}
-  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--lime);color:#08090c;font-weight:900;padding:10px 16px;border-radius:999px;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none}
-  .hide{display:none!important}
-  .rail{display:flex;gap:8px;overflow:auto;padding-bottom:2px;scrollbar-width:none}
-  .rail::-webkit-scrollbar{display:none}
-  .ticker{display:flex;gap:16px;align-items:center;background:#0a0c11;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-family:var(--mono);font-size:11px;overflow:hidden;white-space:nowrap;color:var(--muted)}
-  .ticker b{color:var(--text)}
-  .switch{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--muted)}
-  .switch input{accent-color:var(--lime);width:16px;height:16px}
-  .launchpadNote{font-size:11px;color:var(--muted);line-height:1.45;background:#0a0c11;border:1px solid #1a1f28;border-radius:10px;padding:8px 10px}
-  .walletBtn{font-weight:900} .pulse{animation:pulse 1.2s ease-in-out infinite} @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-  .modal{position:fixed;inset:0;background:rgba(4,6,10,.82);backdrop-filter:blur(8px);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
-  .modalCard{background:#0b0e14;border:1px solid #232a36;border-radius:16px;max-width:820px;width:100%;max-height:92vh;overflow:auto;padding:16px}
-  #chartCanvas{width:100%;height:240px;background:#07090d;border-radius:12px;border:1px solid #1a1f28}
-  .flash{animation:flash .5s ease} @keyframes flash{0%{background:rgba(184,255,61,.22)}100%{background:transparent}}
-  .numBig{font-family:var(--mono);font-weight:900;font-size:28px;letter-spacing:-.02em}
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap');
+:root{
+  --bg:#070809;--panel:#0d0f12;--panel2:#12151a;--line:#1c2128;--line2:#2a313a;--text:#f3f5ef;--muted:#8b9389;
+  --lime:#c8ff3d;--cyan:#5ce1e6;--pink:#ff5c7a;--gold:#ffd166;--red:#ff5b6e;--purple:#b49cff;--green:#3ce08a;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--sans:'Space Grotesk',-apple-system,BlinkMacSystemFont,"Inter",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;letter-spacing:-.01em;background-image:radial-gradient(900px 420px at 8% -18%,rgba(200,255,61,.10),transparent 62%),radial-gradient(700px 360px at 100% -10%,rgba(92,225,230,.06),transparent 55%),linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:auto,auto,48px 48px,48px 48px}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1360px;margin:0 auto;padding:0 20px 90px}
+.top{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap;position:sticky;top:0;z-index:20;background:rgba(7,8,9,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:12px 20px;margin:0 -20px 18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.045em;font-size:20px}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--lime);display:grid;place-items:center;color:#070809;font-weight:700;font-size:15px;letter-spacing:-.05em;box-shadow:0 0 0 1px rgba(200,255,61,.35),0 0 22px rgba(200,255,61,.22)}
+.brand .sub{color:var(--muted);font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 9px;font-size:11px;font-weight:600;white-space:nowrap;color:var(--muted)}
+.pill.live{border-color:rgba(60,224,138,.35);color:var(--green);background:rgba(60,224,138,.06)}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.nav{display:flex;gap:2px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px}
+.nav button{border:0;background:transparent;color:var(--muted);font-weight:600;padding:7px 12px;border-radius:9px;font-size:12.5px;transition:background .12s,color .12s}
+.nav button:hover{color:var(--text)}
+.nav button.on{background:var(--text);color:#070809}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+@media(max-width:1060px){.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{padding:13px 16px;min-width:0;border-right:1px solid var(--line);position:relative}
+.stat:last-child{border-right:0}
+.stat .k{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.stat .v{font-family:var(--mono);font-weight:800;font-size:21px;margin-top:5px;letter-spacing:-.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.05}
+.stat .d{font-size:10.5px;color:var(--muted);font-weight:500;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat.lime .v{color:var(--lime)} .stat.cyan .v{color:var(--cyan)} .stat.pink .v{color:var(--pink)} .stat.gold .v{color:var(--gold)} .stat.purple .v{color:var(--purple)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+h2{font-size:23px;letter-spacing:-.04em;font-weight:700} h3{font-size:13.5px;letter-spacing:-.02em;font-weight:700}
+.muted{color:var(--muted)} .small{font-size:12px} .mono{font-family:var(--mono)}
+.btn{border:1px solid var(--line2);background:var(--panel2);border-radius:10px;padding:8px 12px;font-weight:600;font-size:12.5px;transition:border-color .12s,background .12s,transform .12s;display:inline-flex;align-items:center;gap:6px;justify-content:center;white-space:nowrap}
+.btn:hover{border-color:#4a5563;background:#181c23;transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.primary{background:var(--lime);border-color:var(--lime);color:#070809;font-weight:700}
+.btn.primary:hover{background:#d7ff6b;border-color:#d7ff6b}
+.btn.pink{background:var(--pink);border-color:var(--pink);color:#12060a;font-weight:700}
+.btn.cyan{background:var(--cyan);border-color:var(--cyan);color:#041315;font-weight:700}
+.btn.sm{padding:5px 9px;font-size:11.5px;border-radius:8px}
+.btn.on{outline:2px solid var(--lime)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;color:var(--muted);transition:border-color .12s,color .12s}
+.chip:hover{color:var(--text);border-color:var(--line2)}
+.chip.on{border-color:var(--lime);color:var(--lime);background:rgba(200,255,61,.07)}
+.chip .n{opacity:.55;font-family:var(--mono);margin-left:5px;font-size:10.5px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:1080px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:border-color .14s,transform .14s}
+.card:hover{border-color:#3b4654;transform:translateY(-2px)}
+.card .glow{display:none}
+.cardMedia{position:relative;aspect-ratio:16/8;background:#0b0d10;overflow:hidden;border-bottom:1px solid var(--line)}
+.cardMedia img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.card:hover .cardMedia img{transform:scale(1.035)}
+.cardMedia:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,9,.12) 0%,rgba(7,8,9,0) 40%,rgba(7,8,9,.82) 100%);pointer-events:none}
+.cardMediaTop{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:5px;align-items:center;justify-content:space-between;z-index:2}
+.cardMediaBottom{position:absolute;left:12px;right:12px;bottom:9px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;z-index:2}
+.symBig{font-family:var(--mono);font-weight:800;font-size:24px;letter-spacing:-.05em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.cardBody{padding:12px 13px 13px;display:flex;flex-direction:column;gap:10px}
+.cardTop{display:flex;gap:10px;align-items:center}
+.avatar{width:42px;height:42px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;font-weight:800;color:#070809;font-size:16px}
+.sym{font-weight:700;font-size:15px;letter-spacing:-.03em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.name{font-size:11.5px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.14);color:#dfe5db;background:rgba(7,8,9,.72);backdrop-filter:blur(6px)}
+.badge.pump{color:var(--green);border-color:rgba(60,224,138,.35)} .badge.bonk{color:var(--gold);border-color:rgba(255,209,102,.35)}
+.badge.met{color:var(--cyan);border-color:rgba(92,225,230,.35)} .badge.ray{color:var(--purple);border-color:rgba(180,156,255,.4)}
+.badge.orca{color:var(--pink);border-color:rgba(255,92,122,.4)} .badge.quote{color:var(--lime);border-color:rgba(200,255,61,.35)}
+.heroRow{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding-top:2px}
+.heroK{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.heroV{font-family:var(--mono);font-weight:800;font-size:23px;letter-spacing:-.05em;line-height:1.1;margin-top:2px}
+.deltaPill{font-family:var(--mono);font-weight:700;font-size:11.5px;padding:3px 7px;border-radius:6px;background:rgba(60,224,138,.1);color:var(--green)}
+.deltaPill.dn{background:rgba(255,91,110,.1);color:var(--red)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);padding-top:9px}
+.metric{min-width:0;padding:0 8px;border-right:1px solid var(--line)}
+.metric:first-child{padding-left:0} .metric:last-child{border-right:0;padding-right:0}
+.metric .mk{font-size:8.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.metric .mv{font-family:var(--mono);font-size:11.5px;font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up{color:var(--green)} .down{color:var(--red)}
+.bar{height:4px;border-radius:99px;background:#1a1f26;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.cardFoot{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10.5px;color:var(--muted);font-family:var(--mono)}
+.cardActions{display:flex;gap:6px;flex-wrap:wrap}
+.splitRow{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+@media(max-width:760px){.splitRow{grid-template-columns:repeat(3,1fr)}}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.input,select,textarea{width:100%;background:#090b0e;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12.5px;font-weight:500;outline:none;transition:border-color .12s}
+.input:focus,select:focus,textarea:focus{border-color:var(--lime)}
+.formGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}
+@media(max-width:900px){.formGrid{grid-template-columns:1fr}}
+.formGrid2{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:760px){.formGrid2{grid-template-columns:repeat(2,1fr)}}
+.padBox{background:#090b0e;border:1px solid var(--line);border-radius:11px;padding:11px}
+.preview{aspect-ratio:1.7;border-radius:11px;background:#0a0c0f;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px}
+.preview img{width:100%;height:100%;object-fit:cover}
+.term{background:#060708;border:1px solid var(--line);border-radius:9px;padding:10px;font-family:var(--mono);font-size:10.5px;color:#9eb0a4;white-space:pre-wrap;word-break:break-word;max-height:190px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+tr:hover td{background:rgba(255,255,255,.018)}
+.heat{display:inline-flex;padding:2px 7px;border-radius:6px;font-family:var(--mono);font-weight:700;font-size:11px}
+.heat.hot{background:rgba(60,224,138,.12);color:var(--green)} .heat.warm{background:rgba(255,209,102,.12);color:var(--gold)} .heat.cold{background:rgba(255,91,110,.12);color:var(--red)}
+.bragCard{background:linear-gradient(140deg,rgba(200,255,61,.09),rgba(92,225,230,.05) 45%,transparent);border:1px solid var(--line2);border-radius:16px;padding:18px;position:relative;overflow:hidden}
+.bragCard h2{font-size:26px;line-height:1.08}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--lime);color:#070809;font-weight:700;padding:9px 15px;border-radius:10px;z-index:99;box-shadow:0 12px 34px rgba(0,0,0,.55);display:none}
+.hide{display:none!important}
+.rail{display:flex;gap:6px;overflow:auto;padding-bottom:2px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.ticker{display:flex;gap:22px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:8px 14px;font-family:var(--mono);font-size:10.5px;overflow:hidden;white-space:nowrap;color:var(--muted);margin-bottom:14px}
+.ticker b{color:var(--text);font-weight:700}
+.switch{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.switch input{accent-color:var(--lime);width:15px;height:15px}
+.launchpadNote{font-size:11px;color:var(--muted);line-height:1.5;background:#090b0e;border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.walletBtn{font-weight:700} .pulse{animation:pulse 1.4s ease-in-out infinite} @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.modal{position:fixed;inset:0;background:rgba(3,4,6,.84);backdrop-filter:blur(10px);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.modalCard{background:var(--panel);border:1px solid var(--line2);border-radius:16px;max-width:840px;width:100%;max-height:92vh;overflow:auto;padding:16px}
+#chartCanvas{width:100%;height:240px;background:#060708;border-radius:10px;border:1px solid var(--line)}
+.flash{animation:flash .45s ease} @keyframes flash{0%{box-shadow:0 0 0 2px rgba(200,255,61,.45)}100%{box-shadow:0 0 0 0 transparent}}
+.numBig{font-family:var(--mono);font-weight:800;font-size:30px;letter-spacing:-.05em}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#242a32;border-radius:9px}::-webkit-scrollbar-track{background:transparent}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand"><div class="logo">T</div> toro<span style="color:var(--muted);font-weight:600">compose</span> <span class="pill live"><span class="dot"></span> mechanism design · Nash-implemented · incentive-compatible</span></div>
+    <div class="brand"><div class="logo">T</div> toro<span style="color:var(--muted);font-weight:600">compose</span> <span class="pill live"><span class="dot"></span> LIVE MAINNET</span></div>
     <div class="nav" id="nav">
       <button data-tab="explore" class="on">Explore</button>
       <button data-tab="create">Create</button>
@@ -213,8 +237,8 @@ torosol.fun</textarea></div>
           <div class="field"><label>Custom quote mint / resolved random quote</label><input class="input mono" id="fCustomQuote" placeholder="paste mint (optional)" style="font-size:11px"/></div>
           <div class="field"><label>Partner config (permissionless)</label><input class="input mono" id="fPartner" placeholder="partner config pubkey (optional)" style="font-size:11px"/></div>
           <div class="field"><label>Protocol / platform config</label><input class="input mono" id="fProtocol" value="7f194XfjynGkn3ayWmfzBqBssBFyUep31We6GtXfFVC" style="font-size:11px"/></div>
-          <div class="field"><label>Creator / back_to wallet</label><input class="input mono" id="fCreator" value="staccEBz4i3XjyaUHVyHnpw9xBoW7D6P1qMPnUPd76Mth" style="font-size:11px"/></div>
-          <div class="field"><label>Dev LP lock wallet (fixed min 5%)</label><input class="input mono" id="fDev" readonly value="staccEBz4i3XjyaUHVyHnpw9xBoW7D6P1qMPnUPd76Mth" style="font-size:11px"/></div>
+          <div class="field"><label>Creator / back_to wallet</label><input class="input mono" id="fCreator" value="331nEBz4i3XjyaUHVyHnpw9xBoW7D6P1qMPnUPd76Mth" style="font-size:11px"/></div>
+          <div class="field"><label>Dev LP lock wallet (fixed min 5%)</label><input class="input mono" id="fDev" readonly value="331nEBz4i3XjyaUHVyHnpw9xBoW7D6P1qMPnUPd76Mth" style="font-size:11px"/></div>
         </div>
         <h3 style="margin:14px 0 8px">4 · Split (bps sum 10,000) <span id="splitSum" class="mono small muted"></span></h3>
         <div class="splitRow">
@@ -356,6 +380,7 @@ let toastT;function toast(m){const t=$('toast');t.textContent=m;t.style.display=
 function copyText(t){navigator.clipboard?.writeText(t).then(()=>toast('copied!'),()=>toast('copy failed'))}
 
 // ---------- PROD-ONLY live data (mainnet on-chain + GeckoTerminal real pools; zero demo/sample data) ----------
+const PADCLS={'pump.fun':'pump','pumpswap':'pump','pump-fun':'pump','pumpfun':'pump','bonk.fun':'bonk','bonk':'bonk','meteora-dbc':'met','meteora-damm-v2':'met','meteora-dlmm':'met','meteora':'met','raydium-launchlab':'ray','raydium':'ray','raydium-cpmm':'ray','orca-kingmaker':'orca','orca':'orca','believe':'bonk','boop':'pump','moonshot':'met'};
 const QUOTES={
   'CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump':{s:'CENTRAL',c:'#b8ff3d'},
   'Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt':{s:'toroSOL',c:'#ff4fd8'},
@@ -415,34 +440,34 @@ function renderCards(){
   });
   const s=state.sort;
   arr.sort((a,b)=> s==='liq'?(Number(b.liqUsd)||0)-(Number(a.liqUsd)||0): s==='vol'?(Number(b.vol24Usd)||0)-(Number(a.vol24Usd)||0): s==='fdv'?(Number(b.fdvUsd||b.mcUsd)||0)-(Number(a.fdvUsd||a.mcUsd)||0): s==='chg'?(b.chg||-1e9)-(a.chg||-1e9): s==='fees'?(b.feesUi||0)-(a.feesUi||0): (b.createdTs||0)-(a.createdTs||0));
-  $('resultCount').textContent=`${arr.length} live mainnet launches · ${liveData.source||'mainnet'} · updated ${liveData.ts?new Date(liveData.ts).toLocaleTimeString():'—'}`;
+  $('resultCount').textContent=`${arr.length} live · ${liveData.ts?new Date(liveData.ts).toLocaleTimeString():'—'}`;
   $('cards').innerHTML=arr.slice(0,60).map(l=>{
     const q=quoteInfo(l); const av=l.pad==='pump.fun'?'var(--lime)':'var(--cyan)';
-    const imgTag=l.img?`<img src="${l.img}" alt="${l.sym} metadata" style="width:44px;height:44px;border-radius:12px;object-fit:cover;border:1px solid #222a36"/>`:`<div class="avatar" style="background:${av}">${String(l.sym||'?').slice(0,2)}</div>`;
-    const chg=l.chg!=null?`<span class="${l.chg>=0?'up':'down'}">${l.chg>=0?'▲':'▼'}${Math.abs(l.chg).toFixed(1)}%</span>`:'';
-    const badges=`<span class="badge ${PADCLS[l.pad]||''}">${l.pad}</span><span class="badge quote" style="color:${q.c}">${q.s}</span>${l.isExt?'<span class="badge met">live pool</span>':'<span class="badge ray">composer route</span>'}`;
-    let metrics,metrics2,bar='',foot='';
+    const media=l.img?`<img src="${l.img}" alt="${l.sym} metadata" loading="lazy"/>`:`<div style="width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(240px 120px at 20% 0%,rgba(200,255,61,.22),transparent),#0b0d10"><span class="symBig">$${l.sym}</span></div>`;
+    const chg=l.chg!=null?`<span class="deltaPill ${l.chg<0?'dn':''}">${l.chg>=0?'▲':'▼'} ${Math.abs(l.chg).toFixed(1)}%</span>`:'';
+    let heroK,heroV,metrics,extra,foot;
     if(l.isExt){
-      metrics=`<div class="metric"><div class="mk">LIQUIDITY</div><div class="mv">${fmtUsd(l.liqUsd)}</div></div><div class="metric"><div class="mk">MCAP</div><div class="mv">${fmtUsd(l.mcUsd||l.fdvUsd)}</div></div><div class="metric"><div class="mk">VOL 24H</div><div class="mv">${fmtUsd(l.vol24Usd)}</div></div>`;
-      metrics2=`<div class="metric"><div class="mk">PRICE</div><div class="mv">${l.priceUsd?'$'+Number(l.priceUsd).toPrecision(3):'—'}</div></div><div class="metric"><div class="mk">TXNS 24H</div><div class="mv">${l.buys24!=null?l.buys24+'B / '+l.sells24+'S':'—'}</div></div><div class="metric"><div class="mk">POOL</div><div class="mv mono" style="font-size:11px">${String(l.pool||'').slice(0,8)}…</div></div>`;
-      foot=`<span>${l.pad} · ${ago(l.createdTs)}</span><span class="mono">${l.mint.slice(0,6)}…${l.mint.slice(-4)}</span>`;
+      heroK='Liquidity'; heroV=fmtUsd(l.liqUsd);
+      metrics=`<div class="metric"><div class="mk">Mcap</div><div class="mv">${fmtUsd(l.mcUsd||l.fdvUsd)}</div></div><div class="metric"><div class="mk">Vol 24h</div><div class="mv">${fmtUsd(l.vol24Usd)}</div></div><div class="metric"><div class="mk">Price</div><div class="mv">${l.priceUsd?'$'+Number(l.priceUsd).toPrecision(3):'—'}</div></div>`;
+      extra=`<div class="metrics"><div class="metric"><div class="mk">Txns 24h</div><div class="mv">${l.buys24!=null?l.buys24+' buys / '+l.sells24+' sells':'—'}</div></div><div class="metric"><div class="mk">Pool</div><div class="mv">${String(l.pool||'').slice(0,8)}…</div></div><div class="metric"><div class="mk">Age</div><div class="mv">${ago(l.createdTs)}</div></div></div>`;
+      foot=`<span>${l.pad}</span><span>${l.mint.slice(0,6)}…${l.mint.slice(-4)}</span>`;
     }else{
-      const p=l.pools&&l.pools[0];
-      metrics=`<div class="metric"><div class="mk">FEES ROUTED</div><div class="mv">${fmt(l.feesUi,4)} ${q.s}</div></div><div class="metric"><div class="mk">BURNED</div><div class="mv">${fmt(l.burnedUi,2)}</div></div><div class="metric"><div class="mk">LP ADDS</div><div class="mv">${l.lpAdds||'0'}</div></div>`;
-      metrics2=`<div class="metric"><div class="mk">SPLIT</div><div class="mv" style="font-size:11px">${l.split.buyback}/${l.split.backToCreator}/${l.split.graphExtend}/${l.split.lpAdd}/${l.split.bounty}/${l.split.treasury}</div></div><div class="metric"><div class="mk">LP SHARES</div><div class="mv" style="font-size:11px">creator ${l.creatorLpShareBps/100}% · stacc ${l.devLpShareBps/100}%</div></div><div class="metric"><div class="mk">POOL LIQ</div><div class="mv mono" style="font-size:11px">${p?String(p.liquidity).slice(0,8)+'…':'—'}</div></div>`;
-      const sp=[l.split.buyback,l.split.backToCreator,l.split.graphExtend,l.split.lpAdd,l.split.bounty,l.split.treasury];const cols=['var(--red)','var(--lime)','var(--cyan)','var(--purple)','var(--gold)','#7f8ea3'];
-      bar=`<div class="bar">${sp.map((x,i)=>`<i style="width:${Math.max(2,x/100)}%;background:${cols[i]}"></i>`).join('')}</div>`;
-      foot=`<span>${l.pad} · ${l.tx?'tx '+l.tx.slice(0,8)+'…':l.paused?'paused':'active'} · ${ago(l.createdTs)}</span><span class="mono">${l.mint.slice(0,6)}…${l.mint.slice(-4)}</span>`;
+      heroK='Fees routed'; heroV=`${fmt(l.feesUi,3)} ${q.s}`;
+      metrics=`<div class="metric"><div class="mk">Burned</div><div class="mv">${fmt(l.burnedUi,2)}</div></div><div class="metric"><div class="mk">LP adds</div><div class="mv">${l.lpAdds||'0'}</div></div><div class="metric"><div class="mk">Buybacks</div><div class="mv">${l.buybacks||'0'}</div></div>`;
+      const sp=[l.split.buyback,l.split.backToCreator,l.split.graphExtend,l.split.lpAdd,l.split.bounty,l.split.treasury];const cols=['var(--pink)','var(--lime)','var(--cyan)','var(--purple)','var(--gold)','#6d7785'];
+      extra=`<div class="bar" title="split ${sp.join('/')} bps">${sp.map((x,i)=>`<i style="width:${Math.max(2,x/100)}%;background:${cols[i]}"></i>`).join('')}</div><div class="metrics"><div class="metric"><div class="mk">Creator LP</div><div class="mv">${l.creatorLpShareBps/100}%</div></div><div class="metric"><div class="mk">Stacc LP</div><div class="mv">${l.devLpShareBps/100}%</div></div><div class="metric"><div class="mk">Pool liq</div><div class="mv">${l.pools&&l.pools[0]?String(l.pools[0].liquidity).slice(0,8)+'…':'—'}</div></div></div>`;
+      foot=`<span>${l.pad}${l.tx?' · tx '+l.tx.slice(0,6)+'…':''}</span><span>${l.mint.slice(0,6)}…${l.mint.slice(-4)}</span>`;
     }
     return `<article class="card">
-      <div class="glow" style="background:${av}"></div>
-      <div class="cardTop">${imgTag}<div style="flex:1;min-width:0"><div class="sym">$${l.sym} ${chg}</div><div class="name">${l.name} · <span class="mono">${l.mint.slice(0,8)}…</span></div></div>
-        <button class="btn sm pink" onclick="quickBragById('${l.id}')">𝕏</button></div>
-      <div class="row" style="gap:4px">${badges}</div>
-      <div class="metrics">${metrics}</div>
-      <div class="metrics">${metrics2}</div>${bar}
-      <div class="cardFoot">${foot}</div>
-      <div class="cardActions"><button class="btn sm cyan" onclick="openChartById('${l.id}')">📈 chart</button><button class="btn sm" onclick="copyText('${l.mint}')">copy CA</button><a class="btn sm" target="_blank" rel="noreferrer" href="https://solscan.io/token/${l.mint}">solscan ↗</a></div>
+      <div class="cardMedia">${media}<div class="cardMediaTop"><span class="badge ${PADCLS[l.pad]||''}">${l.pad}</span><span class="badge quote">${q.s}</span></div><div class="cardMediaBottom"><span class="symBig">$${l.sym}</span>${chg}</div></div>
+      <div class="cardBody">
+        <div class="row between" style="gap:6px"><div class="name">${l.name}</div><span class="mono small muted">${l.isExt?'LIVE POOL':'COMPOSER'}</span></div>
+        <div class="heroRow"><div><div class="heroK">${heroK}</div><div class="heroV">${heroV}</div></div><button class="btn sm pink" onclick="quickBragById('${l.id}')">𝕏 brag</button></div>
+        <div class="metrics">${metrics}</div>
+        ${extra}
+        <div class="cardFoot">${foot}</div>
+        <div class="cardActions"><button class="btn sm cyan" onclick="openChartById('${l.id}')">📈 chart</button><button class="btn sm" onclick="copyText('${l.mint}')">copy CA</button><a class="btn sm" target="_blank" rel="noreferrer" href="https://solscan.io/token/${l.mint}">solscan ↗</a></div>
+      </div>
     </article>`;
   }).join('')||'<div class="panel muted">no live launches matched.</div>';
 }
@@ -516,16 +541,16 @@ const PATHS=[
 ];
 function renderCreate(){
   $('createPaths').innerHTML=PATHS.map(([id,label])=>`<button class="chip ${state.createPath===id?'on':''}" onclick="state.createPath='${id}';renderCreate()">${label}</button>`).join('');
-  const labels=Object.fromEntries(PATHS.map(p=>[p.slice(0,2)]));
+  const labels=Object.fromEntries(PATHS.map(p=>[p[0],p]));
   $('pathNote').innerHTML=`<b>${labels[state.createPath][1]}</b> — ${labels[state.createPath][2]} <span class="muted">composer routes creator fees → split buckets → buyback/burn + Orca graph/LP + creator & stacc locked LP.</span>`;
   const commonPump=`<div class="field"><label>Mayhem mode</label><select><option>false</option><option>true</option></select></div><div class="field"><label>Creator fee bps override</label><input class="input" placeholder="default 30 (0=use global)"/></div><div class="field"><label>Bonding curve / global config</label><input class="input mono" value="6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P" style="font-size:10px"/></div><div class="field"><label>Token program</label><select><option>SPL Token</option><option>Token-2022 (T22 metadata)</option></select></div><div class="field"><label>Compute unit price (micro-lamports)</label><input class="input" value="10000"/></div><div class="field"><label>Slippage bps</label><input class="input" value="500"/></div>`;
   let fields='';
   if(state.createPath==='pump-create-v2') fields=commonPump;
   else if(state.createPath==='pump-create-v2-buy') fields=commonPump+`<div class="field"><label>Initial dev buy (SOL)</label><input class="input" value="0.5"/></div><div class="field"><label>Min tokens out (slippage)</label><input class="input" value="0"/></div>`;
   else if(state.createPath==='pumpswap') fields=`<div class="field"><label>Pool type</label><select><option>canonical</option><option>non-canonical</option></select></div><div class="field"><label>Pool base fee bps</label><input class="input" value="20"/></div><div class="field"><label>Creator fee override bps</label><input class="input" value="5"/></div><div class="field"><label>Global config</label><input class="input mono" placeholder="PumpSwap global config" style="font-size:10px"/></div>${commonPump}`;
-  else if(state.createPath==='meteora-dbc'||state.createPath==='meteora-damm') fields=`<div class="field"><label>DBC config key</label><input class="input mono" value="6N9JNAoiV7EM8nK6rBdZED6ne1yr8LkcNaAxNPm4RJUj" style="font-size:10px"/></div><div class="field"><label>Partner config (permissionless)</label><input class="input mono" placeholder="partner config (optional)" style="font-size:10px"/></div><div class="field"><label>Protocol config</label><input class="input mono" placeholder="protocol config" style="font-size:10px"/></div><div class="field"><label>Fee bps</label><input class="input" value="200"/></div><div class="field"><label>Migration mcap (SOL)</label><input class="input" value="420"/></div><div class="field"><label>Fee claimer / partner wallet</label><input class="input mono" value="staccEBz4i3XjyaUHVyHnpw9xBoW7D6P1qMPnUPd76Mth" style="font-size:10px"/></div><div class="field"><label>Fee scheduler</label><select><option>linear 60s</option><option>custom scheduler</option><option>none</option></select></div>`;
+  else if(state.createPath==='meteora-dbc'||state.createPath==='meteora-damm') fields=`<div class="field"><label>DBC config key</label><input class="input mono" value="6N9JNAoiV7EM8nK6rBdZED6ne1yr8LkcNaAxNPm4RJUj" style="font-size:10px"/></div><div class="field"><label>Partner config (permissionless)</label><input class="input mono" placeholder="partner config (optional)" style="font-size:10px"/></div><div class="field"><label>Protocol config</label><input class="input mono" placeholder="protocol config" style="font-size:10px"/></div><div class="field"><label>Fee bps</label><input class="input" value="200"/></div><div class="field"><label>Migration mcap (SOL)</label><input class="input" value="420"/></div><div class="field"><label>Fee claimer / partner wallet</label><input class="input mono" value="331nEBz4i3XjyaUHVyHnpw9xBoW7D6P1qMPnUPd76Mth" style="font-size:10px"/></div><div class="field"><label>Fee scheduler</label><select><option>linear 60s</option><option>custom scheduler</option><option>none</option></select></div>`;
   else if(state.createPath==='meteora-dlmm') fields=`<div class="field"><label>Bin step (bps)</label><input class="input" value="100"/></div><div class="field"><label>Base fee bps</label><input class="input" value="100"/></div><div class="field"><label>Max fee bps</label><input class="input" value="500"/></div><div class="field"><label>Partner config</label><input class="input mono" placeholder="partner config (optional)" style="font-size:10px"/></div><div class="field"><label>Protocol fee share</label><input class="input" value="10"/></div><div class="field"><label>Single sided / range</label><select><option>spot wide</option><option>curve</option><option>bid-ask</option></select></div>`;
-  else if(state.createPath==='raydium-launchlab'||state.createPath==='bonkfun') fields=`<div class="field"><label>Platform config</label><input class="input mono" placeholder="LaunchLab platform config" style="font-size:10px"/></div><div class="field"><label>Partner config (permissionless)</label><input class="input mono" placeholder="partner config (optional)" style="font-size:10px"/></div><div class="field"><label>Curve type</label><select><option>constant product</option><option>constant price</option><option>fixed curve</option></select></div><div class="field"><label>Supply</label><input class="input" value="1000000000"/></div><div class="field"><label>Migrate to</label><select><option>Raydium CPMM</option><option>Raydium CLMM</option></select></div><div class="field"><label>Creator / partner fee wallet</label><input class="input mono" value="staccEBz4i3XjyaUHVyHnpw9xBoW7D6P1qMPnUPd76Mth" style="font-size:10px"/></div>`;
+  else if(state.createPath==='raydium-launchlab'||state.createPath==='bonkfun') fields=`<div class="field"><label>Platform config</label><input class="input mono" placeholder="LaunchLab platform config" style="font-size:10px"/></div><div class="field"><label>Partner config (permissionless)</label><input class="input mono" placeholder="partner config (optional)" style="font-size:10px"/></div><div class="field"><label>Curve type</label><select><option>constant product</option><option>constant price</option><option>fixed curve</option></select></div><div class="field"><label>Supply</label><input class="input" value="1000000000"/></div><div class="field"><label>Migrate to</label><select><option>Raydium CPMM</option><option>Raydium CLMM</option></select></div><div class="field"><label>Creator / partner fee wallet</label><input class="input mono" value="331nEBz4i3XjyaUHVyHnpw9xBoW7D6P1qMPnUPd76Mth" style="font-size:10px"/></div>`;
   else if(state.createPath==='raydium-cpmm'||state.createPath==='raydium-clmm') fields=`<div class="field"><label>AMM config / fee config</label><input class="input mono" placeholder="Raydium AMM config" style="font-size:10px"/></div><div class="field"><label>Partner config</label><input class="input mono" placeholder="partner config (optional)" style="font-size:10px"/></div><div class="field"><label>Fee bps</label><input class="input" value="25"/></div>${state.createPath==='raydium-clmm'?`<div class="field"><label>Tick spacing</label><select><option>1</option><option>10</option><option>60</option><option>200</option></select></div><div class="field"><label>Initial sqrt price</label><input class="input mono" value="18446744073709551616" style="font-size:10px"/></div>`:`<div class="field"><label>LP lock / burn</label><select><option>none</option><option>lp lock</option></select></div>`}`;
   else if(state.createPath==='orca-direct') fields=`<div class="field"><label>Orca config</label><select><option>Kingmaker 600bp · 7f194Xfj…</option><option>Cold 100bp · 2JFwRaPC…</option></select></div><div class="field"><label>Tick spacing</label><select><option>64</option><option>128</option><option>256</option><option>512</option></select></div><div class="field"><label>Initial sqrt price x64</label><input class="input mono" value="18446744073709551616" style="font-size:10px"/></div><div class="field"><label>Position lock</label><select><option>creator + stacc sepa locked</option><option>graph only</option></select></div>`;
   else fields=`<div class="field"><label>Launchpad adapter</label><select><option>indexed only</option><option>permissionless create</option></select></div><div class="field"><label>Partner / platform config</label><input class="input mono" placeholder="config pubkey" style="font-size:10px"/></div>`;

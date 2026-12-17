@@ -29,6 +29,8 @@ const CONFIG_CACHE = path.join(STATE_DIR, 'onchain_configs_cache.json');
 const PUMP_LAUNCHES = path.join(STATE_DIR, 'mainnet_pump_launches.json');
 const TOROS_REPORT = path.join(STATE_DIR, 'mainnet_toros_complete_report.json');
 const GECKO_CACHE = path.join(STATE_DIR, 'gecko_cache.json');
+const COMPOSER_CACHE = path.join(STATE_DIR, 'composer_gma_cache.json');
+const COMPOSER_TTL_MS = 15000;
 const GEN_META_DIR = path.join(STATE_DIR, 'generated_metadata');
 const GECKO_TTL_MS = 60000;
 const CONFIG_TTL_MS = 10 * 60 * 1000;
@@ -275,14 +277,33 @@ async function main() {
   let slot = null; try { slot = await conn.getSlot(); } catch (_) {}
   // 1) composer accounts
   let routesRaw = null, vaultsRaw = null, edgesRaw = null, configAcc = null;
+  let gmaCache = null; try { if (fs.existsSync(COMPOSER_CACHE)) gmaCache = JSON.parse(fs.readFileSync(COMPOSER_CACHE, 'utf8')); } catch (_) {}
+  const gmaFresh = gmaCache && (Date.now() - gmaCache.ts < COMPOSER_TTL_MS);
   try {
     const configPda = findPda(['composer-config'], PROGRAM_ID);
-    [configAcc, routesRaw, vaultsRaw, edgesRaw] = await Promise.all([
-      conn.getAccountInfo(configPda, 'confirmed').catch(() => null),
-      conn.getProgramAccounts(PROGRAM_ID, { filters: [{ dataSize: 400 }] }).catch(() => null),
-      conn.getProgramAccounts(PROGRAM_ID, { filters: [{ dataSize: 128 }] }).catch(() => null),
-      conn.getProgramAccounts(PROGRAM_ID, { filters: [{ dataSize: 192 }] }).catch(() => null),
-    ]);
+    if (gmaFresh) {
+      configAcc = await conn.getAccountInfo(configPda, 'confirmed').catch(() => null);
+      const revive = (arr) => arr.map((a) => ({ pubkey: new PublicKey(a.pubkey), account: { data: Buffer.from(a.data, 'base64') } }));
+      routesRaw = revive(gmaCache.routes); vaultsRaw = revive(gmaCache.vaults); edgesRaw = revive(gmaCache.edges);
+    } else {
+      [configAcc, routesRaw, vaultsRaw, edgesRaw] = await Promise.all([
+        conn.getAccountInfo(configPda, 'confirmed').catch(() => null),
+        conn.getProgramAccounts(PROGRAM_ID, { filters: [{ dataSize: 400 }] }).catch(() => null),
+        conn.getProgramAccounts(PROGRAM_ID, { filters: [{ dataSize: 128 }] }).catch(() => null),
+        conn.getProgramAccounts(PROGRAM_ID, { filters: [{ dataSize: 192 }] }).catch(() => null),
+      ]);
+      if (routesRaw) {
+        try { fs.writeFileSync(COMPOSER_CACHE + '.tmp', JSON.stringify({ ts: Date.now(), routes: routesRaw.map((a) => ({ pubkey: a.pubkey.toBase58(), data: Buffer.from(a.account.data).toString('base64') })), vaults: (vaultsRaw || []).map((a) => ({ pubkey: a.pubkey.toBase58(), data: Buffer.from(a.account.data).toString('base64') })), edges: (edgesRaw || []).map((a) => ({ pubkey: a.pubkey.toBase58(), data: Buffer.from(a.account.data).toString('base64') })) })); fs.renameSync(COMPOSER_CACHE + '.tmp', COMPOSER_CACHE); } catch (_) {}
+      }
+    }
+  } catch (_) {}
+  // fallback to cached GMA accounts per-array if RPC rate-limited
+  try {
+    const c = gmaCache || { routes: [], vaults: [], edges: [] };
+    const revive = (arr) => arr.map((a) => ({ pubkey: new PublicKey(a.pubkey), account: { data: Buffer.from(a.data, 'base64') } }));
+    if (!routesRaw && c.routes.length) routesRaw = revive(c.routes);
+    if (!vaultsRaw && c.vaults.length) vaultsRaw = revive(c.vaults);
+    if (!edgesRaw && c.edges.length) edgesRaw = revive(c.edges);
   } catch (_) {}
   const prev = loadPrev();
   if (!routesRaw && prev && prev.composer && Array.isArray(prev.routes)) routesRaw = prev.routes.map((r) => ({ pubkey: new PublicKey(r.route), account: { data: Buffer.from(r.raw || '', 'base64') } }));
