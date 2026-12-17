@@ -1,8 +1,8 @@
 {
-  "ts": "2026-12-17T18:03:59.469Z",
+  "ts": "2026-12-17T18:05:50.643Z",
   "rpc": "https://api.mainnet-beta.solana.com",
   "readRpc": "https://solana-rpc.publicnode.com",
-  "slot": 482699280,
+  "slot": 482699725,
   "program": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68",
   "source": "mainnet-onchain-only",
   "composer": {
@@ -42,7 +42,7 @@
     "dbcPoolConfigs": 1,
     "dbcPartners": 882,
     "rayPlatformsDecoded": 5,
-    "rayPlatformsObserved": 10490,
+    "rayPlatformsObserved": 10493,
     "rayGlobalsObserved": 695,
     "torosComplete": {
       "passed": 11,
@@ -52,12 +52,12 @@
     }
   },
   "configs": {
-    "fetchedAt": "2026-12-17T17:55:40.196Z",
+    "fetchedAt": "2026-12-17T18:05:48.622Z",
     "indexRpc": "https://api.mainnet-beta.solana.com",
     "source": "live getMultipleAccounts + live getProgramAccounts",
     "observed": {
       "dbcPartnerMetadata": 882,
-      "raydiumPlatformConfigs": 10490,
+      "raydiumPlatformConfigs": 10493,
       "raydiumGlobalConfigs": 695
     },
     "meteoraDbc": {
@@ -7135,7 +7135,7 @@
     },
     "raydiumLaunchlab": {
       "program": "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj",
-      "platformConfigCount": 10490,
+      "platformConfigCount": 10493,
       "globalConfigCount": 695,
       "platformConfigs": [
         {
@@ -7336,7 +7336,7 @@
             "value": "agent"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.459Z",
+        "generated_at": "2026-12-17T18:05:50.634Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -7387,7 +7387,7 @@
             "value": "agent"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.459Z",
+        "generated_at": "2026-12-17T18:05:50.634Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS.jpg",
@@ -7507,7 +7507,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/STCF.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.459Z",
+        "generated_at": "2026-12-17T18:05:50.634Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -7554,7 +7554,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/STCF.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.459Z",
+        "generated_at": "2026-12-17T18:05:50.634Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/EYtto4DSk6nPeWJ5X2RBVXcgpbK5JwyFjdLE6zrCsLwG.svg",
@@ -7674,7 +7674,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/KMBL.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.460Z",
+        "generated_at": "2026-12-17T18:05:50.635Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -7721,7 +7721,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/KMBL.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.460Z",
+        "generated_at": "2026-12-17T18:05:50.635Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/2SAWRmdpKDRVkZybLzmkqELrntwLw4gLYxpj66PQFN11.svg",
@@ -7841,7 +7841,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/CASC.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.460Z",
+        "generated_at": "2026-12-17T18:05:50.635Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -7888,7 +7888,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/CASC.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.460Z",
+        "generated_at": "2026-12-17T18:05:50.635Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/CxPjNPtpcZJB2SVSpcyUDfn696r2vVLnETT6fFiajZzg.svg",
@@ -8008,7 +8008,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/DIPR.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.460Z",
+        "generated_at": "2026-12-17T18:05:50.635Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -8055,7 +8055,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/DIPR.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.460Z",
+        "generated_at": "2026-12-17T18:05:50.635Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/CGaoe865M3mnmFtVHJQ8gWnr8Uyhn899EVsCW8S1QEWf.svg",
@@ -8183,7 +8183,7 @@
             "value": "482683623"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.461Z",
+        "generated_at": "2026-12-17T18:05:50.635Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -8226,7 +8226,7 @@
             "value": "482683623"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.461Z",
+        "generated_at": "2026-12-17T18:05:50.635Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/EQTeAnawDv8NbYNHnm3KDYs3qU36Xux8GwBimS7WL2AJ.svg",
@@ -8354,7 +8354,7 @@
             "value": "482683356"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.461Z",
+        "generated_at": "2026-12-17T18:05:50.636Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -8397,7 +8397,7 @@
             "value": "482683356"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.461Z",
+        "generated_at": "2026-12-17T18:05:50.636Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/EUDF6hadrHg4J1vDUGoEzC7H5iNfkvpi1aFSonGrK7qH.svg",
@@ -8513,7 +8513,7 @@
             "value": "482682018"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.461Z",
+        "generated_at": "2026-12-17T18:05:50.636Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -8556,7 +8556,7 @@
             "value": "482682018"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.461Z",
+        "generated_at": "2026-12-17T18:05:50.636Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/EXQaH3WFSAZRyTpa8js4DvpuxDi9pAF63wiebrTquUFC.svg",
@@ -8672,7 +8672,7 @@
             "value": "482681932"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.461Z",
+        "generated_at": "2026-12-17T18:05:50.636Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -8715,7 +8715,7 @@
             "value": "482681932"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.461Z",
+        "generated_at": "2026-12-17T18:05:50.636Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/CLsnKKb8rbixaHmh3gPfHToVVvZcuMXqLbPpogTE76Ac.svg",
@@ -8835,7 +8835,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/CHADQ.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.462Z",
+        "generated_at": "2026-12-17T18:05:50.636Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -8882,7 +8882,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/CHADQ.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.462Z",
+        "generated_at": "2026-12-17T18:05:50.636Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/FdyMRkMW9UJLmQfrVJBf3xdymfVJwe9YN14Dkogu47vQ.svg",
@@ -9002,7 +9002,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/KMWIF.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.462Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -9049,7 +9049,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/KMWIF.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.462Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/DhCSXKNQg4H9wxZ4rp4Ajt5XF4aUzsmXFNkWWDRdvwBm.svg",
@@ -9169,7 +9169,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/METCAT.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -9216,7 +9216,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/METCAT.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/9v6eA18qvwyL7vNEVFnRZS6oShFH5qk3rgfASwnnVDi.svg",
@@ -9336,7 +9336,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/SENDIT.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -9383,7 +9383,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/SENDIT.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/Dm4v2thXTmVjKZdexsTgmDcXtyXz4NBSzn8HAiLnV9s3.svg",
@@ -9455,16 +9455,16 @@
           "vaultBAmount": "81018116"
         }
       ],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0.00007656621381089753,
       "buybackUsd": 0.000022969903706958834,
       "burnedUsd": 0.000022969903706958834,
       "lpAddedUsd": 0.00029744848871241024,
-      "graphUsd": 0.000030705788412,
-      "backUsd": 0.000015352894206,
-      "bountyUsd": 0.000003838214309,
-      "treasuryUsd": 0.000003838214309,
+      "graphUsd": 0.000031420069668,
+      "backUsd": 0.000015710034834,
+      "bountyUsd": 0.000003927499251,
+      "treasuryUsd": 0.000003927499251,
       "baseUsd": null,
       "claimsUsd": 0.000008772245585552642,
       "arbProfitUsd": 9.836429009729026e-7,
@@ -9511,7 +9511,7 @@
             "value": "482676143"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -9554,7 +9554,7 @@
             "value": "482676143"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/4NwYP7vqniMFqPYWYW7sygySMHRVWHvpBLx4nmCrCGG5.svg",
@@ -9626,16 +9626,16 @@
           "vaultBAmount": "49878037"
         }
       ],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0.000017664542004256037,
       "buybackUsd": 0.000005299362601276811,
       "burnedUsd": 0.000005299362601276811,
       "lpAddedUsd": 0.0002158607032920088,
-      "graphUsd": 0.000007394,
-      "backUsd": 0.000003697,
-      "bountyUsd": 9.2425e-7,
-      "treasuryUsd": 9.2425e-7,
+      "graphUsd": 0.000007566,
+      "backUsd": 0.000003783,
+      "bountyUsd": 9.4575e-7,
+      "treasuryUsd": 9.4575e-7,
       "baseUsd": null,
       "claimsUsd": 0.000001059759467186535,
       "arbProfitUsd": 0,
@@ -9682,7 +9682,7 @@
             "value": "482675670"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -9725,7 +9725,7 @@
             "value": "482675670"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/5bcdjo5D7WNZEkimghopetLNtRDy1gMQS9jH7P6w9HY2.svg",
@@ -9785,7 +9785,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -9841,7 +9841,7 @@
             "value": "482675150"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -9884,7 +9884,7 @@
             "value": "482675150"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/GvoLkmDtHidsFmRDUsxpW566cenNQfvyjd6dY1qb2w5.svg",
@@ -9944,7 +9944,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -10000,7 +10000,7 @@
             "value": "482675135"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -10043,7 +10043,7 @@
             "value": "482675135"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/4rjGgiQmJ8n9hxNerrWwSRveAFJYyrPKf1UyjryAVv2h.svg",
@@ -10103,7 +10103,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -10159,7 +10159,7 @@
             "value": "482675108"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -10202,7 +10202,7 @@
             "value": "482675108"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/6kcLRRrCwgTbQhyQZ4kuHuzaTYZuw9Qf6AjhcdzueCtn.svg",
@@ -10262,7 +10262,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -10318,7 +10318,7 @@
             "value": "482675083"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -10361,7 +10361,7 @@
             "value": "482675083"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/BjsxsPv5JDRpBH9JEcjPb5Jfg6zn6jg7CMtwACY8Wzna.svg",
@@ -10421,7 +10421,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -10477,7 +10477,7 @@
             "value": "482675054"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -10520,7 +10520,7 @@
             "value": "482675054"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/A7X3K4KgByXagN4oN1WMhJkjqpuiUm9whRWM1TGKzdA2.svg",
@@ -10580,7 +10580,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -10636,7 +10636,7 @@
             "value": "482670582"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -10679,7 +10679,7 @@
             "value": "482670582"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/B3bh8yNCpkDJSejxZ6vGDkSdXm8XwkCNpazNUpn1eSvb.svg",
@@ -10739,7 +10739,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -10795,7 +10795,7 @@
             "value": "482670564"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -10838,7 +10838,7 @@
             "value": "482670564"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/4W5Ri8rD4hKNMx4bMCXbfkLU7K6czeKrqgMtPeY7u9mf.svg",
@@ -10898,7 +10898,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -10954,7 +10954,7 @@
             "value": "482670537"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -10997,7 +10997,7 @@
             "value": "482670537"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/8phu1mFWqPVQ1yPnopUMF7aF3cpY43PgBuPw49J5vB3K.svg",
@@ -11057,7 +11057,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -11113,7 +11113,7 @@
             "value": "482670498"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.639Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -11156,7 +11156,7 @@
             "value": "482670498"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.639Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/2p35soSGYESsYuZVzm2RtYUHS9jbuS6LjKGvzfWAjUHi.svg",
@@ -11216,7 +11216,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -11272,7 +11272,7 @@
             "value": "482670463"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.639Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -11315,7 +11315,7 @@
             "value": "482670463"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.639Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/4SSUG7LgWgGY4VGaePVyHTKpUwJ5tbHt3zJuhqM6wRpH.svg",
@@ -11375,7 +11375,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -11431,7 +11431,7 @@
             "value": "482670345"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -11474,7 +11474,7 @@
             "value": "482670345"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/5NVf4hDJhq7JRuLq6TkNVmMByrUijP6Ractk5NBLpxgK.svg",
@@ -11534,7 +11534,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -11590,7 +11590,7 @@
             "value": "482670324"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.465Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -11633,7 +11633,7 @@
             "value": "482670324"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.465Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/4QARL1NPuTBLRPGcc7TXEFfUw3K7ySnwXcAUka8epjKT.svg",
@@ -11693,7 +11693,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -11749,7 +11749,7 @@
             "value": "482670306"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.465Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -11792,7 +11792,7 @@
             "value": "482670306"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.465Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/PmFcWCP16CFDABCiMYvUE7Rrx9shwvs6DVX5UZHVCCU.svg",
@@ -11852,7 +11852,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -11908,7 +11908,7 @@
             "value": "482670284"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.465Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -11951,7 +11951,7 @@
             "value": "482670284"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.465Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/2ojpsWkVB8MGu4GMCDZPqYCrRKD1tv47CbPrq8CPhMH5.svg",
@@ -12011,7 +12011,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -12067,7 +12067,7 @@
             "value": "482670264"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.465Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -12110,7 +12110,7 @@
             "value": "482670264"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.465Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/AbiaSSoLw8pqVtYx4nS3Fz5ZuE8R5FyKFZbcJkvZNcQW.svg",
@@ -12170,7 +12170,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -12226,7 +12226,7 @@
             "value": "482670221"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.465Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -12269,7 +12269,7 @@
             "value": "482670221"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.465Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/3scVAwn745KdwxmLX6RpPLJnvKtRFtTym3oqGC73sHF3.svg",
@@ -12400,7 +12400,7 @@
             "value": "agent"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.459Z",
+        "generated_at": "2026-12-17T18:05:50.634Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -12451,7 +12451,7 @@
             "value": "agent"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.459Z",
+        "generated_at": "2026-12-17T18:05:50.634Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/2D5qnaeYZMEh2CdGzoNLCGzmu7wYNJmC9QeF9infZsrS.jpg",
@@ -12571,7 +12571,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/STCF.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.459Z",
+        "generated_at": "2026-12-17T18:05:50.634Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -12618,7 +12618,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/STCF.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.459Z",
+        "generated_at": "2026-12-17T18:05:50.634Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/EYtto4DSk6nPeWJ5X2RBVXcgpbK5JwyFjdLE6zrCsLwG.svg",
@@ -12738,7 +12738,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/KMBL.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.460Z",
+        "generated_at": "2026-12-17T18:05:50.635Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -12785,7 +12785,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/KMBL.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.460Z",
+        "generated_at": "2026-12-17T18:05:50.635Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/2SAWRmdpKDRVkZybLzmkqELrntwLw4gLYxpj66PQFN11.svg",
@@ -12905,7 +12905,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/CASC.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.460Z",
+        "generated_at": "2026-12-17T18:05:50.635Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -12952,7 +12952,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/CASC.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.460Z",
+        "generated_at": "2026-12-17T18:05:50.635Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/CxPjNPtpcZJB2SVSpcyUDfn696r2vVLnETT6fFiajZzg.svg",
@@ -13072,7 +13072,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/DIPR.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.460Z",
+        "generated_at": "2026-12-17T18:05:50.635Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -13119,7 +13119,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/DIPR.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.460Z",
+        "generated_at": "2026-12-17T18:05:50.635Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/CGaoe865M3mnmFtVHJQ8gWnr8Uyhn899EVsCW8S1QEWf.svg",
@@ -13247,7 +13247,7 @@
             "value": "482683623"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.461Z",
+        "generated_at": "2026-12-17T18:05:50.635Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -13290,7 +13290,7 @@
             "value": "482683623"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.461Z",
+        "generated_at": "2026-12-17T18:05:50.635Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/EQTeAnawDv8NbYNHnm3KDYs3qU36Xux8GwBimS7WL2AJ.svg",
@@ -13418,7 +13418,7 @@
             "value": "482683356"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.461Z",
+        "generated_at": "2026-12-17T18:05:50.636Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -13461,7 +13461,7 @@
             "value": "482683356"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.461Z",
+        "generated_at": "2026-12-17T18:05:50.636Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/EUDF6hadrHg4J1vDUGoEzC7H5iNfkvpi1aFSonGrK7qH.svg",
@@ -13577,7 +13577,7 @@
             "value": "482682018"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.461Z",
+        "generated_at": "2026-12-17T18:05:50.636Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -13620,7 +13620,7 @@
             "value": "482682018"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.461Z",
+        "generated_at": "2026-12-17T18:05:50.636Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/EXQaH3WFSAZRyTpa8js4DvpuxDi9pAF63wiebrTquUFC.svg",
@@ -13736,7 +13736,7 @@
             "value": "482681932"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.461Z",
+        "generated_at": "2026-12-17T18:05:50.636Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -13779,7 +13779,7 @@
             "value": "482681932"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.461Z",
+        "generated_at": "2026-12-17T18:05:50.636Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/CLsnKKb8rbixaHmh3gPfHToVVvZcuMXqLbPpogTE76Ac.svg",
@@ -13899,7 +13899,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/CHADQ.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.462Z",
+        "generated_at": "2026-12-17T18:05:50.636Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -13946,7 +13946,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/CHADQ.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.462Z",
+        "generated_at": "2026-12-17T18:05:50.636Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/FdyMRkMW9UJLmQfrVJBf3xdymfVJwe9YN14Dkogu47vQ.svg",
@@ -14066,7 +14066,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/KMWIF.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.462Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -14113,7 +14113,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/KMWIF.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.462Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/DhCSXKNQg4H9wxZ4rp4Ajt5XF4aUzsmXFNkWWDRdvwBm.svg",
@@ -14233,7 +14233,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/METCAT.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -14280,7 +14280,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/METCAT.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/9v6eA18qvwyL7vNEVFnRZS6oShFH5qk3rgfASwnnVDi.svg",
@@ -14400,7 +14400,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/SENDIT.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -14447,7 +14447,7 @@
             "value": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/SENDIT.json"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/Dm4v2thXTmVjKZdexsTgmDcXtyXz4NBSzn8HAiLnV9s3.svg",
@@ -14519,16 +14519,16 @@
           "vaultBAmount": "81018116"
         }
       ],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0.00007656621381089753,
       "buybackUsd": 0.000022969903706958834,
       "burnedUsd": 0.000022969903706958834,
       "lpAddedUsd": 0.00029744848871241024,
-      "graphUsd": 0.000030705788412,
-      "backUsd": 0.000015352894206,
-      "bountyUsd": 0.000003838214309,
-      "treasuryUsd": 0.000003838214309,
+      "graphUsd": 0.000031420069668,
+      "backUsd": 0.000015710034834,
+      "bountyUsd": 0.000003927499251,
+      "treasuryUsd": 0.000003927499251,
       "baseUsd": null,
       "claimsUsd": 0.000008772245585552642,
       "arbProfitUsd": 9.836429009729026e-7,
@@ -14575,7 +14575,7 @@
             "value": "482676143"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -14618,7 +14618,7 @@
             "value": "482676143"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/4NwYP7vqniMFqPYWYW7sygySMHRVWHvpBLx4nmCrCGG5.svg",
@@ -14690,16 +14690,16 @@
           "vaultBAmount": "49878037"
         }
       ],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0.000017664542004256037,
       "buybackUsd": 0.000005299362601276811,
       "burnedUsd": 0.000005299362601276811,
       "lpAddedUsd": 0.0002158607032920088,
-      "graphUsd": 0.000007394,
-      "backUsd": 0.000003697,
-      "bountyUsd": 9.2425e-7,
-      "treasuryUsd": 9.2425e-7,
+      "graphUsd": 0.000007566,
+      "backUsd": 0.000003783,
+      "bountyUsd": 9.4575e-7,
+      "treasuryUsd": 9.4575e-7,
       "baseUsd": null,
       "claimsUsd": 0.000001059759467186535,
       "arbProfitUsd": 0,
@@ -14746,7 +14746,7 @@
             "value": "482675670"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -14789,7 +14789,7 @@
             "value": "482675670"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/5bcdjo5D7WNZEkimghopetLNtRDy1gMQS9jH7P6w9HY2.svg",
@@ -14849,7 +14849,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -14905,7 +14905,7 @@
             "value": "482675150"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -14948,7 +14948,7 @@
             "value": "482675150"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.637Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/GvoLkmDtHidsFmRDUsxpW566cenNQfvyjd6dY1qb2w5.svg",
@@ -15008,7 +15008,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -15064,7 +15064,7 @@
             "value": "482675135"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -15107,7 +15107,7 @@
             "value": "482675135"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/4rjGgiQmJ8n9hxNerrWwSRveAFJYyrPKf1UyjryAVv2h.svg",
@@ -15167,7 +15167,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -15223,7 +15223,7 @@
             "value": "482675108"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -15266,7 +15266,7 @@
             "value": "482675108"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.463Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/6kcLRRrCwgTbQhyQZ4kuHuzaTYZuw9Qf6AjhcdzueCtn.svg",
@@ -15326,7 +15326,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -15382,7 +15382,7 @@
             "value": "482675083"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -15425,7 +15425,7 @@
             "value": "482675083"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/BjsxsPv5JDRpBH9JEcjPb5Jfg6zn6jg7CMtwACY8Wzna.svg",
@@ -15485,7 +15485,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -15541,7 +15541,7 @@
             "value": "482675054"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -15584,7 +15584,7 @@
             "value": "482675054"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/A7X3K4KgByXagN4oN1WMhJkjqpuiUm9whRWM1TGKzdA2.svg",
@@ -15644,7 +15644,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -15700,7 +15700,7 @@
             "value": "482670582"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -15743,7 +15743,7 @@
             "value": "482670582"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/B3bh8yNCpkDJSejxZ6vGDkSdXm8XwkCNpazNUpn1eSvb.svg",
@@ -15803,7 +15803,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -15859,7 +15859,7 @@
             "value": "482670564"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -15902,7 +15902,7 @@
             "value": "482670564"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/4W5Ri8rD4hKNMx4bMCXbfkLU7K6czeKrqgMtPeY7u9mf.svg",
@@ -15962,7 +15962,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -16018,7 +16018,7 @@
             "value": "482670537"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -16061,7 +16061,7 @@
             "value": "482670537"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.638Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/8phu1mFWqPVQ1yPnopUMF7aF3cpY43PgBuPw49J5vB3K.svg",
@@ -16121,7 +16121,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -16177,7 +16177,7 @@
             "value": "482670498"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.639Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -16220,7 +16220,7 @@
             "value": "482670498"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.639Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/2p35soSGYESsYuZVzm2RtYUHS9jbuS6LjKGvzfWAjUHi.svg",
@@ -16280,7 +16280,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -16336,7 +16336,7 @@
             "value": "482670463"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.639Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -16379,7 +16379,7 @@
             "value": "482670463"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.639Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/4SSUG7LgWgGY4VGaePVyHTKpUwJ5tbHt3zJuhqM6wRpH.svg",
@@ -16439,7 +16439,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -16495,7 +16495,7 @@
             "value": "482670345"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -16538,7 +16538,7 @@
             "value": "482670345"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.464Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/5NVf4hDJhq7JRuLq6TkNVmMByrUijP6Ractk5NBLpxgK.svg",
@@ -16598,7 +16598,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -16654,7 +16654,7 @@
             "value": "482670324"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.465Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -16697,7 +16697,7 @@
             "value": "482670324"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.465Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/4QARL1NPuTBLRPGcc7TXEFfUw3K7ySnwXcAUka8epjKT.svg",
@@ -16757,7 +16757,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -16813,7 +16813,7 @@
             "value": "482670306"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.465Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -16856,7 +16856,7 @@
             "value": "482670306"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.465Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/PmFcWCP16CFDABCiMYvUE7Rrx9shwvs6DVX5UZHVCCU.svg",
@@ -16916,7 +16916,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -16972,7 +16972,7 @@
             "value": "482670284"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.465Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -17015,7 +17015,7 @@
             "value": "482670284"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.465Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/2ojpsWkVB8MGu4GMCDZPqYCrRKD1tv47CbPrq8CPhMH5.svg",
@@ -17075,7 +17075,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -17131,7 +17131,7 @@
             "value": "482670264"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.465Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -17174,7 +17174,7 @@
             "value": "482670264"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.465Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/AbiaSSoLw8pqVtYx4nS3Fz5ZuE8R5FyKFZbcJkvZNcQW.svg",
@@ -17234,7 +17234,7 @@
       "metadataSource": "none",
       "edgeCount": 0,
       "pools": [],
-      "quoteUsd": 0.000003697,
+      "quoteUsd": 0.000003783,
       "quoteSymbol": "WIRE",
       "feesUsd": 0,
       "buybackUsd": 0,
@@ -17290,7 +17290,7 @@
             "value": "482670221"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.465Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "metadata": {
@@ -17333,7 +17333,7 @@
             "value": "482670221"
           }
         ],
-        "generated_at": "2026-12-17T18:03:59.465Z",
+        "generated_at": "2026-12-17T18:05:50.640Z",
         "generator": "toro-compose-generative-metadata-v1"
       },
       "imageUrl": "https://nash.trading/metadata/3scVAwn745KdwxmLX6RpPLJnvKtRFtTym3oqGC73sHF3.svg",

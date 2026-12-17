@@ -151,7 +151,6 @@ tr:hover td{background:rgba(255,255,255,.018)}
       <button data-tab="portfolio">Portfolio</button>
       <button data-tab="arb">Arb Reindex</button>
       <button data-tab="swap">Swap</button>
-      <button data-tab="nash">Nash Tables</button>
       <button data-tab="brag">Brag</button>
     </div>
     <div class="row">
@@ -190,6 +189,10 @@ tr:hover td{background:rgba(255,255,255,.018)}
     </div>
     <div class="grid" id="cards"></div>
     <div id="cardsSentinel" class="small muted" style="height:40px;display:flex;align-items:center;justify-content:center"></div>
+    <div class="panel" id="nashPanel" style="margin-top:16px">
+      <div class="row between" style="margin-bottom:8px"><div><h3>♻️ Nashism · every launch is a game</h3><div class="muted small">factual best-response equilibria computed live in JS · pure NE by enumeration · 2×2 mixed NE by indifference · payoffs are mechanism assumptions, not price promises</div></div><span class="pill lime" id="nashCount"></span></div>
+      <div id="nashTables" class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+    </div>
   </section>
 
   <!-- CREATE -->
@@ -343,20 +346,8 @@ state file: ~/.gemini/antigravity/scratch/kash-longtail-stack/ops/launch_compose
     </div>
   </section>
 
-  <!-- NASH -->
-  <section id="tab-nash" class="hide">
-    <div class="row between" style="margin-bottom:10px">
-      <div><h2>Nash tables for everything</h2><div class="muted small">factual best-response equilibria computed live in JS · pure NE by enumeration · 2x2 mixed NE by indifference formula · payoffs are mechanism assumptions, not price promises</div></div>
-      <span class="pill lime" id="nashCount"></span>
-    </div>
-    <div class="panel" style="margin-bottom:12px">
-      <div class="formGrid2" style="grid-template-columns:1fr 1fr;gap:12px">
-        <div class="padBox"><div class="small muted" style="font-weight:900;color:var(--lime);margin-bottom:4px">MECHANISM DESIGN THESIS</div><div class="small">A launch is a game with a principal (creator), agent (dev stacc), buyers, sellers, snipers, copytraders, cranks and arbitrageurs. Change the payoff matrix with a split rule, a hard dev floor, a time-locked Orca position, a crank bounty or a fee rebate, and the Nash equilibrium moves. This page computes the equilibria rather than decorating with game theory words.</div></div>
-        <div class="padBox"><div class="small muted" style="font-weight:900;color:var(--cyan);margin-bottom:4px">HOW IT IS FACTUAL</div><div class="small">For each matrix, <span class="mono">pureNE()</span> checks every strategy profile for unilateral profitable deviations. For 2x2 games <span class="mono">mixedNE()</span> solves p = (d − c) / (a − b − c + d) and q = (d − b) / (a − b − c + d). Equilibrium cells are highlighted in lime. Dominant strategies are flagged. Payoffs are ordinal/normalized utility units for the mechanism model.</div></div>
-      </div>
-    </div>
-    <div id="nashTables" class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
-  </section>
+<!-- COIN DETAIL PAGE -->
+  <section id="tab-coin" class="hide"><div id="coinPage"></div></section>
 
   <!-- BRAG -->
   <section id="tab-brag" class="hide">
@@ -473,7 +464,7 @@ function renderCards(){
     const feesTok=`${fmt(l.feesUi,3)} ${qSym}`;
     const burnedMain=l.burnedUsd!=null?fmtUsd(l.burnedUsd):fmt(l.burnedUi,2);
     const lpMain=l.lpAddedUsd!=null&&l.lpAddedUsd>0?fmtUsd(l.lpAddedUsd):'—';
-    return `<article class="card ${l._bumped?'bumpFlash':''}" data-card-id="${l.id}">
+    return `<article class="card ${l._bumped?'bumpFlash':''}" data-card-id="${l.id}" style="cursor:pointer" onclick="if(!event.target.closest('button,a'))openCoin('${l.mint}')">
       <div class="cardMedia">${media}<div class="cardMediaTop"><span class="badge ${PADCLS[l.pad]||''}">${padLabel(l.pad)}</span><span class="badge quote">${q.s}</span><span class="badge orca">Kingmaker</span></div><div class="cardMediaBottom"><span class="symBig">$${l.sym}</span>${chg}</div></div>
       <div class="cardBody">
         <div class="row between" style="gap:6px"><div class="name">${l.name}</div><span class="mono small muted">${l.pad==='pump.fun'?'pump.fun':'composer'}</span></div>
@@ -685,7 +676,7 @@ async function executeLaunch(){
 
 function updateNashModelLabels(){/* nash matrices are mechanism models, not market data */}
 if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this}}
-function go(tab){state.tab=tab;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));['explore','create','portfolio','swap','arb','nash','brag'].forEach(t=>$('tab-'+t).classList.toggle('hide',t!==tab)); if(tab==='nash')renderNash(); if(tab==='swap')routePreview(); if(tab==='portfolio')loadPortfolio(); window.scrollTo({top:0,behavior:'instant'})}
+function go(tab){state.tab=tab;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));['explore','create','portfolio','swap','arb','brag','coin'].forEach(t=>$('tab-'+t).classList.toggle('hide',t!==tab)); if(tab==='swap')routePreview(); if(tab==='portfolio')loadPortfolio(); if(tab==='explore')renderNash(); window.scrollTo({top:0,behavior:'instant'})}
 $('search').addEventListener('input',e=>{state.search=e.target.value;state.page=1;renderCards()});
 $('sort').addEventListener('change',e=>{state.sort=e.target.value;state.page=1;renderCards()});
 $('onlyComposer').addEventListener('change',e=>{state.onlyComposer=e.target.checked;state.page=1;renderCards()});
@@ -737,6 +728,43 @@ async function loadPortfolio(){
   }catch(e){ $('pfBags').innerHTML=`<div class="panel muted" style="grid-column:1/-1">portfolio load failed: ${String(e.message||e).slice(0,120)}</div>`; }
 }
 
+// ---------- COIN DETAIL PAGE (deep-linked fully featured launchpad token page, Nash-annotated) ----------
+function nashMatrixHtml(m){const ne=bestResponseNE(m.payoffs,m.rows,m.cols),mx=mixedNE(m.payoffs);const cell=(i,j)=>{const isNE=ne.some(([a,b])=>a===i&&b===j);return `<td style="text-align:center;border:1px solid #222733;padding:7px;${isNE?'background:rgba(200,255,61,.14);outline:1px solid rgba(200,255,61,.5)':''}"><span class="mono" style="font-weight:900">${m.payoffs[i][j][0]}, ${m.payoffs[i][j][1]}</span>${isNE?'<div class="small" style="color:var(--lime);font-weight:900">NE</div>':''}</td>`};return `<div style="overflow:auto"><table style="width:100%"><thead><tr><th>${m.players.join(' \\ ')}</th>${m.cols.map(c=>`<th style="font-size:10px;text-align:center">${c}</th>`).join('')}</tr></thead><tbody>${m.rows.map((r,i)=>`<tr><th style="font-size:10px;min-width:100px">${r}</th>${m.cols.map((_,j)=>cell(i,j)).join('')}</tr>`).join('')}</tbody></table></div><div class="small muted">pure NE: ${ne.length?ne.map(([i,j])=>`(${m.rows[i]} ; ${m.cols[j]})`).join(' · '):'none'}${mx?` · mixed NE p=${(mx.p*100).toFixed(1)}%, q=${(mx.q*100).toFixed(1)}%`:''}</div><div class="launchpadNote">${m.note}</div>`;}
+function coinNashModels(l){const splitM=NASH_MODELS[0],lockM=NASH_MODELS[1],crankM=NASH_MODELS[2],arbM=NASH_MODELS[3];
+  const q=quoteInfo(l);
+  return [
+    {...lockM, note:`This launch: creator LP share ${l.creatorLpShareBps/100}%, stacc floor ${l.devLpShareBps/100}% (min 5%). Locked positions make (Lock, Buy) the coordination NE — buyers verify on-chain, snipers lose edge.`},
+    {...splitM, note:`Live split bps ${l.split.buyback}/${l.split.backToCreator}/${l.split.graphExtend}/${l.split.lpAdd}/${l.split.bounty}/${l.split.treasury} (buyback/creator/graph/lp/bounty/treasury). ${l.lpAdds>0?'LP adds already executed '+l.lpAdds+'× → LP split is a live strategy, not a promise.':'No LP adds yet — creator incentive still depends on future cranks.'}`},
+    {...crankM, note:`Crank bounty bucket ${l.split.bounty/100}% of fees, graph bucket ${(l.split.graphExtend+l.split.lpAdd)/100}% → volunteer's dilemma tips to (Crank, Crank) whenever routed fees × bounty% > gas. Fees juiced so far: ${l.feesUsd!=null?fmtUsd(l.feesUsd):'—'} at tx time.`},
+    {...arbM, note:`Quote ${q.s}, ${l.pad==='pump.fun'?'pump.fun create_v2 curve':'Kingmaker Orca pool'}. Two-leg arb is +EV only when spread > both legs' fees + gas; ${l.lpAddedUsd!=null?fmtUsd(l.lpAddedUsd):'—'} LP added USD at LP-add time deepens the payoff.`},
+  ];}
+function openCoin(mint){const l=launches.find(x=>x.mint===mint);if(!l)return;state.coinMint=mint;try{history.replaceState(null,'','#/coin/'+mint)}catch(_){location.hash='#/coin/'+mint}go('coin');renderCoinPage(l);}
+function renderCoinPage(l){const el=$('coinPage');if(!el)return;if(!l){el.innerHTML='<div class="panel muted">coin not found</div>';return}const q=quoteInfo(l);window.__curCoin=l;
+  const models=coinNashModels(l);
+  el.innerHTML=`<div class="row between" style="margin-bottom:10px"><button class="btn sm" onclick="go('explore');try{history.replaceState(null,'','')}catch(_){}">← back to explore</button><div class="row"><span class="pill">${l.pad==='pump.fun'?'pump.fun create_v2':'toro compose'}</span><span class="badge ${PADCLS[l.pad]||'composer'}">${padLabel(l.pad)}</span><span class="badge quote">${q.s}</span>${l.pad!=='pump.fun'?'<span class="badge orca">Kingmaker</span>':''}${l.aiGenerated?'<span class="badge met">AI metadata</span>':''}</div></div>
+  <div class="formGrid" style="grid-template-columns:.9fr 1.1fr;gap:16px">
+    <div class="panel" style="padding:0;overflow:hidden">
+      ${l.img?`<img src="${l.img}" alt="${l.name} art" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"/>`:''}
+      <div style="padding:14px"><div class="symBig" style="font-size:30px;color:#fff">$${l.sym}</div><div class="muted" style="font-weight:600">${l.name}</div>${l.description?`<div class="small muted" style="margin-top:8px">${l.description}</div>`:''}
+      <div class="row" style="margin-top:10px"><button class="btn sm primary" onclick="openSwapFor('${l.mint}',false)">🟢 BUY</button><button class="btn sm cyan" onclick="openSwapFor('${l.mint}',true)">🔴 SELL</button><button class="btn sm" onclick="copyText('${l.mint}')">copy CA</button><button class="btn sm pink" onclick="quickBragById('${l.id}')">𝕏 brag</button></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="panel"><div class="row between"><div><div class="heroK">fees juiced (USD at tx time)</div><div class="heroV">${l.feesUsd!=null?fmtUsd(l.feesUsd):'—'}</div><div class="small muted mono">${fmt(l.feesUi,4)} ${l.quoteSymbol||q.s} · ${l.usdSource||''}</div></div><div style="text-align:right"><div class="heroK">tokens burned (value at buyback)</div><div class="heroV">${l.burnedUsd!=null?fmtUsd(l.burnedUsd):'—'}</div><div class="small muted mono">${fmt(l.burnedUi,2)} tokens</div></div></div>
+      <div class="metrics" style="margin-top:10px"><div class="metric"><div class="mk">LP added USD</div><div class="mv">${l.lpAddedUsd!=null?fmtUsd(l.lpAddedUsd):'—'}</div></div><div class="metric"><div class="mk">claims USD</div><div class="mv">${l.claimsUsd!=null?fmtUsd(l.claimsUsd):'—'}</div></div><div class="metric"><div class="mk">buybacks</div><div class="mv">${l.buybacks||'0'} · ${l.lpAddedUsd!=null?fmtUsd(l.buybackUsd):'—'}</div></div></div>
+      <div class="bar" style="margin-top:8px">${[l.split.buyback,l.split.backToCreator,l.split.graphExtend,l.split.lpAdd,l.split.bounty,l.split.treasury].map((x,i)=>`<i style="width:${Math.max(2,x/100)}%;background:${['var(--pink)','var(--lime)','var(--cyan)','var(--purple)','var(--gold)','#6d7785'][i]}"></i>`).join('')}</div>
+      <div class="row" style="margin-top:8px"><span class="pill">creator LP ${l.creatorLpShareBps/100}%</span><span class="pill">stacc LP ${l.devLpShareBps/100}%</span><span class="pill">LP adds ${l.lpAdds||'0'}</span><span class="pill">launch slot ${l.launchSlot}</span></div></div>
+      <div class="panel"><div class="row between" style="margin-bottom:8px"><h3>📈 live chart</h3><button class="btn sm cyan" onclick="openChartById('${l.id}')">open full chart</button></div><canvas id="coinChart" style="width:100%;height:200px;background:#060708;border-radius:10px;border:1px solid var(--line)"></canvas></div>
+      <div class="panel"><h3 style="margin-bottom:6px">🔗 on-chain</h3><div class="small mono muted">route ${l.route}</div><div class="small mono muted">mint ${l.mint}</div><div class="small mono muted">metadata ${l.metadataUrl||'—'}</div><div class="row" style="margin-top:8px"><a class="btn sm" target="_blank" rel="noreferrer" href="https://solscan.io/token/${l.mint}">solscan ↗</a><a class="btn sm" target="_blank" rel="noreferrer" href="${l.metadataUrl||'#'}">metadata json ↗</a>${l.tx?`<a class="btn sm" target="_blank" rel="noreferrer" href="https://solscan.io/tx/${l.tx}">launch tx ↗</a>`:''}<button class="btn sm" onclick="openChartById('${l.id}')">generated metadata ↗</button></div></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:16px"><div class="row between" style="margin-bottom:8px"><div><h3>♻️ Nashism for $${l.sym}</h3><div class="muted small">every mechanic of this launch expressed as a game · payoffs are mechanism models, facts above are on-chain + at-time USD</div></div><span class="pill lime">${models.length} games</span></div><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${models.map(m=>`<article class="card" style="padding:12px;gap:8px"><div class="row between"><h3 style="font-size:13px">${m.title}</h3><span class="badge met">${m.players.join(' vs ')}</span></div>${nashMatrixHtml(m)}</article>`).join('')}</div></div>`;
+  // lazy-load real candles into coinChart if pool indexed
+  (async()=>{try{const cv=$('coinChart');if(!cv)return;cv.width=cv.clientWidth*2||1000;cv.height=400;const ctx=cv.getContext('2d');let bars=[];if(l.pools&&l.pools[0]){const r=await fetch('/api/gecko/networks/solana/pools/'+l.pools[0].pool+'/ohlcv/minute?aggregate=1&limit=120');const j=await r.json();bars=(j.data?.attributes?.ohlcv_list||[]).slice().reverse()}if(bars.length)drawCandles(ctx,bars,cv.width,cv.height);else{ctx.fillStyle='#8b94a7';ctx.font='16px monospace';ctx.fillText('no public OHLCV candles for this pool yet',20,40)}}catch(_){}})();
+}
+function openSwapFor(mint,sell){try{const l=launches.find(x=>x.mint===mint);const qSel=$('swapIn'),o=$('swapOut');const has=[...o.options].some(x=>x.value===mint);if(!has)o.add(new Option('$'+(l?l.sym:mint.slice(0,4)),mint));const hasIn=[...qSel.options].some(x=>x.value===mint);if(!hasIn)qSel.add(new Option('$'+(l?l.sym:mint.slice(0,4)),mint));if(sell){qSel.value=mint;o.value='CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump'}else{qSel.value='CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump';o.value=mint}}catch(_){}go('swap');toast(sell?'sell $'+ (launches.find(x=>x.mint===mint)?.sym||'') : 'buy $'+(launches.find(x=>x.mint===mint)?.sym||''));}
+function routeCoinHash(){const m=location.hash.match(/#\/coin\/([1-9A-HJ-NP-Za-km-z]+)/);if(!m)return false;const l=launches.find(x=>x.mint===m[1]);if(!l)return false;state.coinMint=m[1];go('coin');renderCoinPage(l);return true;}
+window.addEventListener('hashchange',()=>{if(!routeCoinHash()&&state.tab==='coin'){go('explore');}});
+
 // ---------- LIVE BUMP ORDER (real mainnet Route account polling → reorder cards in realtime) ----------
 function decodeRouteLive(bytes){
   const dv=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
@@ -764,7 +792,7 @@ async function pollBumps(){
 }
 setInterval(pollBumps, 4000); setTimeout(pollBumps, 1200);
 (function(){const sent=$('cardsSentinel'); if(!sent||!('IntersectionObserver' in window))return; const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)&&state.page*PAGE_SIZE<lastFilteredCount){state.page++;renderCards();}},{rootMargin:'320px'}); io.observe(sent);})();
-loadLiveData(); renderAll(); renderBrag(); renderToros(); startLiveStream(); routePreview();
+loadLiveData(); renderAll(); renderBrag(); renderToros(); routeCoinHash(); startLiveStream(); routePreview();
 </script>
 </body>
 </html>
