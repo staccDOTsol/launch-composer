@@ -415,14 +415,35 @@ async function main() {
     const pj = JSON.parse(fs.readFileSync(PUMP_LAUNCHES, 'utf8'));
     for (const l of pj.launches || []) pumpByMint.set(l.mint, l);
   } catch (_) {}
-  // 3) on-chain Metaplex metadata for route base mints
+  // 3) on-chain Metaplex metadata for route base mints (multi-RPC chunked fallback + receipts fallback)
   let metaByMint = new Map();
   const needMeta = routes.map((r) => r.baseMint).filter((m) => !pumpByMint.has(m));
   try {
     const metas = needMeta.map((m) => metadataPda(m));
-    if (metas.length) {
-      const accs = await gma(RPC, metas);
-      for (let i = 0; i < needMeta.length; i++) { const m = decodeMetadataNameSymbol(accs[i] && accs[i].data); if (m && m.name) metaByMint.set(needMeta[i], m); }
+    const metaRpcs = [...new Set([READ_RPC, RPC, 'https://solana-rpc.publicnode.com', 'https://api.mainnet-beta.solana.com'])];
+    for (let i = 0; i < metas.length; i += 50) {
+      const chunk = metas.slice(i, i + 50).map((p) => p.toBase58());
+      let r = null;
+      for (const u of metaRpcs) {
+        try { const rr = await jsonRpc(u, 'getMultipleAccounts', [chunk, { encoding: 'base64' }], 12000); if (rr && Array.isArray(rr.value)) { r = rr; break; } } catch (_) {}
+      }
+      if (!r) continue;
+      for (let j = 0; j < chunk.length; j++) {
+        const v = r.value[j]; const dec = v ? decodeMetadataNameSymbol(Buffer.from(v.data[0], 'base64')) : null;
+        if (dec && dec.name) metaByMint.set(needMeta[i + j], dec);
+      }
+    }
+  } catch (_) {}
+  try {
+    const receiptsPath = path.join(STATE_DIR, 'composer_launches.json');
+    if (fs.existsSync(receiptsPath)) {
+      const cr = JSON.parse(fs.readFileSync(receiptsPath, 'utf8'));
+      const byM = new Map((cr.launches || []).map((x) => [x.mint, x]));
+      for (const m of needMeta) {
+        if (metaByMint.has(m)) continue;
+        const rec = byM.get(m);
+        if (rec && rec.metadataUri && rec.name) metaByMint.set(m, { name: rec.name, symbol: rec.sym || rec.name.slice(0, 4).toUpperCase(), uri: rec.metadataUri });
+      }
     }
   } catch (_) {}
   // 4) edges lookup + Orca pool reads (real depth)
