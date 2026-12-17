@@ -424,7 +424,7 @@ function loadLiveData(){
       feesUi:Number(l.feesUi||0),burnedUi:Number(l.burnedUi||0),
       chg:isExt?Number(l.chgH24||0):null,
       createdTs:isExt?(Date.parse(l.createdAt||'')||0):Number(l.launchSlot||0),
-      bumpScore:(Number(l.feesUi||0)*10000)+(Number(l.buybacks||0)*50)+(Number(l.lpAdds||0)*40)+(Number(l.graphEdges||0)*30)+(Number(l.burnedUi||0)*10)+Math.max(0,(Number(l.launchSlot||0)%1000000)/1e6),
+      bumpScore:Number(l.launchSlot||0)+Math.min(20000,(Number(l.feesUsd||0)*5000)+(Number(l.buybacks||0)*80)+(Number(l.lpAdds||0)*60)+(Number(l.graphEdges||0)*50)+(Number(l.burnedUi||0)*20)),
     };
   });
 }
@@ -754,7 +754,7 @@ async function pollBumps(){
       const oldScore=l.bumpScore||0;
       if(d.totalFees!==Number(l.feesRaw||-1) || d.buybacks!==Number(l.buybacks||-1) || d.lpAdds!==Number(l.lpAdds||-1) || d.graphEdges!==Number(l.graphEdges||-1)){
         changed=true; l.feesRaw=String(d.totalFees); l.buybacks=String(d.buybacks); l.lpAdds=String(d.lpAdds); l.graphEdges=String(d.graphEdges); l.launchSlot=String(d.launchSlot); l.burnedRaw=String(d.totalBurned); l.feesUi=nf; l.burnedUi=nb; l.buybackRaw=String(d.totalBuyback); l.backRaw=String(d.totalBack); l.graphRaw=String(d.totalGraph); l.bountyRaw=String(d.totalBounty); l.treasuryRaw=String(d.totalTreasury);
-        l.bumpScore=nf*10000+d.buybacks*50+d.lpAdds*40+d.graphEdges*30+nb*10+Math.max(0,(d.launchSlot%1000000)/1e6);
+        l.bumpScore=Number(d.launchSlot||0)+Math.min(20000,(nf*5000)+(d.buybacks*80)+(d.lpAdds*60)+(d.graphEdges*50)+(nb*20));
         if(l.bumpScore>oldScore){ l._bumped=true; setTimeout(()=>{l._bumped=false},1400); }
       }
     });
