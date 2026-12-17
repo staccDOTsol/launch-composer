@@ -452,16 +452,25 @@ async function main() {
     }
   } catch (_) {}
 
-  // fallback: keep last known real pools + fee policies when RPC read bursts are rate-limited
+  // fallback: merge last known real pools + fee policies when RPC read bursts return partial data
   try {
     let cachePools = [];
     try { const pc = JSON.parse(fs.readFileSync(POOLS_CACHE, 'utf8')); if (Array.isArray(pc.pools)) cachePools = pc.pools; } catch (_) {}
-    if (!pools.length && prev && Array.isArray(prev.pools) && prev.pools.length) for (const pp of prev.pools) pools.push({ ...pp });
-    if (!pools.length && cachePools.length) for (const pp of cachePools) pools.push({ ...pp });
-    const merged = [...(prev && Array.isArray(prev.pools) ? prev.pools : []), ...cachePools];
-    if (merged.length) {
-      const pm = new Map(merged.map((x) => [x.pool, x]));
-      for (const p of pools) { const pp = pm.get(p.pool); if (!pp) continue; if (!p.feePolicy && pp.feePolicy) p.feePolicy = pp.feePolicy; if (p.vaultAAmount == null && pp.vaultAAmount != null) p.vaultAAmount = pp.vaultAAmount; if (p.vaultBAmount == null && pp.vaultBAmount != null) p.vaultBAmount = pp.vaultBAmount; }
+    const prior = new Map();
+    for (const arr of [cachePools, prev && Array.isArray(prev.pools) ? prev.pools : []]) {
+      for (const pp of arr) if (pp && pp.pool) prior.set(pp.pool, pp);
+    }
+    const liveByPool = new Map(pools.map((p) => [p.pool, p]));
+    for (const [poolKey, pp] of prior) {
+      const cur = liveByPool.get(poolKey);
+      if (!cur) {
+        pools.push({ ...pp });
+        liveByPool.set(poolKey, pools[pools.length - 1]);
+        continue;
+      }
+      if (!cur.feePolicy && pp.feePolicy) cur.feePolicy = pp.feePolicy;
+      if (cur.vaultAAmount == null && pp.vaultAAmount != null) cur.vaultAAmount = pp.vaultAAmount;
+      if (cur.vaultBAmount == null && pp.vaultBAmount != null) cur.vaultBAmount = pp.vaultBAmount;
     }
     if (pools.length) { try { fs.writeFileSync(POOLS_CACHE, JSON.stringify({ ts: new Date().toISOString(), pools }, null, 2)); } catch (_) {} }
   } catch (_) {}

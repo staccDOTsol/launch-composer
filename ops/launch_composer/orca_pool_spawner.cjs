@@ -56,7 +56,7 @@ async function spawnOne(l) {
   const randPda = L.randomnessPda(requestKey.publicKey)[0];
   const rnd = await waitAcc(randPda, (a) => { try { return L.RandomnessSchema.read(a.data).state === 1; } catch (_) { return false; } });
   if (!rnd) throw new Error('randomness not revealed');
-  const ixc = L.IX.crankGraphExtend({ cranker, requestKey: requestKey.publicKey, randomness: randPda, quoteMint: quote, quoteTokenProgram: qprog, graphVaultAta: gvAta, crankerQuoteAta: crankerAta, baseMint: base, orcaPool: pool, orcaConfig: L.KINGMAKER, orcaProgram: L.ORCA, remaining: o.accounts, requestId, sqrtPrice: O.Q64, minSeedBps: isWsol ? 100 : 500, maxSeedBps: isWsol ? 100 : 1000 });
+  const ixc = L.IX.crankGraphExtend({ cranker, requestKey: requestKey.publicKey, randomness: randPda, quoteMint: quote, quoteTokenProgram: qprog, graphVaultAta: gvAta, crankerQuoteAta: crankerAta, baseMint: base, orcaPool: pool, orcaConfig: L.KINGMAKER, orcaProgram: L.ORCA, remaining: o.accounts, requestId, sqrtPrice: O.Q64, minSeedBps: 100, maxSeedBps: isWsol ? 100 : 200 });
   const sig = await L.sendIxs([ixc], [cranker, o.vaultAKp, o.vaultBKp], `pool ${l.sym}`);
   const wpAcc = await waitAcc(pool, (a) => a.owner.equals(L.ORCA) && a.data.length >= 653);
   if (!wpAcc) throw new Error('pool account not found ' + pool.toBase58());
