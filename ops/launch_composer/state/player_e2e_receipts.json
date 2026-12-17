@@ -1,0 +1,257 @@
+{
+  "ts": "2026-12-17T17:32:37.248Z",
+  "latest": {
+    "ts": "2026-12-17T17:32:37.248Z",
+    "source": "mainnet-players-only-e2e",
+    "launch": {
+      "baseMint": "4NwYP7vqniMFqPYWYW7sygySMHRVWHvpBLx4nmCrCGG5",
+      "route": "57wBBy7beVzfVsgmBM5DYeqPgLFxa4fFdjmpfyK78ipp",
+      "pool": "J76dJQ19ybdXNpUJjavyR8PAkPej1m8NCduw83omchgx",
+      "edge": "6oGweFKzarhEx3pfamp7dZbdmaMra7ybvtX6qLFJQzwr"
+    },
+    "players": [
+      "66ZGhK2bhGPrMW5QJz41FqBQ3SYSSwYKYtMxfxBoAeXx",
+      "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR",
+      "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi",
+      "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq",
+      "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+    ],
+    "receipts": [
+      {
+        "ts": "2026-12-17T17:32:24.297Z",
+        "actor": "buyer",
+        "action": "buy_orca_swap",
+        "sig": "2u1uyptf4RvD3DH4upiQbZefjbMqeMpSqpmDGC5tmxN7NZEiD5x7GJW1RGP19DGrN5WKsgomZL7vy9wkMmSFyaYV",
+        "quoteIn": "1200000",
+        "baseOut": "1003702",
+        "pool": "J76dJQ19ybdXNpUJjavyR8PAkPej1m8NCduw83omchgx"
+      },
+      {
+        "ts": "2026-12-17T17:32:25.883Z",
+        "actor": "buyer",
+        "action": "transfer_base_to_seller",
+        "sig": "SabXku6t4jAjYRGaVTte7nwZ7Xh1HyMmjqFhJsebYy3Em2sM8D97divVEFKtrguXwXrXfAKq6feGsgFTRwik38h",
+        "amount": "501851",
+        "to": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+      },
+      {
+        "ts": "2026-12-17T17:32:26.798Z",
+        "actor": "seller",
+        "action": "sell_orca_swap",
+        "sig": "3TRLVinDCXuCW9ciFRkCLD6x9QAUHErexcbD7J3NjKPrBtMKKL4qu6sMAte5RRP7tY7xE4MKyoFya6MT2hMY5zGD",
+        "baseIn": "501851",
+        "quoteOut": "532852"
+      },
+      {
+        "ts": "2026-12-17T17:32:28.053Z",
+        "actor": "sniper_copytrader",
+        "action": "copy_buy",
+        "sig": "5qzq1cT48Vtwg3vuPTQCYm6V2sXCf5crTUPeZZK55J4mXzmxeAvagtVAEHZoGYn3etqcrak3ZzBfnZ1dqGG8n9i3",
+        "copiedActor": "buyer",
+        "quoteIn": "600000",
+        "baseOut": "499182"
+      },
+      {
+        "ts": "2026-12-17T17:32:29.323Z",
+        "actor": "sniper_copytrader",
+        "action": "copy_sell",
+        "sig": "3hir8nd3BH7nRWexWwmXuwMn4fUGDr3ZeF5DGVg72pVYxQaaFYdacnt97gF7ELpQmzxNdEZwYftmQm3bGwVQGDca",
+        "baseIn": "499182",
+        "quoteOut": "530311"
+      },
+      {
+        "ts": "2026-12-17T17:32:30.596Z",
+        "actor": "creator_agent",
+        "action": "buy_orca_swap",
+        "sig": "4A1EPZdTVzdzbfRYJetDwRRqHkcZUSPAApGnpfe35PCriSf21vziU8jpjUfYUQiHnszB72fRnW7eQM4iQ6cSwr7m",
+        "quoteIn": "400000",
+        "baseOut": "333127"
+      },
+      {
+        "ts": "2026-12-17T17:32:31.650Z",
+        "actor": "lp_cranker_harvest",
+        "action": "collect_lp_fees",
+        "kind": 1,
+        "beneficiary": "66ZGhK2bhGPrMW5QJz41FqBQ3SYSSwYKYtMxfxBoAeXx",
+        "sig": "2gDEo91r5pxRgw6gDsrvJSXimqdtBnv7u36Pezw415vnA6imGLjvS7qqtTH4SCjGMt81bNCSif24yCCioud3vrw4",
+        "quoteDelta": "33297"
+      },
+      {
+        "ts": "2026-12-17T17:32:32.976Z",
+        "actor": "lp_cranker_harvest",
+        "action": "collect_lp_fees",
+        "kind": 2,
+        "beneficiary": "331nEBz4i3XjyaUHVyHnpw9xBoW7D6P1qMPnUPd76Mth",
+        "sig": "5FD242D1bWhaJ8kxt8UjcMPYUZttj4APaM5EiFyVNxp8EkHxAXhAxuB6sDWKQTBBHHZbZPCsbkCkHYSuGgBnuQZU",
+        "quoteDelta": "15539"
+      },
+      {
+        "ts": "2026-12-17T17:32:34.416Z",
+        "actor": "lp_cranker_harvest",
+        "action": "collect_lp_fees",
+        "kind": 0,
+        "beneficiary": "7fhGc5694GAThGgfK5rmy9YgAeMFcvTpBBECH9GY9mJ4",
+        "sig": "4pPQDs2GXCzMFdN4aCmchiBuQJDoEUV5PSEZ98g5Pp24H9xwYbS7Jxkydg6kHdR89RiaeM3Ek97JyTs1Q8oA5Qxc",
+        "quoteDelta": "173144"
+      },
+      {
+        "ts": "2026-12-17T17:32:35.510Z",
+        "actor": "creator_agent",
+        "action": "fund_route_fee_vault",
+        "sig": "3AqGDHGwjnpeKCt6TbW6wp217zA25SgW6Y1zAHs3jPDMJsqGkDS1kaQ44D4yJFkjkyt3H7iJgtManrkfQsqd91CG",
+        "gross": "250000",
+        "feeVaultReceived": "250000"
+      },
+      {
+        "ts": "2026-12-17T17:32:37.122Z",
+        "actor": "fee_arb_cranker",
+        "action": "crank_fees_orca_buyback_burn_split",
+        "sig": "2WRLybKwEguPTLT2fyx8KG7hfVwvCAdKa2ozddQGNdHQ4F5UP7TcGTey11sRGZUDvT1SZNBkHNj3dRTmqKCuiW9Q",
+        "feeVaultReceived": "250000",
+        "dFees": "250000",
+        "dBought": "75000",
+        "burned": "62225",
+        "graphDelta": "100000",
+        "bounty": "12500",
+        "treasury": "12500",
+        "back": "50000"
+      },
+      {
+        "ts": "2026-12-17T17:32:37.248Z",
+        "actor": "lock_manager",
+        "action": "verify_permanent_locks",
+        "creatorState": 2,
+        "devState": 2,
+        "poolTick": 1242
+      }
+    ]
+  },
+  "runs": [
+    {
+      "ts": "2026-12-17T17:32:37.248Z",
+      "source": "mainnet-players-only-e2e",
+      "launch": {
+        "baseMint": "4NwYP7vqniMFqPYWYW7sygySMHRVWHvpBLx4nmCrCGG5",
+        "route": "57wBBy7beVzfVsgmBM5DYeqPgLFxa4fFdjmpfyK78ipp",
+        "pool": "J76dJQ19ybdXNpUJjavyR8PAkPej1m8NCduw83omchgx",
+        "edge": "6oGweFKzarhEx3pfamp7dZbdmaMra7ybvtX6qLFJQzwr"
+      },
+      "players": [
+        "66ZGhK2bhGPrMW5QJz41FqBQ3SYSSwYKYtMxfxBoAeXx",
+        "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR",
+        "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi",
+        "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq",
+        "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh"
+      ],
+      "receipts": [
+        {
+          "ts": "2026-12-17T17:32:24.297Z",
+          "actor": "buyer",
+          "action": "buy_orca_swap",
+          "sig": "2u1uyptf4RvD3DH4upiQbZefjbMqeMpSqpmDGC5tmxN7NZEiD5x7GJW1RGP19DGrN5WKsgomZL7vy9wkMmSFyaYV",
+          "quoteIn": "1200000",
+          "baseOut": "1003702",
+          "pool": "J76dJQ19ybdXNpUJjavyR8PAkPej1m8NCduw83omchgx"
+        },
+        {
+          "ts": "2026-12-17T17:32:25.883Z",
+          "actor": "buyer",
+          "action": "transfer_base_to_seller",
+          "sig": "SabXku6t4jAjYRGaVTte7nwZ7Xh1HyMmjqFhJsebYy3Em2sM8D97divVEFKtrguXwXrXfAKq6feGsgFTRwik38h",
+          "amount": "501851",
+          "to": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi"
+        },
+        {
+          "ts": "2026-12-17T17:32:26.798Z",
+          "actor": "seller",
+          "action": "sell_orca_swap",
+          "sig": "3TRLVinDCXuCW9ciFRkCLD6x9QAUHErexcbD7J3NjKPrBtMKKL4qu6sMAte5RRP7tY7xE4MKyoFya6MT2hMY5zGD",
+          "baseIn": "501851",
+          "quoteOut": "532852"
+        },
+        {
+          "ts": "2026-12-17T17:32:28.053Z",
+          "actor": "sniper_copytrader",
+          "action": "copy_buy",
+          "sig": "5qzq1cT48Vtwg3vuPTQCYm6V2sXCf5crTUPeZZK55J4mXzmxeAvagtVAEHZoGYn3etqcrak3ZzBfnZ1dqGG8n9i3",
+          "copiedActor": "buyer",
+          "quoteIn": "600000",
+          "baseOut": "499182"
+        },
+        {
+          "ts": "2026-12-17T17:32:29.323Z",
+          "actor": "sniper_copytrader",
+          "action": "copy_sell",
+          "sig": "3hir8nd3BH7nRWexWwmXuwMn4fUGDr3ZeF5DGVg72pVYxQaaFYdacnt97gF7ELpQmzxNdEZwYftmQm3bGwVQGDca",
+          "baseIn": "499182",
+          "quoteOut": "530311"
+        },
+        {
+          "ts": "2026-12-17T17:32:30.596Z",
+          "actor": "creator_agent",
+          "action": "buy_orca_swap",
+          "sig": "4A1EPZdTVzdzbfRYJetDwRRqHkcZUSPAApGnpfe35PCriSf21vziU8jpjUfYUQiHnszB72fRnW7eQM4iQ6cSwr7m",
+          "quoteIn": "400000",
+          "baseOut": "333127"
+        },
+        {
+          "ts": "2026-12-17T17:32:31.650Z",
+          "actor": "lp_cranker_harvest",
+          "action": "collect_lp_fees",
+          "kind": 1,
+          "beneficiary": "66ZGhK2bhGPrMW5QJz41FqBQ3SYSSwYKYtMxfxBoAeXx",
+          "sig": "2gDEo91r5pxRgw6gDsrvJSXimqdtBnv7u36Pezw415vnA6imGLjvS7qqtTH4SCjGMt81bNCSif24yCCioud3vrw4",
+          "quoteDelta": "33297"
+        },
+        {
+          "ts": "2026-12-17T17:32:32.976Z",
+          "actor": "lp_cranker_harvest",
+          "action": "collect_lp_fees",
+          "kind": 2,
+          "beneficiary": "331nEBz4i3XjyaUHVyHnpw9xBoW7D6P1qMPnUPd76Mth",
+          "sig": "5FD242D1bWhaJ8kxt8UjcMPYUZttj4APaM5EiFyVNxp8EkHxAXhAxuB6sDWKQTBBHHZbZPCsbkCkHYSuGgBnuQZU",
+          "quoteDelta": "15539"
+        },
+        {
+          "ts": "2026-12-17T17:32:34.416Z",
+          "actor": "lp_cranker_harvest",
+          "action": "collect_lp_fees",
+          "kind": 0,
+          "beneficiary": "7fhGc5694GAThGgfK5rmy9YgAeMFcvTpBBECH9GY9mJ4",
+          "sig": "4pPQDs2GXCzMFdN4aCmchiBuQJDoEUV5PSEZ98g5Pp24H9xwYbS7Jxkydg6kHdR89RiaeM3Ek97JyTs1Q8oA5Qxc",
+          "quoteDelta": "173144"
+        },
+        {
+          "ts": "2026-12-17T17:32:35.510Z",
+          "actor": "creator_agent",
+          "action": "fund_route_fee_vault",
+          "sig": "3AqGDHGwjnpeKCt6TbW6wp217zA25SgW6Y1zAHs3jPDMJsqGkDS1kaQ44D4yJFkjkyt3H7iJgtManrkfQsqd91CG",
+          "gross": "250000",
+          "feeVaultReceived": "250000"
+        },
+        {
+          "ts": "2026-12-17T17:32:37.122Z",
+          "actor": "fee_arb_cranker",
+          "action": "crank_fees_orca_buyback_burn_split",
+          "sig": "2WRLybKwEguPTLT2fyx8KG7hfVwvCAdKa2ozddQGNdHQ4F5UP7TcGTey11sRGZUDvT1SZNBkHNj3dRTmqKCuiW9Q",
+          "feeVaultReceived": "250000",
+          "dFees": "250000",
+          "dBought": "75000",
+          "burned": "62225",
+          "graphDelta": "100000",
+          "bounty": "12500",
+          "treasury": "12500",
+          "back": "50000"
+        },
+        {
+          "ts": "2026-12-17T17:32:37.248Z",
+          "actor": "lock_manager",
+          "action": "verify_permanent_locks",
+          "creatorState": 2,
+          "devState": 2,
+          "poolTick": 1242
+        }
+      ]
+    }
+  ]
+}
