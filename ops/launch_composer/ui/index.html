@@ -407,8 +407,10 @@ function ago(ts){if(!ts)return '';const s=Math.max(0,(Date.now()-ts)/1000);if(s<
 let liveData=window.TORO_LIVE||{launches:[],edges:[],realCrossSpreads:[],stats:{},ts:null};
 let launches=[];
 function loadLiveData(){
+  const prevMap=new Map(launches.map(l=>[l.mint,l]));
   liveData=window.TORO_LIVE||liveData;
   launches=(liveData.launches||[]).map(l=>{
+    const old=prevMap.get(l.mint); const changed=old && (old.feesRaw!==l.feesRaw||old.buybacks!==l.buybacks||old.lpAdds!==l.lpAdds||old.graphEdges!==l.graphEdges||old.launchSlot!==l.launchSlot);
     const isExt=l.source==='geckoterminal';
     return {...l,isExt,
       img:l.imageUrl||(l.generated&&l.generated.image)||(l.metadata&&l.metadata.image)||null,
@@ -416,8 +418,11 @@ function loadLiveData(){
       chg:isExt?Number(l.chgH24||0):null,
       createdTs:isExt?(Date.parse(l.createdAt||'')||0):Number(l.launchSlot||0),
       bumpScore:Number(l.launchSlot||0)+Math.min(20000,(Number(l.feesUsd||0)*5000)+(Number(l.buybacks||0)*80)+(Number(l.lpAdds||0)*60)+(Number(l.graphEdges||0)*50)+(Number(l.burnedUi||0)*20)),
+      _bumpTs:old&&old._bumpTs?old._bumpTs:0, _bumped:false,
+      _justChanged:!!(changed||!old),
     };
   });
+  for(const l of launches){ if(l._justChanged){ l._bumpTs=Date.now(); l._bumped=true; setTimeout(()=>{l._bumped=false},1400); } }
 }
 const PAGE_SIZE=12;
 let lastFilteredCount=0;
@@ -451,7 +456,7 @@ function renderCards(){
     return true;
   });
   const s=state.sort;
-  arr.sort((a,b)=> s==='bump'?((b.bumpScore||0)-(a.bumpScore||0))||((b.createdTs||0)-(a.createdTs||0)): s==='liq'?(Number(b.liqUsd)||0)-(Number(a.liqUsd)||0): s==='vol'?(Number(b.vol24Usd)||0)-(Number(a.vol24Usd)||0): s==='fdv'?(Number(b.fdvUsd||b.mcUsd)||0)-(Number(a.fdvUsd||a.mcUsd)||0): s==='chg'?(b.chg||-1e9)-(a.chg||-1e9): s==='fees'?(b.feesUsd||0)-(a.feesUsd||0): (b.createdTs||0)-(a.createdTs||0));
+  arr.sort((a,b)=> s==='bump'?((b._bumpTs||0)-(a._bumpTs||0))||((b.bumpScore||0)-(a.bumpScore||0))||((b.createdTs||0)-(a.createdTs||0)): s==='liq'?(Number(b.liqUsd)||0)-(Number(a.liqUsd)||0): s==='vol'?(Number(b.vol24Usd)||0)-(Number(a.vol24Usd)||0): s==='fdv'?(Number(b.fdvUsd||b.mcUsd)||0)-(Number(a.fdvUsd||a.mcUsd)||0): s==='chg'?(b.chg||-1e9)-(a.chg||-1e9): s==='fees'?(b.feesUsd||0)-(a.feesUsd||0): (b.createdTs||0)-(a.createdTs||0));
   lastFilteredCount=arr.length;
   const visible=arr.slice(0,state.page*PAGE_SIZE);
   $('resultCount').textContent=`${arr.length} coins · showing ${visible.length} · ${state.sort==='bump'?'bumping live':'sorted '+state.sort} · ${liveData.ts?new Date(liveData.ts).toLocaleTimeString():'—'}`;
@@ -783,7 +788,7 @@ async function pollBumps(){
       if(d.totalFees!==Number(l.feesRaw||-1) || d.buybacks!==Number(l.buybacks||-1) || d.lpAdds!==Number(l.lpAdds||-1) || d.graphEdges!==Number(l.graphEdges||-1)){
         changed=true; l.feesRaw=String(d.totalFees); l.buybacks=String(d.buybacks); l.lpAdds=String(d.lpAdds); l.graphEdges=String(d.graphEdges); l.launchSlot=String(d.launchSlot); l.burnedRaw=String(d.totalBurned); l.feesUi=nf; l.burnedUi=nb; l.buybackRaw=String(d.totalBuyback); l.backRaw=String(d.totalBack); l.graphRaw=String(d.totalGraph); l.bountyRaw=String(d.totalBounty); l.treasuryRaw=String(d.totalTreasury);
         l.bumpScore=Number(d.launchSlot||0)+Math.min(20000,(nf*5000)+(d.buybacks*80)+(d.lpAdds*60)+(d.graphEdges*50)+(nb*20));
-        if(l.bumpScore>oldScore){ l._bumped=true; setTimeout(()=>{l._bumped=false},1400); }
+        l._bumpTs=Date.now(); if(l.bumpScore>oldScore||true){ l._bumped=true; setTimeout(()=>{l._bumped=false},1400); }
       }
     });
     if(changed){ liveData.ts=new Date().toISOString(); renderStats(); renderCards(); }
