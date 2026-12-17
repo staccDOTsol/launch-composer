@@ -1,0 +1,83 @@
+{
+  "ts": "2026-12-17T17:38:41.737Z",
+  "trades": [
+    {
+      "ts": "2026-12-17T17:38:41.709Z",
+      "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR",
+      "mint": "Dm4v2thXTmVjKZdexsTgmDcXtyXz4NBSzn8HAiLnV9s3",
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "quoteIn": "1000000",
+      "tokensBought": "34919078804",
+      "baseBalanceBeforeSell": "34919078804",
+      "tokensSold": "34919078804",
+      "expectedQuoteOut": "975306",
+      "buySig": "5oukKCGq2jegb1LKHb1SYSSaQsNmWM1FDvzUMJjG8LbdaWJ8wBXjcxJ4gutPKyN6WaUfJPAYSmHpsYLpTpZh3jjG",
+      "sellSig": "4ANXNDUCv5mby4G3bK3bNsCvhJ1ZVAcN48rgSpK4qvR9pkyUCM9v7mxtAhFfXSE1tReJTDhhMZWz9TNeR4SBbQBv"
+    },
+    {
+      "ts": "2026-12-17T17:38:00.960Z",
+      "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh",
+      "mint": "EYtto4DSk6nPeWJ5X2RBVXcgpbK5JwyFjdLE6zrCsLwG",
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "quoteIn": "1500000",
+      "tokensBought": "35570643917",
+      "baseBalanceBeforeSell": "35570643917",
+      "tokensSold": "35570643917",
+      "expectedQuoteOut": "1462959",
+      "buySig": "2UXT2J2cfPPcpBig3rKCatVUwqjvnRGMuLpqNkek6Qoutr39sMmf4weSUtSMt7bikqgtL4FNKC8oPaDb2NGWkR5U",
+      "sellSig": "3wWBeWTMu5NPzEZkJj9ggmYPV94QXnXUTeypZnVJ7TZFQcuddw6xdZvMczbmT8wYcXDReQMG8tHxUSaHKMZnMB44"
+    },
+    {
+      "ts": "2026-12-17T17:37:58.391Z",
+      "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq",
+      "mint": "2SAWRmdpKDRVkZybLzmkqELrntwLw4gLYxpj66PQFN11",
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "quoteIn": "1500000",
+      "tokensBought": "52984984793",
+      "baseBalanceBeforeSell": "52984984793",
+      "tokensSold": "52984984793",
+      "expectedQuoteOut": "1462959",
+      "buySig": "552BvDK1SDusv7JZc3QwPf8kixqNXyVEKyWFbGcB7UcCuk6GXuGAU4o4ZKwcjQ9LpHmpAFh7ht9wxNSGGhRnHZpC",
+      "sellSig": "bncChWNgim1tevGSdt93ijq4Nvqf5qSVUmrmWfHRydfCTcS3ip2K1s4Bqk6Y7r9cDoyPZjo3GniC1vGq7NGrQxb"
+    },
+    {
+      "ts": "2026-12-17T17:37:55.670Z",
+      "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi",
+      "mint": "CxPjNPtpcZJB2SVSpcyUDfn696r2vVLnETT6fFiajZzg",
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "quoteIn": "1500000",
+      "tokensBought": "52984984793",
+      "baseBalanceBeforeSell": "52984984793",
+      "tokensSold": "52984984793",
+      "expectedQuoteOut": "1462959",
+      "buySig": "2v5QzF8NVXcGjupg6vGoVddHchy2FTNNvvcQEp21fbHRsbaduFRj9HRF3vHyT3TWdf91a6P9AkqpMNEDtrEHMWut",
+      "sellSig": "zQarjGQbeNM3B3P4VH1DpAsmj1Fji7et4cWs23BftXUhf69paG1YmZfMzBZeEpPm2wG1CX5DvmmfrsGHgbr9Dgv"
+    },
+    {
+      "ts": "2026-12-17T17:37:52.891Z",
+      "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR",
+      "mint": "CGaoe865M3mnmFtVHJQ8gWnr8Uyhn899EVsCW8S1QEWf",
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "quoteIn": "1500000",
+      "tokensBought": "50280412779",
+      "baseBalanceBeforeSell": "50280412779",
+      "tokensSold": "50280412779",
+      "expectedQuoteOut": "1462959",
+      "buySig": "3F7ryha5gmG2MDBxxjQJjYg9m3yJ8CFxjVzswRk8kcHb4BXdoZFGh7NfDwhtswQKi7V9A1iGkJQc3XcKBAVByDdA",
+      "sellSig": "gViHHWGE2BQhRFv1vdZwnrkfUFkGkCkQc5eV8W5Cfvt4nhS1KZbYfNkKM79trMGBvbwwLB83J9t7uB5qoAUxV49"
+    },
+    {
+      "ts": "2026-12-17T17:37:05.682Z",
+      "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq",
+      "mint": "Dm4v2thXTmVjKZdexsTgmDcXtyXz4NBSzn8HAiLnV9s3",
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "quoteIn": "2000000",
+      "tokensBought": "69835907129",
+      "baseBalanceBeforeSell": "69835907129",
+      "tokensSold": "69835907129",
+      "expectedQuoteOut": "1950614",
+      "buySig": "3F1gaZnhZpPe38hsCw4uiiRoMdeEkAGpUTPTqSVAqySossDrKNK77RDTbTdaZkYwhGVwKrqZf558Nr4S22TuPZuK",
+      "sellSig": "5xdexPokyznKi4qkmTJ9e37ZnWMQWJzh5eRQk8r2JiDPAcF2rf2NX8UawVUQ61AKpXgdH3JgB3LAYXr6GDVaqPBM"
+    }
+  ]
+}

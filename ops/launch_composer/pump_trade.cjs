@@ -62,14 +62,16 @@ async function pumpBuySell({ user, mint, quoteMint = WSOL, quoteAtoms = 3_000_00
   const baseAta = getAssociatedTokenAddressSync(mintPk, user.publicKey, false, baseProg);
   const pre = [createAssociatedTokenAccountIdempotentInstruction(user.publicKey, quoteAta, user.publicKey, quotePk, quoteProg), createAssociatedTokenAccountIdempotentInstruction(user.publicKey, baseAta, user.publicKey, mintPk, baseProg)];
   if (isWsol) pre.push(SystemProgram.transfer({ fromPubkey: user.publicKey, toPubkey: quoteAta, lamports: Number(quoteAtoms) }), createSyncNativeInstruction(quoteAta));
+  const preBaseAcc = await conn.getAccountInfo(baseAta, 'confirmed').catch(() => null); const baseBalAtStart = preBaseAcc && preBaseAcc.data.length >= 72 ? preBaseAcc.data.readBigUInt64LE(64) : 0n;
   const [global, feeConfig, buyState] = await Promise.all([online.fetchGlobal(), online.fetchFeeConfig(), online.fetchBuyState(mintPk, user.publicKey, baseProg, quotePk)]);
   const quoteAmount = new BN(quoteAtoms.toString());
   const tokensOut = getBuyTokenAmountFromSolAmount({ global, feeConfig, mintSupply: buyState.bondingCurve.tokenTotalSupply, bondingCurve: buyState.bondingCurve, amount: quoteAmount, quoteMint: buyState.quoteMint || quotePk, quoteTransferFee: buyState.quoteTransferFee });
   if (tokensOut.isZero()) throw new Error('Pump quoted 0 tokens out');
   const buyIxs = await PUMP_SDK.buyV2Instructions({ global, bondingCurveAccountInfo: buyState.bondingCurveAccountInfo, bondingCurve: buyState.bondingCurve, associatedUserAccountInfo: buyState.associatedUserAccountInfo, mint: mintPk, user: user.publicKey, amount: tokensOut, quoteAmount, slippage, tokenProgram: baseProg, quoteTokenProgram: quoteProg });
   const buySig = await sendTx(conn, user, [...pre, ...buyIxs], 'buy');
-  // read confirmed base balance
-  let baseBal = 0n; for (let i = 0; i < 30; i++) { const acc = await conn.getTokenAccountBalance(baseAta).catch(() => null); if (acc) { baseBal = BigInt(acc.value.amount); if (baseBal > 0n) break; } await new Promise((r) => setTimeout(r, 500)); }
+  // read confirmed base balance from raw account data (public RPC blocks indexed getTokenAccountBalance)
+  const rawBal = async (ata) => { const a = await conn.getAccountInfo(ata, 'confirmed').catch(() => null); return a && a.data.length >= 72 ? a.data.readBigUInt64LE(64) : 0n; };
+  const preBase = baseBalAtStart; let baseBal = 0n; for (let i = 0; i < 40; i++) { baseBal = (await rawBal(baseAta)) - preBase; if (baseBal > 0n) break; await new Promise((r) => setTimeout(r, 500)); }
   if (baseBal <= 0n) throw new Error('no base tokens after buy');
   const sellAmt = (baseBal * BigInt(sellFractionBps)) / 10000n;
   const sellState = await online.fetchSellState(mintPk, user.publicKey, baseProg, quotePk);

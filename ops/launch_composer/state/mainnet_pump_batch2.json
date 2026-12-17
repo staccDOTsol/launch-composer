@@ -1,0 +1,192 @@
+{
+  "ts": "2026-12-17T17:38:01.024Z",
+  "passed": 9,
+  "failed": 0,
+  "results": [
+    {
+      "id": "META-gist",
+      "ok": true,
+      "detail": "url=https://gist.github.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b raw=https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/"
+    },
+    {
+      "id": "PUMP2-DIPR",
+      "ok": true,
+      "detail": "mint=CGaoe865 route=DA3nUgKq creator=66ZGhK2b tx=3AjysEuvkiDw uri=DIPR.json"
+    },
+    {
+      "id": "PUMP2-CASC",
+      "ok": true,
+      "detail": "mint=CxPjNPtp route=zppkrtx9 creator=2nTkmLr9 tx=yYaBYw5YSuzL uri=CASC.json"
+    },
+    {
+      "id": "PUMP2-KMBL",
+      "ok": true,
+      "detail": "mint=2SAWRmdp route=YR8mhctw creator=EHJxwcHd tx=3niLVFACXKzz uri=KMBL.json"
+    },
+    {
+      "id": "PUMP2-STCF",
+      "ok": true,
+      "detail": "mint=EYtto4DS route=5oSbRgxb creator=CGcisAfi tx=3sG7uionqDmR uri=STCF.json"
+    },
+    {
+      "id": "TRADE-DIPR",
+      "ok": true,
+      "detail": "actor=2nTkmLr9 quoteIn=1500000 tokensBought=50280412779 quoteOut=1462959 buy=3F7ryha5gm sell=gViHHWGE2B bonded=false"
+    },
+    {
+      "id": "TRADE-CASC",
+      "ok": true,
+      "detail": "actor=EHJxwcHd quoteIn=1500000 tokensBought=52984984793 quoteOut=1462959 buy=2v5QzF8NVX sell=zQarjGQbeN bonded=false"
+    },
+    {
+      "id": "TRADE-KMBL",
+      "ok": true,
+      "detail": "actor=CGcisAfi quoteIn=1500000 tokensBought=52984984793 quoteOut=1462959 buy=552BvDK1SD sell=bncChWNgim bonded=false"
+    },
+    {
+      "id": "TRADE-STCF",
+      "ok": true,
+      "detail": "actor=9PG3e2uK quoteIn=1500000 tokensBought=35570643917 quoteOut=1462959 buy=2UXT2J2cfP sell=3wWBeWTMu5 bonded=false"
+    }
+  ],
+  "launches": [
+    {
+      "id": "PUMP2-DIPR",
+      "name": "Toro Dip",
+      "symbol": "DIPR",
+      "mint": "CGaoe865M3mnmFtVHJQ8gWnr8Uyhn899EVsCW8S1QEWf",
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "creator": "66ZGhK2bhGPrMW5QJz41FqBQ3SYSSwYKYtMxfxBoAeXx",
+      "route": "DA3nUgKqPw7sTmocFE5vWLrd5Bwo8As8WqGJU1JZwrxR",
+      "uri": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/DIPR.json",
+      "file": "DIPR.json",
+      "tx": "3AjysEuvkiDwScC1L7hEUiTWuda22cXB5NuN6sjKbdsUceebMP3oNrMjWggKmYcxok5SqFRxBuFRGdKLzivd3eiL",
+      "ts": "2026-12-17T17:37:47.005Z"
+    },
+    {
+      "id": "PUMP2-CASC",
+      "name": "Graph Cascade",
+      "symbol": "CASC",
+      "mint": "CxPjNPtpcZJB2SVSpcyUDfn696r2vVLnETT6fFiajZzg",
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "creator": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR",
+      "route": "zppkrtx9BRjTzhm5JFZD5vpSHKMMTDie1x1LmgxBLYs",
+      "uri": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/CASC.json",
+      "file": "CASC.json",
+      "tx": "yYaBYw5YSuzLS6sXsgEYWnzDbBBjv27aLqNQ1qMjkZN7mwVRQWYyiPdNpjaLEMdn5rvgjiSPJUNF7PQie5ykEyL",
+      "ts": "2026-12-17T17:37:48.293Z"
+    },
+    {
+      "id": "PUMP2-KMBL",
+      "name": "Kingmaker Bull",
+      "symbol": "KMBL",
+      "mint": "2SAWRmdpKDRVkZybLzmkqELrntwLw4gLYxpj66PQFN11",
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "creator": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi",
+      "route": "YR8mhctw2Go9nKStrkVaeL1734zXbHW3qVivvRLTRc2",
+      "uri": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/KMBL.json",
+      "file": "KMBL.json",
+      "tx": "3niLVFACXKzzTCMfkrjPnDJ9ebvrxW2HnqLEBiPJyiqgdGXFe3eAPdZG8fQAtUSEe7qUnrryeRomQkDCQ4h8FLeM",
+      "ts": "2026-12-17T17:37:49.583Z"
+    },
+    {
+      "id": "PUMP2-STCF",
+      "name": "Stacc Flow",
+      "symbol": "STCF",
+      "mint": "EYtto4DSk6nPeWJ5X2RBVXcgpbK5JwyFjdLE6zrCsLwG",
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "creator": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq",
+      "route": "5oSbRgxbU4JM95wqAMcoB2S2N4c8e3Q76k2KEnQn85pT",
+      "uri": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/STCF.json",
+      "file": "STCF.json",
+      "tx": "3sG7uionqDmR2S1UTRjNLtLGUfC6bixDNEwPpc3o3S5Afd8nm23QsE6pCx5iSrMwRy5RMPnq6aSMAEpgaJu5hbVo",
+      "ts": "2026-12-17T17:37:50.829Z"
+    }
+  ],
+  "trades": [
+    {
+      "id": "TRADE-DIPR",
+      "ok": true,
+      "actor": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR",
+      "mint": "CGaoe865M3mnmFtVHJQ8gWnr8Uyhn899EVsCW8S1QEWf",
+      "preBond": true,
+      "bondedAfter": false,
+      "trade": {
+        "ts": "2026-12-17T17:37:52.891Z",
+        "player": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR",
+        "mint": "CGaoe865M3mnmFtVHJQ8gWnr8Uyhn899EVsCW8S1QEWf",
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "quoteIn": "1500000",
+        "tokensBought": "50280412779",
+        "baseBalanceBeforeSell": "50280412779",
+        "tokensSold": "50280412779",
+        "expectedQuoteOut": "1462959",
+        "buySig": "3F7ryha5gmG2MDBxxjQJjYg9m3yJ8CFxjVzswRk8kcHb4BXdoZFGh7NfDwhtswQKi7V9A1iGkJQc3XcKBAVByDdA",
+        "sellSig": "gViHHWGE2BQhRFv1vdZwnrkfUFkGkCkQc5eV8W5Cfvt4nhS1KZbYfNkKM79trMGBvbwwLB83J9t7uB5qoAUxV49"
+      }
+    },
+    {
+      "id": "TRADE-CASC",
+      "ok": true,
+      "actor": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi",
+      "mint": "CxPjNPtpcZJB2SVSpcyUDfn696r2vVLnETT6fFiajZzg",
+      "preBond": true,
+      "bondedAfter": false,
+      "trade": {
+        "ts": "2026-12-17T17:37:55.670Z",
+        "player": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi",
+        "mint": "CxPjNPtpcZJB2SVSpcyUDfn696r2vVLnETT6fFiajZzg",
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "quoteIn": "1500000",
+        "tokensBought": "52984984793",
+        "baseBalanceBeforeSell": "52984984793",
+        "tokensSold": "52984984793",
+        "expectedQuoteOut": "1462959",
+        "buySig": "2v5QzF8NVXcGjupg6vGoVddHchy2FTNNvvcQEp21fbHRsbaduFRj9HRF3vHyT3TWdf91a6P9AkqpMNEDtrEHMWut",
+        "sellSig": "zQarjGQbeNM3B3P4VH1DpAsmj1Fji7et4cWs23BftXUhf69paG1YmZfMzBZeEpPm2wG1CX5DvmmfrsGHgbr9Dgv"
+      }
+    },
+    {
+      "id": "TRADE-KMBL",
+      "ok": true,
+      "actor": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq",
+      "mint": "2SAWRmdpKDRVkZybLzmkqELrntwLw4gLYxpj66PQFN11",
+      "preBond": true,
+      "bondedAfter": false,
+      "trade": {
+        "ts": "2026-12-17T17:37:58.391Z",
+        "player": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq",
+        "mint": "2SAWRmdpKDRVkZybLzmkqELrntwLw4gLYxpj66PQFN11",
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "quoteIn": "1500000",
+        "tokensBought": "52984984793",
+        "baseBalanceBeforeSell": "52984984793",
+        "tokensSold": "52984984793",
+        "expectedQuoteOut": "1462959",
+        "buySig": "552BvDK1SDusv7JZc3QwPf8kixqNXyVEKyWFbGcB7UcCuk6GXuGAU4o4ZKwcjQ9LpHmpAFh7ht9wxNSGGhRnHZpC",
+        "sellSig": "bncChWNgim1tevGSdt93ijq4Nvqf5qSVUmrmWfHRydfCTcS3ip2K1s4Bqk6Y7r9cDoyPZjo3GniC1vGq7NGrQxb"
+      }
+    },
+    {
+      "id": "TRADE-STCF",
+      "ok": true,
+      "actor": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh",
+      "mint": "EYtto4DSk6nPeWJ5X2RBVXcgpbK5JwyFjdLE6zrCsLwG",
+      "preBond": true,
+      "bondedAfter": false,
+      "trade": {
+        "ts": "2026-12-17T17:38:00.960Z",
+        "player": "9PG3e2uKMP9invUt8k3B7Bf6kEXQzDR4drTEtiGCp7Sh",
+        "mint": "EYtto4DSk6nPeWJ5X2RBVXcgpbK5JwyFjdLE6zrCsLwG",
+        "quoteMint": "So11111111111111111111111111111111111111112",
+        "quoteIn": "1500000",
+        "tokensBought": "35570643917",
+        "baseBalanceBeforeSell": "35570643917",
+        "tokensSold": "35570643917",
+        "expectedQuoteOut": "1462959",
+        "buySig": "2UXT2J2cfPPcpBig3rKCatVUwqjvnRGMuLpqNkek6Qoutr39sMmf4weSUtSMt7bikqgtL4FNKC8oPaDb2NGWkR5U",
+        "sellSig": "3wWBeWTMu5NPzEZkJj9ggmYPV94QXnXUTeypZnVJ7TZFQcuddw6xdZvMczbmT8wYcXDReQMG8tHxUSaHKMZnMB44"
+      }
+    }
+  ]
+}

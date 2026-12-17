@@ -1,69 +1,12 @@
 {
-  "ts": "2026-12-17T17:36:27.314Z",
+  "ts": "2026-12-17T17:38:41.788Z",
   "cycle": 1,
+  "channel": "claude_code",
   "ok": true,
-  "actions": 12,
-  "durationMs": 22317,
-  "latest": [
-    {
-      "actor": "buyer",
-      "action": "buy_orca_swap",
-      "sig": "y4RG7xcU1Ht3YYNg9pg6SdB293zVLYRzULnv1kf84PR9ZNSwsdR9Acahok9UX64EWaHDB2mdCEJ3AbdKooW9W3x"
-    },
-    {
-      "actor": "buyer",
-      "action": "transfer_base_to_seller",
-      "sig": "4upZjPwbinwPM5J3Zq918xYGa6NxwKbTfkt6BDcxswJh3GCK71AF5T5aQvPhPJkHvpTxinTqqMkt45q53yfDQowx"
-    },
-    {
-      "actor": "seller",
-      "action": "sell_orca_swap",
-      "sig": "43motTYs2tsDadUmjyJ1z1VAoKjbVyFnHy8edheZHhVwvvorVeRjC2hfvEYoMF8VCmyfshPDMHpeuHyWxtUg8TpS"
-    },
-    {
-      "actor": "sniper_copytrader",
-      "action": "copy_buy",
-      "sig": "5YEe2SnPQCue9MWpjm11tLxkB2Fn28TUFp4rASXuoXacSsqZ3KzkhenPcr4u2ejDF2jJM6bLLHkTqH7J5TQUuPAt"
-    },
-    {
-      "actor": "sniper_copytrader",
-      "action": "copy_sell",
-      "sig": "47f6iGpXLYyo94RfP6Z3ubJk6fYuhZM1uid4yJQZ18fHQuuVxsz5LPtkq42wDTDwQrqfeGYK3i5vZWDCrLr8WSxz"
-    },
-    {
-      "actor": "creator_agent",
-      "action": "buy_orca_swap",
-      "sig": "5ohhMz4aAAnqwUSjsLHM289RN5cZBKaPC1KsnbrKL86eRqmG7HeQ9g74v1ttBBShEMwY2Ry9XLMXRoA67wkeSuYZ"
-    },
-    {
-      "actor": "lp_cranker_harvest",
-      "action": "collect_lp_fees",
-      "sig": "YaBNqgiGeXLMda76qS3yEa2x1MP6eXzvW5jKuXaQGcceE16RYTUsKWGt2MZjdmDLr4C1jMcJqMDSMn5vnQmDk6M"
-    },
-    {
-      "actor": "lp_cranker_harvest",
-      "action": "collect_lp_fees",
-      "sig": "28ebt2fTjJXKXcUcmB5Sds2maDShwjjFyJe9xkmJetLYqLxGtfNS6nUFVADeMxYcfpq3jzmeRtivNHqGenFSnYoi"
-    },
-    {
-      "actor": "lp_cranker_harvest",
-      "action": "collect_lp_fees",
-      "sig": "5FUYb7fw6A9Bui5xEagQpcZkHW5RMhgabTbp9ZSgAnPjy84ANW94aRDSa8GDczN1mho2VqGL8qMMdEKq5HA5f1vx"
-    },
-    {
-      "actor": "creator_agent",
-      "action": "fund_route_fee_vault",
-      "sig": "5RzxkQqRJNNZJtBT7VRHDpXbafq7eok473Ys79AQRuNaWG2ts3tTKQXJEh7BmBw9RmcCcfLU4x3a175u5F8hPdva"
-    },
-    {
-      "actor": "fee_arb_cranker",
-      "action": "crank_fees_orca_buyback_burn_split",
-      "sig": "3MEq1AE7kMjJRfKffT9UwvfFHTP2NsFWwZQeRu58BU7BdL2Rog6WdyobYDJMMdV42L4ptCBea8WZvCUJ2VPgShXC"
-    },
-    {
-      "actor": "lock_manager",
-      "action": "verify_permanent_locks",
-      "sig": null
-    }
-  ]
+  "e2eActions": 12,
+  "pumpBuySig": "5oukKCGq2jegb1LKHb1SYSSaQsNmWM1FDvzUMJjG8LbdaWJ8wBXjcxJ4gutPKyN6WaUfJPAYSmHpsYLpTpZh3jjG",
+  "pumpSellSig": "4ANXNDUCv5mby4G3bK3bNsCvhJ1ZVAcN48rgSpK4qvR9pkyUCM9v7mxtAhFfXSE1tReJTDhhMZWz9TNeR4SBbQBv",
+  "durationMs": 21754,
+  "modesComplete": 10,
+  "modesTotal": 100
 }

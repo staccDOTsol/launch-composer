@@ -1,0 +1,26 @@
+{
+  "name": "Toro Dip",
+  "symbol": "DIPR",
+  "description": "Toro Dip — mainnet launch via toro compose launch_pump_v2; Kingmaker cascade + locked creator/stacc LP",
+  "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNDcwIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImciIGN4PSIxOCUiIGN5PSIxMiUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzVjZTFlNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MDgwYiIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJnMiIgY3g9IjkwJSIgY3k9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzVjZTFlNiIgc3RvcC1vcGFjaXR5PSIuODUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNzA4MGIiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNDcwIiBmaWxsPSIjMDcwODBiIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI0NzAiIGZpbGw9InVybCgjZykiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNDcwIiBmaWxsPSJ1cmwoI2cyKSIvPjx0ZXh0IHg9IjQyIiB5PSI3MCIgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxNiIgb3BhY2l0eT0iLjY1Ij50b3JvIGNvbXBvc2UgwrcgbWFpbm5ldCBsYXVuY2ggwrcgZ2VuZXJhdGVkIG1ldGFkYXRhPC90ZXh0Pjx0ZXh0IHg9IjQyIiB5PSIyNDAiIGZpbGw9IiNmZmYiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxBcmlhbCIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIxMTgiPiRESVBSPC90ZXh0Pjx0ZXh0IHg9IjQ0IiB5PSIyOTIiIGZpbGw9IiM1Y2UxZTYiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiPlRvcm8gRGlwPC90ZXh0PjxyZWN0IHg9IjQyIiB5PSIzNDUiIHdpZHRoPSI1NjAiIGhlaWdodD0iNTYiIHJ4PSIxNCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjEiLz48dGV4dCB4PSI2MiIgeT0iMzgwIiBmaWxsPSIjZmZmIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjE4Ij5sYXVuY2hfcHVtcF92MiDCtyBDRU5UUkFMIGZpcnN0IMK3IHRvcm9TT0wgc2Vjb25kIMK3IFZSRi9OYXNoPC90ZXh0Pjwvc3ZnPg==",
+  "external_url": "https://nash-trading.jarettrsdunn.workers.dev",
+  "attributes": [
+    {
+      "trait_type": "program",
+      "value": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68"
+    },
+    {
+      "trait_type": "launchpad",
+      "value": "pump.fun create_v2 via launch_composer"
+    },
+    {
+      "trait_type": "quote_policy",
+      "value": "CENTRAL → toroSOL → VRF/Nash"
+    },
+    {
+      "trait_type": "dev_lp_floor_bps",
+      "value": "500"
+    }
+  ],
+  "generated_at": "2026-12-17T17:37:43.287Z"
+}

@@ -1,0 +1,551 @@
+{
+  "ts": "2026-12-17T17:38:41.788Z",
+  "cycle": 1,
+  "cells": {
+    "claude_code__creator_agent": {
+      "id": "claude_code__creator_agent",
+      "creator_channel": "claude_code",
+      "creator_label": "Claude Code (local CLI)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "creator_agent",
+      "actor_label": "Creator agent",
+      "actor_kind": "creator",
+      "cadence_s": 30,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 50000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "quote_policy": {
+        "orca": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "pump": "if it can quote, do quote",
+        "pump_plan": [
+          {
+            "key": "CENTRAL",
+            "mint": "CafNJDCEJ1cBZzAt6gboYezTmW6RLE4bJr6NrVWopump",
+            "source": "policy:first-orca-quote"
+          },
+          {
+            "key": "TOROSOL",
+            "mint": "Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt",
+            "source": "policy:second-orca-quote"
+          },
+          {
+            "key": "WSOL",
+            "mint": "So11111111111111111111111111111111111111112",
+            "source": "policy:vrf-nash-random:idx=2:digest=46b31e6d"
+          },
+          {
+            "key": "USDC",
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "source": "fallback"
+          }
+        ],
+        "scope": "player/daemon strategy only; program + users unrestricted"
+      },
+      "nash": {
+        "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
+        "actor": "Principal chooses split + lock; equilibrium (Fair split, Build) under 5% dev floor and locked creator/dev positions."
+      },
+      "dispatch": {
+        "skill": "launch_pump_v2_or_route_quote",
+        "status": "needs_local_cli",
+        "note": "invokes claude",
+        "creator_channel": "claude_code"
+      },
+      "status": "live_ok",
+      "lastRun": "2026-12-17T17:38:41.788Z",
+      "lastCycle": 1,
+      "lastSig": "2BtqZkQ2uNjytpNbWXXcy41utvQLAJLoRPgptLkkAq1GgV7eYvqvBbXS8sQwuPBKWDuSkHVU3aqdRnFyY9Tur3h2",
+      "detail": {
+        "idea": {
+          "ts": "2026-12-17T17:38:41.788Z",
+          "channel": "claude_code",
+          "kind": "local_ai_cli",
+          "cli": {
+            "path": "/Users/stacc/.local/bin/claude",
+            "working": true,
+            "version": "2.1.346 (Claude Code)"
+          },
+          "inputs": {
+            "launchesIndexed": 30,
+            "edgesIndexed": 4,
+            "newestLaunch": {
+              "sym": "STCF",
+              "mint": "EYtto4DSk6nPeWJ5X2RBVXcgpbK5JwyFjdLE6zrCsLwG",
+              "route": "5oSbRgxbU4JM95wqAMcoB2S2N4c8e3Q76k2KEnQn85pT"
+            },
+            "topEdge": {
+              "edge": "5AtKrTeyr3vX3KCs3ZXzgBDiJuoMnBzhmSCBHqjZq6i5",
+              "pool": "3mkDuoLAHDGbdUz7kewB2CxD3mgovAWz8G2pJzKVdeyS",
+              "liquidity": "35020868"
+            }
+          },
+          "proposal": {
+            "source": "claude_code",
+            "note": "local CLI metadata channel"
+          }
+        },
+        "tx": {
+          "ts": "2026-12-17T17:38:30.208Z",
+          "actor": "creator_agent",
+          "action": "buy_orca_swap",
+          "sig": "2BtqZkQ2uNjytpNbWXXcy41utvQLAJLoRPgptLkkAq1GgV7eYvqvBbXS8sQwuPBKWDuSkHVU3aqdRnFyY9Tur3h2",
+          "quoteIn": "400000",
+          "baseOut": "321301"
+        }
+      }
+    },
+    "claude_code__buyer_in_eco": {
+      "id": "claude_code__buyer_in_eco",
+      "creator_channel": "claude_code",
+      "creator_label": "Claude Code (local CLI)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "buyer_in_eco",
+      "actor_label": "Buyer (within eco)",
+      "actor_kind": "buyer",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
+      "nash": {
+        "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
+        "actor": "Buy only if locked LP + buyback split > exit risk; NE (Lock, Buy) when commitment is on-chain."
+      },
+      "dispatch": {
+        "skill": "pump_buy",
+        "status": "adapter_pending",
+        "note": "requires Pump SDK buyV2Instructions + WSOL wrap",
+        "creator_channel": "claude_code"
+      },
+      "status": "live_ok",
+      "lastRun": "2026-12-17T17:38:41.788Z",
+      "lastCycle": 1,
+      "lastSig": "3omL4P3Fz4AC93wdtrQpYEPASC5dJ7rLUZTDrErreUdKdWDFogXXPy6giTEoDw4GKXaF7PdADeMHof2LkvogCw4M",
+      "detail": {
+        "ts": "2026-12-17T17:38:23.659Z",
+        "actor": "buyer",
+        "action": "buy_orca_swap",
+        "sig": "3omL4P3Fz4AC93wdtrQpYEPASC5dJ7rLUZTDrErreUdKdWDFogXXPy6giTEoDw4GKXaF7PdADeMHof2LkvogCw4M",
+        "quoteIn": "1200000",
+        "baseOut": "967995",
+        "pool": "J76dJQ19ybdXNpUJjavyR8PAkPej1m8NCduw83omchgx"
+      }
+    },
+    "claude_code__tryhard_sniper": {
+      "id": "claude_code__tryhard_sniper",
+      "creator_channel": "claude_code",
+      "creator_label": "Claude Code (local CLI)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "tryhard_sniper",
+      "actor_label": "Try-hard sniper trainee",
+      "actor_kind": "sniper",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
+      "nash": {
+        "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
+        "actor": "Snipe vs Pass: sniper EV falls when creator/dev positions are locked; mixed NE p = cringeCost / (snipeGain + cringeCost)."
+      },
+      "dispatch": {
+        "skill": "sniper_sim",
+        "status": "adapter_pending",
+        "note": "simulate early buy/sell, train on failed snipes",
+        "creator_channel": "claude_code"
+      },
+      "status": "live_ok",
+      "lastRun": "2026-12-17T17:38:41.788Z",
+      "lastCycle": 1,
+      "lastSig": "2nRAptHrxkEmMvAFtwaWzaLgVfeAKskNX2hWr65QqwSj1ntryMnNETJVL2st8xHSup2RGYeY9kb4qFhAyZVm1mer",
+      "detail": {
+        "ts": "2026-12-17T17:38:27.479Z",
+        "actor": "sniper_copytrader",
+        "action": "copy_buy",
+        "sig": "2nRAptHrxkEmMvAFtwaWzaLgVfeAKskNX2hWr65QqwSj1ntryMnNETJVL2st8xHSup2RGYeY9kb4qFhAyZVm1mer",
+        "copiedActor": "buyer",
+        "quoteIn": "600000",
+        "baseOut": "481469"
+      }
+    },
+    "claude_code__copytrader_in_eco": {
+      "id": "claude_code__copytrader_in_eco",
+      "creator_channel": "claude_code",
+      "creator_label": "Claude Code (local CLI)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "copytrader_in_eco",
+      "actor_label": "Copytrader (within eco)",
+      "actor_kind": "copytrader",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
+      "nash": {
+        "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
+        "actor": "Copy leader if transparent route + fee split > discovery cost; NE (Copy, Disclose)."
+      },
+      "dispatch": {
+        "skill": "copy_trade",
+        "status": "adapter_pending",
+        "note": "watch eco leaders, mirror routes",
+        "creator_channel": "claude_code"
+      },
+      "status": "live_ok",
+      "lastRun": "2026-12-17T17:38:41.788Z",
+      "lastCycle": 1,
+      "lastSig": "2nVcHUrxERXLgiDgHQLvGfvJ4rqaXhWVqCpJYKuC8xn8qhxkP2nDqiEu4qBBQ2vEjX9cdgf3oRCRpjgXcuHCGdLU",
+      "detail": {
+        "ts": "2026-12-17T17:38:28.832Z",
+        "actor": "sniper_copytrader",
+        "action": "copy_sell",
+        "sig": "2nVcHUrxERXLgiDgHQLvGfvJ4rqaXhWVqCpJYKuC8xn8qhxkP2nDqiEu4qBBQ2vEjX9cdgf3oRCRpjgXcuHCGdLU",
+        "baseIn": "481469",
+        "quoteOut": "530307"
+      }
+    },
+    "claude_code__lp_cranker": {
+      "id": "claude_code__lp_cranker",
+      "creator_channel": "claude_code",
+      "creator_label": "Claude Code (local CLI)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "lp_cranker",
+      "actor_label": "LP cranker",
+      "actor_kind": "crank_lp",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
+      "nash": {
+        "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
+        "actor": "Volunteer dilemma: crank if graph tip > gas; dominant when tip/gas > 1."
+      },
+      "dispatch": {
+        "skill": "crank_lp_add_split",
+        "status": "adapter_ready",
+        "note": "uses launch_composer SDK; needs locked positions",
+        "creator_channel": "claude_code"
+      },
+      "status": "live_ok",
+      "lastRun": "2026-12-17T17:38:41.788Z",
+      "lastCycle": 1,
+      "lastSig": "3xMCAUuTM6DinqM3jmA4UJ1qMuhDWYtkpYChtw7JH6nNmNwb7ajfPFaHmMmuQvgsk3ATeqFJ8pDfQhMYG9ghtLgn",
+      "detail": {
+        "ts": "2026-12-17T17:38:31.339Z",
+        "actor": "lp_cranker_harvest",
+        "action": "collect_lp_fees",
+        "kind": 1,
+        "beneficiary": "66ZGhK2bhGPrMW5QJz41FqBQ3SYSSwYKYtMxfxBoAeXx",
+        "sig": "3xMCAUuTM6DinqM3jmA4UJ1qMuhDWYtkpYChtw7JH6nNmNwb7ajfPFaHmMmuQvgsk3ATeqFJ8pDfQhMYG9ghtLgn",
+        "quoteDelta": "20473"
+      }
+    },
+    "claude_code__fee_cranker": {
+      "id": "claude_code__fee_cranker",
+      "creator_channel": "claude_code",
+      "creator_label": "Claude Code (local CLI)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "fee_cranker",
+      "actor_label": "Fee cranker",
+      "actor_kind": "crank_fees",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
+      "nash": {
+        "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
+        "actor": "Crank if fee bucket * bounty > gas; NE (Crank, Crank) when fees above threshold."
+      },
+      "dispatch": {
+        "skill": "crank_fees",
+        "status": "adapter_ready",
+        "note": "fee-vault threshold + min_tokens_out",
+        "creator_channel": "claude_code"
+      },
+      "status": "live_ok",
+      "lastRun": "2026-12-17T17:38:41.788Z",
+      "lastCycle": 1,
+      "lastSig": "2VwZnTzmfDityW1Fh5E6RgkGd6hPQZqMUpenuMhu1BDHxGHLr1VV8eGadphPdUFFGANck8NxkAax4DeziuU2Ko6r",
+      "detail": {
+        "ts": "2026-12-17T17:38:37.858Z",
+        "actor": "fee_arb_cranker",
+        "action": "crank_fees_orca_buyback_burn_split",
+        "sig": "2VwZnTzmfDityW1Fh5E6RgkGd6hPQZqMUpenuMhu1BDHxGHLr1VV8eGadphPdUFFGANck8NxkAax4DeziuU2Ko6r",
+        "feeVaultReceived": "250000",
+        "dFees": "250000",
+        "dBought": "75000",
+        "burned": "60020",
+        "graphDelta": "100000",
+        "bounty": "12500",
+        "treasury": "12500",
+        "back": "50000"
+      }
+    },
+    "claude_code__arb_cranker": {
+      "id": "claude_code__arb_cranker",
+      "creator_channel": "claude_code",
+      "creator_label": "Claude Code (local CLI)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "arb_cranker",
+      "actor_label": "Arb cranker",
+      "actor_kind": "crank_arb",
+      "cadence_s": 4,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
+      "nash": {
+        "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
+        "actor": "Arb if spread > 2x600bp + gas; 5% profit share is neutral above break-even."
+      },
+      "dispatch": {
+        "skill": "crank_arb",
+        "status": "adapter_ready",
+        "note": "pair discovery from arb_edges.json; requires same-base two-pool pair",
+        "creator_channel": "claude_code"
+      },
+      "status": "live_eval",
+      "lastRun": "2026-12-17T17:38:41.788Z",
+      "lastCycle": 1,
+      "lastSig": null,
+      "detail": {
+        "note": "real two-leg spread scan; no same-base second pool pair yet",
+        "ts": "2026-12-17T17:38:41.788Z"
+      }
+    },
+    "claude_code__graph_extender": {
+      "id": "claude_code__graph_extender",
+      "creator_channel": "claude_code",
+      "creator_label": "Claude Code (local CLI)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "graph_extender",
+      "actor_label": "Graph extender",
+      "actor_kind": "crank_graph",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
+      "nash": {
+        "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
+        "actor": "Extend graph if seed bucket > rent; randomness prevents grinding, making honest extension dominant."
+      },
+      "dispatch": {
+        "skill": "crank_graph_extend",
+        "status": "adapter_ready",
+        "note": "commit-reveal entropy + Orca pool init",
+        "creator_channel": "claude_code"
+      },
+      "status": "live_eval",
+      "lastRun": "2026-12-17T17:38:41.788Z",
+      "lastCycle": 1,
+      "lastSig": null,
+      "detail": {
+        "note": "GraphEdge + Orca pool state real; extension tx requires revealed randomness queue",
+        "ts": "2026-12-17T17:38:41.788Z"
+      }
+    },
+    "claude_code__lock_manager": {
+      "id": "claude_code__lock_manager",
+      "creator_channel": "claude_code",
+      "creator_label": "Claude Code (local CLI)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "lock_manager",
+      "actor_label": "Lock manager",
+      "actor_kind": "lock",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
+      "nash": {
+        "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
+        "actor": "Commitment game: locking is costly signal; (Lock, Buy) dominates (Unlock, Avoid) when buyer observes lock."
+      },
+      "dispatch": {
+        "skill": "lock_lp_position",
+        "status": "adapter_ready",
+        "note": "Orca lock_position, LockType::Permanent",
+        "creator_channel": "claude_code"
+      },
+      "status": "live_ok",
+      "lastRun": "2026-12-17T17:38:41.788Z",
+      "lastCycle": 1,
+      "lastSig": null,
+      "detail": {
+        "ts": "2026-12-17T17:38:37.993Z",
+        "actor": "lock_manager",
+        "action": "verify_permanent_locks",
+        "creatorState": 2,
+        "devState": 2,
+        "poolTick": 1603
+      }
+    },
+    "claude_code__risk_harvester": {
+      "id": "claude_code__risk_harvester",
+      "creator_channel": "claude_code",
+      "creator_label": "Claude Code (local CLI)",
+      "creator_kind": "local_ai_cli",
+      "creator_available": true,
+      "actor": "risk_harvester",
+      "actor_label": "Risk sentinel + treasury harvester",
+      "actor_kind": "harvest",
+      "cadence_s": 10,
+      "dry_run_default": true,
+      "guardrails": {
+        "max_spend_lamports_per_cycle": 5000000,
+        "require_simulation": true,
+        "allow_pause_on_error": true,
+        "eco_only": true
+      },
+      "quote_policy": {
+        "orca_quote_universe": [
+          "CENTRAL",
+          "TOROSOL",
+          "VRF_NASH_RANDOM"
+        ],
+        "unrestricted": true
+      },
+      "nash": {
+        "creator": "Delegated principal: creates when clout + fee share > cringe + compute cost; truthful metadata dominant when indexer surfaces real art.",
+        "actor": "Harvest only above gas + slippage; pause authority bounded -> (Pause, Trust) needs verifiable rules."
+      },
+      "dispatch": {
+        "skill": "collect_lp_fees+collect_fees",
+        "status": "adapter_ready",
+        "note": "harvest when fees > gas",
+        "creator_channel": "claude_code"
+      },
+      "status": "live_eval",
+      "lastRun": "2026-12-17T17:38:41.788Z",
+      "lastCycle": 1,
+      "lastSig": null,
+      "detail": {
+        "note": "player balances + route health real read",
+        "ts": "2026-12-17T17:38:41.788Z"
+      }
+    }
+  },
+  "runs": [
+    {
+      "ts": "2026-12-17T17:38:41.788Z",
+      "cycle": 1,
+      "channel": "claude_code",
+      "ok": true,
+      "e2eActions": 12,
+      "pumpTrade": {
+        "buySig": "5oukKCGq2jegb1LKHb1SYSSaQsNmWM1FDvzUMJjG8LbdaWJ8wBXjcxJ4gutPKyN6WaUfJPAYSmHpsYLpTpZh3jjG",
+        "sellSig": "4ANXNDUCv5mby4G3bK3bNsCvhJ1ZVAcN48rgSpK4qvR9pkyUCM9v7mxtAhFfXSE1tReJTDhhMZWz9TNeR4SBbQBv",
+        "mint": "Dm4v2thXTmVjKZdexsTgmDcXtyXz4NBSzn8HAiLnV9s3"
+      },
+      "durationMs": 21749
+    }
+  ]
+}

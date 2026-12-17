@@ -1,0 +1,26 @@
+{
+  "name": "Stacc Flow",
+  "symbol": "STCF",
+  "description": "Stacc Flow — stacc dev LP floor 5%, buyback burn, permissionless crank economy",
+  "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNDcwIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImciIGN4PSIxOCUiIGN5PSIxMiUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2I0OWNmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MDgwYiIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJnMiIgY3g9IjkwJSIgY3k9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0idW5kZWZpbmVkIiBzdG9wLW9wYWNpdHk9Ii44NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MDgwYiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI0NzAiIGZpbGw9IiMwNzA4MGIiLz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjQ3MCIgZmlsbD0idXJsKCNnKSIgb3BhY2l0eT0iLjU1Ii8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI0NzAiIGZpbGw9InVybCgjZzIpIi8+PHRleHQgeD0iNDIiIHk9IjcwIiBmaWxsPSIjZmZmIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjE2IiBvcGFjaXR5PSIuNjUiPnRvcm8gY29tcG9zZSDCtyBtYWlubmV0IGxhdW5jaCDCtyBnZW5lcmF0ZWQgbWV0YWRhdGE8L3RleHQ+PHRleHQgeD0iNDIiIHk9IjI0MCIgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLEFyaWFsIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjExOCI+JFNUQ0Y8L3RleHQ+PHRleHQgeD0iNDQiIHk9IjI5MiIgZmlsbD0iI2I0OWNmZiIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCI+U3RhY2MgRmxvdzwvdGV4dD48cmVjdCB4PSI0MiIgeT0iMzQ1IiB3aWR0aD0iNTYwIiBoZWlnaHQ9IjU2IiByeD0iMTQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xIi8+PHRleHQgeD0iNjIiIHk9IjM4MCIgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxOCI+bGF1bmNoX3B1bXBfdjIgwrcgQ0VOVFJBTCBmaXJzdCDCtyB0b3JvU09MIHNlY29uZCDCtyBWUkYvTmFzaDwvdGV4dD48L3N2Zz4=",
+  "external_url": "https://nash-trading.jarettrsdunn.workers.dev",
+  "attributes": [
+    {
+      "trait_type": "program",
+      "value": "GW9GbUmt39QZ7spBxMWAESjGcbZmJZccvTQ93gCBpD68"
+    },
+    {
+      "trait_type": "launchpad",
+      "value": "pump.fun create_v2 via launch_composer"
+    },
+    {
+      "trait_type": "quote_policy",
+      "value": "CENTRAL → toroSOL → VRF/Nash"
+    },
+    {
+      "trait_type": "dev_lp_floor_bps",
+      "value": "500"
+    }
+  ],
+  "generated_at": "2026-12-17T17:37:43.288Z"
+}

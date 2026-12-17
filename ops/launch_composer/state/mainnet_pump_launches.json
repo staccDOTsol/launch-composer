@@ -82,6 +82,55 @@
       "uri": "https://gist.githubusercontent.com/staccDOTsol/4419a972552753885b39bf7bd8cbebc1/raw/CHADQ.json",
       "sig": "2pCW3aqACGBZoPSXRMHPr7FxNxiKTPwMHQpqrJeBySp92i22ED8kJTJixBEvPgwYWznqXT4DpBLkSush4sqomWN",
       "bondingCurve": "DAqmaYtgX9NWuqLaCKBZVu3ZuzbRtaoxgjo4Z3LhWJ2B"
+    },
+    {
+      "mint": "CGaoe865M3mnmFtVHJQ8gWnr8Uyhn899EVsCW8S1QEWf",
+      "name": "Toro Dip",
+      "symbol": "DIPR",
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "creator": "66ZGhK2bhGPrMW5QJz41FqBQ3SYSSwYKYtMxfxBoAeXx",
+      "route": "DA3nUgKqPw7sTmocFE5vWLrd5Bwo8As8WqGJU1JZwrxR",
+      "uri": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/DIPR.json",
+      "tx": "3AjysEuvkiDwScC1L7hEUiTWuda22cXB5NuN6sjKbdsUceebMP3oNrMjWggKmYcxok5SqFRxBuFRGdKLzivd3eiL",
+      "file": "DIPR.json",
+      "batch": 2
+    },
+    {
+      "mint": "CxPjNPtpcZJB2SVSpcyUDfn696r2vVLnETT6fFiajZzg",
+      "name": "Graph Cascade",
+      "symbol": "CASC",
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "creator": "2nTkmLr9zGkcG2KhxF6PihQsXk9YN6bYzgNKCHwRCrnR",
+      "route": "zppkrtx9BRjTzhm5JFZD5vpSHKMMTDie1x1LmgxBLYs",
+      "uri": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/CASC.json",
+      "tx": "yYaBYw5YSuzLS6sXsgEYWnzDbBBjv27aLqNQ1qMjkZN7mwVRQWYyiPdNpjaLEMdn5rvgjiSPJUNF7PQie5ykEyL",
+      "file": "CASC.json",
+      "batch": 2
+    },
+    {
+      "mint": "2SAWRmdpKDRVkZybLzmkqELrntwLw4gLYxpj66PQFN11",
+      "name": "Kingmaker Bull",
+      "symbol": "KMBL",
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "creator": "EHJxwcHdEkpc2pM4crAcWAHpYunEFdSsNsxxxbBkmcDi",
+      "route": "YR8mhctw2Go9nKStrkVaeL1734zXbHW3qVivvRLTRc2",
+      "uri": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/KMBL.json",
+      "tx": "3niLVFACXKzzTCMfkrjPnDJ9ebvrxW2HnqLEBiPJyiqgdGXFe3eAPdZG8fQAtUSEe7qUnrryeRomQkDCQ4h8FLeM",
+      "file": "KMBL.json",
+      "batch": 2
+    },
+    {
+      "mint": "EYtto4DSk6nPeWJ5X2RBVXcgpbK5JwyFjdLE6zrCsLwG",
+      "name": "Stacc Flow",
+      "symbol": "STCF",
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "creator": "CGcisAfiC8st5UnKRnMkfbeSEZ7V7aKn2sEMKWC1gQQq",
+      "route": "5oSbRgxbU4JM95wqAMcoB2S2N4c8e3Q76k2KEnQn85pT",
+      "uri": "https://gist.githubusercontent.com/staccDOTsol/92939ff03c1e4f06a134573f6e0d255b/raw/STCF.json",
+      "tx": "3sG7uionqDmR2S1UTRjNLtLGUfC6bixDNEwPpc3o3S5Afd8nm23QsE6pCx5iSrMwRy5RMPnq6aSMAEpgaJu5hbVo",
+      "file": "STCF.json",
+      "batch": 2
     }
-  ]
+  ],
+  "updatedAt": "2026-12-17T17:38:01.024Z"
 }
