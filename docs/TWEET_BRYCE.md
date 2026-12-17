@@ -29,7 +29,7 @@ Provenance:
 
 2/ HIT RATE ON SPEC ITEMS — details, issues overcome, receipts
 
-Spec hit rate: 13 shipped, 1 partial (npm staged publish processing), 1 external capability handled (Pump QuoteControl).
+Spec hit rate: 14 shipped, 1 external capability handled (Pump QuoteControl), plus explicit next-batch items below.
 
 ✅ Anchor v2 program live on mainnet, SBPFv3, 215,904 B — ProgramData 9c1CZGsnPHkBEAS1eChsPg9xejQzKY9NBnuUtvNp4xSz. Issue: mainnet rejected SBPF v0/1/2 and CLI 3.1.14 refused v3 → custom SBPFv3 deployer with 10,240-byte ExtendProgram and one-slot wait.
 
@@ -63,11 +63,11 @@ Spec hit rate: 13 shipped, 1 partial (npm staged publish processing), 1 external
   • crank_fees sig fdnDQuGqAq…: feeVaultReceived 1,188,000 → split + real buyback swap + burn; cumulative route totals fees 5,643,000 / buyback 1,692,900 / burned 1,367,059 / buybacks 3, fee vault zero, GraphVault toroSOL ATA 29,773,027.
   Issues overcome: Token-2022 toroSOL accounts need 182 bytes for the TransferFeeAmount extension (165 fails); dynamic tick arrays are the new cheap sparse version (148 bytes empty / 260 bytes with one initialized tick, not the old dense arrays) and a swap only has 3 tick arrays in the sequence — pushing price past the initialized liquidity band at tick 2816 ran out of initialized dynamic arrays → TickArraySequenceInvalidIndex 6038. Fixed with fresh pool reads, adaptive in-range swaps, and polling past stale RPC reads.
 
-🟡 SDK/CLI: crates.io launch-composer-sdk 0.1.1 and PyPI launch-composer-sdk 0.1.1 live, adding the quote policy (CENTRAL → toroSOL → VRF/Nash random; Pump plan "if it can quote, do quote" for daemons) across JS/Rust/Python SDKs + CLI quote command. npm launch-composer-sdk 0.1.1 was accepted by npm staged publishing; the registry currently shows only the temporary 0.0.0-stage placeholder while the 0.1.1 tarball finishes processing (real npm status, no spin).
+✅ SDK/CLI: crates.io launch-composer-sdk 0.1.1, PyPI launch-composer-sdk 0.1.1 and npm launch-composer-sdk 0.1.1 (latest) all live, adding the quote policy (CENTRAL → toroSOL → VRF/Nash random; Pump plan "if it can quote, do quote" for daemons) across JS/Rust/Python SDKs + CLI quote command.
 
 ✅ Pump "if it can quote, do quote" (daemon/player strategy): our launch daemons try the requested quote on Pump create_v2 and let Pump QuoteControl decide. Reality check from probes: QuoteControl accepts WSOL/USDC and rejects CENTRAL/toroSOL with 6063 — recorded as a capability fact, not a blocker. The daemon falls back per plan; the program and users are not restricted: launch_route_quote puts CENTRAL first on Orca, toroSOL second, and arbitrary quote mints always work.
 
-No spin — still cooking: more mainnet Pump launches + real buys and sells, armed crank_arb on a live same-base two-pool pair, daemon buyer/sniper/copytrader live execution adapters (dry-run cells exist), npm 0.1.1 processing.
+No spin — still cooking: more mainnet Pump launches + real buys and sells, armed crank_arb on a live same-base two-pool pair, 24/7 player-daemon live execution adapters (100-mode matrix exists, dry-run default), nash.trading edge TLS cert issuance.
 
 3/ ECLIPSED EXPECTATION RATE — what beat the imagination
 
