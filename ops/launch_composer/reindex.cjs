@@ -430,6 +430,19 @@ async function main() {
     // base token USD from its real Orca pool price if present
     const p = l.pools && l.pools[0]; l.baseUsd = null;
   }
+  // 5a-1b) real accrued Pump creator fees held in Pump creator-vault PDAs (external trading fees not yet claimed)
+  let accruedCreatorSol = 0, accruedCreatorUsd = 0; let solUsdNow = quoteUsd(L_WSOL) || 0;
+  try {
+    const { createRequire } = require('module'); const req = createRequire('/Users/stacc/.gemini/antigravity/scratch/kash-longtail-stack/ops/pump-sdk-deps/package.json');
+    const pumpSdk = req('@pump-fun/pump-sdk'); const { PublicKey: PK } = req('@solana/web3.js');
+    const vaultKeys = []; const vMap = [];
+    for (const l of launches) { const ca = findPda(['creator', new PK(l.mint).toBuffer()], PROGRAM_ID); const vp = pumpSdk.creatorVaultPda ? pumpSdk.creatorVaultPda(ca) : null; if (vp) { vaultKeys.push(vp.toBase58()); vMap.push(l); } }
+    if (vaultKeys.length) {
+      let r = null; try { r = await jsonRpc(READ_RPC, 'getMultipleAccounts', [vaultKeys, { encoding: 'base64' }], 45000); } catch (_) { r = null; }
+      if (!r || !r.value) r = await jsonRpc(RPC, 'getMultipleAccounts', [vaultKeys, { encoding: 'base64' }], 45000);
+      for (let i = 0; i < vMap.length; i++) { const v = r.value && r.value[i]; if (!v || !v.lamports) continue; const l = vMap[i]; l.accruedCreatorSol = v.lamports / 1e9; l.accruedCreatorUsd = l.accruedCreatorSol * solUsdNow; accruedCreatorSol += l.accruedCreatorSol; accruedCreatorUsd += l.accruedCreatorUsd; }
+    }
+  } catch (e) { /* keep 0 if RPC unavailable */ }
   // 5a-2) AT-TIME USD from on-chain program events valued with historical minute candles at blockTime
   let eventsUsd = null; try { eventsUsd = JSON.parse(fs.readFileSync(path.join(STATE_DIR, 'events_usd.json'), 'utf8')); } catch (_) {}
   const byBaseUsd = (eventsUsd && eventsUsd.byBase) || {};
@@ -522,7 +535,7 @@ async function main() {
     totalLaunches: allLaunches.length, externalLaunches: 0, dexCounts, generatedMetadata: launches.length,
     crossPoolSpreads: realCrossSpreads.length,
     pumpLaunches: launches.filter((l) => l.pad === 'pump.fun').length,
-    lpAdds: totalLpAdds, totalLpAdded, buybacks: totalBuybacks, feesUi: totalFeesUi, burnedUi: totalBurnedUi, feesUsd, burnedUsd, lpAddedUsd, buybackUsd, claimsUsd, arbProfitUsd, liveActivity, eventsIndexed: eventsUsd && eventsUsd.eventsCount || 0, pricesAsOf: eventsUsd && eventsUsd.ts || null, aiGenerated: launches.filter((l) => l.aiGenerated).length,
+    lpAdds: totalLpAdds, totalLpAdded, buybacks: totalBuybacks, feesUi: totalFeesUi, burnedUi: totalBurnedUi, feesUsd, accruedCreatorUsd: Math.round(accruedCreatorUsd * 100) / 100, accruedCreatorSol: Math.round(accruedCreatorSol * 1e6) / 1e6, totalFeesUsd: Math.round((feesUsd + accruedCreatorUsd) * 100) / 100, burnedUsd, lpAddedUsd, buybackUsd, claimsUsd, arbProfitUsd, liveActivity, eventsIndexed: eventsUsd && eventsUsd.eventsCount || 0, pricesAsOf: eventsUsd && eventsUsd.ts || null, aiGenerated: launches.filter((l) => l.aiGenerated).length,
     dbcPoolConfigs: dbc.poolConfigs.length, dbcPartners: Array.isArray(dbc.partnerMetadata) ? Math.max(dbc.partnerMetadata.length, dbc.partnerConfigCount || 0) : 0,
     rayPlatformsDecoded: ray.platformConfigs.length, rayPlatformsObserved: ray.platformConfigCount, rayGlobalsObserved: ray.globalConfigCount,
     torosComplete: toros ? { passed: toros.passed, total: toros.total, feesRaw: toros.onchain && toros.onchain.route ? toros.onchain.route.fees : null, burnedRaw: toros.onchain && toros.onchain.route ? toros.onchain.route.burned : null } : null,

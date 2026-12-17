@@ -432,7 +432,7 @@ function renderStats(){
   const st=liveData.stats||{};
   $('stats').innerHTML=[
     ['coins cooked','lime',fmt(launches.length,0),'live on mainnet · 0 demo'],
-    ['fees juiced','cyan',fmtUsd(st.feesUsd),'USD at tx time · historical candles'],
+    ['fees juiced','cyan',fmtUsd((st.feesUsd||0)+(st.accruedCreatorUsd||0)),`routed ${fmtUsd(st.feesUsd)} + $${fmt(st.accruedCreatorUsd||0,2)} unclaimed pump creator fees`],
     ['bags burned','pink',fmtUsd(st.burnedUsd),'USD spent at buyback time'],
     ['degen volume','purple',fmtUsd((st.liveActivity||{}).pumpVolumeUsd||0),`${(st.liveActivity||{}).pumpTrades||0} pump roundtrips · ${(st.liveActivity||{}).orcaSwaps||0} Orca swaps`],
     ['LP locked','gold',fmtUsd(st.lpAddedUsd),'USD at LP-add time · graph + creator + stacc'],

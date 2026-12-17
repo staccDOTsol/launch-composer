@@ -23,7 +23,7 @@ const DEV = new PublicKey('331nEBz4i3XjyaUHVyHnpw9xBoW7D6P1qMPnUPd76Mth'), TS = 
 const LOG = path.join(STATE, 'player_greedy.log'), STATUS = path.join(STATE, 'player_greedy_status.json');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 function log(m) { const l = `${new Date().toISOString()} [greedy] ${m}`; fs.appendFileSync(LOG, l + '\n'); console.log(l); }
-const STATS = { startedAt: new Date().toISOString(), actions: 0, byKind: {}, last: {} };
+let STATS = { startedAt: new Date().toISOString(), actions: 0, byKind: {}, last: {} }; try { const prev = JSON.parse(fs.readFileSync(STATUS, 'utf8')); if (prev && prev.byKind) STATS = { ...prev, startedAt: prev.startedAt || STATS.startedAt, last: prev.last || {} }; } catch (_) {}
 function bump(kind, detail) { STATS.actions++; STATS.byKind[kind] = (STATS.byKind[kind] || 0) + 1; STATS.last[kind] = { ts: new Date().toISOString(), ...detail }; STATS.updatedAt = new Date().toISOString(); try { fs.writeFileSync(STATUS, JSON.stringify(STATS, null, 2)); } catch (_) {} }
 const players = JSON.parse(fs.readFileSync(path.join(STATE, 'mainnet_players.json'), 'utf8')).map((s) => Keypair.fromSecretKey(Uint8Array.from(s)));
 const creator = players[0], buyer = players[1], seller = players[2], sniper = players[3], cranker = players[4];
@@ -101,7 +101,8 @@ async function orcaLoop() {
   let n = 0;
   while (true) {
     try {
-      const wp = O.parseWhirlpool((await waitAcc(POOL, (x) => x && x.owner.equals(L.ORCA), 8000)).data); wp.key = POOL;
+      const wpAcc = await waitAcc(POOL, (x) => x && x.owner.equals(L.ORCA), 8000); if (!wpAcc) { await sleep(300); continue; }
+      const wp = O.parseWhirlpool(wpAcc.data); wp.key = POOL;
       const tick = wp.tickCurrentIndex;
       const bals = await Promise.all(Object.entries(accts).filter(([nm]) => nm !== 'cranker').map(async ([nm, a]) => ({ nm, a, base: L.tokenBalance(await L.getAccount(a.bAta)), quote: L.tokenBalance(await L.getAccount(a.qAta)) })));
       // GREEDY +EV SELL: sell whenever any player holds base; HARD BAG AGE RULE: never hold > MAX_BAG_MS (20 min), force-sell regardless of tick
@@ -117,7 +118,7 @@ async function orcaLoop() {
         if (r) { const left = sellerCand.base - r.amt; if (left <= 100_000n) { delete BAGS[sellerCand.nm]; } saveBags(); log(`orca_sell ${sellerCand.nm} ${forceSell ? 'FORCED_AGE ' + Math.round(oldest / 60000) + 'm ' : ''}tick=${r.tick} tranche=${r.amt}/${sellerCand.base} left=${left} (try#${r.attempt}) sig=${r.sig.slice(0, 10)}`); bump('orca_sell', { actor: sellerCand.nm, tick: r.tick, sig: r.sig, baseIn: r.amt.toString(), left: left.toString(), attempt: r.attempt, forcedAge: forceSell, heldMs: oldest }); n++; await sleep(120); continue; }
       }
       const buyerCand = bals.sort((x, y) => (y.quote > x.quote ? 1 : -1))[0];
-      if (buyerCand && buyerCand.quote > 100_000n && tick < 2300) {
+      if (buyerCand && buyerCand.quote > 100_000n && tick < 2700) {
         const desired = (buyerCand.quote * 35n) / 100n;
         const r = await orcaTry(buyerCand.a.player, buyerCand.a.bAta, buyerCand.a.qAta, desired, true, buyerCand.nm);
         if (r) { BAGS[buyerCand.nm] = Date.now(); saveBags(); log(`orca_buy ${buyerCand.nm} tick=${r.tick} quoteIn=${r.amt} (try#${r.attempt}) sig=${r.sig.slice(0, 10)}`); bump('orca_buy', { actor: buyerCand.nm, tick: r.tick, sig: r.sig, quoteIn: r.amt.toString(), attempt: r.attempt }); n++; }
